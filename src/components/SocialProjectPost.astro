@@ -1,0 +1,92 @@
+---
+import Icon from "./Icon.astro";
+import type { Project } from "../types/content";
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+---
+
+<article class="card social-post">
+  <header class="post-author">
+    <a
+      href="/about/"
+      class="author-avatar"
+      aria-label="Gokul Raja’s professional profile"
+    >
+      <img
+        src="/images/gokul-raja.webp"
+        alt=""
+        width="48"
+        height="48"
+        loading="lazy"
+      />
+    </a>
+    <div>
+      <a class="author-name" href="/about/">
+        Gokul Raja
+      </a>
+      <p>Senior Data Platform Engineer & Cloud Solution Architect</p>
+      <span>
+        {p.category === "Enterprise"
+          ? "Enterprise engineering"
+          : "Independent product"}{" "}
+        · {p.organization}
+      </span>
+    </div>
+    <span class="post-type">
+      <Icon
+        name={p.category === "Enterprise" ? "briefcase" : "code"}
+        size={18}
+      />
+    </span>
+  </header>
+  <div class="post-copy">
+    <h3>{p.title}</h3>
+    <p>{p.summary}</p>
+    <div class="tags">
+      {p.technologies.slice(0, 5).map((t) => (
+        <span class="badge">{t}</span>
+      ))}
+    </div>
+  </div>
+  <a
+    class="post-project-preview"
+    href={`/projects/${p.slug}/`}
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    {p.image && (
+      <img src={p.image} width="1200" height="630" alt="" loading="lazy" />
+    )}
+  </a>
+  <div class="post-project-caption">
+    <span>
+      {p.category === "Enterprise" ? "CASE STUDY" : "PRODUCT & ENGINEERING"}
+    </span>
+    <strong>{p.title}</strong>
+    <p>
+      {p.sourceVisibility === "public"
+        ? "Public source available"
+        : p.category === "Enterprise"
+          ? "Architecture, delivery scope and technical considerations"
+          : "Product scope, architecture and implementation"}
+    </p>
+  </div>
+  <div class="post-actions">
+    <a href={`/projects/${p.slug}/`}>
+      <Icon name="document" size={18} />
+      Explore case study
+    </a>
+    <a href="/contact/">
+      <Icon name="mail" size={18} />
+      Discuss similar work
+    </a>
+    {p.liveDemo && (
+      <a href={p.liveDemo}>
+        <Icon name="external" size={17} />
+        Visit product
+      </a>
+    )}
+  </div>
+</article>

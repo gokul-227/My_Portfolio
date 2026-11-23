@@ -1,0 +1,49 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Icon from "../components/Icon.astro";
+import { creative } from "../data/profile";
+---
+
+<Layout
+  title="Creative & Digital Practice"
+  description="Explore Gokul Raja’s additional creative practice in video editing, visual design, branding and digital content."
+>
+  <PageHeading
+    eyebrow="ANOTHER SIDE OF MY WORK"
+    title="Engineering meets a creative perspective."
+    description={creative.summary}
+  />
+  <div class="skills-grid">
+    {creative.services.map((s) => (
+      <section class="card card-pad">
+        <h2>{s.title}</h2>
+        <p class="muted">{s.description}</p>
+      </section>
+    ))}
+  </div>
+  <div class="content-grid" style="margin-top:26px">
+    <section class="card card-pad">
+      <h2>A considered creative process</h2>
+      <ol>
+        {creative.process.map((p) => (
+          <li class="muted">{p}</li>
+        ))}
+      </ol>
+      <a class="button primary" href="/contact/">
+        Discuss a creative project
+      </a>
+    </section>
+    <section class="card card-pad">
+      <span class="icon-tile">
+        <Icon name="spark" />
+      </span>
+      <h2 style="margin-top:16px">Creative toolkit</h2>
+      <div class="tags">
+        {creative.tools.map((t) => (
+          <span class="badge">{t}</span>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>

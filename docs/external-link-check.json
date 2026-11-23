@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://github.com/gokul-227",
+    "status": 200,
+    "final_url": "https://github.com/gokul-227"
+  },
+  {
+    "url": "https://github.com/gokul-227/AWS-Data-Anomaly-Intelligence-Platform",
+    "status": 404
+  },
+  {
+    "url": "https://github.com/gokul-227/AWS-Engineering-Knowledge-Chatbot",
+    "status": 404
+  },
+  {
+    "url": "https://github.com/gokul-227/AWS-Flat-File-Archival-Lakehouse",
+    "status": 404
+  },
+  {
+    "url": "https://github.com/gokul-227/AWS-Lakehouse-Conversational-Analytics",
+    "status": 200,
+    "final_url": "https://github.com/gokul-227/AWS-Lakehouse-Conversational-Analytics"
+  },
+  {
+    "url": "https://github.com/gokul-227/AWS-MultiDB-Archival-Governance-Lakehouse",
+    "status": 404
+  },
+  {
+    "url": "https://github.com/gokul-227/AWS-RDBMS-Archival-Governance-Lakehouse",
+    "status": 404
+  },
+  {
+    "url": "https://www.linkedin.com/in/gokul-07/",
+    "status": 405
+  }
+]

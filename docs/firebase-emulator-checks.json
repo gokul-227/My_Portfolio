@@ -1,0 +1,261 @@
+[
+  {
+    "test": "legacy-redirect",
+    "source": "/index.html",
+    "status": 301,
+    "location": "/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/about-cloud.html",
+    "status": 301,
+    "location": "/about/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/resume-cloud.html",
+    "status": 301,
+    "location": "/resume/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-cloud.html",
+    "status": 301,
+    "location": "/projects/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/contact.html",
+    "status": 301,
+    "location": "/contact/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/services-cloud.html",
+    "status": 301,
+    "location": "/services/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/about-creative.html",
+    "status": 301,
+    "location": "/creative/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/resume-creative.html",
+    "status": 301,
+    "location": "/resume/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-creative.html",
+    "status": 301,
+    "location": "/creative/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/services-creative.html",
+    "status": 301,
+    "location": "/creative/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/starter-page.html",
+    "status": 301,
+    "location": "/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details.html",
+    "status": 301,
+    "location": "/projects/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/service-details.html",
+    "status": 301,
+    "location": "/services/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-inhouse-cloud-archival-solution.html",
+    "status": 301,
+    "location": "/projects/inhouse-cloud-archival-solution/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-api-system-integration.html",
+    "status": 301,
+    "location": "/projects/api-system-integration/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-data-extract-report-migration.html",
+    "status": 301,
+    "location": "/projects/data-extract-report-migration/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-csv-to-api-migration.html",
+    "status": 301,
+    "location": "/projects/csv-to-api-migration/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-ciam-data-Ingestion.html",
+    "status": 301,
+    "location": "/projects/ciam-data-ingestion/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-healthscore-card.html",
+    "status": 301,
+    "location": "/projects/healthscore-card/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-healthcare-application-modernization-on-aws.html",
+    "status": 301,
+    "location": "/projects/healthcare-application-modernization-on-aws/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-LRL-data-ingestion.html",
+    "status": 301,
+    "location": "/projects/lrl-data-ingestion/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-database-archival-solution.html",
+    "status": 301,
+    "location": "/projects/database-archival-solution/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-history-data-migration.html",
+    "status": 301,
+    "location": "/projects/history-data-migration/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-aws-rdbms-archival-governance-lakehouse.html",
+    "status": 301,
+    "location": "/projects/aws-rdbms-archival-governance-lakehouse/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-aws-flat-file-archival-lakehouse.html",
+    "status": 301,
+    "location": "/projects/aws-flat-file-archival-lakehouse/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-aws-multidb-archival-governance-lakehouse.html",
+    "status": 301,
+    "location": "/projects/aws-multidb-archival-governance-lakehouse/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-aws-lakehouse-conversational-analytics.html",
+    "status": 301,
+    "location": "/projects/aws-lakehouse-conversational-analytics/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-aws-engineering-knowledge-chatbot.html",
+    "status": 301,
+    "location": "/projects/aws-engineering-knowledge-chatbot/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/portfolio-details-aws-data-anamoly-intelligence-platform.html",
+    "status": 301,
+    "location": "/projects/aws-data-anamoly-intelligence-platform/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/service-details-aws-cloud-architecture-design.html",
+    "status": 301,
+    "location": "/services/cloud-architecture-design/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/service-details-aws-cloud-cost-optimization.html",
+    "status": 301,
+    "location": "/services/cloud-cost-optimization/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/service-details-aws-cloud-data-security-and-governance.html",
+    "status": 301,
+    "location": "/services/cloud-data-security-and-governance/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/service-details-aws-cloud-infrastructure-automation.html",
+    "status": 301,
+    "location": "/services/cloud-infrastructure-automation/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/service-details-aws-data-engineering-warehousing.html",
+    "status": 301,
+    "location": "/services/data-engineering-warehousing/",
+    "ok": true
+  },
+  {
+    "test": "legacy-redirect",
+    "source": "/service-details-aws-real-time-data-processing.html",
+    "status": 301,
+    "location": "/services/real-time-data-processing/",
+    "ok": true
+  },
+  {
+    "test": "custom-404",
+    "status": 404,
+    "ok": true
+  },
+  {
+    "test": "security-headers",
+    "ok": true
+  },
+  {
+    "test": "resume",
+    "status": 200,
+    "ok": true
+  }
+]

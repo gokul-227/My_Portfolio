@@ -1,0 +1,137 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProfileCard from "../components/ProfileCard.astro";
+import ExpertiseRail from "../components/ExpertiseRail.astro";
+import SocialProfileHeader from "../components/SocialProfileHeader.astro";
+import SocialProjectPost from "../components/SocialProjectPost.astro";
+import Icon from "../components/Icon.astro";
+import { featuredProjects, experience } from "../data/profile";
+---
+
+<Layout title="Senior Data Platform Engineer & Cloud Solution Architect" wide>
+  <div class="social-layout">
+    <ProfileCard />
+    <div class="social-main">
+      <SocialProfileHeader />
+      <section class="card social-about" id="overview">
+        <div class="section-bar">
+          <h2>About</h2>
+          <a class="text-link" href="/about/">
+            View full profile
+          </a>
+        </div>
+        <p>
+          I help teams turn complex data and cloud requirements into dependable
+          platforms. My work connects system architecture with hands-on
+          engineering — from governed data lakes and enterprise integrations to
+          cloud-native applications.
+        </p>
+        <p>
+          Currently at <strong>neoBIM</strong>, working across data-platform
+          engineering and cloud solution architecture. Based in Berlin, bringing
+          experience across banking, healthcare and engineering software.
+        </p>
+        <div class="about-specialties">
+          <Icon name="spark" size={19} />
+          <span>
+            <strong>Core strengths</strong>
+            <br />
+            Cloud architecture · Data engineering · Backend systems ·
+            Infrastructure as code
+          </span>
+        </div>
+      </section>
+      <section class="card social-featured" id="featured">
+        <div class="section-bar">
+          <div>
+            <h2>Featured</h2>
+            <p>Current platforms & independent products</p>
+          </div>
+          <a class="text-link" href="/projects/">
+            See all
+          </a>
+        </div>
+        <div class="featured-carousel">
+          {featuredProjects.map((p) => (
+            <article class="featured-work">
+              <a href={`/projects/${p.slug}/`} class="featured-image">
+                {p.image && (
+                  <img
+                    src={p.image}
+                    alt=""
+                    width="600"
+                    height="315"
+                    loading="lazy"
+                  />
+                )}
+                <span>
+                  {p.category === "Enterprise"
+                    ? "Enterprise case study"
+                    : "Independent product"}
+                </span>
+              </a>
+              <div>
+                <h3>
+                  <a href={`/projects/${p.slug}/`}>{p.title}</a>
+                </h3>
+                <p>{p.technologies.slice(0, 3).join(" · ")}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section class="card social-career" id="career">
+        <div class="section-bar">
+          <h2>Experience</h2>
+          <a class="text-link" href="/experience/">
+            View all roles
+          </a>
+        </div>
+        {experience.slice(0, 3).map((e, i) => (
+          <article class="network-career-row">
+            <span class:list={["company-mark", { neobim: i === 0 }]}>
+              {["nB", "NW", "eC"][i]}
+            </span>
+            <div>
+              <h3>{e.role}</h3>
+              <p>{e.organization.split(",")[0]}</p>
+              <time>{e.dates}</time>
+              {i === 0 && (
+                <p class="career-description">
+                  Cloud architecture, data-platform engineering and reliable
+                  application infrastructure.
+                </p>
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+      <div class="feed-heading" id="work-feed">
+        <h2>Projects & engineering work</h2>
+        <span>Selected case studies</span>
+      </div>
+      <div class="work-feed">
+        {featuredProjects.map((p) => (
+          <SocialProjectPost project={p} />
+        ))}
+      </div>
+      <section class="card feed-end">
+        <Icon name="layers" size={25} />
+        <h2>There’s more behind the profile.</h2>
+        <p>
+          Explore enterprise delivery, lakehouse platforms, AI applications and
+          backend integration.
+        </p>
+        <div class="button-row">
+          <a class="button outline" href="/projects/">
+            Explore all case studies
+          </a>
+          <a class="button secondary" href="/services/">
+            Consulting & services
+          </a>
+        </div>
+      </section>
+    </div>
+    <ExpertiseRail />
+  </div>
+</Layout>

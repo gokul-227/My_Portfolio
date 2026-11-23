@@ -1,0 +1,144 @@
+[
+  {
+    "organization": "neoBIM",
+    "role": "Senior Data Platform Engineer & Senior Cloud Solution Architect",
+    "dates": "JUL 2026 – PRESENT",
+    "startDate": "2026-07-01",
+    "location": "Berlin, Germany",
+    "summary": "Working across cloud platform architecture and data engineering for neoBIM and the PLIERA platform. The role connects application infrastructure, service integration, identity, data storage and reliable delivery for complex engineering software.",
+    "highlights": [
+      "Cloud and platform architecture across containerized services, web applications and managed data systems.",
+      "Platform engineering focus spanning infrastructure as code, CI/CD, environment management and operational reliability.",
+      "Technical scope includes neoBIM’s modeling services and PLIERA’s API, identity, collaboration and data-platform capabilities.",
+      "Architecture considerations include secure access, storage lifecycle, observability, controlled deployments and maintainable service boundaries."
+    ],
+    "technologies": [
+      "Google Cloud",
+      "Cloud Run",
+      "PostgreSQL",
+      "Terraform",
+      "Cloudflare",
+      "TypeScript",
+      "CI/CD",
+      "Platform Engineering"
+    ]
+  },
+  {
+    "organization": "NatWest Group, Bangalore, India (Payroll: MaxCurve, Bangalore)",
+    "role": "AWS Data Engineer",
+    "dates": "APR 2025 – MAR 2026",
+    "location": "Bangalore, India",
+    "summary": "Built a next-gen AWS-based archival platform replacing Informatica ILM, automating data archiving, validation, and purging across on-prem RDBMS using metadata-driven Glue, Airflow, and Iceberg workflows.",
+    "highlights": [
+      "Designed an AWS-native archival platform replacing Informatica ILM, reducing annual licensing cost by ~35%.",
+      "Built PySpark AWS Glue pipelines processing 2–3 TB of data per day from multiple on-prem RDBMS systems.",
+      "Implemented Athena Iceberg tables enabling schema evolution and improving query performance by ~40%.",
+      "Orchestrated archival, validation, and purge workflows using Airflow, reducing manual operations by ~60%.",
+      "Implemented governance & security using Lake Formation, IAM, KMS across multi-account AWS environments."
+    ],
+    "technologies": ["AWS", "PySpark", "Glue", "Athena", "Airflow"]
+  },
+  {
+    "organization": "eClerx, Bangalore, India",
+    "role": "Process Manager",
+    "dates": "OCT 2024 - APR 2025",
+    "location": "Bangalore, India",
+    "summary": "Delivered customer-identity data integration and analytics pipelines, alongside automated healthcare scorecard reporting. Combined PySpark engineering, infrastructure automation and operational monitoring to improve the reliability of recurring data workflows.",
+    "highlights": [
+      "Migrated 10M+ identity records from Oracle and Adobe systems into AWS-based data platforms.",
+      "Developed incremental PySpark Glue pipelines maintaining 13 months of historical data in Athena.",
+      "Optimized ETL performance through partitioning and parallelism, reducing runtime by ~45%.",
+      "Automated infrastructure provisioning using Terraform and Jenkins CI/CD across multiple environments.",
+      "Implemented CloudWatch monitoring and SES alerts, reducing pipeline failures by ~30%.",
+      "Replaced Excel-based reporting with AWS analytics pipelines, improving data accuracy and consistency.",
+      "Built Athena data models powering near real-time Tableau dashboards for business stakeholders.",
+      "Developed PySpark ETL jobs reducing manual data preparation effort by ~70%.",
+      "Automated workflow orchestration using Glue, EventBridge, and SES notifications.",
+      "Reduced reporting turnaround time from hours to minutes for executive dashboards."
+    ],
+    "technologies": [
+      "AWS",
+      "PySpark",
+      "Glue",
+      "Athena",
+      "Terraform",
+      "Jenkins",
+      "EventBridge"
+    ]
+  },
+  {
+    "organization": "Aligned Automation, Bangalore, India",
+    "role": "Solutions Engineer",
+    "dates": "AUG 2022 - MAR 2023",
+    "location": "Bangalore, India",
+    "summary": "Modernized healthcare applications and learning-data workflows with AWS serverless services. Delivered ingestion pipelines, backend APIs and automated infrastructure across the GT Connect and LRL platforms.",
+    "highlights": [
+      "Migrated legacy healthcare applications to serverless AWS architecture, improving scalability and reliability.",
+      "Built Glue ingestion pipelines processing hundreds of GBs per day into PostgreSQL databases.",
+      "Developed API-based services using API Gateway and Lambda for secure data access.",
+      "Implemented monitoring with CloudWatch and DynamoDB for job tracking and alerts.",
+      "Automated deployments using CloudFormation and CI/CD pipelines, reducing release effort by ~50%.",
+      "Designed AWS data ingestion architecture for structured and unstructured learning datasets.",
+      "Built PySpark ETL pipelines consolidating data from multiple source systems into S3 data lakes.",
+      "Triggered dynamic workflows using EventBridge and Lambda for near real-time ingestion.",
+      "Exposed conformed datasets through API Gateway for analytics consumption.",
+      "Automated end-to-end deployments using CodePipeline and CloudFormation."
+    ],
+    "technologies": [
+      "AWS",
+      "PySpark",
+      "SQL",
+      "Glue",
+      "CloudFormation",
+      "Lambda",
+      "EventBridge",
+      "DynamoDB",
+      "S3"
+    ]
+  },
+  {
+    "organization": "Infosys, Bangalore, India",
+    "role": "Associate Business Analyst",
+    "dates": "OCT 2021 - AUG 2022",
+    "location": "Bangalore, India",
+    "summary": "Developed enterprise data archival and lifecycle-management solutions, moving historical relational data into AWS storage with controlled purge, restoration and operational monitoring.",
+    "highlights": [
+      "Designed AWS-based archival and purge framework for legacy on-prem RDBMS systems.",
+      "Built Glue ETL pipelines migrating multi-year historical datasets into S3 data lakes.",
+      "Automated purge workflows using Lambda and Fargate, reducing storage costs by ~25%.",
+      "Implemented monitoring and recovery mechanisms for archived datasets.",
+      "Delivered Terraform-based infrastructure across DEV, QA, and PROD environments."
+    ],
+    "technologies": ["AWS", "Glue", "Terraform", "Lambda", "S3"]
+  },
+  {
+    "organization": "IBM, Bangalore, India (Payroll: Artech Infosystems, Bangalore)",
+    "role": "Application Developer",
+    "dates": "DEC 2019 - OCT 2021",
+    "location": "Bangalore, India",
+    "summary": "Migrated historical healthcare claims data from Mainframe to AWS for analytical reporting & regulatory compliance using ETL automation.",
+    "highlights": [
+      "Migrated historical healthcare claims data from Mainframe to AWS for analytics and compliance.",
+      "Developed Syncsort ETL pipelines processing millions of records per batch.",
+      "Stored and queried migrated data using S3 and Athena for analytical workloads.",
+      "Built automated validation scripts achieving 99.9% data accuracy.",
+      "Supported UAT, client walkthroughs, and performance optimization activities."
+    ],
+    "technologies": ["AWS", "Athena", "S3"]
+  },
+  {
+    "organization": "IPrimed Education Solutions, Bangalore, India.",
+    "role": "Software Engineer Intern",
+    "dates": "DEC 2018 – DEC 2019",
+    "location": "Bangalore, India",
+    "summary": "Built a foundation in backend engineering, Python and SQL automation, application testing and team-based software delivery.",
+    "highlights": [
+      "Assisted in backend development using Python and SQL, supporting multiple client-facing applications.",
+      "Built automation scripts to streamline data processing and reduce manual effort for internal teams.",
+      "Supported API development and integration testing, improving reliability of application workflows.",
+      "Performed unit testing, debugging, and issue resolution across development and staging environments.",
+      "Collaborated with senior engineers and QA teams, gaining hands-on experience in SDLC and Agile practices."
+    ],
+    "technologies": ["Python", "SQL"]
+  }
+]

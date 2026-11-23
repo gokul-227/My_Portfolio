@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+---
+
+<Layout title="Page Not Found" noindex>
+  <PageHeading
+    eyebrow="PAGE NOT FOUND"
+    title="Let’s get you back on track."
+    description="This page may have moved. Explore my profile or project collection to find what you need."
+  />
+  <div class="button-row">
+    <a class="button primary" href="/">
+      Go home
+    </a>
+    <a class="button secondary" href="/projects/">
+      Explore projects
+    </a>
+  </div>
+</Layout>

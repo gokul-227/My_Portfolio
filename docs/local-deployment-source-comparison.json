@@ -1,0 +1,210 @@
+[
+  {
+    "path": "portfolio-details-database-archival-solution.html",
+    "exact_match": true,
+    "local_sha256": "f06c4e56f6cdbf25fa8633a067ddd1c5b15833f2d7381a519bca343396e9cc59",
+    "live_sha256": "f06c4e56f6cdbf25fa8633a067ddd1c5b15833f2d7381a519bca343396e9cc59"
+  },
+  {
+    "path": "service-details-aws-data-engineering-warehousing.html",
+    "exact_match": true,
+    "local_sha256": "e9f0abf8fd06de7657256d6f289e726f3111c9edaba965e2bae7c957778fd4c2",
+    "live_sha256": "e9f0abf8fd06de7657256d6f289e726f3111c9edaba965e2bae7c957778fd4c2"
+  },
+  {
+    "path": "portfolio-details-csv-to-api-migration.html",
+    "exact_match": true,
+    "local_sha256": "c59dc62ec088f3f68a3dfb64a538ca3f0d56734fcf7302338cf66de322051b3b",
+    "live_sha256": "c59dc62ec088f3f68a3dfb64a538ca3f0d56734fcf7302338cf66de322051b3b"
+  },
+  {
+    "path": "portfolio-details-aws-engineering-knowledge-chatbot.html",
+    "exact_match": true,
+    "local_sha256": "ec059afb9bb39c49a825df81ad133db6a7eb73422568bac51bf422a95f8b753a",
+    "live_sha256": "ec059afb9bb39c49a825df81ad133db6a7eb73422568bac51bf422a95f8b753a"
+  },
+  {
+    "path": "about-creative.html",
+    "exact_match": true,
+    "local_sha256": "7c39c7891709e3817c488c46dd0fb1cceb581cc18606fcefa6cf1ed1661dc92f",
+    "live_sha256": "7c39c7891709e3817c488c46dd0fb1cceb581cc18606fcefa6cf1ed1661dc92f"
+  },
+  {
+    "path": "portfolio-details-api-system-integration.html",
+    "exact_match": true,
+    "local_sha256": "4ce4bc0173f59c01e1147a03ea67a2e3deca1ccf28b786f66a2db4c64100dd5c",
+    "live_sha256": "4ce4bc0173f59c01e1147a03ea67a2e3deca1ccf28b786f66a2db4c64100dd5c"
+  },
+  {
+    "path": "portfolio-details-aws-multidb-archival-governance-lakehouse.html",
+    "exact_match": true,
+    "local_sha256": "73b71db49bf06ffc3780472296b0d455cfa7d4ae75a79ead39fe5c8bd82f0af2",
+    "live_sha256": "73b71db49bf06ffc3780472296b0d455cfa7d4ae75a79ead39fe5c8bd82f0af2"
+  },
+  {
+    "path": "index.html",
+    "exact_match": false,
+    "local_sha256": "6a26eb413b0c68bd9fc01feb7d627277be8a1cbc3173b8dc9a9c581fbb96968b",
+    "live_sha256": "340152c8291636436967864889fd1066954445b88e1e7450e1cec025f4c23457"
+  },
+  {
+    "path": "portfolio-details-history-data-migration.html",
+    "exact_match": true,
+    "local_sha256": "0aaa4eb927827ebcd2f3bb9102a5b1882089c9e0c06a2649b43d26ca6f3d1780",
+    "live_sha256": "0aaa4eb927827ebcd2f3bb9102a5b1882089c9e0c06a2649b43d26ca6f3d1780"
+  },
+  {
+    "path": "services-creative.html",
+    "exact_match": true,
+    "local_sha256": "b94273617085dc9a7ad21a6ee54bf9c954780a6d48c22cac3efa3eb8e9f01175",
+    "live_sha256": "b94273617085dc9a7ad21a6ee54bf9c954780a6d48c22cac3efa3eb8e9f01175"
+  },
+  {
+    "path": "portfolio-creative.html",
+    "exact_match": true,
+    "local_sha256": "62c3b112136d7744e1f39ba87e172f9551f2c1909c2c2b445494a375fdbb12b2",
+    "live_sha256": "62c3b112136d7744e1f39ba87e172f9551f2c1909c2c2b445494a375fdbb12b2"
+  },
+  {
+    "path": "portfolio-cloud.html",
+    "exact_match": true,
+    "local_sha256": "026d71927009253cdb9b106247189f6bb7ba3187080ab422d94c46821683fe8f",
+    "live_sha256": "026d71927009253cdb9b106247189f6bb7ba3187080ab422d94c46821683fe8f"
+  },
+  {
+    "path": "portfolio-details-healthcare-application-modernization-on-aws.html",
+    "exact_match": true,
+    "local_sha256": "b343cbeca16ae6077dab1084a8ecf7617228501b326d3aba553a7d5471162d0a",
+    "live_sha256": "b343cbeca16ae6077dab1084a8ecf7617228501b326d3aba553a7d5471162d0a"
+  },
+  {
+    "path": "resume-creative.html",
+    "exact_match": true,
+    "local_sha256": "1c29783acd94fccb18a218b1439a1fb24782383279e0782eb503d384ffe8daab",
+    "live_sha256": "1c29783acd94fccb18a218b1439a1fb24782383279e0782eb503d384ffe8daab"
+  },
+  {
+    "path": "contact.html",
+    "exact_match": false,
+    "local_sha256": "9f401b469e08719269d66cb77d5742ec286153d44123b8346a1ef307dafb3dbd",
+    "live_sha256": "5f2698237290aa1806b9b7fc92eca93b0d20e8bfa841902f8bd671783de05ab5"
+  },
+  {
+    "path": "portfolio-details-data-extract-report-migration.html",
+    "exact_match": true,
+    "local_sha256": "9924d03bc0f66abe26008d93ba6151bee607118b6e5f5966cb01d7f9dd611edc",
+    "live_sha256": "9924d03bc0f66abe26008d93ba6151bee607118b6e5f5966cb01d7f9dd611edc"
+  },
+  {
+    "path": "service-details-aws-cloud-data-security-and-governance.html",
+    "exact_match": true,
+    "local_sha256": "ed893af1c624a41a90aab04ce71c209d57c888b5992c3b68611c322722d549a3",
+    "live_sha256": "ed893af1c624a41a90aab04ce71c209d57c888b5992c3b68611c322722d549a3"
+  },
+  {
+    "path": "portfolio-details.html",
+    "exact_match": true,
+    "local_sha256": "158aa7aa1c5751060a3fbd025608b4a83fa793cd65f8ec377beaa82e7febff03",
+    "live_sha256": "158aa7aa1c5751060a3fbd025608b4a83fa793cd65f8ec377beaa82e7febff03"
+  },
+  {
+    "path": "404.html",
+    "error": "The read operation timed out"
+  },
+  {
+    "path": "service-details.html",
+    "exact_match": true,
+    "local_sha256": "a0b68529fd78198ec3ffc408884a55802f497fa8ed261fe74b48ab189ced6b1d",
+    "live_sha256": "a0b68529fd78198ec3ffc408884a55802f497fa8ed261fe74b48ab189ced6b1d"
+  },
+  {
+    "path": "portfolio-details-healthscore-card.html",
+    "exact_match": true,
+    "local_sha256": "682e8547a22d094339fea6b4bcbc252cc2bc5a07b262cd74fcceed6d85aadf25",
+    "live_sha256": "682e8547a22d094339fea6b4bcbc252cc2bc5a07b262cd74fcceed6d85aadf25"
+  },
+  {
+    "path": "services-cloud.html",
+    "exact_match": true,
+    "local_sha256": "1f31f42ed09d050cf1fbde9ed1eedac3754903e8210bd203caac064ac30d2a08",
+    "live_sha256": "1f31f42ed09d050cf1fbde9ed1eedac3754903e8210bd203caac064ac30d2a08"
+  },
+  {
+    "path": "portfolio-details-ciam-data-Ingestion.html",
+    "exact_match": true,
+    "local_sha256": "59f177074443db5ccbe35e5d6c9cb4d062f900bd68eea83344530650baf1fa06",
+    "live_sha256": "59f177074443db5ccbe35e5d6c9cb4d062f900bd68eea83344530650baf1fa06"
+  },
+  {
+    "path": "service-details-aws-cloud-infrastructure-automation.html",
+    "exact_match": true,
+    "local_sha256": "8c29e81faa60848f3487a0c7fc7b3555798efd23338cd617c6c4310be38f9661",
+    "live_sha256": "8c29e81faa60848f3487a0c7fc7b3555798efd23338cd617c6c4310be38f9661"
+  },
+  {
+    "path": "service-details-aws-real-time-data-processing.html",
+    "exact_match": true,
+    "local_sha256": "d81b6133606246fbc41042e3b98eac9ed9416791f2fba1b67e2bdf4836785156",
+    "live_sha256": "d81b6133606246fbc41042e3b98eac9ed9416791f2fba1b67e2bdf4836785156"
+  },
+  {
+    "path": "portfolio-details-aws-lakehouse-conversational-analytics.html",
+    "exact_match": true,
+    "local_sha256": "369b738d772d77deb85cb450b998c7f3bfa115a97c5100de24af647b48f56c83",
+    "live_sha256": "369b738d772d77deb85cb450b998c7f3bfa115a97c5100de24af647b48f56c83"
+  },
+  {
+    "path": "portfolio-details-inhouse-cloud-archival-solution.html",
+    "exact_match": true,
+    "local_sha256": "c6de0fd6141bf95c096451902796442acba8caf7bb3a7f1e59585b826d8d8222",
+    "live_sha256": "c6de0fd6141bf95c096451902796442acba8caf7bb3a7f1e59585b826d8d8222"
+  },
+  {
+    "path": "resume-cloud.html",
+    "exact_match": true,
+    "local_sha256": "c21144363be899174989fb755b8242f32822a2f8179c4d0e7af1318a277d3be6",
+    "live_sha256": "c21144363be899174989fb755b8242f32822a2f8179c4d0e7af1318a277d3be6"
+  },
+  {
+    "path": "portfolio-details-LRL-data-ingestion.html",
+    "exact_match": true,
+    "local_sha256": "ece5adb7d41ef5deef651d278e93ed818bb6f4963a961e376792a776612891d8",
+    "live_sha256": "ece5adb7d41ef5deef651d278e93ed818bb6f4963a961e376792a776612891d8"
+  },
+  {
+    "path": "portfolio-details-aws-data-anamoly-intelligence-platform.html",
+    "exact_match": true,
+    "local_sha256": "4dadb018d9d8991488db3f41e9eb155f1c1137d538e4943936325e570a923a06",
+    "live_sha256": "4dadb018d9d8991488db3f41e9eb155f1c1137d538e4943936325e570a923a06"
+  },
+  {
+    "path": "portfolio-details-aws-flat-file-archival-lakehouse.html",
+    "exact_match": true,
+    "local_sha256": "2858a1f6712c35f527a60ec6c833aaa78942acdede0ba260ebfc974632d7089e",
+    "live_sha256": "2858a1f6712c35f527a60ec6c833aaa78942acdede0ba260ebfc974632d7089e"
+  },
+  {
+    "path": "service-details-aws-cloud-architecture-design.html",
+    "exact_match": true,
+    "local_sha256": "fc6f9a35b57c609017010e4dfcabbc3093fc840869c7cab9e609fb777ed6d167",
+    "live_sha256": "fc6f9a35b57c609017010e4dfcabbc3093fc840869c7cab9e609fb777ed6d167"
+  },
+  {
+    "path": "portfolio-details-aws-rdbms-archival-governance-lakehouse.html",
+    "exact_match": true,
+    "local_sha256": "4812d68d05d3411f93de0cd661b67477a7d66a35a41bf97a2fca0f2593ee5aea",
+    "live_sha256": "4812d68d05d3411f93de0cd661b67477a7d66a35a41bf97a2fca0f2593ee5aea"
+  },
+  {
+    "path": "about-cloud.html",
+    "exact_match": true,
+    "local_sha256": "b6e96da940e8f56b5f1c92c8c3f1604e7b9cfece06635ac99d681a39869eb6be",
+    "live_sha256": "b6e96da940e8f56b5f1c92c8c3f1604e7b9cfece06635ac99d681a39869eb6be"
+  },
+  {
+    "path": "service-details-aws-cloud-cost-optimization.html",
+    "exact_match": true,
+    "local_sha256": "888b0468c13b9b457463ec98054f7c6b4320b2d367f4f31ba5a1649001c9f38e",
+    "live_sha256": "888b0468c13b9b457463ec98054f7c6b4320b2d367f4f31ba5a1649001c9f38e"
+  }
+]

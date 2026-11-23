@@ -1,0 +1,87 @@
+---
+import Icon from "./Icon.astro";
+import { profile, projects, experience } from "../data/profile";
+---
+
+<aside class="profile-rail social-shortcuts" aria-label="Profile navigation">
+  <a class="sidebar-identity" href="/about/">
+    <img src="/images/gokul-raja.webp" width="42" height="42" alt="" />
+    <span>
+      <strong>Gokul Raja</strong>
+      <small>View professional profile</small>
+    </span>
+  </a>
+  <nav class="sidebar-links" aria-label="Explore portfolio">
+    <a href="/" class="active">
+      <span class="sidebar-icon">
+        <Icon name="home" />
+      </span>
+      My professional space
+    </a>
+    <a href="/experience/">
+      <span class="sidebar-icon">
+        <Icon name="briefcase" />
+      </span>
+      Experience
+    </a>
+    <a href="/projects/">
+      <span class="sidebar-icon">
+        <Icon name="layers" />
+      </span>
+      Projects & case studies<span class="nav-count">{projects.length}</span>
+    </a>
+    <a href="/skills/">
+      <span class="sidebar-icon">
+        <Icon name="code" />
+      </span>
+      Skills & expertise
+    </a>
+    <a href="/services/">
+      <span class="sidebar-icon">
+        <Icon name="cloud" />
+      </span>
+      Consulting services
+    </a>
+    <a href="/education/">
+      <span class="sidebar-icon">
+        <Icon name="education" />
+      </span>
+      Education & learning
+    </a>
+    <a href="/creative/">
+      <span class="sidebar-icon">
+        <Icon name="spark" />
+      </span>
+      Creative practice
+    </a>
+  </nav>
+  <div class="sidebar-divider"></div>
+  <h2 class="sidebar-heading">Professional links</h2>
+  <nav class="sidebar-links secondary-links" aria-label="Professional links">
+    <a href={profile.linkedin}>
+      <Icon name="linkedin" />
+      LinkedIn
+    </a>
+    <a href={profile.github}>
+      <Icon name="github" />
+      GitHub
+    </a>
+    <a href={profile.upwork}>
+      <span class="platform-letter upwork">up</span>Upwork
+    </a>
+    <a href={profile.fiverr}>
+      <span class="platform-letter fiverr">fi</span>Fiverr
+    </a>
+    <a href={profile.resume} download="Gokul-Raja-Resume.pdf">
+      <Icon name="download" />
+      Download resume
+    </a>
+  </nav>
+  <div class="sidebar-divider"></div>
+  <p class="sidebar-footnote">
+    {projects.length} project case studies · {experience.length} professional
+    roles
+    <br />
+    Based in Berlin, Germany
+  </p>
+</aside>

@@ -1,0 +1,1928 @@
+[
+  {
+    "slug": "neobim-cloud-platform",
+    "title": "neoBIM — Cloud Platform & Engineering Infrastructure",
+    "category": "Enterprise",
+    "organization": "neoBIM",
+    "summary": "Cloud architecture and platform engineering for a building-information-modeling product, connecting web applications, modeling services, data storage and controlled delivery.",
+    "image": "/images/neobim-cloud-platform.svg",
+    "architectureImage": "/images/neobim-cloud-platform.svg",
+    "architectureWidth": 1200,
+    "architectureHeight": 630,
+    "technologies": [
+      "Cloud Architecture",
+      "Cloudflare",
+      "Containers",
+      "PostgreSQL",
+      "Terraform",
+      "TypeScript"
+    ],
+    "github": null,
+    "sourceVisibility": "confidential",
+    "legacy": "",
+    "imageCaption": "High-level technical scope · illustrated overview",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "An engineering platform combines interactive modeling, geometry services and persistent project information. My current role brings data-platform engineering and cloud architecture to the infrastructure and integration concerns around that product."
+        ],
+        "items": []
+      },
+      {
+        "title": "Engineering scope",
+        "paragraphs": [],
+        "items": [
+          "Containerized application and modeling services with explicit runtime boundaries.",
+          "Web application and documentation delivery within a TypeScript monorepo.",
+          "Infrastructure as code, environment separation and repeatable deployment workflows.",
+          "Data persistence, object storage, authentication and operational observability."
+        ]
+      },
+      {
+        "title": "Architecture considerations",
+        "paragraphs": [
+          "The supplied codebase documents both an existing infrastructure footprint and a migration direction. This case study describes the technical scope without representing every proposed migration as completed."
+        ],
+        "items": [
+          "Service placement based on runtime and native-dependency requirements.",
+          "Clear ownership between durable infrastructure and application deployments.",
+          "Migration safety, access control, configuration management and release gates."
+        ]
+      },
+      {
+        "title": "Professional context",
+        "paragraphs": [
+          "Senior Data Platform Engineer & Senior Cloud Solution Architect at neoBIM since 1 July 2026. Proprietary source code, internal endpoints and operational configurations are not published here."
+        ],
+        "items": []
+      }
+    ]
+  },
+  {
+    "slug": "pliera-platform",
+    "title": "PLIERA — Integrated Application & Data Platform",
+    "category": "Enterprise",
+    "organization": "neoBIM / PLIERA",
+    "summary": "A unified platform architecture spanning API services, identity, tenant-aware application data, collaboration, document processing and cloud delivery.",
+    "image": "/images/pliera-platform.svg",
+    "architectureImage": "/images/pliera-platform.svg",
+    "architectureWidth": 1200,
+    "architectureHeight": 630,
+    "technologies": [
+      "Google Cloud",
+      "Cloud Run",
+      "PostgreSQL",
+      "Terraform",
+      "TypeScript",
+      "Identity & Access"
+    ],
+    "github": null,
+    "sourceVisibility": "confidential",
+    "legacy": "",
+    "imageCaption": "High-level technical scope · illustrated overview",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "PLIERA brings a product application, backend API, account services, staff tools and documentation into a shared platform. Its architecture covers the service and data foundations needed to support connected engineering workflows."
+        ],
+        "items": []
+      },
+      {
+        "title": "Platform capabilities",
+        "paragraphs": [],
+        "items": [
+          "Tenant-aware API domains for users, projects, files, models, conversations and administration.",
+          "Identity and authorization boundaries across product, staff and service access.",
+          "Document processing, search, graph and vector-backed application capabilities.",
+          "Realtime collaboration and asynchronous import/export workflows.",
+          "Shared design system, typed contracts and application SDKs."
+        ]
+      },
+      {
+        "title": "Cloud & delivery architecture",
+        "paragraphs": [],
+        "items": [
+          "Containerized services and jobs on Google Cloud Run.",
+          "Managed PostgreSQL and controlled file/object storage.",
+          "Terraform-managed infrastructure, workload identity and automated delivery gates.",
+          "Environment isolation, migration checks, monitoring and rollback considerations."
+        ]
+      },
+      {
+        "title": "Professional context",
+        "paragraphs": [
+          "Included under my ongoing neoBIM tenure. This is a high-level account of platform scope from the supplied archive; it does not claim sole authorship, production scale or completion of every environment. Internal source and infrastructure details remain private."
+        ],
+        "items": []
+      }
+    ]
+  },
+  {
+    "slug": "remote-ai-platform",
+    "title": "Remote AI Platform — Work, Collaboration & Opportunity",
+    "category": "Personal",
+    "organization": "Independent product",
+    "summary": "A unified workspace connecting remote opportunities, professional profiles, collaboration and project delivery, with a separate operational console.",
+    "image": "/images/remote-ai-platform.svg",
+    "architectureImage": "/images/remote-ai-platform.svg",
+    "architectureWidth": 1200,
+    "architectureHeight": 630,
+    "technologies": [
+      "Next.js",
+      "React",
+      "FastAPI",
+      "PostgreSQL",
+      "TypeScript",
+      "Cloud Architecture"
+    ],
+    "github": null,
+    "sourceVisibility": "private",
+    "legacy": "",
+    "imageCaption": "High-level technical scope · illustrated overview",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "Remote AI Platform brings the discovery and delivery sides of remote work into one product: opportunities, profiles, communication, project organization and shared work artifacts."
+        ],
+        "items": []
+      },
+      {
+        "title": "Product capabilities",
+        "paragraphs": [],
+        "items": [
+          "Public job discovery and professional profiles with application workflows.",
+          "Freelance opportunities and project organization.",
+          "Direct conversations, channels, communities and collaboration features.",
+          "Documents, spreadsheets and presentations within the workspace.",
+          "A separate staff console with server-enforced administrative permissions."
+        ]
+      },
+      {
+        "title": "Engineering approach",
+        "paragraphs": [],
+        "items": [
+          "Next.js and React product interfaces with a FastAPI domain-based backend.",
+          "PostgreSQL persistence and versioned schema migrations.",
+          "Public job-page rendering and search-discovery metadata.",
+          "Delivery automation, operational monitoring and security boundaries between product and staff workflows."
+        ]
+      },
+      {
+        "title": "Current scope",
+        "paragraphs": [
+          "The repository documents live product capabilities and ongoing development. Marketplace payments are disabled; this case study does not claim an operational payment-processing service. AI features depend on configured providers and their supported flows."
+        ],
+        "items": []
+      }
+    ],
+    "liveDemo": "https://remoteaiplatform.com"
+  },
+  {
+    "slug": "followers-only",
+    "title": "FollowersOnly — Creator Membership Platform",
+    "category": "Personal",
+    "organization": "Independent product",
+    "summary": "A creator-subscription application exploring protected content, membership access, media delivery and operational workflows.",
+    "image": "/images/followers-only.svg",
+    "architectureImage": "/images/followers-only.svg",
+    "architectureWidth": 1200,
+    "architectureHeight": 630,
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Access Control",
+      "Media Storage",
+      "Testing"
+    ],
+    "github": null,
+    "sourceVisibility": "private",
+    "legacy": "",
+    "imageCaption": "High-level technical scope · illustrated overview",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "FollowersOnly is an independently implemented creator-membership product. It brings together creator profiles, subscription-gated content, subscriber access and administrative workflows."
+        ],
+        "items": []
+      },
+      {
+        "title": "Product & engineering scope",
+        "paragraphs": [],
+        "items": [
+          "Creator and subscriber experiences with role-aware application behavior.",
+          "Authentication, account verification and password-recovery flows.",
+          "Server-authorized access to gated content and media.",
+          "Image and video handling with file validation and private storage boundaries.",
+          "Administrative workflows and browser/API verification."
+        ]
+      },
+      {
+        "title": "Billing & deployment status",
+        "paragraphs": [
+          "Billing is sandbox-only: no real charges or creator payouts are represented. Production payment and media-processing integrations require their own completed setup and verification. The current case study describes the implemented product and its documented boundaries."
+        ],
+        "items": []
+      },
+      {
+        "title": "Engineering principles",
+        "paragraphs": [],
+        "items": [
+          "Authorization enforced on the server rather than hidden UI alone.",
+          "Signed sandbox events and replay protection for test subscription workflows.",
+          "Separation of public profile assets and subscriber-only content.",
+          "Clear local-development and production requirements."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "inhouse-cloud-archival-solution",
+    "title": "Enterprise Cloud Data Archival Platform",
+    "category": "Enterprise",
+    "organization": "NatWest Group",
+    "summary": "Built a secure cloud solution to archive and manage enterprise data efficiently.",
+    "image": "/images/inhousecloudarchival-architecture.webp",
+    "architectureImage": "/images/inhousecloudarchival.webp",
+    "technologies": [
+      "AWS",
+      "PySpark",
+      "Terraform",
+      "Airflow",
+      "Glue",
+      "Athena",
+      "Iceberg",
+      "S3",
+      "Lambda",
+      "DynamoDB",
+      "API Gateway",
+      "Lake Formation"
+    ],
+    "github": null,
+    "legacy": "portfolio-details-inhouse-cloud-archival-solution.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "The Inhouse Cloud Archival Platform is a next-generation enterprise solution designed to replace legacy archival systems such as Informatica ILM. The platform enables scalable, secure, and governed archival of large-scale enterprise data from multiple on-premise databases into AWS.",
+          "Due to enterprise confidentiality and legal restrictions, the source code and internal assets of this project cannot be shared or distributed. However, this page provides a detailed overview of the architecture, design, and contributions delivered as part of this engagement."
+        ],
+        "items": []
+      },
+      {
+        "title": "Project Description",
+        "paragraphs": [
+          "This platform was built as a fully cloud-native data archival and governance system leveraging AWS services. It enables organizations to archive structured data from on-premise RDBMS systems including MySQL, PostgreSQL, Oracle, and SQL Server into AWS Athena Iceberg tables.",
+          "The solution follows a metadata-driven architecture with automated orchestration, validation pipelines, retention policy enforcement, and role-based access control. It ensures high scalability, compliance, and performance while significantly reducing operational overhead."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "Scalable archival of enterprise data into AWS data lake (Iceberg tables)",
+          "Metadata-driven orchestration and configuration",
+          "Automated data validation and reconciliation framework",
+          "Retention policy management and legal hold capabilities",
+          "Secure role-based access control using AWS Lake Formation",
+          "End-to-end audit, monitoring, and logging framework"
+        ]
+      },
+      {
+        "title": "Technologies Used",
+        "paragraphs": [
+          "AWS Glue, PySpark, MWAA (Airflow), AWS Lambda, Amazon S3, Athena (Iceberg), DynamoDB, API Gateway, QuickSight, Lake Formation, KMS, VPC, Terraform, CloudWatch"
+        ],
+        "items": []
+      },
+      {
+        "title": "Roles & Responsibilities",
+        "paragraphs": [],
+        "items": [
+          "Designed end-to-end product architecture, data model, and orchestration framework.",
+          "Developed scalable AWS Glue Spark jobs to archive RDBMS data into Athena Iceberg tables with governance metadata.",
+          "Built dynamic Lambda-based framework for table discovery and YAML-driven execution.",
+          "Implemented validation pipelines for row count, schema validation, and checksum reconciliation.",
+          "Designed and developed Airflow DAGs (MWAA) for orchestration of archival, validation, and purge workflows.",
+          "Developed automated reporting solutions integrated with QuickSight dashboards and PDF exports.",
+          "Built centralized audit logging and configuration tracking using DynamoDB.",
+          "Implemented secure RBAC model using AWS Lake Formation.",
+          "Developed API Gateway-based services for secure data access and report downloads.",
+          "Designed retention lifecycle workflows including archival, update, and purge processes.",
+          "Configured cloud security (KMS encryption, IAM roles), networking (VPC), and monitoring (CloudWatch).",
+          "Led deployment across Dev, QA, and Production environments with complete documentation and testing."
+        ]
+      },
+      {
+        "title": "Impact & Outcome",
+        "paragraphs": [],
+        "items": [
+          "Replaced legacy archival system with a modern, scalable cloud-native solution",
+          "Improved data accessibility and query performance using Athena Iceberg",
+          "Reduced operational cost and manual effort through automation",
+          "Enabled strong governance, compliance, and audit capabilities"
+        ]
+      }
+    ],
+    "architectureWidth": 1400,
+    "architectureHeight": 1002,
+    "sourceVisibility": "confidential"
+  },
+  {
+    "slug": "api-system-integration",
+    "title": "Eightfold – HCM & Taleo Integration",
+    "category": "Enterprise",
+    "organization": "Worley",
+    "summary": "AWS-based middleware solution for secure, auditable integration between Eightfold, Oracle HCM, and Taleo systems.",
+    "image": "/images/elightfold-hcm-and-taleo-system-integration.webp",
+    "architectureImage": "/images/eightfold-hcm-taleo-system-integration-architecture.webp",
+    "technologies": [
+      "AWS",
+      "Python",
+      "Terraform",
+      "Lambda",
+      "DynamoDB",
+      "API Gateway",
+      "Jenkins"
+    ],
+    "github": null,
+    "legacy": "portfolio-details-api-system-integration.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "This project modernized the recruitment integration process by introducing an AWS-based middleware layer between the Eightfold job portal and Oracle HCM/Taleo systems. The solution provided secure, auditable, and streamlined access for recruitment data integration and API governance."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "AWS-based middleware layer for secure integration",
+          "API Gateway & Lambda microservices to handle HCM/Taleo endpoints",
+          "Endpoint-level and parameter-level access control",
+          "DynamoDB metadata store for managing endpoints and logs",
+          "Error-handling, logging, and monitoring via CloudWatch",
+          "CI/CD deployment via Jenkins and Terraform infrastructure automation"
+        ]
+      },
+      {
+        "title": "Technologies Used",
+        "paragraphs": [
+          "AWS, API Gateway, Lambda, DynamoDB, Python, Terraform, GitLab, Jenkins, CodePipeline, Postman, KMS, OAuth, Basic Auth"
+        ],
+        "items": []
+      },
+      {
+        "title": "Architecture Highlights",
+        "paragraphs": [],
+        "items": [
+          "Eightfold portal requests routed via API Gateway to Lambda services",
+          "Lambdas connect securely to HCM and Taleo endpoints",
+          "Metadata and job logs stored in DynamoDB",
+          "CloudWatch integrated for monitoring, alerting, and troubleshooting",
+          "Terraform used for provisioning resources across Dev/QA/Prod"
+        ]
+      },
+      {
+        "title": "Roles & Responsibilities",
+        "paragraphs": [],
+        "items": [
+          "Designed API Gateway-Lambda architecture for secure HCM/Taleo integrations",
+          "Developed Lambda microservices to fetch and transform data from endpoints",
+          "Implemented authentication using OAuth 2.0 for HCM and Basic Auth for Taleo",
+          "Created DynamoDB metadata store and Lambda authorizers for endpoint management",
+          "Deployed Terraform infrastructure and automated CI/CD with Jenkins",
+          "Implemented error handling, logging, and CloudWatch monitoring",
+          "Collaborated with Eightfold and Worley teams for testing and validation"
+        ]
+      },
+      {
+        "title": "Challenges & Solutions",
+        "paragraphs": [],
+        "items": [
+          "Challenge: Secure and controlled access to multiple endpoints Solution: Created Lambda authorizers and parameter-level filters",
+          "Challenge: Managing endpoint configurations across environments Solution: Centralized metadata store in DynamoDB",
+          "Challenge: Auditable and reliable data integration Solution: Implemented logging, error-handling, and CloudWatch alerts"
+        ]
+      },
+      {
+        "title": "Impact & Outcome",
+        "paragraphs": [],
+        "items": [
+          "Streamlined recruitment integration process with enhanced security",
+          "Reduced manual intervention for HCM-Taleo data exchange",
+          "Centralized configuration and logging for maintainability",
+          "Enabled faster troubleshooting and operational efficiency"
+        ]
+      }
+    ],
+    "architectureWidth": 1400,
+    "architectureHeight": 735,
+    "sourceVisibility": "confidential"
+  },
+  {
+    "slug": "data-extract-report-migration",
+    "title": "HCM Data Extract & Report – Taleo Migration",
+    "category": "Enterprise",
+    "organization": "Worley",
+    "summary": "Automated extraction and migration of HCM data to Taleo SMB with AWS.",
+    "image": "/images/hcm-data-extract-report-taleo-migration.webp",
+    "architectureImage": "/images/hcm-taleo-extract-architecture.webp",
+    "technologies": [
+      "AWS",
+      "Python",
+      "Terraform",
+      "Airflow",
+      "Glue",
+      "S3",
+      "DynamoDB",
+      "Jenkins"
+    ],
+    "github": null,
+    "legacy": "portfolio-details-data-extract-report-migration.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "This project automated the extraction of reports and data files from Oracle HCM APIs and migrated them to the Taleo SMB path. Leveraging AWS Glue, Airflow, and S3, it replaced manual interventions while ensuring security, compliance, and reliability."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "Automated HCM data extraction and migration to Taleo SMB",
+          "Incremental processing and environment-based parameterization",
+          "Error-handling and alerting via SNS and email",
+          "Secure credential management via Secrets Manager & KMS",
+          "Workflow orchestration using Airflow and EventBridge",
+          "CI/CD deployment using Jenkins pipelines"
+        ]
+      },
+      {
+        "title": "Technologies Used",
+        "paragraphs": [
+          "AWS Glue, Airflow, S3, Python, SNS, DynamoDB, Terraform, Jenkins, CodePipeline, Secrets Manager, Parameter Store, KMS"
+        ],
+        "items": []
+      },
+      {
+        "title": "Architecture Highlights",
+        "paragraphs": [],
+        "items": [
+          "DAG design in Airflow for sequential extraction and file transfer",
+          "Glue jobs for API data extraction and SMB delivery",
+          "DynamoDB for metadata, job status tracking, and audit",
+          "Error-handling with notifications via SNS/email",
+          "Secrets and KMS for secure credential handling",
+          "Jenkins CI/CD for automated deployments across Dev/QA/Prod"
+        ]
+      },
+      {
+        "title": "Roles & Responsibilities",
+        "paragraphs": [],
+        "items": [
+          "Designed Airflow DAGs and Glue jobs for HCM data extraction and migration",
+          "Developed parameterized YAML templates for environment flexibility",
+          "Integrated DynamoDB for logging and metadata management",
+          "Implemented error notifications via SNS/email",
+          "Configured secure credentials via Secrets Manager and KMS",
+          "Optimized Glue jobs for incremental processing and parallel execution",
+          "Automated deployments with Jenkins CI/CD pipelines",
+          "Collaborated with onshore/offshore teams for testing, validation, and handover"
+        ]
+      },
+      {
+        "title": "Challenges & Solutions",
+        "paragraphs": [],
+        "items": [
+          "Challenge: Securely handling HCM API credentials Solution: Used Secrets Manager & KMS for encryption and access control",
+          "Challenge: Reliable automated report delivery Solution: Implemented Airflow DAGs with error notifications and retries",
+          "Challenge: Incremental data extraction without manual intervention Solution: Developed incremental Glue jobs with parameterized YAML templates"
+        ]
+      },
+      {
+        "title": "Impact & Outcome",
+        "paragraphs": [],
+        "items": [
+          "Eliminated manual HCM report extraction",
+          "Secured and auditable automated migration to Taleo SMB",
+          "Enhanced reliability, monitoring, and alerting for stakeholders",
+          "Enabled compliance with enterprise data handling policies"
+        ]
+      }
+    ],
+    "architectureWidth": 1043,
+    "architectureHeight": 587,
+    "sourceVisibility": "confidential"
+  },
+  {
+    "slug": "csv-to-api-migration",
+    "title": "Taleo New Hire – HCM Migration",
+    "category": "Enterprise",
+    "organization": "Worley",
+    "summary": "Automating onboarding processes by migrating Taleo New Hire data to Oracle HCM via scalable AWS, replacing manual processes.",
+    "image": "/images/taleo-new-hire-hcm-migration.webp",
+    "architectureImage": "/images/hcm-taleo-extract-architecture.webp",
+    "technologies": [
+      "AWS",
+      "Python",
+      "PySpark",
+      "Terraform",
+      "Airflow",
+      "Glue",
+      "S3",
+      "Lambda",
+      "DynamoDB",
+      "Jenkins"
+    ],
+    "github": null,
+    "legacy": "portfolio-details-csv-to-api-migration.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "The project automated the onboarding process by migrating Taleo New Hire data to Oracle HCM. \n              Legacy manual workflows using CSV files were replaced with an AWS-based pipeline, ensuring validation, transformation, mapping to HCM JSON structures, and API-driven onboarding for Worker and Salary data."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "End-to-end automation of Taleo New Hire onboarding",
+          "Data ingestion from SMB network drives to AWS S3",
+          "Data validation, transformation, and mapping using PySpark",
+          "Integration with Oracle HCM Worker and Salary APIs",
+          "Error handling and failure notifications using AWS SNS",
+          "Workflow orchestration via Airflow for sequential processing",
+          "Reusable and parameterized Glue jobs using YAML templates",
+          "Infrastructure provisioning and CI/CD using Terraform, Jenkins, and CodePipeline",
+          "Excel-based logging and auditing for compliance"
+        ]
+      },
+      {
+        "title": "Technologies Used",
+        "paragraphs": [
+          "Cloud: AWS (Glue, S3, Lambda, SNS, DynamoDB, Airflow) Processing: PySpark, Python Database / File Systems: SMB network drives, Oracle HCM DevOps / CI/CD: Terraform, GitHub, Jenkins, CodePipeline Tools: YAML templates, Excel for validation, JIRA"
+        ],
+        "items": []
+      },
+      {
+        "title": "Architecture Highlights",
+        "paragraphs": [],
+        "items": [
+          "SMB-based Taleo CSV data ingestion into AWS S3",
+          "Data transformations and mapping to HCM JSON structures using Glue PySpark jobs",
+          "Validation and error-handling mechanisms with dynamic notifications via SNS",
+          "Workflow orchestration with Airflow to ensure sequential execution of tasks",
+          "Logging and auditing using Excel-based reports, DynamoDB, and CloudWatch",
+          "Automated deployment and provisioning with Terraform, Jenkins, and CodePipeline"
+        ]
+      },
+      {
+        "title": "Roles & Responsibilities",
+        "paragraphs": [],
+        "items": [
+          "Designed end-to-end data pipeline for Taleo CSV to HCM JSON processing",
+          "Built AWS Glue jobs for ingestion and transformation",
+          "Applied pre-validation, mapping, and transformation logic with PySpark",
+          "Integrated HCM APIs to onboard new hires with Worker and Salary details",
+          "Generated Excel-based log files for audit tracking",
+          "Developed dynamic error handling and notifications via SNS",
+          "Parameterized Glue jobs using YAML templates for reusability",
+          "Orchestrated multi-step workflows in Airflow for sequential execution",
+          "Automated infrastructure deployment using Terraform and Jenkins pipelines",
+          "Conducted client walkthroughs and validation with Worley and onshore teams"
+        ]
+      },
+      {
+        "title": "Challenges & Solutions",
+        "paragraphs": [],
+        "items": [
+          "Challenge: Migrating CSV-based onboarding data to HCM APIs Solution: Built Glue and PySpark-based ETL jobs mapping CSV to HCM JSON format",
+          "Challenge: Ensuring sequential execution with error handling Solution: Used Airflow to orchestrate workflows and SNS for notifications",
+          "Challenge: Scalable and reusable deployment across environments Solution: Terraform scripts and Jenkins CI/CD pipelines for Dev, QA, Prod"
+        ]
+      },
+      {
+        "title": "Impact & Outcome",
+        "paragraphs": [],
+        "items": [
+          "Automated onboarding reduced manual efforts and human errors",
+          "Real-time validation and mapping ensured accurate data onboarding",
+          "Scalable, reusable pipelines improved operational efficiency",
+          "Enhanced compliance with audit-ready logging and reporting",
+          "Seamless integration with HCM APIs for Worker and Salary data"
+        ]
+      }
+    ],
+    "architectureWidth": 1043,
+    "architectureHeight": 587,
+    "sourceVisibility": "confidential"
+  },
+  {
+    "slug": "ciam-data-ingestion",
+    "title": "CIAM - Customer Analytics Dashboard",
+    "category": "Enterprise",
+    "organization": "Eclerx",
+    "summary": "Developed dashboards to monitor customer performance and engagement metrics.",
+    "image": "/images/ciam.webp",
+    "architectureImage": "/images/ciam-architecture.webp",
+    "technologies": [
+      "AWS",
+      "Python",
+      "PySpark",
+      "SQL",
+      "Terraform",
+      "Glue",
+      "Athena",
+      "S3",
+      "Lambda",
+      "DynamoDB",
+      "Tableau",
+      "Jenkins"
+    ],
+    "github": null,
+    "legacy": "portfolio-details-ciam-data-Ingestion.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "The CIAM project automated user identity and access management by migrating data from multiple sources \n              (Oracle, Adobe, Splunk logs, CRM databases) to AWS S3. PySpark ETL processes transformed and consolidated \n              user information into Athena tables, providing a unified data model for reporting. The results were \n              visualized in Tableau dashboards for insights and operational efficiency."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "User registration, authentication, authorization, and profile management automation",
+          "Integration of multiple data sources into a unified AWS S3/Athena model",
+          "Scalable ETL pipelines using PySpark Glue jobs",
+          "Incremental load strategy maintaining 13-month historical data",
+          "Automated purging of outdated data",
+          "Monitoring and logging with DynamoDB and CloudWatch",
+          "Email notifications for job status via SES",
+          "CI/CD deployment pipelines with Jenkins for consistent delivery"
+        ]
+      },
+      {
+        "title": "Technologies Used",
+        "paragraphs": [
+          "Cloud: AWS (Glue, EMR Serverless, Lambda, EventBridge, S3, Athena, SES, CloudWatch, DynamoDB) Processing: PySpark, Python Database: Oracle, CRM, Athena DevOps: Terraform, Jenkins, Bitbucket Tools: SQL, Tableau, JIRA"
+        ],
+        "items": []
+      },
+      {
+        "title": "Architecture Highlights",
+        "paragraphs": [],
+        "items": [
+          "Data extracted from multiple sources (Oracle, Adobe, CRM, Splunk logs)",
+          "ETL transformations and cleansing using PySpark Glue jobs",
+          "Incremental load strategy with 13-month rolling history",
+          "Automated purging of old data for compliance and storage optimization",
+          "Glue workflows orchestrated with EventBridge for scheduling",
+          "Monitoring with CloudWatch and DynamoDB logging for auditability",
+          "Visualizations and reporting delivered via Tableau dashboards"
+        ]
+      },
+      {
+        "title": "Roles & Responsibilities",
+        "paragraphs": [],
+        "items": [
+          "Gathered requirements and designed architecture and data model for CIAM features",
+          "Conducted POCs using Glue and EMR Serverless for ETL optimization",
+          "Developed Terraform scripts for Dev, QA, and Prod AWS provisioning",
+          "Implemented ETL jobs using PySpark to process user identity data",
+          "Designed incremental load strategy with 13-month historical retention",
+          "Developed Python scripts for automated data purging",
+          "Logged ETL job executions in DynamoDB and CloudWatch",
+          "Configured SES for job completion notifications and reporting",
+          "Orchestrated Glue workflows using EventBridge scheduling",
+          "Developed reporting scripts to generate insights post-ETL",
+          "Automated deployment via Jenkins CI/CD pipelines",
+          "Participated in code walkthroughs with client and onshore teams"
+        ]
+      },
+      {
+        "title": "Challenges & Solutions",
+        "paragraphs": [],
+        "items": [
+          "Challenge: Consolidating identity data from multiple sources Solution: Designed unified Athena data model with ETL transformations",
+          "Challenge: Managing 13 months of incremental data efficiently Solution: Developed incremental load strategy with automated purging",
+          "Challenge: Monitoring and alerting for large ETL workflows Solution: Implemented logging framework with CloudWatch, DynamoDB, and SES notifications"
+        ]
+      },
+      {
+        "title": "Impact & Outcome",
+        "paragraphs": [],
+        "items": [
+          "Unified and scalable CIAM data platform on AWS",
+          "Reduced manual processing and increased data accuracy",
+          "Improved visibility into user identity and access metrics",
+          "Automated reporting and alerting for operational efficiency",
+          "Enhanced compliance with retention policies through automated purging"
+        ]
+      }
+    ],
+    "architectureWidth": 1400,
+    "architectureHeight": 1207,
+    "sourceVisibility": "confidential"
+  },
+  {
+    "slug": "healthscore-card",
+    "title": "HealthScore Card – Automated Data Pipeline on AWS",
+    "category": "Enterprise",
+    "organization": "Eclerx",
+    "summary": "Transforming a manual Excel-based dashboard into a fully automated data pipeline with AWS to Tableau dashboards.",
+    "image": "/images/healthscore-card.webp",
+    "architectureImage": "/images/healthscore-card-architecture.webp",
+    "technologies": [
+      "AWS",
+      "Python",
+      "PySpark",
+      "SQL",
+      "Terraform",
+      "Glue",
+      "Athena",
+      "S3",
+      "Lambda",
+      "DynamoDB",
+      "Tableau",
+      "Jenkins"
+    ],
+    "github": null,
+    "legacy": "portfolio-details-healthscore-card.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "HealthScore Card automated the manual Excel-based reporting process by integrating multiple data sources, \n              applying complex business rules, and storing the transformed results in AWS Athena. The data was visualized \n              in Tableau dashboards for stakeholders, eliminating manual effort and enhancing accuracy."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "Automation of legacy Excel-based HealthScore dashboard",
+          "Integration of multiple data sources: SFTP, Oracle DB, Athena tables",
+          "Scalable PySpark ETL jobs for complex business rule computations",
+          "Incremental data load with rolling 3-month history",
+          "Data retention automation and record purging",
+          "Monitoring and audit logging using DynamoDB and CloudWatch",
+          "Email notifications via SES for job status alerts",
+          "CI/CD deployment pipelines via Jenkins"
+        ]
+      },
+      {
+        "title": "Technologies Used",
+        "paragraphs": [
+          "Cloud: AWS (Glue, Lambda, ECS Fargate, EventBridge, Athena, S3, SES, CloudWatch, DynamoDB) Processing: PySpark, Python Database: Oracle, Athena DevOps: Terraform, Jenkins, Bitbucket Tools: SQL, Tableau, JIRA"
+        ],
+        "items": []
+      },
+      {
+        "title": "Architecture Highlights",
+        "paragraphs": [],
+        "items": [
+          "Data ingestion from SFTP, Oracle, and Athena sources",
+          "ETL transformations using PySpark Glue jobs",
+          "Incremental load for latest month with 3-month rolling history",
+          "Job orchestration via Glue workflows and EventBridge scheduling",
+          "Monitoring with CloudWatch and DynamoDB logging",
+          "Notifications using SES for stakeholders",
+          "Data visualized in Tableau dashboards"
+        ]
+      },
+      {
+        "title": "Roles & Responsibilities",
+        "paragraphs": [],
+        "items": [
+          "Requirement analysis and designing data pipeline architecture",
+          "Evaluated AWS Glue, ECS Fargate, and Lambda through POCs",
+          "Developed Terraform scripts for provisioning across Dev, QA, and Prod",
+          "Implemented Athena-based data models for efficient storage",
+          "Developed PySpark ETL jobs to replace manual Excel formulas",
+          "Designed incremental load and rolling 3-month history process",
+          "Implemented automated data purging using Python scripts",
+          "Set up job logging framework using DynamoDB and CloudWatch",
+          "Configured SES notifications for job completion and alerts",
+          "Built Glue workflows with crawlers and triggers for orchestration",
+          "Integrated CI/CD pipelines using Jenkins for deployment",
+          "Participated in code reviews and onshore knowledge transfer sessions"
+        ]
+      },
+      {
+        "title": "Challenges & Solutions",
+        "paragraphs": [],
+        "items": [
+          "Challenge: Migrating complex Excel calculations to scalable ETL Solution: PySpark transformations replacing Excel formulas",
+          "Challenge: Maintaining incremental data loads with rolling history Solution: Custom incremental load scripts with 3-month retention",
+          "Challenge: Real-time monitoring and alerting Solution: CloudWatch & DynamoDB logging with SES notifications"
+        ]
+      },
+      {
+        "title": "Impact & Outcome",
+        "paragraphs": [],
+        "items": [
+          "Eliminated manual Excel-based processing",
+          "Improved accuracy and reliability of HealthScore metrics",
+          "Reduced manual efforts and turnaround time for reporting",
+          "Enabled fully automated, auditable, and scalable data pipeline",
+          "Stakeholders receive timely, accurate dashboards for decision-making"
+        ]
+      }
+    ],
+    "architectureWidth": 1400,
+    "architectureHeight": 1207,
+    "sourceVisibility": "confidential"
+  },
+  {
+    "slug": "healthcare-application-modernization-on-aws",
+    "title": "GT Connect - Healthcare Legacy Application Modernization on AWS",
+    "category": "Enterprise",
+    "organization": "Aligned Automation",
+    "summary": "A legacy healthcare application (AMT) \n        to AWS migration and rebuilding core functionalities using scalable and serverless architecture.",
+    "image": "/images/gt-connect.webp",
+    "architectureImage": "/images/gt-connect-architecture.webp",
+    "technologies": [
+      "AWS",
+      "Python",
+      "PySpark",
+      "SQL",
+      "Glue",
+      "S3",
+      "Lambda",
+      "PostgreSQL",
+      "CloudFormation"
+    ],
+    "github": null,
+    "legacy": "portfolio-details-healthcare-application-modernization-on-aws.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "GT Connect is a modernization initiative that migrated the legacy AMT healthcare application \n              into AWS, while rebuilding its core modules such as file upload, transaction processing, \n              and user management.",
+          "The system leverages AWS serverless and container-based services to deliver scalability, \n              automation, and improved performance."
+        ],
+        "items": []
+      },
+      {
+        "title": "Project Description",
+        "paragraphs": [
+          "The legacy AMT application was re-engineered into a modern cloud-native system on AWS. \n            Core functionalities like file ingestion, transaction management, and search capabilities \n            were redesigned using scalable and event-driven architecture.",
+          "The system ensures secure data processing, validation, logging, and notification mechanisms, \n            improving operational efficiency and user experience."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "Migration of legacy AMT application to AWS cloud",
+          "File upload and validation using AWS Glue",
+          "Transaction management (Create & Search APIs)",
+          "Email notifications using AWS SES",
+          "Centralized logging and monitoring system",
+          "Serverless and container-based architecture"
+        ]
+      },
+      {
+        "title": "Technologies Used",
+        "paragraphs": [
+          "Cloud: AWS (S3, Lambda, Glue, EventBridge, ECS Fargate, SES, RDS) Processing: PySpark, Python Database: PostgreSQL (RDS) DevOps: GitHub, CodePipeline, CloudFormation (YAML) Tools: SQL, JIRA"
+        ],
+        "items": []
+      },
+      {
+        "title": "Architecture Highlights",
+        "paragraphs": [],
+        "items": [
+          "File upload triggers EventBridge events",
+          "Lambda functions initiate Glue jobs",
+          "PySpark validates and processes Excel data",
+          "Processed data stored in PostgreSQL (RDS)",
+          "APIs built for transaction creation and retrieval",
+          "SES used for sending validation and job status emails",
+          "Logs and job status stored in database for tracking"
+        ]
+      },
+      {
+        "title": "Roles & Responsibilities",
+        "paragraphs": [],
+        "items": [
+          "Gathered requirements and analyzed legacy AMT application",
+          "Designed AWS architecture, ER diagrams, and data flow diagrams",
+          "Performed POCs using AWS Glue and ECS Fargate",
+          "Created CloudFormation YAML templates for infrastructure",
+          "Configured IAM roles, S3, Lambda, Glue, EventBridge, SES, and RDS",
+          "Developed Lambda functions for event-driven workflows",
+          "Built PySpark scripts for file validation and ingestion",
+          "Implemented email notification system using SES",
+          "Developed APIs for transaction processing and search functionality",
+          "Stored logs and job status in PostgreSQL",
+          "Deployed solutions using AWS CodePipeline",
+          "Maintained documentation and conducted knowledge transfer sessions"
+        ]
+      },
+      {
+        "title": "Challenges & Solutions",
+        "paragraphs": [],
+        "items": [
+          "Challenge: Migrating complex legacy workflows Solution: Rebuilt modules using microservices and serverless architecture",
+          "Challenge: Ensuring data validation accuracy Solution: Implemented robust PySpark validation logic",
+          "Challenge: Real-time processing and notifications Solution: Integrated EventBridge, Lambda, and SES for automation"
+        ]
+      },
+      {
+        "title": "Impact & Outcome",
+        "paragraphs": [],
+        "items": [
+          "Successfully modernized legacy healthcare application",
+          "Improved scalability and performance using AWS services",
+          "Reduced manual intervention through automation",
+          "Enhanced user experience with faster transaction processing",
+          "Established a cloud-native architecture for future enhancements"
+        ]
+      },
+      {
+        "title": "Future Enhancements",
+        "paragraphs": [],
+        "items": [
+          "Real-time streaming with AWS Kinesis",
+          "Advanced monitoring dashboards (CloudWatch/Grafana)",
+          "Role-based access control enhancements",
+          "Integration with analytics platforms"
+        ]
+      }
+    ],
+    "architectureWidth": 592,
+    "architectureHeight": 592,
+    "sourceVisibility": "confidential"
+  },
+  {
+    "slug": "lrl-data-ingestion",
+    "title": "Multi Source Data Ingestion",
+    "category": "Enterprise",
+    "organization": "Aligned Automation",
+    "summary": "Multiple Structured & Unstructured Data Ingestion to AWS Systems in Mutli tier AWS Serverless Architecture.",
+    "image": "",
+    "architectureImage": "/images/lrl-ingestion-architecture.webp",
+    "technologies": [
+      "AWS",
+      "Python",
+      "PySpark",
+      "SQL",
+      "Glue",
+      "S3",
+      "Lambda",
+      "PostgreSQL",
+      "CloudFormation"
+    ],
+    "github": null,
+    "legacy": "portfolio-details-LRL-data-ingestion.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "This project focused on building a scalable data ingestion pipeline to consolidate learning \n              and development data from multiple sources into a centralized PostgreSQL database.",
+          "The solution followed EDB data layering principles (Raw → Refined → Conformed), enabling \n              structured data processing, analytics, and API-based data access."
+        ],
+        "items": []
+      },
+      {
+        "title": "Project Description",
+        "paragraphs": [
+          "The LRL application is a legacy learning system used for managing course and training data. \n            This project modernized its data architecture by ingesting data from Excel, CSV files, and \n            PostgreSQL databases into a unified cloud-based system.",
+          "Using AWS services and PySpark, raw data was cleansed, transformed, and structured into refined \n            and conformed layers, ensuring high data quality and consistency across systems."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "Multi-source data ingestion (Excel, CSV, PostgreSQL)",
+          "Layered architecture: Raw → Refined → Conformed",
+          "Serverless data pipeline using AWS services",
+          "Automated event-driven processing using EventBridge",
+          "API layer for data access from conformed database",
+          "Secure and scalable cloud infrastructure"
+        ]
+      },
+      {
+        "title": "Technologies Used",
+        "paragraphs": [
+          "Cloud: AWS (S3, Lambda, Glue, EventBridge, RDS) Processing: PySpark, Python Database: PostgreSQL (RDS) DevOps: GitHub, CodePipeline, CloudFormation (YAML) Tools: SQL, JIRA"
+        ],
+        "items": []
+      },
+      {
+        "title": "Architecture Highlights",
+        "paragraphs": [],
+        "items": [
+          "Raw data ingested into S3 via file uploads and database extraction",
+          "EventBridge triggers Lambda functions on file upload events",
+          "Lambda functions initiate Glue ETL jobs",
+          "PySpark scripts transform raw data into refined PostgreSQL tables",
+          "Business logic applied to create conformed data layer",
+          "Serverless API exposes conformed data for end users"
+        ]
+      },
+      {
+        "title": "Roles & Responsibilities",
+        "paragraphs": [],
+        "items": [
+          "Gathered requirements and analyzed legacy LRL application workflows",
+          "Designed AWS architecture, data flow diagrams, and ER diagrams",
+          "Created GitHub repositories for Dev, QA, and Prod environments",
+          "Developed CloudFormation YAML templates for infrastructure setup",
+          "Configured IAM roles, S3 buckets, Lambda, Glue, EventBridge, and RDS",
+          "Developed Lambda functions to trigger Glue jobs via event-driven architecture",
+          "Built PySpark scripts for data cleansing and ingestion into refined layer",
+          "Implemented transformation logic for conformed data layer",
+          "Developed serverless APIs for data access",
+          "Deployed pipelines using AWS CodePipeline",
+          "Maintained technical documentation and conducted walkthrough sessions"
+        ]
+      },
+      {
+        "title": "Challenges & Solutions",
+        "paragraphs": [],
+        "items": [
+          "Challenge: Handling multiple input formats Solution: Built flexible PySpark ingestion framework",
+          "Challenge: Ensuring data consistency across layers Solution: Applied structured Raw → Refined → Conformed model",
+          "Challenge: Automating pipeline execution Solution: Implemented event-driven architecture using EventBridge & Lambda"
+        ]
+      },
+      {
+        "title": "Impact & Outcome",
+        "paragraphs": [],
+        "items": [
+          "Centralized learning data into a single reliable data source",
+          "Improved data quality and accessibility for analytics",
+          "Reduced manual intervention through automation",
+          "Enabled real-time and API-based data access",
+          "Established scalable cloud-based data ingestion framework"
+        ]
+      },
+      {
+        "title": "Future Enhancements",
+        "paragraphs": [],
+        "items": [
+          "Real-time streaming ingestion using Kafka or Kinesis",
+          "Advanced monitoring dashboards (CloudWatch / Grafana)",
+          "Data catalog integration for metadata management",
+          "Enhanced security with fine-grained access controls"
+        ]
+      }
+    ],
+    "architectureWidth": 1209,
+    "architectureHeight": 657,
+    "sourceVisibility": "confidential"
+  },
+  {
+    "slug": "database-archival-solution",
+    "title": "Enterprise Data Archival System",
+    "category": "Enterprise",
+    "organization": "Infosys",
+    "summary": "Designed scalable solutions to archive and manage large enterprise datasets.",
+    "image": "/images/database-archival-solution.webp",
+    "architectureImage": "/images/database-archival-solution-architecture.webp",
+    "technologies": [
+      "AWS",
+      "Python",
+      "PySpark",
+      "Terraform",
+      "Glue",
+      "S3",
+      "Lambda",
+      "DynamoDB",
+      "PostgreSQL",
+      "API Gateway",
+      "Jenkins"
+    ],
+    "github": null,
+    "legacy": "portfolio-details-database-archival-solution.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "This project focused on designing and implementing a robust database archival solution\n              to move inactive data from production systems to AWS cloud storage.",
+          "The system ensures efficient archival, secure purging, and seamless restoration,\n              integrated with a Slack-based interface for operational ease."
+        ],
+        "items": []
+      },
+      {
+        "title": "Project Description",
+        "paragraphs": [
+          "The solution identifies legacy data no longer required for daily operations and migrates\n            it into cost-effective AWS S3 storage. Post archival, data is purged from source systems\n            while maintaining logs and reports for auditing.",
+          "The system also supports restoring archived data into new database instances and provides\n            a user-friendly interface through Slack for triggering workflows and monitoring status."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "Automated data archival from multiple databases to AWS S3",
+          "Secure and scalable purge framework",
+          "On-demand data restoration capability",
+          "Slack-based user interface for triggering workflows",
+          "Comprehensive logging and reporting system",
+          "Event-driven architecture using AWS services"
+        ]
+      },
+      {
+        "title": "Technologies Used",
+        "paragraphs": [
+          "Cloud: AWS (S3, Glue, Lambda, API Gateway, Fargate, DynamoDB) Processing: PySpark, Python Databases: RDS (MySQL, PostgreSQL), DynamoDB, DocumentDB DevOps: Terraform, Jenkins, GitHub"
+        ],
+        "items": []
+      },
+      {
+        "title": "Architecture Highlights",
+        "paragraphs": [],
+        "items": [
+          "Data extracted from RDS, DynamoDB, and DocumentDB",
+          "Processed using AWS Glue (PySpark jobs)",
+          "Stored in Amazon S3 in optimized formats",
+          "Glue workflows orchestrated ETL pipelines",
+          "Lambda + API Gateway triggered workflows",
+          "Fargate used for scalable purge execution",
+          "DynamoDB used for logging and tracking operations"
+        ]
+      },
+      {
+        "title": "Roles & Responsibilities",
+        "paragraphs": [],
+        "items": [
+          "Gathered requirements and designed architecture for archival and purge systems",
+          "Built POCs using AWS DMS, DataPipeline, and Glue",
+          "Developed PySpark scripts for archival and restoration",
+          "Created Glue workflows, triggers, and crawlers",
+          "Developed Lambda functions integrated with API Gateway",
+          "Engineered Python-based purge framework using AWS Fargate",
+          "Implemented notification systems for job status",
+          "Maintained logs and operational data in DynamoDB",
+          "Generated reports for audit and tracking",
+          "Collaborated with clients and teams through walkthrough sessions"
+        ]
+      },
+      {
+        "title": "Challenges & Solutions",
+        "paragraphs": [],
+        "items": [
+          "Challenge: Handling multiple database types Solution: Built unified PySpark-based ETL framework",
+          "Challenge: Ensuring safe and reliable data purging Solution: Designed controlled purge workflows with logging",
+          "Challenge: Orchestrating complex workflows Solution: Used Glue workflows with triggers and Lambda integration"
+        ]
+      },
+      {
+        "title": "Impact & Outcome",
+        "paragraphs": [],
+        "items": [
+          "Reduced database storage costs significantly",
+          "Improved system performance by removing inactive data",
+          "Enabled secure and traceable archival processes",
+          "Provided seamless restoration for audit and compliance needs",
+          "Delivered a scalable, reusable data lifecycle management solution"
+        ]
+      },
+      {
+        "title": "Future Enhancements",
+        "paragraphs": [],
+        "items": [
+          "AI-driven archival recommendations",
+          "Integration with data cataloging tools",
+          "Enhanced monitoring dashboards",
+          "Policy-based automated archival scheduling"
+        ]
+      }
+    ],
+    "architectureWidth": 1400,
+    "architectureHeight": 877,
+    "sourceVisibility": "confidential"
+  },
+  {
+    "slug": "history-data-migration",
+    "title": "Mainframe to Cloud Data Migration",
+    "category": "Enterprise",
+    "organization": "IBM",
+    "summary": "Migrated legacy mainframe data to AWS ensuring security and performance.",
+    "image": "/images/mainframe-to-aws.webp",
+    "architectureImage": "/images/mainframe-to-aws-architecture.webp",
+    "technologies": ["AWS", "Glue", "Athena", "S3"],
+    "github": null,
+    "legacy": "portfolio-details-history-data-migration.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "This project focused on migrating large volumes of historical healthcare data from legacy mainframe systems into AWS cloud infrastructure. The goal was to modernize data storage, improve accessibility, and enable advanced analytics capabilities.",
+          "Due to enterprise confidentiality, detailed code and datasets cannot be shared. However, this overview highlights the architecture, tools, and contributions involved in delivering a successful migration."
+        ],
+        "items": []
+      },
+      {
+        "title": "Project Description",
+        "paragraphs": [
+          "Blue Cross Blue Shield of Massachusetts is a leading healthcare insurance provider offering comprehensive services across the state. The organization manages complex Host & Home plans, requiring robust data handling capabilities.",
+          "This initiative involved extracting historical datasets from Mainframe systems (VSAM, DB2), transforming them using Syncsort ETL processes, and loading them into AWS S3. The migrated data was then structured into Athena tables to support reporting, analytics, and business intelligence."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "End-to-end migration from Mainframe (VSAM/DB2) to AWS cloud",
+          "High-volume batch processing using Syncsort (DMExpress)",
+          "Structured data transformation into CSV format for cloud ingestion",
+          "Secure and scalable storage using AWS S3",
+          "Query and analytics layer using AWS Athena",
+          "Comprehensive data validation and reconciliation framework",
+          "Documentation-driven development and mapping strategy"
+        ]
+      },
+      {
+        "title": "Technologies Used",
+        "paragraphs": [
+          "Mainframe: JCL, VSAM, COBOL, DB2 ETL Tool: Syncsort DMExpress AWS: Amazon S3, AWS Glue, Athena"
+        ],
+        "items": []
+      },
+      {
+        "title": "Architecture Highlights",
+        "paragraphs": [],
+        "items": [
+          "Source data extracted from Mainframe using JCL jobs and COBOL programs",
+          "ETL transformations handled via Syncsort with business rule enforcement",
+          "Processed data stored in AWS S3 buckets in structured CSV format",
+          "Athena tables created for querying and downstream analytics",
+          "Validation pipelines ensured data integrity across systems"
+        ]
+      },
+      {
+        "title": "Roles & Responsibilities",
+        "paragraphs": [],
+        "items": [
+          "Analyzed legacy Mainframe datasets and job workflows for migration readiness",
+          "Prepared Master Mapping Documents including file layouts and copybooks",
+          "Developed ETL jobs using Syncsort with advanced filtering and transformation logic",
+          "Executed data extraction and conversion into cloud-compatible formats",
+          "Led User Acceptance Testing (UAT) to validate data integrity and completeness",
+          "Created and managed AWS S3 buckets for scalable storage",
+          "Designed Athena tables and executed analytical queries",
+          "Authored detailed technical and design documentation",
+          "Conducted client walkthroughs and post-migration reviews",
+          "Collaborated with cross-functional teams to improve data quality and performance"
+        ]
+      },
+      {
+        "title": "Challenges & Solutions",
+        "paragraphs": [],
+        "items": [
+          "Challenge: Handling complex legacy data formats and copybooks Solution: Created detailed mapping documents and transformation rules",
+          "Challenge: Ensuring data accuracy across large datasets Solution: Implemented multi-level validation and reconciliation checks",
+          "Challenge: Migrating high-volume batch data efficiently Solution: Optimized Syncsort jobs and parallel processing strategies"
+        ]
+      },
+      {
+        "title": "Impact & Outcome",
+        "paragraphs": [],
+        "items": [
+          "Successfully migrated critical historical healthcare data to AWS",
+          "Enabled faster data access and analytics using Athena",
+          "Reduced dependency on legacy Mainframe systems",
+          "Improved data transparency and reporting capabilities",
+          "Established a scalable foundation for future cloud modernization initiatives"
+        ]
+      }
+    ],
+    "architectureWidth": 1400,
+    "architectureHeight": 810,
+    "sourceVisibility": "confidential"
+  },
+  {
+    "slug": "aws-rdbms-archival-governance-lakehouse",
+    "title": "Database Archival Lakehouse",
+    "category": "Personal",
+    "organization": "Personal Project",
+    "summary": "Cloud-based platform to archive and govern structured databases.",
+    "image": "/images/aws-rdbms-archival-governance-lakehouse.webp",
+    "architectureImage": "/images/aws-rdbms-archival-governance-lakehouse-architecture.webp",
+    "technologies": [
+      "Glue",
+      "S3",
+      "Lambda",
+      "DynamoDB",
+      "API Gateway",
+      "Step Functions"
+    ],
+    "github": "https://github.com/gokul-227/AWS-RDBMS-Archival-Governance-Lakehouse",
+    "legacy": "portfolio-details-aws-rdbms-archival-governance-lakehouse.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "Archive-IO is an AWS-based automated archival and validation platform that enables\n              seamless migration of data from relational databases into a scalable data lake\n              using Athena Iceberg tables.",
+          "The platform is fully Infrastructure-as-Code (Terraform-driven) and supports\n              orchestration, validation, reporting, and governance with minimal manual effort."
+        ],
+        "items": []
+      },
+      {
+        "title": "Project Description",
+        "paragraphs": [
+          "Archive-IO provides an end-to-end automated workflow for archiving structured data\n            from RDBMS systems into AWS. It integrates multiple AWS services to create a scalable,\n            secure, and highly observable pipeline.",
+          "The system ensures data integrity through validation pipelines and produces audit-ready\n            reports, making it suitable for enterprise governance, compliance, and long-term storage."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "API-driven archival workflow using API Gateway",
+          "Step Functions orchestration for workflow automation",
+          "Glue-based ETL jobs for archival, validation, and purge",
+          "Automated validation (schema, row count, checksum)",
+          "PDF report generation via Lambda",
+          "Metadata tracking using DynamoDB",
+          "Centralized logging using CloudWatch",
+          "Environment-based deployments (dev, qa, prod)"
+        ]
+      },
+      {
+        "title": "Architecture Components",
+        "paragraphs": [],
+        "items": [
+          "API Gateway – Entry point for triggering workflows",
+          "Step Functions – Orchestrates archival pipeline",
+          "Glue Jobs – Handles ETL processing",
+          "Lambda – Workflow trigger & reporting",
+          "S3 – Stores archived data and reports",
+          "DynamoDB – Stores metadata and execution logs",
+          "IAM – Provides secure role-based access",
+          "CloudWatch – Monitoring and logging"
+        ]
+      },
+      {
+        "title": "Workflow Execution",
+        "paragraphs": [],
+        "items": [
+          "User triggers API Gateway endpoint with payload",
+          "Step Functions orchestrates the pipeline",
+          "Glue archival job moves data into Iceberg tables",
+          "Validation job ensures data accuracy",
+          "Lambda generates PDF reports",
+          "Results stored in S3 and metadata updated in DynamoDB"
+        ]
+      },
+      {
+        "title": "Impact",
+        "paragraphs": [],
+        "items": [
+          "Automates end-to-end archival workflows",
+          "Improves data governance and auditability",
+          "Reduces manual effort and operational overhead",
+          "Scalable and reusable across multiple environments"
+        ]
+      }
+    ],
+    "architectureWidth": 1400,
+    "architectureHeight": 644,
+    "sourceVisibility": "private"
+  },
+  {
+    "slug": "aws-flat-file-archival-lakehouse",
+    "title": "Flat File Archival Platform",
+    "category": "Personal",
+    "organization": "Personal Project",
+    "summary": "Efficient cloud storage solution for large-scale flat file data.",
+    "image": "/images/aws-flat-files-archival-lakehouse.webp",
+    "architectureImage": "/images/aws-flat-files-archival-lakehouse-architecture.webp",
+    "technologies": [
+      "SQL",
+      "React",
+      "TypeScript",
+      "Glue",
+      "Athena",
+      "S3",
+      "Lambda",
+      "DynamoDB",
+      "API Gateway",
+      "Step Functions",
+      "Cognito"
+    ],
+    "github": "https://github.com/gokul-227/AWS-Flat-File-Archival-Lakehouse",
+    "legacy": "portfolio-details-aws-flat-file-archival-lakehouse.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "This platform enables organizations to upload, validate, and archive flat files\n              into a modern AWS-based data lake, making historical data instantly queryable.",
+          "It combines a user-friendly frontend with a powerful serverless backend to\n              provide secure ingestion, automated validation, and real-time analytics."
+        ],
+        "items": []
+      },
+      {
+        "title": "Project Description",
+        "paragraphs": [
+          "The AWS Flat File Archival Lakehouse is designed to modernize legacy data storage\n            systems by enabling seamless ingestion of CSV, Excel, and Parquet files into a\n            centralized data lake.",
+          "The platform ensures data quality through validation checks and automates the entire\n            ingestion pipeline using AWS Step Functions and Glue, making it scalable, secure,\n            and production-ready."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "Drag-and-drop file upload (CSV, Excel, Parquet)",
+          "Pre-ingestion validation (schema, row count, data quality)",
+          "Serverless workflow orchestration using Step Functions",
+          "Automated ETL processing using AWS Glue (PySpark)",
+          "Real-time job tracking and monitoring",
+          "Query archived data instantly using Athena",
+          "Secure authentication using Amazon Cognito",
+          "Audit logging with DynamoDB",
+          "Notifications using SNS"
+        ]
+      },
+      {
+        "title": "Architecture Components",
+        "paragraphs": [],
+        "items": [
+          "Frontend – React + TypeScript dashboard",
+          "CloudFront + S3 – Static website hosting",
+          "Cognito – User authentication and authorization",
+          "API Gateway – Backend API layer",
+          "Lambda – Business logic and validation",
+          "Step Functions – Workflow orchestration",
+          "Glue – ETL processing and transformation",
+          "S3 – Data lake storage (raw + curated)",
+          "Athena – SQL query engine",
+          "DynamoDB – Metadata and audit logs",
+          "SNS – Notifications and alerts"
+        ]
+      },
+      {
+        "title": "Workflow Execution",
+        "paragraphs": [],
+        "items": [
+          "User uploads file via web interface",
+          "File is validated for schema and quality checks",
+          "Validated file is uploaded to S3",
+          "Step Functions orchestrates ingestion pipeline",
+          "Glue ETL job processes and stores data in Iceberg tables",
+          "Metadata is recorded in DynamoDB",
+          "User queries data using Athena dashboard"
+        ]
+      },
+      {
+        "title": "Key Advantages",
+        "paragraphs": [],
+        "items": [
+          "Fully serverless and scalable architecture",
+          "Minimal operational overhead",
+          "Supports multiple file formats",
+          "Real-time analytics on archived data",
+          "Secure, enterprise-grade authentication"
+        ]
+      },
+      {
+        "title": "Impact",
+        "paragraphs": [],
+        "items": [
+          "Transforms legacy flat files into a modern data lake",
+          "Improves data accessibility and usability",
+          "Ensures data quality through automated validation",
+          "Provides end-to-end visibility into ingestion workflows"
+        ]
+      }
+    ],
+    "architectureWidth": 835,
+    "architectureHeight": 835,
+    "sourceVisibility": "private"
+  },
+  {
+    "slug": "aws-multidb-archival-governance-lakehouse",
+    "title": "Multi-Database Archival System",
+    "category": "Personal",
+    "organization": "Personal Project",
+    "summary": "Unified archival solution supporting multiple database types.",
+    "image": "/images/aws-multidb-archival-governance-lakehouse.webp",
+    "architectureImage": "/images/aws-multidb-archival-governance-lakehouse-architecture.webp",
+    "technologies": [
+      "PySpark",
+      "React",
+      "TypeScript",
+      "Glue",
+      "Athena",
+      "S3",
+      "Lambda",
+      "DynamoDB",
+      "API Gateway",
+      "Step Functions",
+      "Cognito"
+    ],
+    "github": "https://github.com/gokul-227/AWS-MultiDB-Archival-Governance-Lakehouse",
+    "legacy": "portfolio-details-aws-multidb-archival-governance-lakehouse.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "ArchiveLake is a centralized archival platform that allows users to connect to\n              multiple databases, select tables, and archive historical data into a governed\n              AWS data lake.",
+          "It combines a modern React frontend with a fully serverless AWS backend to deliver\n              scalable, secure, and automated archival workflows with real-time query capabilities."
+        ],
+        "items": []
+      },
+      {
+        "title": "Project Description",
+        "paragraphs": [
+          "ArchiveLake is designed to solve the challenges of growing databases by offloading\n            cold and historical data into cost-efficient cloud storage while maintaining full\n            accessibility and governance.",
+          "The platform supports multiple relational and NoSQL databases, enabling organizations\n            to centralize archival operations and enforce consistent data governance policies."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "Multi-database connectivity (PostgreSQL, MySQL, Oracle, SQL Server)",
+          "Centralized archival into AWS S3 (Iceberg format)",
+          "Automated validation (row count, schema, checksum)",
+          "Secure authentication using Amazon Cognito",
+          "Real-time job tracking and audit logs",
+          "Interactive UI for managing archival workflows",
+          "Direct querying using Amazon Athena",
+          "Encryption using AWS KMS"
+        ]
+      },
+      {
+        "title": "Architecture Components",
+        "paragraphs": [],
+        "items": [
+          "Frontend – React + TypeScript dashboard",
+          "CloudFront + S3 – Static hosting and CDN",
+          "Cognito – Authentication and user management",
+          "API Gateway – REST API layer",
+          "Lambda – Business logic and orchestration triggers",
+          "DynamoDB – Stores configurations and logs",
+          "Step Functions – Workflow orchestration",
+          "Glue – ETL processing using PySpark",
+          "S3 – Data lake storage",
+          "Athena – Query engine for archived data",
+          "KMS – Encryption and security"
+        ]
+      },
+      {
+        "title": "Workflow Execution",
+        "paragraphs": [],
+        "items": [
+          "User logs in via Cognito-secured web application",
+          "Database connections are configured and stored in DynamoDB",
+          "User selects tables and defines archival rules",
+          "Lambda triggers Step Functions workflow",
+          "Glue jobs extract and archive data into S3 Iceberg tables",
+          "Validation jobs verify data integrity",
+          "Users query archived data using Athena"
+        ]
+      },
+      {
+        "title": "Key Advantages",
+        "paragraphs": [],
+        "items": [
+          "Supports multiple databases in a single platform",
+          "Fully serverless and highly scalable",
+          "Reduces database storage costs significantly",
+          "Maintains full query capability using Athena",
+          "Provides strong governance and auditability"
+        ]
+      },
+      {
+        "title": "Impact",
+        "paragraphs": [],
+        "items": [
+          "Centralizes enterprise archival strategy",
+          "Improves database performance by offloading cold data",
+          "Enhances compliance with validation and audit logging",
+          "Provides a unified platform for data archival and analytics"
+        ]
+      }
+    ],
+    "architectureWidth": 1400,
+    "architectureHeight": 646,
+    "sourceVisibility": "private"
+  },
+  {
+    "slug": "aws-lakehouse-conversational-analytics",
+    "title": "Conversational Analytics Platform",
+    "category": "Personal",
+    "organization": "Personal Project",
+    "summary": "Ask questions in plain English and get insights from your data.",
+    "image": "/images/aws-ai-lakehouse-coversational-analytics.webp",
+    "architectureImage": "/images/aws-ai-lakehouse-coversational-analytics-architecture.webp",
+    "technologies": [
+      "SQL",
+      "React",
+      "FastAPI",
+      "Glue",
+      "Athena",
+      "S3",
+      "Lambda",
+      "API Gateway"
+    ],
+    "github": "https://github.com/gokul-227/AWS-Lakehouse-Conversational-Analytics",
+    "legacy": "portfolio-details-aws-lakehouse-conversational-analytics.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "LakeChat AI is a conversational analytics platform that allows users to interact\n              with data lakes using natural language instead of writing SQL queries.",
+          "It bridges the gap between business users and data by combining AI-driven query\n              generation with serverless data processing and visualization."
+        ],
+        "items": []
+      },
+      {
+        "title": "Project Description",
+        "paragraphs": [
+          "LakeChat AI transforms traditional data analytics by enabling users to ask questions\n            in plain English and automatically translating them into optimized SQL queries.",
+          "The system integrates a rule-based AI engine with AWS services to provide a fully\n            serverless, scalable, and cost-efficient analytics platform with built-in\n            visualization capabilities."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "Natural language to SQL (NL→SQL) query generation",
+          "Dataset upload (CSV, JSON, Parquet)",
+          "Automatic schema detection and cataloging",
+          "Serverless SQL execution using Athena",
+          "Smart chart recommendations (bar, line, pie)",
+          "Interactive dashboard with real-time visualizations",
+          "Query history tracking and performance metrics",
+          "Dataset browser with preview capabilities",
+          "Transparent SQL generation for every query"
+        ]
+      },
+      {
+        "title": "Architecture Components",
+        "paragraphs": [],
+        "items": [
+          "Frontend – React + Tailwind UI",
+          "S3 – Dataset storage and frontend hosting",
+          "API Gateway – Backend API routing",
+          "Lambda – FastAPI backend execution",
+          "AI Engine – Rule-based NL→SQL generator",
+          "Athena – SQL query execution engine",
+          "Glue Catalog – Metadata and schema storage"
+        ]
+      },
+      {
+        "title": "Workflow Execution",
+        "paragraphs": [],
+        "items": [
+          "User uploads dataset via web interface",
+          "File is stored in S3 and cataloged in Glue",
+          "User submits a natural language query",
+          "AI engine converts query into SQL",
+          "Athena executes SQL on data lake",
+          "Results returned and visualized automatically"
+        ]
+      },
+      {
+        "title": "Key Advantages",
+        "paragraphs": [],
+        "items": [
+          "Eliminates need for manual SQL writing",
+          "Democratizes data access for non-technical users",
+          "Fully serverless and cost-efficient architecture",
+          "Real-time analytics with intelligent visualization",
+          "Scalable and extensible AI-driven design"
+        ]
+      },
+      {
+        "title": "Impact",
+        "paragraphs": [],
+        "items": [
+          "Bridges gap between business users and data teams",
+          "Accelerates data-driven decision making",
+          "Reduces dependency on data engineers for queries",
+          "Enables self-service analytics on data lakes"
+        ]
+      }
+    ],
+    "architectureWidth": 761,
+    "architectureHeight": 381,
+    "sourceVisibility": "public"
+  },
+  {
+    "slug": "aws-engineering-knowledge-chatbot",
+    "title": "Engineering Knowledge Chatbot",
+    "category": "Personal",
+    "organization": "Personal Project",
+    "summary": "AI chatbot that helps engineers find answers quickly.",
+    "image": "/images/aws-ai-engineering-knowledge-chatbot.webp",
+    "architectureImage": "/images/aws-ai-engineering-knowledge-chatbot-architecture.webp",
+    "technologies": [
+      "React",
+      "FastAPI",
+      "S3",
+      "Lambda",
+      "API Gateway",
+      "RAG",
+      "FAISS"
+    ],
+    "github": "https://github.com/gokul-227/AWS-Engineering-Knowledge-Chatbot",
+    "legacy": "portfolio-details-aws-engineering-knowledge-chatbot.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "EngineerGPT is a knowledge copilot designed for engineering teams to interact\n              with internal documentation through natural language queries.",
+          "It leverages Retrieval-Augmented Generation (RAG) to provide accurate,\n              context-aware answers backed by source citations from real documents."
+        ],
+        "items": []
+      },
+      {
+        "title": "Project Description",
+        "paragraphs": [
+          "EngineerGPT transforms static engineering documentation into an intelligent,\n            searchable knowledge base by combining semantic search with AI-powered\n            question answering.",
+          "The platform indexes documents using embeddings and enables users to retrieve\n            precise answers along with source references, improving productivity and\n            reducing time spent searching for information."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "Document upload (PDF, Markdown, TXT)",
+          "Automatic text chunking with context preservation",
+          "Semantic embeddings using sentence-transformers",
+          "Vector search powered by FAISS",
+          "RAG-based question answering",
+          "Source citations for every answer",
+          "Confidence scoring for transparency",
+          "Semantic search across all documents",
+          "Chat-based conversational interface",
+          "Knowledge dashboard for document tracking"
+        ]
+      },
+      {
+        "title": "Architecture Components",
+        "paragraphs": [],
+        "items": [
+          "Frontend – React + Tailwind UI",
+          "S3 – Document storage and frontend hosting",
+          "API Gateway – Backend API layer",
+          "Lambda – FastAPI backend execution",
+          "Embedding Engine – Sentence-transformers (MiniLM)",
+          "Vector Store – FAISS similarity search",
+          "RAG Engine – Context-aware answer generation"
+        ]
+      },
+      {
+        "title": "Workflow Execution",
+        "paragraphs": [],
+        "items": [
+          "User uploads engineering documents",
+          "Documents are parsed and chunked into smaller contexts",
+          "Embeddings are generated and stored in vector index",
+          "User asks a natural language question",
+          "Relevant document chunks are retrieved using semantic search",
+          "RAG engine generates answer with source citations"
+        ]
+      },
+      {
+        "title": "Key Advantages",
+        "paragraphs": [],
+        "items": [
+          "Transforms static docs into intelligent knowledge system",
+          "Reduces time spent searching engineering documentation",
+          "Provides explainable AI with source citations",
+          "Scalable serverless architecture",
+          "Improves team productivity and onboarding"
+        ]
+      },
+      {
+        "title": "Impact",
+        "paragraphs": [],
+        "items": [
+          "Enables faster knowledge discovery across teams",
+          "Improves engineering efficiency and decision-making",
+          "Reduces dependency on manual documentation search",
+          "Provides centralized and intelligent documentation access"
+        ]
+      }
+    ],
+    "architectureWidth": 621,
+    "architectureHeight": 655,
+    "sourceVisibility": "private"
+  },
+  {
+    "slug": "aws-data-anamoly-intelligence-platform",
+    "title": "SignalWatch AI — Data Anomaly Intelligence Platform",
+    "category": "Personal",
+    "organization": "Personal Project",
+    "summary": "A serverless AI-powered platform for detecting anomalies in time-series data,\n              enabling real-time insights into unusual patterns, trends, and system behavior.",
+    "image": "/images/aws-data-anamoly-intelligence-platform.webp",
+    "architectureImage": "/images/aws-data-anamoly-intelligence-platform-architecture.webp",
+    "technologies": ["React", "FastAPI", "S3", "Lambda", "API Gateway"],
+    "github": "https://github.com/gokul-227/AWS-Data-Anomaly-Intelligence-Platform",
+    "legacy": "portfolio-details-aws-data-anamoly-intelligence-platform.html",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "SignalWatch AI is an intelligent anomaly detection platform designed to analyze\n              time-series datasets and identify unusual patterns such as spikes, drops, and\n              abnormal trends.",
+          "It combines machine learning models with serverless architecture to provide\n              automated insights, monitoring, and real-time anomaly detection."
+        ],
+        "items": []
+      },
+      {
+        "title": "Project Description",
+        "paragraphs": [
+          "SignalWatch AI enables organizations to monitor time-series data and proactively\n            detect anomalies that could indicate system failures, fraud, or unusual business activity.",
+          "The platform uses multiple statistical and machine learning techniques to provide\n            accurate detection along with human-readable explanations and severity classifications."
+        ],
+        "items": []
+      },
+      {
+        "title": "Key Features",
+        "paragraphs": [],
+        "items": [
+          "Time-series dataset upload (CSV, JSON)",
+          "Automatic data profiling and frequency detection",
+          "Multiple anomaly detection algorithms (Isolation Forest, Z-Score, IQR)",
+          "Adjustable sensitivity and contamination thresholds",
+          "Interactive anomaly visualization on charts",
+          "Trend analysis (moving averages, volatility)",
+          "AI-generated explanations for anomalies",
+          "Severity classification (High, Medium, Low)",
+          "Scheduled monitoring using EventBridge",
+          "Monitor management dashboard"
+        ]
+      },
+      {
+        "title": "Architecture Components",
+        "paragraphs": [],
+        "items": [
+          "Frontend – React + Tailwind + Chart.js",
+          "S3 – Dataset storage and frontend hosting",
+          "API Gateway – Backend API routing",
+          "Lambda – FastAPI backend execution",
+          "AI Engine – Isolation Forest, Z-Score, IQR models",
+          "EventBridge – Scheduled anomaly monitoring"
+        ]
+      },
+      {
+        "title": "Workflow Execution",
+        "paragraphs": [],
+        "items": [
+          "User uploads time-series dataset",
+          "Data is profiled and stored in S3",
+          "User triggers anomaly detection",
+          "AI models analyze patterns and detect anomalies",
+          "Results are visualized with highlighted anomalies",
+          "Optional scheduled monitoring runs via EventBridge"
+        ]
+      },
+      {
+        "title": "Key Advantages",
+        "paragraphs": [],
+        "items": [
+          "Detects anomalies using multiple ML techniques",
+          "Provides explainable AI insights",
+          "Supports real-time and scheduled monitoring",
+          "Fully serverless and scalable architecture",
+          "Interactive visualization for better understanding"
+        ]
+      },
+      {
+        "title": "Impact",
+        "paragraphs": [],
+        "items": [
+          "Enables proactive anomaly detection and monitoring",
+          "Improves system reliability and business insights",
+          "Reduces manual data analysis effort",
+          "Supports data-driven decision making"
+        ]
+      }
+    ],
+    "architectureWidth": 1200,
+    "architectureHeight": 981,
+    "sourceVisibility": "private"
+  }
+]

@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Icon from "../components/Icon.astro";
+import { profile } from "../data/profile";
+---
+
+<Layout
+  title="Professional Resume"
+  description="Download Gokul Raja’s professional resume covering cloud solution architecture, cloud platforms, backend and data engineering."
+>
+  <PageHeading
+    eyebrow="PROFESSIONAL RESUME"
+    title="Professional experience, ready to review."
+    description="Download my cloud solution architecture and engineering resume, then explore the portfolio for current work and detailed case studies."
+  >
+    <div class="button-row" style="margin-top:24px">
+      <a
+        class="button primary"
+        href={profile.resume}
+        download="Gokul-Raja-Resume.pdf"
+      >
+        <Icon name="download" size={18} />
+        Download resume · PDF
+      </a>
+      <a class="button secondary" href={profile.resume}>
+        Open PDF
+      </a>
+    </div>
+  </PageHeading>
+  <section class="card card-pad">
+    <h2>Resume preview</h2>
+    <p class="muted small">
+      If your browser doesn’t display PDFs, use the download or Open PDF link
+      above.
+    </p>
+    <object
+      class="resume-frame"
+      data={profile.resume}
+      type="application/pdf"
+      aria-label="Gokul Raja professional resume"
+    >
+      <p>
+        <a href={profile.resume}>Open Gokul Raja’s resume</a>
+      </p>
+    </object>
+  </section>
+</Layout>

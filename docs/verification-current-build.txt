@@ -1,0 +1,57 @@
+npm notice run gokul-professional-portfolio@1.0.0 build
+npm notice run astro build
+13:40:29 [types] Generated 34ms
+13:40:29 [build] output: "static"
+13:40:29 [build] mode: "static"
+13:40:29 [build] directory: /Users/gokulr/Developer/GitHub/My_Portfolio/dist/
+13:40:29 [build] Collecting build info...
+13:40:29 [build] ✓ Completed in 46ms.
+13:40:29 [build] Building static entrypoints...
+13:40:30 [vite] ✓ built in 69ms
+13:40:30 [vite] ✓ built in 16ms
+13:40:30 [build] Rearranging server assets...
+
+ generating static routes 
+13:40:30   ├─ /404.html (+5ms) 
+13:40:30   ├─ /about/index.html (+1ms) 
+13:40:30   ├─ /contact/index.html (+1ms) 
+13:40:30   ├─ /creative/index.html (+1ms) 
+13:40:30   ├─ /education/index.html (+1ms) 
+13:40:30   ├─ /experience/index.html (+1ms) 
+13:40:30   ├─ /projects/neobim-cloud-platform/index.html (+1ms) 
+13:40:30   ├─ /projects/pliera-platform/index.html (+1ms) 
+13:40:30   ├─ /projects/remote-ai-platform/index.html (+1ms) 
+13:40:30   ├─ /projects/followers-only/index.html (+1ms) 
+13:40:30   ├─ /projects/inhouse-cloud-archival-solution/index.html (+1ms) 
+13:40:30   ├─ /projects/api-system-integration/index.html (+1ms) 
+13:40:30   ├─ /projects/data-extract-report-migration/index.html (+1ms) 
+13:40:30   ├─ /projects/csv-to-api-migration/index.html (+1ms) 
+13:40:30   ├─ /projects/ciam-data-ingestion/index.html (+1ms) 
+13:40:30   ├─ /projects/healthscore-card/index.html (+0ms) 
+13:40:30   ├─ /projects/healthcare-application-modernization-on-aws/index.html (+0ms) 
+13:40:30   ├─ /projects/lrl-data-ingestion/index.html (+0ms) 
+13:40:30   ├─ /projects/database-archival-solution/index.html (+0ms) 
+13:40:30   ├─ /projects/history-data-migration/index.html (+0ms) 
+13:40:30   ├─ /projects/aws-rdbms-archival-governance-lakehouse/index.html (+0ms) 
+13:40:30   ├─ /projects/aws-flat-file-archival-lakehouse/index.html (+0ms) 
+13:40:30   ├─ /projects/aws-multidb-archival-governance-lakehouse/index.html (+1ms) 
+13:40:30   ├─ /projects/aws-lakehouse-conversational-analytics/index.html (+0ms) 
+13:40:30   ├─ /projects/aws-engineering-knowledge-chatbot/index.html (+0ms) 
+13:40:30   ├─ /projects/aws-data-anamoly-intelligence-platform/index.html (+0ms) 
+13:40:30   ├─ /projects/index.html (+1ms) 
+13:40:30   ├─ /resume/index.html (+1ms) 
+13:40:30   ├─ /services/cloud-architecture-design/index.html (+1ms) 
+13:40:30   ├─ /services/cloud-cost-optimization/index.html (+0ms) 
+13:40:30   ├─ /services/cloud-data-security-and-governance/index.html (+0ms) 
+13:40:30   ├─ /services/cloud-infrastructure-automation/index.html (+0ms) 
+13:40:30   ├─ /services/data-engineering-warehousing/index.html (+0ms) 
+13:40:30   ├─ /services/real-time-data-processing/index.html (+0ms) 
+13:40:30   ├─ /services/index.html (+1ms) 
+13:40:30   ├─ /skills/index.html (+1ms) 
+13:40:30   ├─ /index.html (+1ms) 
+13:40:30 ✓ Completed in 38ms.
+
+13:40:30 [build] ✓ Completed in 146ms.
+13:40:30 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+13:40:30 [build] 37 page(s) built in 205ms
+13:40:30 [build] Complete!

@@ -1,0 +1,30 @@
+npm notice run gokul-professional-portfolio@1.0.0 test
+npm notice run playwright test
+
+Running 17 tests using 3 workers
+
+(node:64384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:64383) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:64385) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 tests/portfolio.spec.ts:77:1 › theme follows system, persists manual choice and responds to system changes (245ms)
+  ✓   2 tests/portfolio.spec.ts:57:1 › all project filters, search, empty state and reset work together (254ms)
+  ✓   5 tests/portfolio.spec.ts:120:1 › resume is the exact approved file and all six roles are retained (191ms)
+  ✓   4 tests/portfolio.spec.ts:95:1 › mobile menu opens, closes with Escape and navigates (240ms)
+  ✓   1 tests/portfolio.spec.ts:23:1 › every route renders without console errors, missing assets or broken images (1.7s)
+  ✓   8 tests/portfolio.spec.ts:188:3 › layouts fit 320px across main pages and a case study (216ms)
+  ✓   9 tests/portfolio.spec.ts:188:3 › layouts fit 390px across main pages and a case study (192ms)
+  ✓  10 tests/portfolio.spec.ts:188:3 › layouts fit 768px across main pages and a case study (204ms)
+  ✓  11 tests/portfolio.spec.ts:188:3 › layouts fit 1024px across main pages and a case study (211ms)
+  ✓  12 tests/portfolio.spec.ts:188:3 › layouts fit 1440px across main pages and a case study (206ms)
+  ✓  13 tests/portfolio.spec.ts:188:3 › layouts fit 1920px across main pages and a case study (212ms)
+  ✓  14 tests/portfolio.spec.ts:216:1 › keyboard skip link reaches main content (91ms)
+  ✓  15 tests/portfolio.spec.ts:226:1 › private project repositories are identified without sending visitors to inaccessible links (94ms)
+  ✓   6 tests/portfolio.spec.ts:153:3 › WCAG automated accessibility in light theme across primary pages (3.0s)
+  ✓   7 tests/portfolio.spec.ts:153:3 › WCAG automated accessibility in dark theme across primary pages (3.0s)
+  ✓  16 tests/portfolio.spec.ts:246:3 › mobile accessibility and expanded navigation in light theme (2.5s)
+  ✓  17 tests/portfolio.spec.ts:246:3 › mobile accessibility and expanded navigation in dark theme (2.5s)
+
+  17 passed (6.3s)

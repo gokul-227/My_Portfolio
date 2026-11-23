@@ -1,0 +1,87 @@
+[
+  {
+    "name": "home-light",
+    "route": "/",
+    "width": 1440
+  },
+  {
+    "name": "home-light-full",
+    "route": "/",
+    "width": 1440
+  },
+  {
+    "name": "home-dark",
+    "route": "/",
+    "width": 1440
+  },
+  {
+    "name": "profile",
+    "route": "/about/",
+    "width": 1440
+  },
+  {
+    "name": "projects",
+    "route": "/projects/",
+    "width": 1440
+  },
+  {
+    "name": "experience",
+    "route": "/experience/",
+    "width": 1440
+  },
+  {
+    "name": "skills",
+    "route": "/skills/",
+    "width": 1440
+  },
+  {
+    "name": "education",
+    "route": "/education/",
+    "width": 1440
+  },
+  {
+    "name": "project-detail",
+    "route": "/projects/aws-engineering-knowledge-chatbot/",
+    "width": 1440
+  },
+  {
+    "name": "contact",
+    "route": "/contact/",
+    "width": 1440
+  },
+  {
+    "name": "services",
+    "route": "/services/",
+    "width": 1440
+  },
+  {
+    "name": "creative",
+    "route": "/creative/",
+    "width": 1440
+  },
+  {
+    "name": "resume",
+    "route": "/resume/",
+    "width": 1440
+  },
+  {
+    "name": "mobile-home",
+    "route": "/",
+    "width": 390
+  },
+  {
+    "name": "mobile-home-full",
+    "route": "/",
+    "width": 390
+  },
+  {
+    "name": "mobile-navigation",
+    "route": "/",
+    "width": 390
+  },
+  {
+    "name": "mobile-dark",
+    "route": "/",
+    "width": 390
+  }
+]

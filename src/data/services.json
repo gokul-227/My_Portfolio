@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "cloud-architecture-design",
+    "title": "AWS Cloud Architecture Design Service Detail",
+    "paragraphs": [
+      "Architect cloud-native solutions on AWS that align with business goals. Whether building new systems or modernizing existing ones, ensure scalability, fault tolerance, and security.",
+      "Use services like EC2, S3, RDS, Lambda, and more to build flexible and efficient architectures. Follow AWS Well-Architected Framework principles for operational excellence, security, reliability, performance efficiency, and cost optimization.",
+      "From multi-tier architectures to serverless applications, leverage AWS to build future-ready systems. Includes disaster recovery planning, monitoring, and continuous optimization."
+    ],
+    "items": [
+      "AWS Cloud Architecture Design Service Details",
+      "Design highly available and fault-tolerant systems using AWS services.",
+      "Implement secure networking with VPCs, subnets, and IAM policies.",
+      "Optimize cost and performance with autoscaling and right-sizing strategies."
+    ],
+    "legacy": "service-details-aws-cloud-architecture-design.html"
+  },
+  {
+    "slug": "cloud-cost-optimization",
+    "title": "AWS Cloud Cost Optimization",
+    "paragraphs": [
+      "AWS cloud cost optimization focuses on identifying inefficiencies and eliminating unnecessary expenses while maintaining high availability and performance. We analyze your infrastructure usage and provide actionable insights.",
+      "By applying FinOps best practices, we align engineering and finance teams to achieve better visibility and accountability in cloud spending.",
+      "Using tools like AWS Cost Explorer and automated reporting systems, we create a proactive cost optimization strategy that evolves with your infrastructure and business growth."
+    ],
+    "items": [
+      "AWS Cloud Cost Optimization",
+      "Rightsizing compute, storage, and database resources",
+      "Implementing Savings Plans and Reserved Instances",
+      "Continuous cost monitoring and budget alerts",
+      "Eliminating idle and underutilized resources"
+    ],
+    "legacy": "service-details-aws-cloud-cost-optimization.html"
+  },
+  {
+    "slug": "cloud-data-security-and-governance",
+    "title": "AWS Data Security & Governance Service Details",
+    "paragraphs": [
+      "Design and enforce security best practices to safeguard your data across AWS services. Implement strong identity and access management controls along with centralized governance policies.",
+      "Utilize AWS services such as IAM, KMS, CloudTrail, Config, and GuardDuty to monitor, audit, and protect your infrastructure. Establish governance frameworks using AWS Organizations and Control Tower.",
+      "From threat detection to compliance reporting, build a secure and well-governed cloud environment. Maintain visibility, enforce policies, and ensure your data remains protected at every layer."
+    ],
+    "items": [
+      "AWS Data Security & Governance",
+      "Implement fine-grained IAM policies and role-based access control.",
+      "Secure data using encryption at rest and in transit with AWS KMS.",
+      "Ensure compliance with standards like GDPR, HIPAA, and SOC 2."
+    ],
+    "legacy": "service-details-aws-cloud-data-security-and-governance.html"
+  },
+  {
+    "slug": "cloud-infrastructure-automation",
+    "title": "AWS Cloud Infrastructure Automation",
+    "paragraphs": [
+      "AWS Cloud Infrastructure Automation enables organizations to provision, manage,\n              and scale cloud resources efficiently using Infrastructure as Code (IaC).\n              By leveraging tools like Terraform and AWS CloudFormation, teams can eliminate\n              manual processes and ensure consistent environments.",
+      "Automation reduces operational overhead and ensures that your infrastructure\n              is reliable, repeatable, and scalable across all environments.",
+      "With modern DevOps practices, organizations can accelerate delivery,\n              improve system resilience, and maintain high availability while optimizing costs."
+    ],
+    "items": [
+      "Automate infrastructure using Terraform and CloudFormation",
+      "Build CI/CD pipelines for faster deployments",
+      "Maintain version-controlled infrastructure",
+      "Enable auto-scaling and monitoring systems"
+    ],
+    "legacy": "service-details-aws-cloud-infrastructure-automation.html"
+  },
+  {
+    "slug": "data-engineering-warehousing",
+    "title": "AWS Data Engineering & Warehousing Details",
+    "paragraphs": [
+      "Develop robust data engineering solutions using AWS services to handle structured and unstructured data at scale. Enable real-time and batch processing pipelines tailored to your business needs.",
+      "Leverage services like Kinesis for streaming data, Athena for serverless querying, and QuickSight for visualization. Ensure data quality, governance, and security across the entire pipeline.",
+      "From raw data ingestion to business intelligence dashboards, create end-to-end data platforms that empower organizations to make data-driven decisions with confidence."
+    ],
+    "items": [
+      "AWS Data Engineering & Warehousing Details",
+      "Design ETL/ELT pipelines using AWS Glue, Lambda, and Step Functions.",
+      "Build scalable data lakes using Amazon S3 and Lake Formation.",
+      "Implement high-performance data warehouses with Amazon Redshift."
+    ],
+    "legacy": "service-details-aws-data-engineering-warehousing.html"
+  },
+  {
+    "slug": "real-time-data-processing",
+    "title": "Real-Time Data Processing",
+    "paragraphs": [
+      "Design and implement real-time data pipelines that ingest, process, and analyze streaming data from multiple sources such as applications, IoT devices, and logs.",
+      "Integrate services like Kinesis Data Streams, Kinesis Firehose, MSK (Managed Kafka), and Lambda to create scalable event-driven systems. Ensure low-latency processing and high throughput.",
+      "From fraud detection and log analytics to real-time user behavior tracking, build systems that react instantly to data. Enhance observability with monitoring, alerting, and automated responses."
+    ],
+    "items": [
+      "Build streaming pipelines using Amazon Kinesis and Apache Kafka.",
+      "Process events in real time with AWS Lambda and stream processing frameworks.",
+      "Enable real-time dashboards, alerts, and anomaly detection."
+    ],
+    "legacy": "service-details-aws-real-time-data-processing.html"
+  }
+]

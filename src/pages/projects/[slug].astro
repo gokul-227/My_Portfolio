@@ -1,0 +1,157 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import { projects } from "../../data/profile";
+import type { Project } from "../../types/content";
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+const sections = p.sections.filter((s) => s.title !== "Project Overview");
+const sectionId = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+---
+
+<Layout title={p.title} description={p.summary}>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/projects/">Projects</a>
+    <span aria-hidden="true">/</span>
+    <span>{p.category} project</span>
+  </nav>
+  <header class="detail-header">
+    <p class="eyebrow">
+      {p.category === "Enterprise"
+        ? "ENTERPRISE CASE STUDY"
+        : "PERSONAL PROJECT"}{" "}
+      · {p.organization}
+    </p>
+    <h1>{p.title}</h1>
+    <p>{p.summary}</p>
+    <div class="tags">
+      {p.technologies.map((t) => (
+        <span class="badge">{t}</span>
+      ))}
+    </div>
+  </header>
+  <div class="content-grid">
+    <div>
+      <figure class="architecture">
+        {p.architectureImage ? (
+          <a
+            href={p.architectureImage}
+            aria-label={`Open full architecture diagram for ${p.title}`}
+          >
+            <img
+              src={p.architectureImage}
+              width={p.architectureWidth}
+              height={p.architectureHeight}
+              alt={`${p.title} — ${p.imageCaption || "architecture diagram"}`}
+              loading="eager"
+            />
+          </a>
+        ) : (
+          <div class="image-fallback" style="height:180px">
+            <Icon name="layers" size={48} />
+          </div>
+        )}
+        <figcaption>
+          {p.architectureImage
+            ? p.imageCaption ||
+              "Architecture diagram · Select to view full size"
+            : "Project overview · No architecture image available"}
+        </figcaption>
+      </figure>
+      <div class="stack detail-sections">
+        {p.sections
+          .filter((s) => s.title === "Project Overview")
+          .map((s) => (
+            <section class="card" id="overview">
+              <h2>Project overview</h2>
+              {s.paragraphs.map((t) => (
+                <p>{t}</p>
+              ))}
+            </section>
+          ))}
+        {sections.map((s) => (
+          <section class="card" id={sectionId(s.title)}>
+            <h2>
+              {s.title === "Future Enhancements"
+                ? "Future directions"
+                : s.title}
+            </h2>
+            {s.title === "Future Enhancements" && (
+              <p>Ideas identified for future development.</p>
+            )}
+            {s.paragraphs.map((t) => (
+              <p>{t}</p>
+            ))}
+            {s.items.length > 0 && (
+              <ul>
+                {s.items.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+      {p.category === "Enterprise" && (
+        <p class="note">
+          This case study summarizes professional work. Enterprise source code
+          and internal data are not publicly available.
+        </p>
+      )}
+      <div class="button-row" style="margin-top:26px">
+        <a class="button secondary" href="/projects/">
+          All projects
+        </a>
+        <a class="button primary" href="/contact/">
+          Discuss a similar challenge
+        </a>
+      </div>
+    </div>
+    <aside class="card detail-sidebar">
+      <h2>Project snapshot</h2>
+      <dl>
+        <dt>Type</dt>
+        <dd>
+          {p.category === "Enterprise"
+            ? "Enterprise case study"
+            : "Personal GitHub project"}
+        </dd>
+        <dt>Organization</dt>
+        <dd>{p.organization}</dd>
+        <dt>Focus</dt>
+        <dd>{p.technologies.slice(0, 5).join(" · ")}</dd>
+      </dl>
+      {p.github && p.sourceVisibility === "public" ? (
+        <a class="button primary full" href={p.github}>
+          <Icon name="github" size={17} />
+          View on GitHub
+        </a>
+      ) : (
+        <p class="small muted" style="margin-top:18px">
+          {p.sourceVisibility === "private"
+            ? "Source code is held in a private repository."
+            : "Enterprise source code is confidential."}
+        </p>
+      )}
+      <hr />
+      <h2>In this case study</h2>
+      <nav class="section-nav" aria-label="Case study sections">
+        <a href="#overview">Overview</a>
+        {sections.map((s) => (
+          <a href={`#${sectionId(s.title)}`}>{s.title}</a>
+        ))}
+      </nav>
+    </aside>
+  </div>
+</Layout>

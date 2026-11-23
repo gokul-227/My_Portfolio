@@ -1,0 +1,53 @@
+npm notice run gokul-professional-portfolio@1.0.0 build
+npm notice run astro build
+20:51:23 [types] Generated 16ms
+20:51:23 [build] output: "static"
+20:51:23 [build] mode: "static"
+20:51:23 [build] directory: /Users/gokulr/Developer/GitHub/My_Portfolio/dist/
+20:51:23 [build] Collecting build info...
+20:51:23 [build] ✓ Completed in 39ms.
+20:51:23 [build] Building static entrypoints...
+20:51:23 [vite] ✓ built in 64ms
+20:51:23 [vite] ✓ built in 13ms
+20:51:23 [build] Rearranging server assets...
+
+ generating static routes 
+20:51:23   ├─ /404.html (+4ms) 
+20:51:23   ├─ /about/index.html (+2ms) 
+20:51:23   ├─ /contact/index.html (+1ms) 
+20:51:23   ├─ /creative/index.html (+1ms) 
+20:51:23   ├─ /education/index.html (+1ms) 
+20:51:23   ├─ /experience/index.html (+1ms) 
+20:51:23   ├─ /projects/inhouse-cloud-archival-solution/index.html (+1ms) 
+20:51:23   ├─ /projects/api-system-integration/index.html (+1ms) 
+20:51:23   ├─ /projects/data-extract-report-migration/index.html (+1ms) 
+20:51:23   ├─ /projects/csv-to-api-migration/index.html (+1ms) 
+20:51:23   ├─ /projects/ciam-data-ingestion/index.html (+0ms) 
+20:51:23   ├─ /projects/healthscore-card/index.html (+0ms) 
+20:51:23   ├─ /projects/healthcare-application-modernization-on-aws/index.html (+0ms) 
+20:51:23   ├─ /projects/lrl-data-ingestion/index.html (+0ms) 
+20:51:23   ├─ /projects/database-archival-solution/index.html (+0ms) 
+20:51:23   ├─ /projects/history-data-migration/index.html (+0ms) 
+20:51:23   ├─ /projects/aws-rdbms-archival-governance-lakehouse/index.html (+0ms) 
+20:51:23   ├─ /projects/aws-flat-file-archival-lakehouse/index.html (+0ms) 
+20:51:23   ├─ /projects/aws-multidb-archival-governance-lakehouse/index.html (+0ms) 
+20:51:23   ├─ /projects/aws-lakehouse-conversational-analytics/index.html (+0ms) 
+20:51:23   ├─ /projects/aws-engineering-knowledge-chatbot/index.html (+0ms) 
+20:51:23   ├─ /projects/aws-data-anamoly-intelligence-platform/index.html (+0ms) 
+20:51:23   ├─ /projects/index.html (+1ms) 
+20:51:23   ├─ /resume/index.html (+1ms) 
+20:51:23   ├─ /services/cloud-architecture-design/index.html (+1ms) 
+20:51:23   ├─ /services/cloud-cost-optimization/index.html (+1ms) 
+20:51:23   ├─ /services/cloud-data-security-and-governance/index.html (+0ms) 
+20:51:23   ├─ /services/cloud-infrastructure-automation/index.html (+0ms) 
+20:51:23   ├─ /services/data-engineering-warehousing/index.html (+0ms) 
+20:51:23   ├─ /services/real-time-data-processing/index.html (+0ms) 
+20:51:23   ├─ /services/index.html (+1ms) 
+20:51:23   ├─ /skills/index.html (+1ms) 
+20:51:23   ├─ /index.html (+1ms) 
+20:51:23 ✓ Completed in 33ms.
+
+20:51:23 [build] ✓ Completed in 132ms.
+20:51:23 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+20:51:23 [build] 33 page(s) built in 183ms
+20:51:23 [build] Complete!

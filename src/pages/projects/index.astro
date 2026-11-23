@@ -1,0 +1,107 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import Icon from "../../components/Icon.astro";
+import { projects } from "../../data/profile";
+---
+
+<Layout
+  title="Projects & Case Studies"
+  description="Sixteen enterprise case studies and personal projects spanning AWS data platforms, backend integration, analytics and applied AI."
+>
+  <PageHeading
+    eyebrow="SELECTED WORK & EXPLORATIONS"
+    title="Ideas engineered into systems."
+    description="Explore enterprise case studies and personal projects in cloud architecture, data platforms, integration and applied AI."
+  />
+  <div class="card filter-bar" id="project-controls" hidden>
+    <div class="filter-buttons" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">
+        All projects
+      </button>
+      <button type="button" data-filter="enterprise" aria-pressed="false">
+        Enterprise
+      </button>
+      <button type="button" data-filter="personal" aria-pressed="false">
+        Personal
+      </button>
+    </div>
+    <label class="search-field">
+      <Icon name="search" size={18} />
+      <span class="sr-only">Search projects</span>
+      <input
+        type="search"
+        id="project-search"
+        placeholder="Search projects or technology"
+        aria-label="Search projects"
+      />
+    </label>
+  </div>
+  <p class="results-count" id="results-count" role="status" aria-live="polite">
+    {projects.length} projects
+  </p>
+  <div class="project-grid">
+    {projects.map((p) => (
+      <ProjectCard project={p} />
+    ))}
+  </div>
+  <div class="card empty-state" id="empty-projects" hidden>
+    <h2>No matching projects</h2>
+    <p class="muted">Try another keyword or reset the filters.</p>
+    <button class="button secondary" id="reset-projects">
+      Reset filters
+    </button>
+  </div>
+  <div class="note">
+    Enterprise case studies describe professional work. Source code and internal
+    datasets for those projects are confidential. Publicly available source code
+    is linked where provided. Some personal projects are held in private
+    repositories.
+  </div>
+</Layout>
+<script>
+  const controls = document.querySelector<HTMLElement>("#project-controls");
+  if (controls) controls.hidden = false;
+  const input = document.querySelector<HTMLInputElement>("#project-search");
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-project]")];
+  const buttons = [
+    ...document.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+  ];
+  let category = "all";
+  function update() {
+    const query = input?.value.trim().toLowerCase() || "";
+    let count = 0;
+    for (const card of cards) {
+      const show =
+        (category === "all" || card.dataset.category === category) &&
+        query.split(/\s+/).every((word) => card.dataset.search?.includes(word));
+      card.hidden = !show;
+      if (show) count++;
+    }
+    const status = document.querySelector("#results-count");
+    if (status)
+      status.textContent = `${count} ${count === 1 ? "project" : "projects"}`;
+    const empty = document.querySelector<HTMLElement>("#empty-projects");
+    if (empty) empty.hidden = count !== 0;
+    buttons.forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.filter === category)),
+    );
+  }
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      category = b.dataset.filter || "all";
+      update();
+    }),
+  );
+  if (input)
+    input.value = new URLSearchParams(window.location.search).get("q") || "";
+  update();
+  input?.addEventListener("input", update);
+  document.querySelector("#reset-projects")?.addEventListener("click", () => {
+    category = "all";
+    if (input) input.value = "";
+    update();
+    input?.focus();
+  });
+</script>

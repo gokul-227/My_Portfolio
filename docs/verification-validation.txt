@@ -1,0 +1,3 @@
+npm notice run gokul-professional-portfolio@1.0.0 validate
+npm notice run node scripts/validate-build.mjs
+Validated 33 HTML pages, their local assets and fragment links, 35 legacy redirects, metadata, public allowlist and resume PDF.

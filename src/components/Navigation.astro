@@ -1,0 +1,154 @@
+---
+import Icon from "./Icon.astro";
+import { profile } from "../data/profile";
+const path = Astro.url.pathname;
+const links = [
+  ["/", "Home", "home"],
+  ["/about/", "About", "user"],
+  ["/experience/", "Experience", "briefcase"],
+  ["/projects/", "Projects", "layers"],
+  ["/skills/", "Skills", "code"],
+  ["/education/", "Education", "education"],
+  ["/contact/", "Contact", "mail"],
+];
+---
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a href="/" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        g<span>.</span>
+      </span>
+      <span>
+        Gokul Raja<span class="brand-sub">ENGINEERING & ARCHITECTURE</span>
+      </span>
+    </a>
+    <form class="network-search" action="/projects/" role="search">
+      <label for="network-search-input" class="sr-only">
+        Search projects and technologies
+      </label>
+      <Icon name="search" size={18} />
+      <input
+        id="network-search-input"
+        name="q"
+        type="search"
+        placeholder="Search projects, skills…"
+      />
+      <button type="submit" aria-label="Search portfolio">
+        <Icon name="search" size={18} />
+      </button>
+    </form>
+    <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
+      {links.map(([href, label, icon]) => (
+        <a
+          href={href}
+          class:list={{
+            active: href === "/" ? path === "/" : path.startsWith(href),
+          }}
+          aria-current={
+            (href === "/" ? path === "/" : path.startsWith(href))
+              ? "page"
+              : undefined
+          }
+        >
+          <Icon name={icon} size={19} />
+          <span>{label}</span>
+        </a>
+      ))}
+    </nav>
+    <div class="nav-actions">
+      <label class="theme-control">
+        <Icon name="sun" size={18} />
+        <span class="sr-only">Color theme</span>
+        <select id="theme-select" aria-label="Color theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <a
+        class="button primary nav-resume"
+        aria-label="Resume download"
+        href={profile.resume}
+        download="Gokul-Raja-Resume.pdf"
+      >
+        <Icon name="download" size={17} />
+        <span>Resume</span>
+      </a>
+      <button
+        id="menu-toggle"
+        class="icon-button menu-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  const select = document.querySelector<HTMLSelectElement>("#theme-select");
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  function preference() {
+    try {
+      return localStorage.getItem("portfolio-theme") || "system";
+    } catch {
+      return "system";
+    }
+  }
+  function apply(value: string) {
+    document.documentElement.dataset.theme =
+      value === "system" ? (media.matches ? "dark" : "light") : value;
+    if (select) select.value = value;
+  }
+  apply(preference());
+  select?.addEventListener("change", () => {
+    const v = select.value;
+    try {
+      localStorage.setItem("portfolio-theme", v);
+    } catch {
+      /* Session-only theme if storage is unavailable. */
+    }
+    apply(v);
+  });
+  media.addEventListener("change", () => {
+    if (preference() === "system") apply("system");
+  });
+  window.addEventListener("storage", () => apply(preference()));
+  const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const nav = document.querySelector<HTMLElement>("#main-navigation");
+  function closeMenu() {
+    toggle?.setAttribute("aria-expanded", "false");
+    toggle?.setAttribute("aria-label", "Open navigation");
+    nav?.classList.remove("is-open");
+  }
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute(
+      "aria-label",
+      open ? "Close navigation" : "Open navigation",
+    );
+    nav?.classList.toggle("is-open", open);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (
+      e.key === "Escape" &&
+      toggle?.getAttribute("aria-expanded") === "true"
+    ) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (
+      e.target instanceof Node &&
+      !document.querySelector(".site-header")?.contains(e.target)
+    )
+      closeMenu();
+  });
+  window.matchMedia("(min-width: 1100px)").addEventListener("change", (e) => {
+    if (e.matches) closeMenu();
+  });
+</script>

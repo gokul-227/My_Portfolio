@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Icon from "../components/Icon.astro";
+import { skills } from "../data/profile";
+---
+
+<Layout
+  title="Skills & Technical Expertise"
+  description="Gokul Raja’s technical toolkit across cloud architecture, data engineering, backend development, DevOps and applied AI."
+>
+  <PageHeading
+    eyebrow="THE ENGINEERING TOOLKIT"
+    title="A toolkit for dependable platforms."
+    description="Cloud infrastructure, data processing, backend services and delivery practices — organized around the engineering problems they help solve."
+  />
+  <div class="skills-grid">
+    {skills.map((s) => (
+      <section class="card skill-card">
+        <div class="skill-heading">
+          <span class="icon-tile">
+            <Icon name={s.icon} />
+          </span>
+          <h2>{s.name}</h2>
+        </div>
+        <div class="tags">
+          {s.items.map((t) => (
+            <span class="badge">{t}</span>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+  <section class="callout" style="margin-top:28px">
+    <h2>Evaluate the engineering in context.</h2>
+    <p>
+      Explore the architecture, features and implementation behind my{" "}
+      <a href="/projects/">projects and case studies</a>.
+    </p>
+  </section>
+</Layout>

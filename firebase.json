@@ -1,10 +1,218 @@
 {
   "hosting": {
-    "public": ".",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
+    "site": "gokul-raja-com",
+    "public": "dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "cleanUrls": true,
+    "trailingSlash": true,
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=()"
+          }
+        ]
+      },
+      {
+        "source": "/images/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/index.html",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/about-cloud.html",
+        "destination": "/about/",
+        "type": 301
+      },
+      {
+        "source": "/resume-cloud.html",
+        "destination": "/resume/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-cloud.html",
+        "destination": "/projects/",
+        "type": 301
+      },
+      {
+        "source": "/contact.html",
+        "destination": "/contact/",
+        "type": 301
+      },
+      {
+        "source": "/services-cloud.html",
+        "destination": "/services/",
+        "type": 301
+      },
+      {
+        "source": "/about-creative.html",
+        "destination": "/creative/",
+        "type": 301
+      },
+      {
+        "source": "/resume-creative.html",
+        "destination": "/resume/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-creative.html",
+        "destination": "/creative/",
+        "type": 301
+      },
+      {
+        "source": "/services-creative.html",
+        "destination": "/creative/",
+        "type": 301
+      },
+      {
+        "source": "/starter-page.html",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details.html",
+        "destination": "/projects/",
+        "type": 301
+      },
+      {
+        "source": "/service-details.html",
+        "destination": "/services/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-inhouse-cloud-archival-solution.html",
+        "destination": "/projects/inhouse-cloud-archival-solution/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-api-system-integration.html",
+        "destination": "/projects/api-system-integration/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-data-extract-report-migration.html",
+        "destination": "/projects/data-extract-report-migration/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-csv-to-api-migration.html",
+        "destination": "/projects/csv-to-api-migration/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-ciam-data-Ingestion.html",
+        "destination": "/projects/ciam-data-ingestion/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-healthscore-card.html",
+        "destination": "/projects/healthscore-card/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-healthcare-application-modernization-on-aws.html",
+        "destination": "/projects/healthcare-application-modernization-on-aws/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-LRL-data-ingestion.html",
+        "destination": "/projects/lrl-data-ingestion/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-database-archival-solution.html",
+        "destination": "/projects/database-archival-solution/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-history-data-migration.html",
+        "destination": "/projects/history-data-migration/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-aws-rdbms-archival-governance-lakehouse.html",
+        "destination": "/projects/aws-rdbms-archival-governance-lakehouse/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-aws-flat-file-archival-lakehouse.html",
+        "destination": "/projects/aws-flat-file-archival-lakehouse/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-aws-multidb-archival-governance-lakehouse.html",
+        "destination": "/projects/aws-multidb-archival-governance-lakehouse/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-aws-lakehouse-conversational-analytics.html",
+        "destination": "/projects/aws-lakehouse-conversational-analytics/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-aws-engineering-knowledge-chatbot.html",
+        "destination": "/projects/aws-engineering-knowledge-chatbot/",
+        "type": 301
+      },
+      {
+        "source": "/portfolio-details-aws-data-anamoly-intelligence-platform.html",
+        "destination": "/projects/aws-data-anamoly-intelligence-platform/",
+        "type": 301
+      },
+      {
+        "source": "/service-details-aws-cloud-architecture-design.html",
+        "destination": "/services/cloud-architecture-design/",
+        "type": 301
+      },
+      {
+        "source": "/service-details-aws-cloud-cost-optimization.html",
+        "destination": "/services/cloud-cost-optimization/",
+        "type": 301
+      },
+      {
+        "source": "/service-details-aws-cloud-data-security-and-governance.html",
+        "destination": "/services/cloud-data-security-and-governance/",
+        "type": 301
+      },
+      {
+        "source": "/service-details-aws-cloud-infrastructure-automation.html",
+        "destination": "/services/cloud-infrastructure-automation/",
+        "type": 301
+      },
+      {
+        "source": "/service-details-aws-data-engineering-warehousing.html",
+        "destination": "/services/data-engineering-warehousing/",
+        "type": 301
+      },
+      {
+        "source": "/service-details-aws-real-time-data-processing.html",
+        "destination": "/services/real-time-data-processing/",
+        "type": 301
+      }
     ]
   }
 }
