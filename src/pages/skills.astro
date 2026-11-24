@@ -2,27 +2,51 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Icon from "../components/Icon.astro";
-import { skills } from "../data/profile";
+import { skills, capabilityAreas } from "../data/profile";
+const sectionId = (name: string) =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 ---
 
 <Layout
   title="Skills & Technical Expertise"
-  description="Gokul Raja’s technical toolkit across cloud architecture, data engineering, backend development, DevOps and applied AI."
+  description="Explore Gokul Raja’s skills across AWS solution architecture, Google Cloud, Azure, data engineering, backend development, applied AI and software delivery."
 >
   <PageHeading
-    eyebrow="THE ENGINEERING TOOLKIT"
-    title="A toolkit for dependable platforms."
-    description="Cloud infrastructure, data processing, backend services and delivery practices — organized around the engineering problems they help solve."
+    eyebrow="TECHNICAL CAPABILITIES"
+    title="Architecture, engineering and the work between them."
+    description="A structured view of my cloud, data, backend and product-engineering toolkit, together with the delivery and quality practices that make systems maintainable."
   />
+  <section class="card card-pad expertise-intro">
+    <h2>Depth where it matters. Context across the stack.</h2>
+    <p>
+      AWS architecture, Python, PySpark, SQL, enterprise data platforms and
+      integration form the strongest foundation of my professional experience.
+      Google Cloud, additional Azure technologies, software-product work and
+      applied-AI projects broaden the problems I can assess and the solutions I
+      can contribute to.
+    </p>
+    <p class="muted">
+      AWS is my primary cloud platform. The categories below connect
+      professional delivery, platform knowledge and hands-on project
+      implementation across data engineering, Azure, Google Cloud and
+      application development.
+    </p>
+  </section>
+  <nav class="skill-section-nav" aria-label="Technical skill categories">
+    {skills.map((s) => (
+      <a href={`#${sectionId(s.name)}`}>{s.name}</a>
+    ))}
+  </nav>
   <div class="skills-grid">
     {skills.map((s) => (
-      <section class="card skill-card">
+      <section class="card skill-card" id={sectionId(s.name)}>
         <div class="skill-heading">
           <span class="icon-tile">
             <Icon name={s.icon} />
           </span>
           <h2>{s.name}</h2>
         </div>
+        <p class="skill-context">{s.description}</p>
         <div class="tags">
           {s.items.map((t) => (
             <span class="badge">{t}</span>
@@ -31,11 +55,23 @@ import { skills } from "../data/profile";
       </section>
     ))}
   </div>
-  <section class="callout" style="margin-top:28px">
-    <h2>Evaluate the engineering in context.</h2>
-    <p>
-      Explore the architecture, features and implementation behind my{" "}
-      <a href="/projects/">projects and case studies</a>.
-    </p>
+  <section class="card card-pad" style="margin-top:24px">
+    <h2>How these capabilities come together</h2>
+    <div class="capability-grid">
+      {capabilityAreas.map((c) => (
+        <div>
+          <h3>{c.title}</h3>
+          <p>{c.description}</p>
+        </div>
+      ))}
+    </div>
+    <div class="button-row">
+      <a class="button primary" href="/projects/">
+        Review project case studies
+      </a>
+      <a class="button secondary" href="/services/">
+        Explore consulting services
+      </a>
+    </div>
   </section>
 </Layout>

@@ -7,8 +7,14 @@ const links = [
   ["/about/", "About", "user"],
   ["/experience/", "Experience", "briefcase"],
   ["/projects/", "Projects", "layers"],
-  ["/skills/", "Skills", "code"],
+  ["/services/", "Services", "cloud"],
+  ["/creative/", "Creative", "spark"],
+];
+const moreLinks = [
+  ["/skills/", "Skills & expertise", "code"],
   ["/education/", "Education", "education"],
+  ["/certifications/", "Certifications", "document"],
+  ["/documents/", "Documents", "document"],
   ["/contact/", "Contact", "mail"],
 ];
 ---
@@ -55,6 +61,23 @@ const links = [
           <span>{label}</span>
         </a>
       ))}
+      <details class="nav-more">
+        <summary>
+          <Icon name="menu" size={20} />
+          <span>More</span>
+        </summary>
+        <div class="nav-more-menu">
+          {moreLinks.map(([href, label, icon]) => (
+            <a
+              href={href}
+              aria-current={path.startsWith(href) ? "page" : undefined}
+            >
+              <Icon name={icon} size={18} />
+              {label}
+            </a>
+          ))}
+        </div>
+      </details>
     </nav>
     <div class="nav-actions">
       <label class="theme-control">
@@ -118,10 +141,12 @@ const links = [
   window.addEventListener("storage", () => apply(preference()));
   const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
   const nav = document.querySelector<HTMLElement>("#main-navigation");
+  const more = document.querySelector<HTMLDetailsElement>(".nav-more");
   function closeMenu() {
     toggle?.setAttribute("aria-expanded", "false");
     toggle?.setAttribute("aria-label", "Open navigation");
     nav?.classList.remove("is-open");
+    if (more) more.open = false;
   }
   toggle?.addEventListener("click", () => {
     const open = toggle.getAttribute("aria-expanded") !== "true";
@@ -133,6 +158,10 @@ const links = [
     nav?.classList.toggle("is-open", open);
   });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && more?.open) {
+      more.open = false;
+      more.querySelector<HTMLElement>("summary")?.focus();
+    }
     if (
       e.key === "Escape" &&
       toggle?.getAttribute("aria-expanded") === "true"

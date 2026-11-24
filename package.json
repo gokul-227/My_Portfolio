@@ -10,7 +10,8 @@
     "typecheck": "astro check",
     "lint": "eslint .",
     "validate": "node scripts/validate-build.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:documents": "node --test integrations/document-access/test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

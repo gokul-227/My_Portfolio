@@ -2,48 +2,105 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Icon from "../components/Icon.astro";
-import { creative } from "../data/profile";
+import { creative, profile } from "../data/profile";
 ---
 
 <Layout
-  title="Creative & Digital Practice"
-  description="Explore Gokul Raja’s additional creative practice in video editing, visual design, branding and digital content."
+  title="Creative, Video Editing & Digital Design Services"
+  description="Video editing, graphic design, brand identity, social content and visual storytelling services from Gokul Raja."
 >
   <PageHeading
-    eyebrow="ANOTHER SIDE OF MY WORK"
-    title="Engineering meets a creative perspective."
+    eyebrow="CREATIVE & DIGITAL SERVICES"
+    title="Clear ideas. Considered visuals. Platform-ready delivery."
     description={creative.summary}
   />
-  <div class="skills-grid">
+  <section class="card card-pad creative-introduction">
+    <h2>A creative practice alongside engineering</h2>
+    <p>
+      I support visual communication through video, design and digital content.
+      The work starts with the message, audience and intended platform, then
+      connects creative direction with an organized production and review
+      process.
+    </p>
+    <p class="muted">
+      Engagements can cover a focused asset, a set of campaign materials or a
+      consistent content system. Scope, source material, usage requirements and
+      revision expectations are agreed before production.
+    </p>
+    <div class="button-row">
+      <a class="button primary" href={profile.booking}>
+        Discuss a creative project
+      </a>
+      <a class="button secondary" href="/services/">
+        Engineering & product services
+      </a>
+    </div>
+  </section>
+  <div class="skills-grid creative-catalog">
     {creative.services.map((s) => (
       <section class="card card-pad">
-        <h2>{s.title}</h2>
-        <p class="muted">{s.description}</p>
+        <span class="icon-tile">
+          <Icon name="spark" />
+        </span>
+        <h2 style="margin-top:18px">{s.title}</h2>
+        <p>{s.description}</p>
       </section>
     ))}
   </div>
-  <div class="content-grid" style="margin-top:26px">
-    <section class="card card-pad">
-      <h2>A considered creative process</h2>
-      <ol>
-        {creative.process.map((p) => (
-          <li class="muted">{p}</li>
-        ))}
-      </ol>
-      <a class="button primary" href="/contact/">
-        Discuss a creative project
-      </a>
-    </section>
-    <section class="card card-pad">
-      <span class="icon-tile">
-        <Icon name="spark" />
-      </span>
-      <h2 style="margin-top:16px">Creative toolkit</h2>
-      <div class="tags">
-        {creative.tools.map((t) => (
-          <span class="badge">{t}</span>
-        ))}
-      </div>
-    </section>
+  <div class="content-grid" style="margin-top:24px">
+    <div class="stack">
+      <section class="card card-pad">
+        <h2>A structured creative workflow</h2>
+        <ol class="engineering-principles">
+          {creative.process.map((p) => (
+            <li>{p}</li>
+          ))}
+        </ol>
+        <p class="muted">
+          A clear brief and consolidated feedback help keep the visual direction
+          and final deliverables aligned with the intended use.
+        </p>
+      </section>
+      <section class="card card-pad">
+        <h2>Practical delivery considerations</h2>
+        <ul class="deliverable-list">
+          <li>
+            Audience, message and brand direction defined before production.
+          </li>
+          <li>
+            Platform-specific formats, aspect ratios and export requirements.
+          </li>
+          <li>
+            Organized source assets and an agreed review/revision process.
+          </li>
+          <li>
+            Consistency across related graphics, edits and campaign materials.
+          </li>
+          <li>Clear handover of the agreed final files and usage context.</li>
+        </ul>
+      </section>
+    </div>
+    <aside class="stack">
+      <section class="card card-pad">
+        <h2>Creative toolkit</h2>
+        <div class="tags">
+          {creative.tools.map((t) => (
+            <span class="badge">{t}</span>
+          ))}
+        </div>
+      </section>
+      <section class="card card-pad">
+        <h2>Start with your brief</h2>
+        <p class="muted">
+          Share the goal, audience, references, source assets and intended
+          platform.
+        </p>
+        <div class="section-nav">
+          <a href="/contact/">Contact directly</a>
+          <a href={profile.upwork}>Upwork</a>
+          <a href={profile.fiverr}>Fiverr</a>
+        </div>
+      </section>
+    </aside>
   </div>
 </Layout>

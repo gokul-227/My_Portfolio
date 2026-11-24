@@ -26,6 +26,7 @@ jobs:
       - run: npm run validate
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: npm run test:documents
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: portfolio-dist

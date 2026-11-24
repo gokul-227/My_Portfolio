@@ -13,6 +13,8 @@
       "Architecture considerations include secure access, storage lifecycle, observability, controlled deployments and maintainable service boundaries."
     ],
     "technologies": [
+      "AWS",
+      "Python",
       "Google Cloud",
       "Cloud Run",
       "PostgreSQL",
@@ -21,6 +23,36 @@
       "TypeScript",
       "CI/CD",
       "Platform Engineering"
+    ],
+    "slug": "neobim",
+    "companyKey": "neobim",
+    "clients": ["neoBIM"],
+    "deliveryPartners": [],
+    "clientContext": "Product and platform engineering across neoBIM and PLIERA’s connected building-modeling and application workflows.",
+    "projectSlugs": ["neobim-cloud-platform", "pliera-platform"],
+    "story": [
+      {
+        "title": "Platform architecture for connected engineering software",
+        "paragraphs": [
+          "The work spans the platform behind a complex engineering product: browser-based applications, modeling services, project data and the infrastructure that connects them. The architectural challenge is to keep those boundaries clear while supporting an integrated user experience and repeatable delivery.",
+          "My role combines senior data-platform engineering with cloud solution architecture. The technical scope includes managed data services, backend integration, identity and access, containerized application workloads and the operating practices needed to make those systems maintainable."
+        ],
+        "items": [
+          "Evaluate service placement against runtime requirements, native dependencies and operational constraints.",
+          "Connect application and data concerns through explicit interfaces, environment configuration and access boundaries."
+        ]
+      },
+      {
+        "title": "Infrastructure, data and delivery discipline",
+        "paragraphs": [
+          "The supplied neoBIM and PLIERA codebases document cloud infrastructure, data persistence, object storage, identity, CI/CD and environment-specific deployment workflows. That context informs my focus on safe change: infrastructure as code, controlled migrations, observability and predictable release paths.",
+          "The engineering toolkit includes AWS and Python alongside Google Cloud, PostgreSQL, Terraform, Cloudflare and TypeScript. The emphasis is on choosing an appropriate platform for the workload rather than treating one cloud or runtime as the answer to every requirement."
+        ],
+        "items": [
+          "Bring cloud architecture, data-platform requirements and application integration into the same technical discussion.",
+          "Consider security, monitoring, storage lifecycle and recovery alongside feature delivery."
+        ]
+      }
     ]
   },
   {
@@ -36,7 +68,37 @@
       "Orchestrated archival, validation, and purge workflows using Airflow, reducing manual operations by ~60%.",
       "Implemented governance & security using Lake Formation, IAM, KMS across multi-account AWS environments."
     ],
-    "technologies": ["AWS", "PySpark", "Glue", "Athena", "Airflow"]
+    "technologies": ["AWS", "PySpark", "Glue", "Athena", "Airflow"],
+    "slug": "natwest",
+    "companyKey": "natwest",
+    "clients": ["NatWest Group"],
+    "deliveryPartners": ["MaxCurve — payroll employer"],
+    "clientContext": "Banking data archival and lifecycle-governance work for NatWest Group, with payroll through MaxCurve.",
+    "projectSlugs": ["inhouse-cloud-archival-solution"],
+    "story": [
+      {
+        "title": "Replacing a legacy archival dependency",
+        "paragraphs": [
+          "The enterprise archival platform was designed to replace an Informatica ILM-based approach with an AWS-native data lifecycle. The work covered the movement of historical relational data, validation of archived records, controlled retention and the ability to query archived information without relying on the operational source database.",
+          "I developed PySpark processing on AWS Glue and worked with metadata-driven execution so that archival behavior could be configured across multiple source systems. Athena and Iceberg provided a queryable lakehouse layer, while Airflow coordinated the stages that needed to complete in a controlled sequence."
+        ],
+        "items": [
+          "Built archival pipelines handling 2–3 TB per day.",
+          "Supported schema evolution and validation within the Athena/Iceberg data layer."
+        ]
+      },
+      {
+        "title": "Governance and operational ownership",
+        "paragraphs": [
+          "Archival is a governance problem as well as a movement problem. Retention, validation, purge controls, permissions and auditability needed to remain part of the workflow. My responsibilities included the IAM, Lake Formation and KMS concerns around secure access across AWS environments.",
+          "The engagement linked licensing-cost control and query performance with a reduction in manual operational effort. The responsibilities and outcomes below describe those delivery priorities."
+        ],
+        "items": [
+          "Orchestrated archival, validation and purge steps through Airflow.",
+          "Implemented governance and access controls as part of the platform design."
+        ]
+      }
+    ]
   },
   {
     "organization": "eClerx, Bangalore, India",
@@ -64,6 +126,103 @@
       "Terraform",
       "Jenkins",
       "EventBridge"
+    ],
+    "slug": "eclerx",
+    "companyKey": "eclerx",
+    "clients": ["Cox", "Eli Lilly and Company"],
+    "deliveryPartners": [],
+    "clientContext": "Customer identity and access data for Cox, together with health-scorecard analytics and reporting work for Lilly.",
+    "projectSlugs": ["ciam-data-ingestion", "healthscore-card"],
+    "story": [
+      {
+        "title": "Customer identity data integration — Cox",
+        "paragraphs": [
+          "The CIAM engagement consolidated customer-identity information from Oracle and Adobe into AWS-based analytical workflows. The challenge was to preserve useful history and make recurring ingestion dependable while supporting the security context around identity data.",
+          "I developed incremental PySpark pipelines on AWS Glue, organized historical data for Athena and worked on partitioning and parallel execution to improve processing efficiency. Infrastructure automation and operational alerts supported repeatable delivery across environments."
+        ],
+        "items": [
+          "Migrated 10M+ identity records into the AWS data platform.",
+          "Maintained 13 months of analytical history through incremental processing."
+        ]
+      },
+      {
+        "title": "Health-scorecard automation — Lilly",
+        "paragraphs": [
+          "A separate reporting workstream replaced manual Excel preparation with a more repeatable data pipeline. The goal was to make the preparation of business scorecards consistent and suitable for downstream Tableau reporting, rather than treating each reporting cycle as a new manual exercise.",
+          "My responsibilities covered PySpark transformations, Athena data models and orchestration with Glue, EventBridge and notifications. This connected data preparation, monitoring and business reporting in one operational workflow."
+        ],
+        "items": [
+          "Automated recurring preparation and reporting steps across the AWS analytics pipeline.",
+          "Supported near-real-time reporting models and executive dashboard turnaround."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "code-experts",
+    "companyKey": "code-experts",
+    "organization": "Code Experts Technologies Private Limited",
+    "role": "Senior Software Developer",
+    "dates": "13 MAR 2023 – 10 OCT 2024",
+    "startDate": "2023-03-13",
+    "endDate": "2024-10-10",
+    "location": "India",
+    "summary": "Delivered AWS-based enterprise integration and data-migration workflows for Worley through Perficient, connecting recruitment and HCM systems with controlled APIs, transformations and operational reporting.",
+    "clients": ["Worley"],
+    "deliveryPartners": ["Perficient — delivery partner"],
+    "clientContext": "Employer: Code Experts Technologies Private Limited. Delivery through Perficient for the Worley engagement; the employer, delivery partner and end client are distinct.",
+    "technologies": [
+      "AWS",
+      "Python",
+      "PySpark",
+      "AWS Glue",
+      "Airflow",
+      "S3",
+      "Lambda",
+      "API Gateway",
+      "DynamoDB",
+      "Terraform",
+      "Jenkins",
+      "Oracle HCM",
+      "Taleo",
+      "OAuth 2.0"
+    ],
+    "projectSlugs": [
+      "api-system-integration",
+      "data-extract-report-migration",
+      "csv-to-api-migration"
+    ],
+    "highlights": [
+      "Built API Gateway and Lambda middleware for the Eightfold, Oracle HCM and Taleo integration workflows.",
+      "Developed Python and PySpark transformations for HCM report extraction and Taleo data movement.",
+      "Implemented validation and mapping from Taleo new-hire files into HCM Worker and Salary API structures.",
+      "Used Airflow to sequence multi-step processing and AWS notifications to surface failures.",
+      "Supported parameterized jobs, configuration management and repeatable infrastructure delivery with Terraform and Jenkins.",
+      "Worked with logging, metadata and operational reporting so integration activity could be inspected and supported."
+    ],
+    "story": [
+      {
+        "title": "Secure recruitment and HCM integration",
+        "paragraphs": [
+          "The engagement connected enterprise recruitment and human-capital-management systems that exposed different interfaces and operational constraints. AWS middleware provided a controlled integration layer between Eightfold, Oracle HCM and Taleo, rather than requiring each caller to work directly with every underlying endpoint.",
+          "My work covered Python/Lambda services, API Gateway integration and metadata-driven endpoint configuration. Access control, authentication, error handling and CloudWatch logging were part of making those interfaces supportable."
+        ],
+        "items": [
+          "Worked with OAuth-based HCM access and the endpoint-specific authentication requirements of Taleo.",
+          "Used DynamoDB metadata and operational logs to support controlled integration behavior."
+        ]
+      },
+      {
+        "title": "Data extraction, migration and onboarding workflows",
+        "paragraphs": [
+          "The related data workstreams automated report extraction from HCM into Taleo delivery paths, and transformed Taleo new-hire files into API-ready HCM structures. They required more than moving files: validation, field mapping, sequencing and error reporting were needed around the business data.",
+          "I developed Glue/PySpark processing and reusable job configuration, with Airflow coordinating dependent stages. Terraform and CI/CD workflows supported consistent deployment, while reporting and notifications gave operational teams a way to inspect outcomes and investigate failures."
+        ],
+        "items": [
+          "Implemented data validation and transformations for the HCM/Taleo workflows.",
+          "Supported reusable, parameterized pipeline configuration and infrastructure automation."
+        ]
+      }
     ]
   },
   {
@@ -94,6 +253,39 @@
       "EventBridge",
       "DynamoDB",
       "S3"
+    ],
+    "slug": "aligned-automation",
+    "companyKey": "aligned-automation",
+    "clients": ["Eli Lilly and Company"],
+    "deliveryPartners": [],
+    "clientContext": "Healthcare application modernization and learning-data ingestion for Lilly’s GT Connect and LRL workflows.",
+    "projectSlugs": [
+      "healthcare-application-modernization-on-aws",
+      "lrl-data-ingestion"
+    ],
+    "story": [
+      {
+        "title": "GT Connect healthcare modernization",
+        "paragraphs": [
+          "GT Connect involved moving a legacy healthcare application toward an AWS serverless architecture. The work connected file-upload, search and transaction functionality with data ingestion and secure backend access, rather than treating the application and data pipelines as unrelated systems.",
+          "I built Glue ingestion jobs, API Gateway/Lambda services and the operational tracking needed around them. PostgreSQL persistence, CloudWatch monitoring and DynamoDB-based job information supported the application’s data and support workflows."
+        ],
+        "items": [
+          "Developed API-based access services and ingestion into PostgreSQL.",
+          "Automated deployment through CloudFormation and CI/CD workflows."
+        ]
+      },
+      {
+        "title": "LRL learning and development data",
+        "paragraphs": [
+          "The LRL workstream brought structured and unstructured learning data from multiple sources into an organized processing model. Raw, refined and conformed layers separated source capture from cleansing and application-ready outputs.",
+          "I developed PySpark transformations, event-triggered workflows and API access to curated data. CloudFormation and CodePipeline supported repeatable infrastructure and application delivery, while technical documentation and walkthroughs helped teams understand the resulting data flow."
+        ],
+        "items": [
+          "Integrated file and database sources through reusable ingestion and transformation steps.",
+          "Connected EventBridge and Lambda triggers to the processing workflow."
+        ]
+      }
     ]
   },
   {
@@ -109,7 +301,37 @@
       "Implemented monitoring and recovery mechanisms for archived datasets.",
       "Delivered Terraform-based infrastructure across DEV, QA, and PROD environments."
     ],
-    "technologies": ["AWS", "Glue", "Terraform", "Lambda", "S3"]
+    "technologies": ["AWS", "Glue", "Terraform", "Lambda", "S3"],
+    "slug": "infosys",
+    "companyKey": "infosys",
+    "clients": ["Nike"],
+    "deliveryPartners": [],
+    "clientContext": "Enterprise database archival and data lifecycle-management work for Nike.",
+    "projectSlugs": ["database-archival-solution"],
+    "story": [
+      {
+        "title": "A controlled enterprise archival lifecycle",
+        "paragraphs": [
+          "The database archival engagement addressed historical data that no longer needed to remain in production systems but still had to be retained and recoverable. The solution connected archival, source-data purge and restoration within a traceable workflow.",
+          "I worked on AWS Glue ETL pipelines for relational sources and a storage layer in S3, with Lambda and Fargate used around execution and purge operations. The design considered validation and recovery so that reducing operational storage did not mean losing control over retained records."
+        ],
+        "items": [
+          "Developed the archival and purge framework for legacy relational data.",
+          "Supported monitoring and recovery mechanisms for archived datasets."
+        ]
+      },
+      {
+        "title": "Repeatable infrastructure and delivery",
+        "paragraphs": [
+          "The work extended beyond writing ETL transformations. Environment-specific infrastructure, execution controls and deployment consistency were part of making the archival workflow useful to operational teams.",
+          "Terraform supported provisioning across development, quality assurance and production environments. The source case study also describes an operational interface and logging/reporting concerns, which placed emphasis on workflows that people could trigger, inspect and support."
+        ],
+        "items": [
+          "Delivered infrastructure changes through Terraform across DEV, QA and PROD.",
+          "Kept data lifecycle operations connected to logging, reporting and operational control."
+        ]
+      }
+    ]
   },
   {
     "organization": "IBM, Bangalore, India (Payroll: Artech Infosystems, Bangalore)",
@@ -124,7 +346,37 @@
       "Built automated validation scripts achieving 99.9% data accuracy.",
       "Supported UAT, client walkthroughs, and performance optimization activities."
     ],
-    "technologies": ["AWS", "Athena", "S3"]
+    "technologies": ["AWS", "Athena", "S3"],
+    "slug": "ibm",
+    "companyKey": "ibm",
+    "clients": ["Blue Cross Blue Shield of Massachusetts"],
+    "deliveryPartners": ["Artech Infosystems — payroll employer"],
+    "clientContext": "Healthcare history-data migration for Blue Cross Blue Shield of Massachusetts, with payroll through Artech Infosystems.",
+    "projectSlugs": ["history-data-migration"],
+    "story": [
+      {
+        "title": "Mainframe history into an analytical data platform",
+        "paragraphs": [
+          "The healthcare migration work moved historical claims information from legacy mainframe sources into an AWS analytical environment. Source layouts, transformation logic and target datasets needed to remain consistent so that the migrated information could support reporting and compliance workflows.",
+          "I developed Syncsort ETL processing and worked with S3 and Athena to make the resulting data available for SQL-based analysis. The engagement involved high-volume batch processing, alongside source-to-target mapping and reconciliation."
+        ],
+        "items": [
+          "Developed ETL pipelines processing millions of records per batch.",
+          "Created and supported the S3/Athena analytical path for migrated history."
+        ]
+      },
+      {
+        "title": "Validation, testing and client delivery",
+        "paragraphs": [
+          "Migration quality depended on more than a successful job completion. Data validation, UAT and walkthroughs were part of confirming that the delivered information matched the intended business meaning.",
+          "I contributed automated validation scripts, performance investigation and technical documentation. This work established a practical foundation in enterprise delivery: understanding source data, explaining transformations and supporting teams through acceptance and operational handover."
+        ],
+        "items": [
+          "Supported reconciliation and 99.9% validation accuracy.",
+          "Worked through UAT, client walkthroughs and performance optimization activities."
+        ]
+      }
+    ]
   },
   {
     "organization": "IPrimed Education Solutions, Bangalore, India.",
@@ -139,6 +391,36 @@
       "Performed unit testing, debugging, and issue resolution across development and staging environments.",
       "Collaborated with senior engineers and QA teams, gaining hands-on experience in SDLC and Agile practices."
     ],
-    "technologies": ["Python", "SQL"]
+    "technologies": ["Python", "SQL"],
+    "slug": "iprimed",
+    "companyKey": "iprimed",
+    "clients": [],
+    "deliveryPartners": [],
+    "clientContext": "Software engineering internship focused on backend development, automation and application testing.",
+    "projectSlugs": [],
+    "story": [
+      {
+        "title": "Developing practical backend engineering skills",
+        "paragraphs": [
+          "The internship provided hands-on exposure to application development and the way engineering teams deliver and support software. I assisted with Python and SQL work, backend functionality and internal automation tasks under the guidance of senior engineers.",
+          "The work involved translating small requirements into working code, understanding existing application behavior and checking that changes behaved as intended. That experience helped build a foundation in debugging, data handling and collaboration that carried into later enterprise roles."
+        ],
+        "items": [
+          "Assisted with backend development and Python/SQL automation.",
+          "Supported API development and integration testing."
+        ]
+      },
+      {
+        "title": "Testing and team delivery",
+        "paragraphs": [
+          "I worked with engineering and QA colleagues across development and staging environments, supporting unit testing, issue investigation and release preparation. The focus was on dependable contributions within an existing delivery process rather than isolated code exercises.",
+          "Exposure to SDLC and Agile practices also established the importance of communicating progress, documenting changes and validating behavior before considering a task complete."
+        ],
+        "items": [
+          "Performed unit testing, debugging and issue resolution.",
+          "Collaborated with senior engineers and QA teams through development and staging workflows."
+        ]
+      }
+    ]
   }
 ]

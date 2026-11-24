@@ -1,6 +1,20 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+const serviceSource = readFileSync("src/data/profile.ts", "utf8")
+  .split("export const services = [")[1]
+  .split("export const ")[0];
+const services = Array.from(
+  serviceSource.matchAll(/slug: "([^"]+)",\s+title: "([^"]+)"/g),
+  (match) => ({ slug: match[1], title: match[2] }),
+);
+const experience = JSON.parse(
+  readFileSync("src/data/experience.json", "utf8"),
+) as { slug: string; organization: string; projectSlugs: string[] }[];
+const certificates = JSON.parse(
+  readFileSync("src/data/certification-files.json", "utf8"),
+) as { url: string; sha256: string; source: string }[];
 const projects = JSON.parse(readFileSync("src/data/projects.json", "utf8")) as {
   slug: string;
   title: string;
@@ -17,7 +31,9 @@ const routes = [
   "/resume/",
   "/services/",
   "/creative/",
-  "/services/cloud-architecture-design/",
+  "/certifications/",
+  "/documents/",
+  ...services.map((service) => `/services/${service.slug}/`),
   ...projects.map((p) => `/projects/${p.slug}/`),
 ];
 
@@ -37,20 +53,29 @@ test("every route renders without console errors, missing assets or broken image
     const response = await page.goto(route);
     expect(response?.status(), route).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
-    await page.locator("footer").scrollIntoViewIfNeeded();
-    await expect
-      .poll(() =>
-        page
-          .locator("img")
-          .evaluateAll((images) =>
-            images.every(
-              (i) =>
-                (i as HTMLImageElement).complete &&
-                (i as HTMLImageElement).naturalWidth > 0,
-            ),
-          ),
-      )
-      .toBe(true);
+    for (const image of await page.locator("img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(
+          () =>
+            image.evaluate((node) => {
+              const image = node as HTMLImageElement;
+              return image.complete && image.naturalWidth > 0;
+            }),
+          { message: `${route}: ${await image.getAttribute("src")}` },
+        )
+        .toBe(true);
+      expect(
+        await image.evaluate(async (node) => {
+          try {
+            await (node as HTMLImageElement).decode();
+            return true;
+          } catch {
+            return false;
+          }
+        }),
+      ).toBe(true);
+    }
   }
   expect(errors).toEqual([]);
 });
@@ -58,6 +83,9 @@ test("every route renders without console errors, missing assets or broken image
 test("all project filters, search, empty state and reset work together", async ({
   page,
 }) => {
+  const query = projects.find(
+    (project) => project.slug === "aws-engineering-knowledge-chatbot",
+  )!.title;
   await page.goto("/projects/");
   await expect(page.locator("[data-project]:visible")).toHaveCount(
     projects.length,
@@ -78,19 +106,21 @@ test("all project filters, search, empty state and reset work together", async (
   await expect(page.locator("[data-project]:visible")).toHaveCount(
     projects.length,
   );
-  await page.getByLabel("Search projects", { exact: true }).fill("chatbot");
+  await page.getByLabel("Search projects", { exact: true }).fill(query);
   await expect(page.locator("[data-project]:visible")).toHaveCount(1);
   await expect(page.getByRole("status")).toHaveText("1 project");
   await page.goto("/");
   await page
     .getByLabel("Search projects and technologies", { exact: true })
-    .fill("chatbot");
+    .fill(query);
   await page
     .getByLabel("Search projects and technologies", { exact: true })
     .press("Enter");
-  await expect(page).toHaveURL(/projects\/\?q=chatbot/);
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("q"))
+    .toBe(query);
   await expect(page.getByLabel("Search projects", { exact: true })).toHaveValue(
-    "chatbot",
+    query,
   );
   await expect(page.locator("[data-project]:visible")).toHaveCount(1);
 });
@@ -143,7 +173,7 @@ test("mobile menu opens, closes with Escape and navigates", async ({
   ).toBeVisible();
 });
 
-test("resume is the exact approved file and all seven roles are retained", async ({
+test("resume is the exact approved file and all eight roles are retained", async ({
   page,
   request,
 }) => {
@@ -160,20 +190,19 @@ test("resume is the exact approved file and all seven roles are retained", async
   ]);
   expect(download.suggestedFilename()).toBe("Gokul-Raja-Resume.pdf");
   await page.goto("/experience/");
-  for (const name of [
-    "neoBIM",
-    "NatWest",
-    "eClerx",
-    "Aligned Automation",
-    "Infosys",
-    "IBM",
-    "IPrimed",
-  ])
+  expect(experience).toHaveLength(8);
+  for (const role of experience) {
+    const card = page.locator(`.experience-card#${role.slug}`);
+    await expect(card.locator(".employer-name")).toContainText(
+      role.organization,
+    );
     await expect(
-      page
-        .locator(".experience-top p")
-        .filter({ hasText: new RegExp("^" + name) }),
+      card.locator(`a[href="/documents/?company=${role.slug}"]`),
     ).toHaveCount(1);
+    await expect(card.locator('a[href^="/projects/"]')).toHaveCount(
+      role.projectSlugs.length,
+    );
+  }
 });
 
 for (const theme of ["light", "dark"] as const) {
@@ -191,6 +220,9 @@ for (const theme of ["light", "dark"] as const) {
       "/contact/",
       "/services/",
       "/creative/",
+      "/certifications/",
+      "/documents/",
+      "/services/software-product-engineering/",
       "/services/cloud-architecture-design/",
       "/resume/",
       "/projects/aws-engineering-knowledge-chatbot/",
@@ -227,6 +259,9 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
       "/resume/",
       "/services/",
       "/creative/",
+      "/certifications/",
+      "/documents/",
+      "/services/software-product-engineering/",
       "/projects/inhouse-cloud-archival-solution/",
     ]) {
       await page.goto(route);
@@ -286,6 +321,9 @@ for (const theme of ["light", "dark"] as const) {
       "/resume/",
       "/services/",
       "/creative/",
+      "/certifications/",
+      "/documents/",
+      "/services/software-product-engineering/",
     ]) {
       await page.goto(route);
       const results = await new AxeBuilder({ page })
@@ -321,19 +359,38 @@ test("current role and new engineering projects are represented with complete ca
   await expect(
     role.getByText("1 July 2026 – Present", { exact: true }),
   ).toBeVisible();
-  for (const slug of [
-    "neobim-cloud-platform",
-    "pliera-platform",
-    "remote-ai-platform",
-    "followers-only",
-  ]) {
-    const project = projects.find((item) => item.slug === slug)!;
+  expect(projects).toHaveLength(20);
+  for (const project of projects) {
+    const slug = project.slug;
     const response = await page.goto(`/projects/${slug}/`);
     expect(response?.status()).toBe(200);
     await expect(
       page.getByRole("heading", { level: 1, name: project.title, exact: true }),
     ).toBeVisible();
-    await expect(page.locator(".detail-sections section")).not.toHaveCount(0);
+    const sections = page.locator("[data-case-study-section]");
+    expect(await sections.count()).toBeGreaterThanOrEqual(10);
+    for (const section of await sections.all()) {
+      await expect(section.locator("h2")).not.toBeEmpty();
+      expect((await section.innerText()).trim().length).toBeGreaterThan(60);
+    }
+    for (const heading of [
+      "Context & problem",
+      "Role & contribution",
+      "Architecture & system boundaries",
+      "Data flow",
+      "Design decisions & trade-offs",
+      "Security & governance",
+      "Testing & validation",
+      "Operations & delivery",
+      "Outcomes & engineering value",
+    ]) {
+      await expect(
+        sections.getByRole("heading", { name: heading, exact: true }),
+      ).toHaveCount(1);
+    }
+    expect(
+      (await sections.allTextContents()).join(" ").split(/\s+/).length,
+    ).toBeGreaterThan(450);
   }
 });
 
@@ -380,4 +437,102 @@ test("profile identity and current professional summary remain visible on the ho
     "/images/gokul-raja.webp",
   );
   await expect(page.getByText(/neoBIM/).first()).toBeVisible();
+});
+
+test("all seven original certification records are linked and unchanged", async ({
+  page,
+  request,
+}) => {
+  expect(certificates).toHaveLength(7);
+  await page.goto("/certifications/");
+  for (const certificate of certificates) {
+    await expect(
+      page.locator(`a[href="${certificate.url}"]`).first(),
+    ).toBeVisible();
+    const response = await request.get(certificate.url);
+    expect(response.status()).toBe(200);
+    expect(
+      createHash("sha256")
+        .update(await response.body())
+        .digest("hex"),
+    ).toBe(certificate.sha256);
+    const original = `../Certifications/${certificate.source}`;
+    if (existsSync(original)) {
+      expect(
+        createHash("sha256").update(readFileSync(original)).digest("hex"),
+      ).toBe(certificate.sha256);
+    }
+    expect(
+      createHash("sha256")
+        .update(readFileSync(`public${certificate.url}`))
+        .digest("hex"),
+    ).toBe(certificate.sha256);
+  }
+});
+
+test("eleven services have detailed pages and More navigation supports keyboard access", async ({
+  page,
+}) => {
+  expect(services).toHaveLength(11);
+  await page.goto("/services/");
+  for (const service of services) {
+    await expect(
+      page.locator(`main a[href="/services/${service.slug}/"]`).first(),
+    ).toBeVisible();
+    await page.goto(`/services/${service.slug}/`);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      service.title,
+    );
+    expect(
+      (await page.locator("main").innerText()).split(/\s+/).length,
+    ).toBeGreaterThan(150);
+    await page.goto("/services/");
+  }
+  const more = page.locator(".nav-more summary");
+  await more.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".nav-more")).toHaveAttribute("open", "");
+  for (const label of [
+    "Skills & expertise",
+    "Education",
+    "Certifications",
+    "Documents",
+    "Contact",
+  ])
+    await expect(
+      page.locator(".nav-more").getByRole("link", { name: label, exact: true }),
+    ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".nav-more")).not.toHaveAttribute("open", "");
+  await expect(more).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#menu-toggle").click();
+  await more.click();
+  await page
+    .locator(".nav-more")
+    .getByRole("link", { name: "Certifications", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/certifications\//);
+});
+
+test("document requests preserve each selected employer without exposing private records", async ({
+  page,
+}) => {
+  for (const role of experience) {
+    await page.goto(`/documents/?company=${role.slug}`);
+    await expect(page.locator("#document-company")).toHaveValue(role.slug);
+    const href = await page
+      .locator("#document-request-link")
+      .getAttribute("href");
+    expect(href).toBeTruthy();
+    if (href!.startsWith("mailto:"))
+      expect(decodeURIComponent(href!)).toContain(role.organization);
+    else expect(new URL(href!).searchParams.get("company")).toBe(role.slug);
+  }
+  const pdfLinks = await page
+    .locator('main a[href$=".pdf"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  expect(
+    pdfLinks.every((href) => href === "/resume/Gokul-Raja-Resume.pdf"),
+  ).toBe(true);
 });

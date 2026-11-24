@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Icon from "../../components/Icon.astro";
 import { projects } from "../../data/profile";
 import type { Project } from "../../types/content";
+
 export function getStaticPaths() {
   return projects.map((project) => ({
     params: { slug: project.slug },
@@ -13,9 +14,41 @@ interface Props {
   project: Project;
 }
 const { project: p } = Astro.props;
-const sections = p.sections.filter((s) => s.title !== "Project Overview");
+const overview = p.sections.find(
+  (section) => section.title === "Project Overview",
+);
+const sections = p.sections.filter(
+  (section) => section.title !== "Project Overview",
+);
 const sectionId = (title: string) =>
-  title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-$/, "");
+const wordCount = p.sections.reduce(
+  (total, section) =>
+    total +
+    [...section.paragraphs, ...section.items]
+      .join(" ")
+      .split(/\s+/)
+      .filter(Boolean).length,
+  0,
+);
+const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
+const projectType =
+  p.category === "Enterprise"
+    ? "Enterprise case study"
+    : p.liveDemo
+      ? "Independent product"
+      : "Personal engineering project";
+const hasPublicSource = Boolean(p.github && p.sourceVisibility === "public");
+const sourceLabel = hasPublicSource
+  ? "Public repository"
+  : p.category === "Enterprise"
+    ? "Confidential enterprise implementation"
+    : p.github
+      ? "Private repository"
+      : "Implementation not publicly linked";
 ---
 
 <Layout title={p.title} description={p.summary}>
@@ -24,30 +57,67 @@ const sectionId = (title: string) =>
     <span aria-hidden="true">/</span>
     <a href="/projects/">Projects</a>
     <span aria-hidden="true">/</span>
-    <span>{p.category} project</span>
+    <span>
+      {p.category === "Enterprise" ? "Case study" : "Engineering project"}
+    </span>
   </nav>
-  <header class="detail-header">
+
+  <header class="detail-header case-study-header">
     <p class="eyebrow">
-      {p.category === "Enterprise"
-        ? "ENTERPRISE CASE STUDY"
-        : "PERSONAL PROJECT"}{" "}
-      · {p.organization}
+      {projectType} · {readingMinutes} min read
     </p>
     <h1>{p.title}</h1>
     <p>{p.summary}</p>
-    <div class="tags">
-      {p.technologies.map((t) => (
-        <span class="badge">{t}</span>
+    <div class="case-study-byline">
+      <img src="/images/gokul-raja.webp" alt="" width="38" height="38" />
+      <div>
+        <a href="/about/">Gokul Raja</a>
+        <span>{p.organization}</span>
+      </div>
+    </div>
+    <div class="tags" aria-label="Project technologies">
+      {p.technologies.map((technology) => (
+        <span class="badge">{technology}</span>
       ))}
     </div>
+    {(p.liveDemo || hasPublicSource) && (
+      <div class="button-row case-study-actions">
+        {p.liveDemo && (
+          <a class="button primary" href={p.liveDemo}>
+            <Icon name="external" size={17} />
+            Open live website
+          </a>
+        )}
+        {hasPublicSource && (
+          <a class="button secondary" href={p.github}>
+            <Icon name="github" size={17} />
+            Browse public source
+          </a>
+        )}
+      </div>
+    )}
   </header>
-  <div class="content-grid">
-    <div>
+
+  <details class="mobile-case-nav card">
+    <summary>In this case study</summary>
+    <nav class="section-nav" aria-label="Mobile case study sections">
+      <a href="#overview">Project overview</a>
+      {sections.map((section) => (
+        <a href={`#${sectionId(section.title)}`}>{section.title}</a>
+      ))}
+    </nav>
+  </details>
+
+  <div class="content-grid case-study-layout">
+    <article
+      class="case-study-document"
+      aria-label={`${p.title} technical case study`}
+    >
       <figure class="architecture">
         {p.architectureImage ? (
           <a
             href={p.architectureImage}
-            aria-label={`Open full architecture diagram for ${p.title}`}
+            aria-label={`Open full technical overview for ${p.title}`}
           >
             <img
               src={p.architectureImage}
@@ -69,89 +139,239 @@ const sectionId = (title: string) =>
             : "Project overview · No architecture image available"}
         </figcaption>
       </figure>
+
       <div class="stack detail-sections">
-        {p.sections
-          .filter((s) => s.title === "Project Overview")
-          .map((s) => (
-            <section class="card" id="overview">
-              <h2>Project overview</h2>
-              {s.paragraphs.map((t) => (
-                <p>{t}</p>
-              ))}
-            </section>
-          ))}
-        {sections.map((s) => (
-          <section class="card" id={sectionId(s.title)}>
-            <h2>
-              {s.title === "Future Enhancements"
-                ? "Future directions"
-                : s.title}
-            </h2>
-            {s.title === "Future Enhancements" && (
-              <p>Ideas identified for future development.</p>
-            )}
-            {s.paragraphs.map((t) => (
-              <p>{t}</p>
+        {overview && (
+          <section
+            class="card case-study-section"
+            id="overview"
+            data-case-study-section
+          >
+            <h2>Project overview</h2>
+            {overview.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
             ))}
-            {s.items.length > 0 && (
+            {overview.items.length > 0 && (
               <ul>
-                {s.items.map((t) => (
-                  <li>{t}</li>
+                {overview.items.map((item) => (
+                  <li>{item}</li>
                 ))}
               </ul>
             )}
           </section>
+        )}
+        {sections.map((section) => (
+          <section
+            class="card case-study-section"
+            id={sectionId(section.title)}
+            data-case-study-section
+          >
+            <h2>{section.title}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+            {section.items.length > 0 &&
+              (section.title === "Data flow" ? (
+                <ol class="case-study-flow">
+                  {section.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ol>
+              ) : (
+                <ul>
+                  {section.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              ))}
+          </section>
         ))}
       </div>
+
       {p.category === "Enterprise" && (
         <p class="note">
-          This case study summarizes professional work. Enterprise source code
-          and internal data are not publicly available.
+          This case study summarizes professional engineering work. Enterprise
+          source code, production data and internal access details are not
+          publicly available.
         </p>
       )}
-      <div class="button-row" style="margin-top:26px">
-        <a class="button secondary" href="/projects/">
-          All projects
-        </a>
-        <a class="button primary" href="/contact/">
-          Discuss a similar challenge
-        </a>
-      </div>
-    </div>
-    <aside class="card detail-sidebar">
+      <section
+        class="card case-study-next"
+        aria-labelledby="case-study-next-heading"
+      >
+        <h2 id="case-study-next-heading">
+          Working on a similar engineering challenge?
+        </h2>
+        <p>
+          Let’s discuss the system you need to build, the constraints you are
+          working with and where I can contribute.
+        </p>
+        <div class="button-row">
+          <a class="button primary" href="/contact/">
+            Discuss your project
+          </a>
+          <a class="button secondary" href="/projects/">
+            Explore more work
+          </a>
+        </div>
+      </section>
+    </article>
+
+    <aside
+      class="card detail-sidebar case-study-sidebar"
+      aria-label="Project summary"
+    >
       <h2>Project snapshot</h2>
       <dl>
-        <dt>Type</dt>
-        <dd>
-          {p.category === "Enterprise"
-            ? "Enterprise case study"
-            : "Personal GitHub project"}
-        </dd>
-        <dt>Organization</dt>
+        <dt>Project type</dt>
+        <dd>{projectType}</dd>
+        <dt>Professional context</dt>
         <dd>{p.organization}</dd>
-        <dt>Focus</dt>
+        <dt>Technical focus</dt>
         <dd>{p.technologies.slice(0, 5).join(" · ")}</dd>
+        <dt>Source access</dt>
+        <dd>{sourceLabel}</dd>
       </dl>
-      {p.github && p.sourceVisibility === "public" ? (
-        <a class="button primary full" href={p.github}>
+      {p.liveDemo && (
+        <a class="button primary full" href={p.liveDemo}>
+          <Icon name="external" size={17} />
+          Explore live product
+        </a>
+      )}
+      {hasPublicSource ? (
+        <a class="button secondary full" href={p.github}>
           <Icon name="github" size={17} />
           View on GitHub
         </a>
       ) : (
-        <p class="small muted" style="margin-top:18px">
-          {p.sourceVisibility === "private"
-            ? "Source code is held in a private repository."
-            : "Enterprise source code is confidential."}
+        <p class="small muted case-source-note">
+          {p.category === "Enterprise"
+            ? "Enterprise source code is confidential."
+            : p.github
+              ? "Source code is held in a private repository."
+              : p.liveDemo
+                ? "The live product is linked above; its source code is not linked from this portfolio."
+                : "Implementation source is not publicly linked."}
         </p>
       )}
-      <hr />
-      <h2>In this case study</h2>
-      <nav class="section-nav" aria-label="Case study sections">
-        <a href="#overview">Overview</a>
-        {sections.map((s) => (
-          <a href={`#${sectionId(s.title)}`}>{s.title}</a>
-        ))}
-      </nav>
+      <div class="desktop-case-nav">
+        <hr />
+        <h2>In this case study</h2>
+        <nav class="section-nav" aria-label="Case study sections">
+          <a href="#overview">Project overview</a>
+          {sections.map((section) => (
+            <a href={`#${sectionId(section.title)}`}>{section.title}</a>
+          ))}
+        </nav>
+      </div>
     </aside>
   </div>
 </Layout>
+
+<style>
+  .case-study-header {
+    max-width: 920px;
+  }
+  .case-study-byline {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 22px 0;
+  }
+  .case-study-byline img {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .case-study-byline a {
+    display: block;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .case-study-byline span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .case-study-actions {
+    margin-top: 22px;
+  }
+  .case-study-sidebar {
+    max-height: calc(100vh - 120px);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .case-study-sidebar .section-nav {
+    gap: 11px;
+  }
+  .case-study-sidebar .section-nav a {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .case-study-section {
+    scroll-margin-top: 100px;
+  }
+  .case-study-flow {
+    padding-left: 26px;
+  }
+  .case-study-flow li {
+    padding-left: 5px;
+    margin-bottom: 12px;
+  }
+  .case-study-flow li::marker {
+    color: var(--primary);
+    font-weight: 650;
+  }
+  .case-source-note {
+    margin-top: 18px;
+  }
+  .case-study-next {
+    padding: 28px;
+    margin-top: 28px;
+  }
+  .case-study-next h2 {
+    font-size: 1.25rem;
+  }
+  .case-study-next p {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .mobile-case-nav {
+    display: none;
+  }
+  @media (max-width: 800px) {
+    .case-study-sidebar {
+      position: static;
+      max-height: none;
+    }
+    .desktop-case-nav {
+      display: none;
+    }
+    .mobile-case-nav {
+      display: block;
+      padding: 17px 20px;
+      margin-bottom: 22px;
+    }
+    .mobile-case-nav summary {
+      cursor: pointer;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .mobile-case-nav .section-nav {
+      padding-top: 10px;
+    }
+    .case-study-byline span {
+      overflow-wrap: anywhere;
+    }
+  }
+  @media (max-width: 520px) {
+    .case-study-next {
+      padding: 22px;
+    }
+    .case-study-section {
+      scroll-margin-top: 88px;
+    }
+  }
+</style>

@@ -22,6 +22,15 @@ export interface Project {
   sections: ContentSection[];
 }
 export interface Experience {
+  slug: string;
+  companyKey: string;
+  startDate?: string;
+  endDate?: string;
+  clients: string[];
+  deliveryPartners: string[];
+  clientContext: string;
+  story: ContentSection[];
+  projectSlugs: string[];
   organization: string;
   role: string;
   dates: string;

@@ -1,0 +1,152 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+const aws = [
+  {
+    title: "AWS Certified Solutions Architect – Associate",
+    file: "aws-solution-architect-associate.jpg",
+    issued: "8 July 2024",
+    expires: "8 July 2027",
+  },
+  {
+    title: "AWS Certified Data Engineer – Associate",
+    file: "aws-data-engineer-associate.jpg",
+    issued: "28 October 2024",
+    expires: "28 October 2027",
+  },
+  {
+    title: "AWS Certified Developer – Associate",
+    file: "aws-developer-associate.jpg",
+    issued: "3 June 2024",
+    expires: "3 June 2027",
+  },
+  {
+    title: "AWS Certified Cloud Practitioner",
+    file: "aws-cloud-practioner.jpg",
+    issued: "31 May 2024",
+    expires: "31 May 2027",
+  },
+];
+const azure = [
+  {
+    title: "Microsoft Certified: Azure Fundamentals",
+    file: "microsoft-certified-professional-certificate-az-900.pdf",
+    issued: "30 March 2021",
+    status: "Foundational certification",
+  },
+  {
+    title: "Microsoft Certified: Azure AI Fundamentals",
+    file: "microsoft-certified-professional-certificate-ai-100.pdf",
+    issued: "13 April 2021",
+    status: "Foundational certification",
+  },
+  {
+    title: "Microsoft Certified: Azure AI Engineer Associate",
+    file: "microsoft-certified-professional-certificate-ai-102.pdf",
+    issued: "26 June 2021",
+    status: "Historical credential · certificate expired 26 June 2023",
+  },
+];
+---
+
+<Layout
+  title="Certifications"
+  description="Original AWS and Microsoft Azure certification records for Gokul Raja, including issue dates and certificate validity."
+>
+  <PageHeading
+    eyebrow="CLOUD & AI CREDENTIALS"
+    title="Certifications, with the original records."
+    description="A foundation in cloud architecture, data engineering, application development and Azure AI. Open the original certificate to inspect the credential and its dates."
+  />
+  <section aria-labelledby="aws-heading" class="stack">
+    <h2 id="aws-heading">Amazon Web Services</h2>
+    <div class="certification-grid">
+      {aws.map((c) => (
+        <article class="card card-pad">
+          <a
+            href={`/certifications/${c.file}`}
+            aria-label={`View original ${c.title} certificate`}
+          >
+            <img
+              src={`/certifications/${c.file}`}
+              alt={c.title + " certificate issued to Gokul"}
+              width="1066"
+              height="808"
+              loading="lazy"
+            />
+          </a>
+          <h3>{c.title}</h3>
+          <p class="small muted">
+            Issued {c.issued}
+            <br />
+            Valid until {c.expires}, as printed on the certificate.
+          </p>
+          <a class="button secondary" href={`/certifications/${c.file}`}>
+            View original certificate
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section
+    aria-labelledby="azure-heading"
+    class="stack"
+    style="margin-top:32px"
+  >
+    <h2 id="azure-heading">Microsoft Azure</h2>
+    <div class="certification-grid">
+      {azure.map((c) => (
+        <article class="card card-pad">
+          <span class="eyebrow">MICROSOFT CERTIFIED</span>
+          <h3>{c.title}</h3>
+          <p class="small muted">Achieved {c.issued}</p>
+          <p>{c.status}</p>
+          <a class="button secondary" href={`/certifications/${c.file}`}>
+            View original certificate PDF
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="card card-pad" style="margin-top:32px">
+    <h2>Credential verification</h2>
+    <p>
+      Original certificates show the credential dates and issuer details.
+      Historical credentials are labeled with their expiry dates. AWS
+      certificates include issuer verification instructions.
+    </p>
+    <p>
+      Need the supporting exam record or transcript for a hiring review?{" "}
+      <a href="/documents/?company=certifications">
+        Request supporting records
+      </a>
+      .
+    </p>
+  </section>
+</Layout>
+<style>
+  .certification-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .certification-grid img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background: #22303e;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .certification-grid h3 {
+    margin-top: 12px;
+  }
+  @media (max-width: 640px) {
+    .certification-grid {
+      grid-template-columns: 1fr;
+    }
+    .certification-grid img {
+      height: auto;
+    }
+  }
+</style>

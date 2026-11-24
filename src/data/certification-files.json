@@ -1,0 +1,37 @@
+[
+  {
+    "source": "AWS Certifications/AWS Cloud Practioner.jpg",
+    "url": "/certifications/aws-cloud-practioner.jpg",
+    "sha256": "cef1e1199d5660040452a348834ff9673c6baa3eab7a28edc8de2e6977020d4b"
+  },
+  {
+    "source": "AWS Certifications/AWS Data Engineer Associate .jpg",
+    "url": "/certifications/aws-data-engineer-associate.jpg",
+    "sha256": "c7ebd420131fda9c6fe09a5e0d85667bc67ae49c59cfa7e94c23f12a1ef6b739"
+  },
+  {
+    "source": "AWS Certifications/AWS Developer Associate.jpg",
+    "url": "/certifications/aws-developer-associate.jpg",
+    "sha256": "5346e62a7d203ffecd42ce182c641541f95c658f35c23e4c14423abd42f8311a"
+  },
+  {
+    "source": "AWS Certifications/AWS Solution Architect Associate .jpg",
+    "url": "/certifications/aws-solution-architect-associate.jpg",
+    "sha256": "f4726b9e27a951a47d3d87b81fdaf9d18902b9d638205bb87a1e78596c891bc3"
+  },
+  {
+    "source": "Microsoft Azure Certification/Microsoft_Certified_Professional_Certificate_AI-100.pdf",
+    "url": "/certifications/microsoft-certified-professional-certificate-ai-100.pdf",
+    "sha256": "66234b592ba0b1b32a130516521cb86258d8aef6e83f670395f24dac7ba68706"
+  },
+  {
+    "source": "Microsoft Azure Certification/Microsoft_Certified_Professional_Certificate_AI-102.pdf",
+    "url": "/certifications/microsoft-certified-professional-certificate-ai-102.pdf",
+    "sha256": "ec8d4849fa3a6349f38df43ff38dda22104d433513952f19925bbf7580eaa13a"
+  },
+  {
+    "source": "Microsoft Azure Certification/Microsoft_Certified_Professional_Certificate_AZ-900.pdf",
+    "url": "/certifications/microsoft-certified-professional-certificate-az-900.pdf",
+    "sha256": "b724904c7bec38387bf77b56ef7c4e1377e867aac97ac50fdd225859e2597a6f"
+  }
+]

@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import PageHeading from "../../components/PageHeading.astro";
-import { services } from "../../data/profile";
+import { services, profile } from "../../data/profile";
 export function getStaticPaths() {
   return services.map((service) => ({
     params: { slug: service.slug },
@@ -13,38 +13,88 @@ const { service: s } = Astro.props;
 
 <Layout
   title={s.title}
-  description={`${s.title}: architecture review, implementation and practical engineering support from Gokul Raja.`}
+  description={`${s.title}: practical architecture, implementation and delivery support from Gokul Raja.`}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/services/">Services</a>
     <span aria-hidden="true">/</span>
     <span>{s.title}</span>
   </nav>
-  <PageHeading eyebrow="CLOUD & DATA ENGINEERING" title={s.title} />
+  <PageHeading eyebrow="ENGINEERING & TECHNICAL CONSULTING" title={s.title} />
   <div class="content-grid">
-    <section class="card card-pad prose">
-      <h2>Approach</h2>
-      {s.paragraphs.map((p) => (
-        <p>{p}</p>
-      ))}
-      <h2>Areas of focus</h2>
-      <ul>
-        {s.items.map((t) => (
-          <li>{t}</li>
+    <div class="stack">
+      <section class="card card-pad prose">
+        <h2>Approach & engagement scope</h2>
+        {s.paragraphs.map((p) => (
+          <p>{p}</p>
         ))}
-      </ul>
-      <a href="/contact/" class="button primary">
-        Discuss your requirements
-      </a>
-    </section>
-    <aside class="card card-pad">
-      <h2>Review relevant engineering work</h2>
-      <p class="muted small">
-        Explore relevant engineering projects and architecture case studies.
-      </p>
-      <a class="text-link" href="/projects/">
-        Project collection
-      </a>
+        <h2>Areas of focus</h2>
+        <ul>
+          {s.items.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </section>
+      <section class="card card-pad">
+        <h2>Typical deliverables</h2>
+        <p class="muted">
+          The exact deliverables are selected around the agreed problem and
+          acceptance criteria.
+        </p>
+        <ul class="deliverable-list">
+          {s.deliverables.map((d) => (
+            <li>{d}</li>
+          ))}
+        </ul>
+      </section>
+      <section class="card card-pad">
+        <h2>How we start</h2>
+        <ol class="engineering-principles">
+          <li>
+            <strong>Understand the context.</strong> Review the business
+            objective, current system, data, users and constraints.
+          </li>
+          <li>
+            <strong>Define an implementable scope.</strong> Agree priorities,
+            responsibilities, dependencies and a way to verify the result.
+          </li>
+          <li>
+            <strong>Deliver and hand over.</strong> Build or review the scoped
+            work, document decisions and confirm the agreed acceptance criteria.
+          </li>
+        </ol>
+        <div class="button-row">
+          <a href={profile.booking} class="button primary">
+            Book a discovery call
+          </a>
+          <a href="/contact/" class="button secondary">
+            Share your requirements
+          </a>
+        </div>
+      </section>
+    </div>
+    <aside class="stack">
+      <section class="card card-pad">
+        <h2>Evaluate the work in context</h2>
+        <p class="muted">
+          Review engineering projects, architecture choices and implementation
+          scope before discussing an engagement.
+        </p>
+        <a class="text-link" href="/projects/">
+          Project case studies
+        </a>
+      </section>
+      <section class="card card-pad">
+        <h2>Project collaboration</h2>
+        <p class="muted small">
+          Work directly or through your preferred freelance platform.
+        </p>
+        <div class="section-nav">
+          <a href={profile.upwork}>Upwork profile</a>
+          <a href={profile.fiverr}>Fiverr profile</a>
+          <a href="/creative/">Creative & digital services</a>
+        </div>
+      </section>
     </aside>
   </div>
 </Layout>

@@ -3,13 +3,14 @@ import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Icon from "../components/Icon.astro";
 import { profile } from "../data/profile";
+import { contactChannels } from "../data/contactChannels";
 const bookingReady = profile.booking.startsWith("https://");
 const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%20consultation&body=Hello%20Gokul%2C%0A%0AI%27d%20like%20to%20discuss%3A%0A%0AMy%20preferred%20time%20%28Europe%2FBerlin%29%3A%0A`;
 ---
 
 <Layout
   title="Contact & Book a Call"
-  description="Book a 30-minute conversation with Gokul Raja about senior engineering opportunities, cloud architecture, data platforms or a consulting project. Connect through email, LinkedIn, Upwork or Fiverr."
+  description="Book a 30-minute conversation with Gokul Raja about senior engineering opportunities, cloud architecture, data platforms or a consulting project. Connect through email, LinkedIn, Slack, Microsoft Teams requests, Upwork or Fiverr."
 >
   <PageHeading
     eyebrow="LET’S WORK TOGETHER"
@@ -50,7 +51,7 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
         </dl>
         <a
           class="button primary"
-          href={bookingReady ? profile.booking : meetingRequest}
+          href={bookingReady ? contactChannels.googleMeet.url : meetingRequest}
           data-booking-link
         >
           {bookingReady ? "Choose a time" : "Request a meeting"}
@@ -60,6 +61,49 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
             ? "Available times and meeting confirmation are handled by Google Calendar."
             : "Send your preferred time and a short agenda by email."}
         </p>
+      </section>
+      <section
+        class="card card-pad"
+        aria-labelledby="collaboration-channels-heading"
+      >
+        <h2 id="collaboration-channels-heading">
+          Choose a conversation platform
+        </h2>
+        <p class="muted">
+          Google Meet appointments can be booked above. For ongoing technical
+          discussion or a different meeting platform, these options make the
+          access requirements clear.
+        </p>
+        <div class="contact-method" data-contact-channel="slack">
+          <span class="icon-tile">
+            <Icon name="layers" />
+          </span>
+          <div>
+            <strong>{contactChannels.slack.title}</strong>
+            <p>{contactChannels.slack.description}</p>
+            <a href={contactChannels.slack.url}>
+              {contactChannels.slack.action}
+            </a>
+            <p class="small muted" style="margin-top:10px">
+              {contactChannels.slack.accessNote}
+            </p>
+          </div>
+        </div>
+        <div class="contact-method" data-contact-channel="teams">
+          <span class="icon-tile">
+            <Icon name="user" />
+          </span>
+          <div>
+            <strong>{contactChannels.teams.title}</strong>
+            <p>{contactChannels.teams.description}</p>
+            <a href={contactChannels.teams.url}>
+              {contactChannels.teams.action}
+            </a>
+            <p class="small muted" style="margin-top:10px">
+              {contactChannels.teams.accessNote}
+            </p>
+          </div>
+        </div>
       </section>
       <section class="card card-pad">
         <h2>Two ways I can contribute</h2>

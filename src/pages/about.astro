@@ -2,12 +2,18 @@
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
 import ExpertiseRail from "../components/ExpertiseRail.astro";
-import { profile, experience } from "../data/profile";
+import {
+  profile,
+  experience,
+  clientContext,
+  capabilityAreas,
+  careerHighlights,
+} from "../data/profile";
 ---
 
 <Layout
   title="About & Professional Profile"
-  description="Meet Gokul Raja, a Berlin-based Senior Data Platform Engineer and Cloud Solution Architect working across enterprise platforms, cloud infrastructure and backend systems."
+  description="Meet Gokul Raja, a Berlin-based Senior Data Platform Engineer and Cloud Solution Architect with experience since 2018 across AWS, enterprise data engineering, backend services and product delivery."
 >
   <div class="content-grid">
     <div class="stack">
@@ -34,12 +40,13 @@ import { profile, experience } from "../data/profile";
               <Icon name="pin" size={16} />
               {profile.location}
             </span>
-            <a href={profile.linkedin}>LinkedIn profile</a>
+            <span>Engineering experience since 2018</span>
+            <a href={profile.linkedin}>LinkedIn</a>
             <a href={profile.github}>GitHub</a>
           </div>
-          <p class="muted">{profile.summary}</p>
+          <p>{profile.summary}</p>
           <div class="button-row">
-            <a class="button primary" href="/contact/">
+            <a class="button primary" href={profile.booking}>
               Discuss a role or project
             </a>
             <a
@@ -55,44 +62,67 @@ import { profile, experience } from "../data/profile";
       </section>
       <section class="card card-pad prose">
         <p class="eyebrow">PROFESSIONAL SUMMARY</p>
-        <h2>Architecture that reaches implementation.</h2>
+        <h2>AWS architecture, data engineering and hands-on delivery.</h2>
         {profile.about.map((p) => (
           <p>{p}</p>
         ))}
       </section>
       <section class="card card-pad">
-        <h2>Technical focus</h2>
-        <div class="focus-grid">
-          {[
-            [
-              "cloud",
-              "Cloud platforms",
-              "Serverless architectures, migrations and infrastructure automation.",
-            ],
-            [
-              "database",
-              "Reliable data",
-              "ETL/ELT pipelines, lakehouses, quality and governance.",
-            ],
-            [
-              "code",
-              "Connected systems",
-              "Backend services, APIs and enterprise integrations.",
-            ],
-          ].map(([icon, title, text]) => (
-            <div class="focus-card">
-              <Icon name={icon} />
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
+        <h2>What I bring to a team</h2>
+        <div class="capability-grid">
+          {capabilityAreas.map((c) => (
+            <article>
+              <span class="icon-tile">
+                <Icon name={c.icon} />
+              </span>
+              <h3>{c.title}</h3>
+              <p>{c.description}</p>
+            </article>
+          ))}
+        </div>
+        <a class="text-link" href="/skills/">
+          Explore the complete technical toolkit
+        </a>
+      </section>
+      <section class="card card-pad">
+        <p class="eyebrow">DELIVERY CONTEXT</p>
+        <h2>Enterprise work across industries</h2>
+        <p>
+          My professional and engagement background includes banking, insurance,
+          healthcare, retail, enterprise systems and engineering software. It
+          has involved the following organizations in client, project or
+          employer contexts.
+        </p>
+        <div class="client-context-list">
+          {clientContext.map((name) => (
+            <span>{name}</span>
+          ))}
+        </div>
+        <p class="context-note">
+          These names describe professional engagement context. They are not
+          presented as testimonials, endorsements or a claim that every
+          organization was a direct employer.
+        </p>
+      </section>
+      <section class="card card-pad">
+        <h2>Career highlights</h2>
+        <div class="highlight-list">
+          {careerHighlights.map((h) => (
+            <article>
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
+              <a href={h.href} class="text-link">
+                Explore the work
+              </a>
+            </article>
           ))}
         </div>
       </section>
       <section class="card card-pad">
         <div class="section-bar">
-          <h2>Experience across organizations</h2>
+          <h2>Organizations in my career</h2>
           <a href="/experience/" class="text-link">
-            View experience
+            View full experience
           </a>
         </div>
         <div class="tags">
@@ -100,52 +130,57 @@ import { profile, experience } from "../data/profile";
             <span class="badge">{e.organization.split(",")[0]}</span>
           ))}
         </div>
+        <p class="muted small" style="margin:18px 0 0">
+          Current role: Senior Data Platform Engineer & Senior Cloud Solution
+          Architect at neoBIM, since 1 July 2026.
+        </p>
       </section>
       <section class="card card-pad">
-        <p class="eyebrow">CURRENT ROLE</p>
-        <h2>Senior platform and cloud architecture at neoBIM</h2>
+        <h2>How I approach engineering</h2>
+        <ol class="engineering-principles">
+          <li>
+            <strong>Start with the requirement.</strong> Understand the business
+            workflow, users, data and operating constraints before selecting the
+            architecture.
+          </li>
+          <li>
+            <strong>Make tradeoffs explicit.</strong> Balance reliability,
+            security, cost, maintainability and delivery effort.
+          </li>
+          <li>
+            <strong>Build for verification.</strong> Treat data quality,
+            testing, observability and failure handling as part of
+            implementation.
+          </li>
+          <li>
+            <strong>Leave systems understandable.</strong> Use clear interfaces,
+            documentation, ownership and knowledge transfer so teams can
+            continue operating the platform.
+          </li>
+        </ol>
+      </section>
+      <section class="card card-pad">
+        <h2>Beyond a single engineering discipline</h2>
         <p class="muted">
-          Since 1 July 2026, my role has focused on cloud solution architecture
-          and data-platform engineering across neoBIM and PLIERA’s connected
-          engineering workflows.
+          I connect cloud and data work with software-product development,
+          backend integration and applied-AI projects. I also maintain a
+          creative practice in video editing, visual design, branding and
+          digital content.
         </p>
         <div class="button-row">
-          <a class="button secondary" href="/projects/neobim-cloud-platform/">
-            neoBIM case study
+          <a class="button secondary" href="/services/">
+            Consulting & services
           </a>
-          <a class="button secondary" href="/projects/pliera-platform/">
-            PLIERA case study
+          <a class="button secondary" href="/creative/">
+            Creative services
+          </a>
+          <a class="button secondary" href="/certifications/">
+            Certifications
+          </a>
+          <a class="button secondary" href="/education/">
+            Education
           </a>
         </div>
-      </section>
-      <section class="card card-pad">
-        <h2>Education & languages</h2>
-        <p>
-          {profile.education.degree} · {profile.education.field}
-          <br />
-          <span class="muted small">
-            {profile.education.institution} · {profile.education.dates}
-          </span>
-        </p>
-        <div class="tags">
-          {profile.languages.map((l) => (
-            <span class="badge">{l}</span>
-          ))}
-        </div>
-        <p class="small muted" style="margin-top:18px;margin-bottom:0">
-          Open to senior engineering opportunities and consulting engagements in
-          cloud architecture, data platforms and backend systems.
-        </p>
-      </section>
-      <section class="card card-pad">
-        <h2>A creative perspective</h2>
-        <p class="muted small">
-          Alongside engineering, I also work with video editing, visual design,
-          branding and digital content.
-        </p>
-        <a class="text-link" href="/creative/">
-          Explore my creative practice
-        </a>
       </section>
     </div>
     <ExpertiseRail />

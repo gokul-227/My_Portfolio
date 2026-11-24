@@ -1,0 +1,154 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { createHash } from 'node:crypto';
+import test from 'node:test';
+
+// All records and byte contents below are synthetic. No live service is invoked.
+const source = readFileSync(new URL('./Code.gs', import.meta.url), 'utf8');
+function service() {
+  let now = Date.UTC(2030, 0, 1), serial = 0, locked = false;
+  const records = new Map([['ready', 'true']]), mail = [], reads = [];
+  const file = (key, company) => records.set(`file:${key}`, JSON.stringify({key, company, fileId:`synthetic-${key}`, name:`${key}.pdf`, label:`Synthetic ${key}`}));
+  file('one', 'ibm'); file('two', 'ibm'); file('foreign', 'infosys');
+  const context = vm.createContext({
+    Date: class extends Date { constructor(...args) { super(...(args.length ? args : [now])); } static now() { return now; } },
+    Session:{getActiveUser:()=>({getEmail:()=>''})},
+    PropertiesService: {getScriptProperties: () => ({getProperty:k=>records.get(k)??null,setProperty:(k,v)=>records.set(k,v),deleteProperty:k=>records.delete(k),getProperties:()=>Object.fromEntries(records)})},
+    LockService:{getScriptLock:()=>({waitLock(){assert.equal(locked,false);locked=true;},releaseLock(){locked=false;}})},
+    Utilities:{newBlob:value=>({getBytes:()=>[...Buffer.from(value,'utf8')]}),getUuid:()=>String(++serial).padStart(32,'0'),DigestAlgorithm:{SHA_256:'sha256'},computeDigest:(_,v)=>[...createHash('sha256').update(v).digest()],base64Encode:b=>Buffer.from(b).toString('base64')},
+    MailApp:{getRemainingDailyQuota:()=>1000,sendEmail:(...args)=>mail.push(typeof args[0]==='object'?args[0]:{to:args[0],subject:args[1],body:args[2]})},
+    ScriptApp:{getService:()=>({getUrl:()=> 'https://synthetic.invalid/exec'})},
+    DriveApp:{getFileById:id=>({getBlob:()=>{reads.push(id);return {getBytes:()=>[1,2,3],getContentType:()=> 'application/pdf'};}})},
+    HtmlService:{createHtmlOutput:html=>({html,setTitle(){return this;}})},
+  });
+  vm.runInContext(source, context);
+  const input=(extra={})=>({name:'Synthetic Recruiter',email:'reviewer@example.invalid',organization:'Synthetic Org',purpose:'Employment verification for a synthetic hiring process.',company:'ibm',documents:'Experience letter',consent:true,website:'',started:now-4000,...extra});
+  const link=message=>{const u=new URL(message.body.match(/https:\/\/synthetic\.invalid\/exec\?\S+/)[0]);return [u.searchParams.get('id'),u.searchParams.get('token')];};
+  const create=()=>{context.submitRequest(input());return link(mail.at(-1));};
+  const verify=()=>{const initial=create();context.verifyRequest(...initial);return {initial,review:link(mail.at(-1))};};
+  const approve=()=>{const state=verify();context.decideRequest(...state.review,'approve',['one']);return {...state,access:link(mail.at(-1))};};
+  return {context,records,mail,reads,input,create,verify,approve,link,advance:ms=>now+=ms,now:()=>now};
+}
+
+test('verification gates owner review and GET does not mutate state',()=>{
+ const s=service(), initial=s.create();assert.equal(s.mail.length,1);
+ const before=s.records.get(`request:${initial[0]}`);
+ assert.match(s.context.doGet({parameter:{action:'verify',id:initial[0],token:initial[1]}}).html,/Verify email and submit/);
+ assert.equal(s.records.get(`request:${initial[0]}`),before);
+ assert.throws(()=>s.context.decideRequest(...initial,'approve',['one']),/invalid/);
+ s.context.verifyRequest(...initial);assert.equal(s.mail.length,2);
+ assert.throws(()=>s.context.verifyRequest(...initial),/already used/);
+});
+test('approval exposes selected same-company bytes only; every download rechecks authorization',()=>{
+ const s=service(), {review}=s.verify();
+ assert.throws(()=>s.context.decideRequest(...review,'approve',['foreign']),/unapproved/);
+ assert.throws(()=>s.context.decideRequest(...review,'approve',[]),/at least one/);
+ s.context.decideRequest(...review,'approve',['one']);const access=s.link(s.mail.at(-1));
+ assert.equal(s.context.downloadDocument(...access,'one').data,'AQID');
+ assert.throws(()=>s.context.downloadDocument(...access,'two'),/not approved/);
+ assert.throws(()=>s.context.downloadDocument(...access,'foreign'),/not approved/);
+ assert.throws(()=>s.context.downloadDocument(access[0],'0'.repeat(64),'one'),/invalid/);
+ assert.throws(()=>s.context.decideRequest(...review,'approve',['two']),/already handled/);
+ assert.deepEqual(s.reads,['synthetic-one']);
+});
+test('server expires access at exactly 24h, including a stale access page',()=>{
+ const s=service(),{access}=s.approve();
+ assert.match(s.context.doGet({parameter:{action:'access',id:access[0],token:access[1]}}).html,/Download one.pdf/);
+ s.advance(86400000-1);assert.equal(s.context.downloadDocument(...access,'one').data,'AQID');
+ s.advance(1);assert.throws(()=>s.context.downloadDocument(...access,'one'),/expired/);
+ assert.match(s.context.doGet({parameter:{action:'access',id:access[0],token:access[1]}}).html,/Access expired/);
+});
+test('revocation invalidates already rendered access links immediately',()=>{
+ const s=service(),{review,access}=s.approve();s.context.decideRequest(...review,'revoke',[]);
+ assert.throws(()=>s.context.downloadDocument(...access,'one'),/invalid|revoked/);
+ assert.throws(()=>s.context.decideRequest(...review,'approve',['one']),/already handled/);
+});
+test('decline and malformed email never grant access; personal rate limit enforced',()=>{
+ const s=service();assert.throws(()=>s.context.submitRequest(s.input({email:'bad@example.invalid\nBcc:other@example.invalid'})),/Complete all fields/);
+ assert.equal(s.mail.length,0);const {review}=s.verify();s.context.decideRequest(...review,'decline',[]);
+ assert.equal(JSON.parse(s.records.get(`request:${review[0]}`)).state,'declined');
+ s.create();assert.throws(()=>s.create(),/Request limit/);
+});
+test('expired verification and mismatched request bearer fail without sending owner email',()=>{
+ const s=service(),initial=s.create();assert.throws(()=>s.context.verifyRequest(initial[0],'f'.repeat(64)),/invalid/);
+ s.advance(86400001);assert.throws(()=>s.context.verifyRequest(...initial),/expired/);assert.equal(s.mail.length,1);
+});
+test('all storage/setup utilities remain private RPC names and no public Drive sharing exists',()=>{
+ assert.match(source,/function setupPortfolio_\(/);assert.match(source,/function cleanupPortfolio_\(/);
+ assert.doesNotMatch(source,/Access\.(ANYONE|ANYONE_WITH_LINK|DOMAIN)/);
+ assert.match(source,/file\.setSharing\(DriveApp\.Access\.PRIVATE/);
+});
+
+test('rendered RPC bridge preserves arguments and success/failure handlers through apply',()=>{
+ const s=service();const html=s.context.doGet({parameter:{}}).html;
+ const script=html.match(/<script>(var started=.*?)<\/script>/s)[1];
+ let received, success, failure;
+ const buttons=[{disabled:false}], forms=[{hidden:false}], status={};
+ const runner={withSuccessHandler(fn){success=fn;return this;},withFailureHandler(fn){failure=fn;return this;},submitRequest(...args){received=args;}};
+ const browser=vm.createContext({Date,document:{querySelectorAll:selector=>selector==='button'?buttons:forms,getElementById:()=>status},google:{script:{run:runner}}});
+ vm.runInContext(script,browser);const payload={synthetic:true};browser.call('submitRequest',[payload]);
+ assert.equal(received[0],payload);assert.equal(buttons[0].disabled,true);
+ failure({message:'Synthetic failure'});assert.equal(status.textContent,'Synthetic failure');assert.equal(buttons[0].disabled,false);
+ success('Synthetic success');assert.equal(status.textContent,'Synthetic success');assert.equal(forms[0].hidden,true);
+});
+
+test('missing and nonfinite form timestamps cannot bypass minimum dwell time',()=>{
+ const s=service();for(const started of [undefined,'not-a-number',NaN,Infinity,s.now(),s.now()+1]){
+ assert.throws(()=>s.context.submitRequest(s.input({started})),/reload/);
+ }assert.equal(s.mail.length,0);
+});
+test('late approval remains revocable after original review deadline',()=>{
+ const s=service(),{review}=s.verify();s.advance(7*86400000-1);
+ s.context.decideRequest(...review,'approve',['one']);const access=s.link(s.mail.at(-1));s.advance(2);
+ assert.equal(s.context.downloadDocument(...access,'one').data,'AQID');
+ assert.match(s.context.doGet({parameter:{action:'review',id:review[0],token:review[1]}}).html,/Revoke access now/);
+ s.context.decideRequest(...review,'revoke',[]);assert.throws(()=>s.context.downloadDocument(...access,'one'),/invalid|revoked/);
+});
+test('setup ready guard prevents duplicate private imports',()=>{
+ const s=service();assert.throws(()=>s.context.setupPortfolio_(),/Already configured/);
+});
+test('verification expires at exact deadline',()=>{
+ const s=service(),initial=s.create();s.advance(86400000);
+ assert.throws(()=>s.context.verifyRequest(...initial),/expired/);
+});
+
+test('failed access notification rolls approval back without issuing a usable bearer',()=>{
+ const s=service(),{review}=s.verify();s.context.MailApp.sendEmail=()=>{throw Error('Synthetic transport failure');};
+ assert.throws(()=>s.context.decideRequest(...review,'approve',['one']),/Access email failed/);
+ const record=JSON.parse(s.records.get(`request:${review[0]}`));assert.equal(record.state,'pending');assert.equal(record.accessHash,'');assert.deepEqual(record.allowed,[]);
+});
+test('failed verification email removes the unusable request record',()=>{
+ const s=service();s.context.MailApp.sendEmail=()=>{throw Error('Synthetic transport failure');};
+ assert.throws(()=>s.create(),/Verification email could not/);
+ assert.equal([...s.records.keys()].filter(k=>k.startsWith('request:')).length,0);
+});
+
+test('multibyte UTF8 budget rejects oversized submissions before persistence or mail',()=>{
+ const s=service();assert.throws(()=>s.context.submitRequest(s.input({purpose:'漢'.repeat(1800),documents:'漢'.repeat(600)})),/shorten/);
+ assert.equal(s.mail.length,0);assert.equal([...s.records.keys()].some(k=>k.startsWith('request:')),false);
+ s.context.submitRequest(s.input({purpose:'漢'.repeat(800)}));assert.equal(s.mail.length,1);
+});
+test('save byte guard preserves existing record when oversized',()=>{
+ const s=service(),initial=s.create(),key=`request:${initial[0]}`,before=s.records.get(key);
+ const r=JSON.parse(before);r.purpose='漢'.repeat(3000);
+ assert.throws(()=>s.context.save_(r),/too long/);assert.equal(s.records.get(key),before);
+});
+test('approval cannot exceed fifty selected files',()=>{
+ const s=service(),{review}=s.verify();assert.throws(()=>s.context.decideRequest(...review,'approve',Array(51).fill('one')),/Select at least/);
+ assert.equal(JSON.parse(s.records.get(`request:${review[0]}`)).state,'pending');
+});
+test('unconfigured endpoint refuses submissions and sends no emails',()=>{
+ const s=service();s.records.delete('ready');assert.throws(()=>s.context.submitRequest(s.input()),/being configured/);
+ assert.equal(s.mail.length,0);assert.equal([...s.records.keys()].some(k=>k.startsWith('request:')),false);
+});
+
+test('initialization requires active owner identity; anonymous and other RPC users fail',()=>{
+ const s=service();assert.throws(()=>s.context.initializePortfolio(),/Only the owner/);
+ s.context.Session.getActiveUser=()=>({getEmail:()=> 'someone@example.invalid'});
+ assert.throws(()=>s.context.initializePortfolio(),/Only the owner/);
+ const owner=source.match(/const OWNER_EMAIL = '([^']+)'/)[1];
+ s.context.Session.getActiveUser=()=>({getEmail:()=> owner});
+ assert.throws(()=>s.context.initializePortfolio(),/Already configured/);
+ assert.doesNotMatch(source,/getEffectiveUser\(/);
+});
