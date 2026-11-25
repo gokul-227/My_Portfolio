@@ -5,6 +5,7 @@ import ExpertiseRail from "../components/ExpertiseRail.astro";
 import SocialProfileHeader from "../components/SocialProfileHeader.astro";
 import SocialProjectPost from "../components/SocialProjectPost.astro";
 import Icon from "../components/Icon.astro";
+import VisualCapability from "../components/VisualCapability.astro";
 import {
   featuredProjects,
   experience,
@@ -13,6 +14,14 @@ import {
   clientContext,
   careerHighlights,
 } from "../data/profile";
+const homeMarks = [
+  ["aws", "gcp", "azure"],
+  ["spark", "airflow", "postgresql"],
+  ["python", "postgresql"],
+  ["react", "typescript"],
+  ["terraform", "docker", "github"],
+  ["architecture", "leadership"],
+];
 ---
 
 <Layout title="Senior Data Platform Engineer & Cloud Solution Architect" wide>
@@ -77,11 +86,9 @@ import {
           </a>
         </div>
         <div class="home-capability-grid">
-          {capabilityAreas.map((c) => (
+          {capabilityAreas.map((c, index) => (
             <article>
-              <span class="icon-tile">
-                <Icon name={c.icon} />
-              </span>
+              <VisualCapability technologies={homeMarks[index]} compact />
               <h3>{c.title}</h3>
               <p>{c.description}</p>
             </article>

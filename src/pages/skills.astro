@@ -42,44 +42,20 @@ const guidance = (name: string) =>
     <VisualCapability
       technologies={["aws", "gcp", "azure", "python", "terraform"]}
     />
-    <h2>Primary depth, broader platform context</h2>
-    <p>
-      AWS architecture, Python, PySpark, SQL, enterprise data platforms and
-      integration form the strongest foundation of my professional experience.
-      Google Cloud platform work, additional Azure technologies and
-      software-product projects broaden the systems I can contribute to.
-    </p>
-    <p class="muted">
-      The sections distinguish implementation practice, platform knowledge and
-      project-based application. The relevant case studies show the context
-      behind the technology names and make the scope easier to evaluate.
-    </p>
-  </section>
-  <section class="card card-pad skill-decision-section">
-    <h2>What I bring to a technical discussion</h2>
-    <div class="decision-grid">
-      <article>
-        <h3>Architecture choices</h3>
-        <p>
-          Translate workload requirements into clear service boundaries, data
-          flows and operational tradeoffs.
-        </p>
-      </article>
-      <article>
-        <h3>Implementation ownership</h3>
-        <p>
-          Connect pipeline, API, infrastructure and interface changes into an
-          understandable end-to-end workflow.
-        </p>
-      </article>
-      <article>
-        <h3>Quality & operation</h3>
-        <p>
-          Define how correctness, access, failures and recovery are verified,
-          then leave the documentation needed to continue the work.
-        </p>
-      </article>
-    </div>
+    <details class="capability-disclosure expertise-context">
+      <summary>Primary depth, broader platform context</summary>
+      <p>
+        AWS architecture, Python, PySpark, SQL, enterprise data platforms and
+        integration form the strongest foundation of my professional experience.
+        Google Cloud platform work, additional Azure technologies and
+        software-product projects broaden the systems I can contribute to.
+      </p>
+      <p class="muted">
+        The sections distinguish implementation practice, platform knowledge and
+        project-based application. The relevant case studies show the context
+        behind the technology names and make the scope easier to evaluate.
+      </p>
+    </details>
   </section>
   <nav class="skill-section-nav" aria-label="Technical skill categories">
     {skills.map((s) => (
@@ -137,6 +113,32 @@ const guidance = (name: string) =>
       );
     })}
   </div>
+  <section class="card card-pad skill-decision-section">
+    <h2>What I bring to a technical discussion</h2>
+    <div class="decision-grid">
+      <article>
+        <h3>Architecture choices</h3>
+        <p>
+          Translate workload requirements into clear service boundaries, data
+          flows and operational tradeoffs.
+        </p>
+      </article>
+      <article>
+        <h3>Implementation ownership</h3>
+        <p>
+          Connect pipeline, API, infrastructure and interface changes into an
+          understandable end-to-end workflow.
+        </p>
+      </article>
+      <article>
+        <h3>Quality & operation</h3>
+        <p>
+          Define how correctness, access, failures and recovery are verified,
+          then leave the documentation needed to continue the work.
+        </p>
+      </article>
+    </div>
+  </section>
   <section class="card card-pad" style="margin-top:24px">
     <h2>Capabilities that connect across the delivery lifecycle</h2>
     <div class="capability-grid">

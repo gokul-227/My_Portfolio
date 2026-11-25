@@ -273,3 +273,257 @@
   --capability-accent: #0078d4;
   --capability-wash: #0078d40c;
 }
+
+/* Prominent card mastheads: color belongs to the section, not the page. */
+.accent-0 {
+  --capability-accent: #215fb4;
+  --capability-panel: #e6efff;
+}
+.accent-1 {
+  --capability-accent: #7750b3;
+  --capability-panel: #eee7fa;
+}
+.accent-2 {
+  --capability-accent: #147d6c;
+  --capability-panel: #dcf1eb;
+}
+.accent-3 {
+  --capability-accent: #9c6418;
+  --capability-panel: #fff0d6;
+}
+.visual-skill[id^="aws-"] {
+  --capability-accent: #9c6418;
+  --capability-panel: #fff0d6;
+}
+.visual-skill[id^="google-cloud"] {
+  --capability-accent: #215fb4;
+  --capability-panel: #e6efff;
+}
+.visual-skill[id^="azure-"] {
+  --capability-accent: #006dab;
+  --capability-panel: #e0f1fc;
+}
+.visual-skill,
+.visual-service {
+  padding: 28px;
+  overflow: hidden;
+  background: var(--surface);
+  border-top-width: 0;
+  box-shadow: 0 4px 15px #15263c09;
+}
+.visual-skill.cloud-skill {
+  border-top-width: 0;
+}
+.visual-skill > .technology-band,
+.visual-service > .service-visual-top {
+  width: calc(100% + 56px);
+  margin: -28px -28px 26px;
+  padding: 25px 28px;
+  min-height: 132px;
+  background: var(--capability-panel);
+  border-bottom: 4px solid var(--capability-accent);
+}
+.visual-skill > .technology-band {
+  gap: 14px;
+}
+.visual-skill > .technology-band .technology-medallion {
+  width: 78px;
+  height: 78px;
+  border-radius: 19px;
+  box-shadow: 0 5px 12px #15263c12;
+}
+.visual-skill > .technology-band .technology-logo {
+  width: 62px;
+  height: 62px;
+  padding: 8px;
+  border: 0;
+  box-shadow: none;
+}
+.visual-skill .skill-heading {
+  margin-bottom: 13px;
+}
+.visual-skill .skill-heading h2 {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.35px;
+}
+.visual-skill .capability-disclosure {
+  border-top-color: var(--line);
+}
+.visual-skill .capability-disclosure:first-of-type summary {
+  color: var(--primary);
+}
+.visual-service > .service-visual-top {
+  align-items: center;
+  gap: 16px;
+}
+.service-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 72px;
+  height: 72px;
+  border-radius: 18px;
+  color: #fff;
+  background: var(--capability-accent);
+  box-shadow: 0 5px 12px #15263c16;
+  font-size: 34px;
+  letter-spacing: -1.5px;
+}
+.visual-service .technology-band.compact {
+  justify-content: flex-end;
+  gap: 9px;
+}
+.visual-service .technology-band.compact .technology-medallion {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+}
+.visual-service .technology-band.compact .technology-logo {
+  width: 47px;
+  height: 47px;
+  padding: 6px;
+  border: 0;
+  box-shadow: none;
+}
+.visual-service > h2 {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.35px;
+  margin-bottom: 14px;
+}
+.visual-service > .text-link {
+  color: var(--primary);
+  font-weight: 700;
+}
+.visual-intro {
+  border-top: 0;
+  border-left: 5px solid #215fb4;
+  background: var(--surface);
+  box-shadow: 0 4px 15px #15263c09;
+}
+.visual-intro > .technology-band {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px 20px;
+  margin-bottom: 25px;
+}
+.visual-intro > .technology-band .technology-medallion {
+  width: 76px;
+  height: 76px;
+}
+.visual-intro > .technology-band .technology-logo {
+  width: 60px;
+  height: 60px;
+  border: 0;
+  box-shadow: none;
+}
+.service-detail-banner {
+  background: #e6efff;
+  border-top: 0;
+  border-left: 5px solid #215fb4;
+  padding: 24px 28px 4px;
+}
+.service-detail-banner .technology-medallion {
+  width: 80px;
+  height: 80px;
+}
+.service-detail-banner .technology-logo {
+  width: 62px;
+  height: 62px;
+  border: 0;
+  box-shadow: none;
+}
+[data-theme="dark"] .accent-0,
+[data-theme="dark"] .visual-skill[id^="google-cloud"] {
+  --capability-accent: #4f88d9;
+  --capability-panel: #203754;
+}
+[data-theme="dark"] .accent-1 {
+  --capability-accent: #9e79d6;
+  --capability-panel: #362c4e;
+}
+[data-theme="dark"] .accent-2 {
+  --capability-accent: #2d9c85;
+  --capability-panel: #203e39;
+}
+[data-theme="dark"] .accent-3,
+[data-theme="dark"] .visual-skill[id^="aws-"] {
+  --capability-accent: #b78135;
+  --capability-panel: #413523;
+}
+[data-theme="dark"] .visual-skill[id^="azure-"] {
+  --capability-accent: #3f91c7;
+  --capability-panel: #203c50;
+}
+[data-theme="dark"] .service-detail-banner {
+  background: #203754;
+}
+@media (max-width: 600px) {
+  .visual-skill,
+  .visual-service {
+    padding: 22px;
+  }
+  .visual-skill > .technology-band,
+  .visual-service > .service-visual-top {
+    width: calc(100% + 44px);
+    margin: -22px -22px 22px;
+    padding: 22px;
+    min-height: 112px;
+  }
+  .visual-skill > .technology-band .technology-medallion {
+    width: 66px;
+    height: 66px;
+    border-radius: 16px;
+  }
+  .visual-skill > .technology-band .technology-logo {
+    width: 54px;
+    height: 54px;
+  }
+  .visual-skill .skill-heading h2,
+  .visual-service > h2 {
+    font-size: 20px;
+  }
+  .service-number {
+    flex-basis: 56px;
+    height: 56px;
+    border-radius: 14px;
+    font-size: 29px;
+  }
+  .visual-service .technology-band.compact {
+    gap: 6px;
+  }
+  .visual-service .technology-band.compact .technology-medallion {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+  }
+  .visual-service .technology-band.compact .technology-logo {
+    width: 36px;
+    height: 36px;
+    padding: 4px;
+  }
+  .visual-intro > .technology-band {
+    padding: 14px;
+    gap: 10px;
+  }
+  .visual-intro > .technology-band .technology-medallion {
+    width: 62px;
+    height: 62px;
+  }
+  .visual-intro > .technology-band .technology-logo {
+    width: 50px;
+    height: 50px;
+  }
+  .service-detail-banner {
+    padding: 20px 22px 0;
+  }
+  .service-detail-banner .technology-medallion {
+    width: 68px;
+    height: 68px;
+  }
+  .service-detail-banner .technology-logo {
+    width: 54px;
+    height: 54px;
+  }
+}

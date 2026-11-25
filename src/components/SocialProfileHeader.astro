@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import TechnologyLogo from "./TechnologyLogo.astro";
 import { profile } from "../data/profile";
 ---
 
@@ -102,6 +103,21 @@ import { profile } from "../data/profile";
       </div>
       <a href="/contact/">Let’s talk</a>
     </div>
+  </div>
+  <div class="profile-technology-strip">
+    {[
+      ["aws", "AWS"],
+      ["python", "Python"],
+      ["spark", "PySpark"],
+      ["terraform", "Terraform"],
+      ["docker", "Docker"],
+      ["postgresql", "PostgreSQL"],
+    ].map(([name, label]) => (
+      <a href="/skills/" class="profile-technology">
+        <TechnologyLogo name={name} size="sm" />
+        <span>{label}</span>
+      </a>
+    ))}
   </div>
   <nav class="profile-tabs" aria-label="Profile sections">
     <a href="#overview" class="selected" aria-current="location">

@@ -29,33 +29,6 @@ const serviceMarks = [
     title="Technical ownership, from the first decision to handover."
     description="Architecture, data engineering and software delivery for teams that need a clear plan, a defined implementation or an independent technical review."
   />
-  <section class="card card-pad service-introduction visual-intro">
-    <VisualCapability
-      technologies={["aws", "python", "terraform", "postgresql", "react"]}
-    />
-    <h2>A useful engagement starts with a specific problem</h2>
-    <p>
-      A platform decision, unreliable pipeline, integration gap or cross-stack
-      feature needs more than a list of technologies. I help turn that need into
-      an implementable work package, with decisions, dependencies and acceptance
-      criteria made explicit.
-    </p>
-    <p class="muted">
-      My strongest professional foundation is AWS solution architecture, data
-      engineering and enterprise integration. Backend, full-stack product and
-      applied-AI work broaden the connected systems I can contribute to. I’m
-      based in Berlin and can support technical discovery, documentation and
-      handover in English.
-    </p>
-    <div class="button-row">
-      <a class="button primary" href={profile.booking}>
-        Discuss your engineering need
-      </a>
-      <a class="button secondary" href="/projects/">
-        Review the work behind the services
-      </a>
-    </div>
-  </section>
   <div class="skills-grid service-catalog">
     {services.map((s, index) => (
       <article
@@ -89,6 +62,36 @@ const serviceMarks = [
       </article>
     ))}
   </div>
+  <section
+    class="card card-pad service-introduction visual-intro"
+    style="margin-top:24px"
+  >
+    <VisualCapability
+      technologies={["aws", "python", "terraform", "postgresql", "react"]}
+    />
+    <h2>A useful engagement starts with a specific problem</h2>
+    <p>
+      A platform decision, unreliable pipeline, integration gap or cross-stack
+      feature needs more than a list of technologies. I help turn that need into
+      an implementable work package, with decisions, dependencies and acceptance
+      criteria made explicit.
+    </p>
+    <p class="muted">
+      My strongest professional foundation is AWS solution architecture, data
+      engineering and enterprise integration. Backend, full-stack product and
+      applied-AI work broaden the connected systems I can contribute to. I’m
+      based in Berlin and can support technical discovery, documentation and
+      handover in English.
+    </p>
+    <div class="button-row">
+      <a class="button primary" href={profile.booking}>
+        Discuss your engineering need
+      </a>
+      <a class="button secondary" href="/projects/">
+        Review the work behind the services
+      </a>
+    </div>
+  </section>
   <section class="card card-pad engagement-options">
     <p class="eyebrow">WORKING ARRANGEMENTS</p>
     <h2>Choose the right level of involvement</h2>
