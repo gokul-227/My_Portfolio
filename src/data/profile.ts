@@ -668,7 +668,7 @@ export const academicProjects = [
       "Explored how historical weather information can support a prediction-oriented application. The project provided a practical setting for organizing data, defining an application workflow and discussing the limits of predictive output.",
   },
   {
-    title: "Uzhavar Santhai market-price information",
+    title: "Farmers’ Market Price Discovery App",
     context: "Academic software project",
     description:
       "A project around agricultural market-price information and farmer-facing decision support. The focus connected a real-world information need with application requirements, structured data and a usable presentation of market information.",

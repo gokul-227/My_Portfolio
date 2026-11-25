@@ -194,7 +194,7 @@ export const academicWork = [
       "A practical setting for discussing data quality, input assumptions, application flow and the difference between a useful demonstration and a validated predictive system.",
   },
   {
-    title: "Uzhavar Santhai market-price information",
+    title: "Farmers’ Market Price Discovery App",
     context: "Academic software and information-system project",
     purpose:
       "Connect agricultural market-price information with an application concept supporting farmers and market participants.",
