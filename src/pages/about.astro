@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
+import CapabilityPanel from "../components/CapabilityPanel.astro";
 import ExpertiseRail from "../components/ExpertiseRail.astro";
 import {
   profile,
@@ -69,17 +70,7 @@ import {
       </section>
       <section class="card card-pad">
         <h2>What I bring to a team</h2>
-        <div class="capability-grid">
-          {capabilityAreas.map((c) => (
-            <article>
-              <span class="icon-tile">
-                <Icon name={c.icon} />
-              </span>
-              <h3>{c.title}</h3>
-              <p>{c.description}</p>
-            </article>
-          ))}
-        </div>
+        <CapabilityPanel areas={capabilityAreas} />
         <a class="text-link" href="/skills/">
           Explore the complete technical toolkit
         </a>

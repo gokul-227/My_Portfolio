@@ -1,28 +1,108 @@
 ---
+import EngineeringVisual from "./EngineeringVisual.astro";
 interface Props {
   eyebrow: string;
   title: string;
   description?: string;
 }
 const { eyebrow, title, description } = Astro.props;
-const topic = Astro.url.pathname.split("/")[1] || "home";
+const topic =
+  Astro.url.pathname
+    .split("/")
+    .filter(Boolean)
+    .filter((segment) => segment !== "de")[0] || "home";
 ---
 
-<div class="page-heading enterprise-heading" data-topic={topic}>
-  <svg class="heading-art" viewBox="0 0 260 160" fill="none" aria-hidden="true">
-    <g stroke="currentColor" stroke-width="1.5">
-      <rect x="99" y="51" width="62" height="58" rx="12" />
-      <rect x="12" y="12" width="44" height="42" rx="10" />
-      <rect x="204" y="22" width="44" height="42" rx="10" />
-      <rect x="25" y="113" width="44" height="35" rx="9" />
-      <rect x="201" y="112" width="44" height="35" rx="9" />
-      <path d="M56 33h24v46h19m-30 51h13V80h17m62 0h25V43h18m-43 37h25v49h15" />
-      <circle cx="130" cy="80" r="16" />
-      <path d="m122 80 6 6 11-13" />
-    </g>
-  </svg>
-  <p class="eyebrow">{eyebrow}</p>
-  <h1>{title}</h1>
-  {description && <p>{description}</p>}
-  <slot />
+<div class="page-heading enterprise-heading premium-heading" data-topic={topic}>
+  <div class="heading-copy">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    {description && <p class="heading-description">{description}</p>}
+    <slot />
+  </div>
+  <div class="heading-visual">
+    <EngineeringVisual topic={topic} />
+  </div>
 </div>
+<style>
+  .page-heading.enterprise-heading.premium-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 245px;
+    gap: 26px;
+    align-items: center;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 34px 32px;
+    position: relative;
+    isolation: isolate;
+  }
+  .premium-heading .heading-copy {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+  .premium-heading .heading-copy h1 {
+    font-size: clamp(1.8rem, 3.1vw, 2.6rem);
+    line-height: 1.14;
+    letter-spacing: -1.1px;
+    margin: 12px 0 18px;
+  }
+  .premium-heading .heading-description {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--muted);
+    margin-bottom: 0;
+    max-width: 760px;
+  }
+  .premium-heading .heading-visual {
+    min-width: 0;
+    align-self: center;
+  }
+  .premium-heading::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: -90px;
+    top: -95px;
+    background: radial-gradient(circle, #34b5b515, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+  @media (max-width: 900px) {
+    .page-heading.enterprise-heading.premium-heading {
+      grid-template-columns: minmax(0, 1fr) 185px;
+      gap: 12px;
+      padding: 28px;
+    }
+    .premium-heading .heading-copy h1 {
+      font-size: 1.9rem;
+    }
+    .premium-heading .heading-visual {
+      margin-right: -20px;
+    }
+  }
+  @media (max-width: 600px) {
+    .page-heading.enterprise-heading.premium-heading {
+      grid-template-columns: 1fr;
+      padding: 25px 23px;
+      gap: 8px;
+    }
+    .premium-heading .heading-copy h1 {
+      font-size: 1.85rem;
+      letter-spacing: -0.8px;
+    }
+    .premium-heading .heading-visual {
+      width: 100%;
+      max-width: 260px;
+      justify-self: center;
+      margin: 0;
+    }
+    .premium-heading .heading-description {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  }
+</style>

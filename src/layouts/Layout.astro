@@ -5,6 +5,7 @@ import { profile } from "../data/profile";
 import "../styles/global.css";
 import "../styles/enhancements.css";
 import "../styles/portfolio-visuals.css";
+import "../styles/premium.css";
 interface Props {
   title: string;
   description?: string;
@@ -27,6 +28,13 @@ const canonical = new URL(
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+    <link
+      rel="preload"
+      href="/fonts/InterVariable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | Gokul Raja</title>
     <meta name="description" content={description} />

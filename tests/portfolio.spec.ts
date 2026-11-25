@@ -54,7 +54,16 @@ test("every route renders without console errors, missing assets or broken image
     expect(response?.status(), route).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
     for (const image of await page.locator("img").all()) {
-      await image.scrollIntoViewIfNeeded();
+      // Decorative artwork also appears inside closed menus and disclosures.
+      // Decode those assets without attempting to scroll hidden elements.
+      if (await image.isVisible())
+        await image.evaluate((node) =>
+          node.scrollIntoView({ block: "nearest", behavior: "instant" }),
+        );
+      else
+        await image.evaluate((node) => {
+          (node as HTMLImageElement).loading = "eager";
+        });
       await expect
         .poll(
           () =>

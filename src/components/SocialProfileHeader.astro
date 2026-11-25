@@ -1,4 +1,5 @@
 ---
+import EngineeringVisual from "./EngineeringVisual.astro";
 import Icon from "./Icon.astro";
 import TechnologyLogo from "./TechnologyLogo.astro";
 import { profile } from "../data/profile";
@@ -17,26 +18,9 @@ import { profile } from "../data/profile";
         Clear thinking. Reliable delivery.
       </strong>
     </div>
-    <svg
-      class="cover-network"
-      viewBox="0 0 550 220"
-      fill="none"
-      aria-hidden="true"
-    >
-      <g stroke="currentColor">
-        <path
-          d="M20 50h510M20 110h510M20 170h510M70 0v220M170 0v220M270 0v220M370 0v220M470 0v220"
-          opacity=".2"
-        />
-        <rect x="230" y="65" width="90" height="80" rx="12" />
-        <rect x="80" y="10" width="58" height="50" rx="8" />
-        <rect x="80" y="160" width="58" height="50" rx="8" />
-        <rect x="430" y="80" width="58" height="50" rx="8" />
-        <path d="M138 35h40v70h52m-92 80h40v-80m142 0h110" stroke-width="2" />
-        <circle cx="275" cy="105" r="21" />
-        <path d="m264 106 8 8 16-20" stroke-width="2" />
-      </g>
-    </svg>
+    <div class="cover-platform-art">
+      <EngineeringVisual topic="cloud" cover />
+    </div>
   </div>
   <div class="social-profile-content">
     <img
@@ -129,3 +113,88 @@ import { profile } from "../data/profile";
     <a href="/about/">About</a>
   </nav>
 </section>
+
+<style>
+  .social-profile .social-cover {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: center;
+    gap: 10px;
+    height: auto;
+    min-height: 250px;
+    padding: 24px 30px 30px;
+    background: linear-gradient(115deg, #102638, #123a4b);
+    overflow: hidden;
+  }
+  .social-cover .cover-copy {
+    position: relative;
+    z-index: 2;
+    padding: 0;
+    max-width: 450px;
+  }
+  .social-cover .cover-copy > span {
+    display: block;
+    max-width: 410px;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    line-height: 1.7;
+    color: #b1d8de;
+    margin-bottom: 15px;
+  }
+  .social-cover .cover-copy > strong {
+    font-size: clamp(22px, 2.7vw, 32px);
+    letter-spacing: -0.8px;
+    line-height: 1.22;
+    color: #fff;
+  }
+  .cover-platform-art {
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+    align-self: center;
+  }
+  .social-profile .social-profile-content {
+    position: relative;
+  }
+  .social-profile .social-avatar {
+    border-color: var(--surface);
+  }
+  @media (max-width: 1100px) and (min-width: 761px) {
+    .social-profile .social-cover {
+      grid-template-columns: minmax(0, 1fr) 200px;
+      padding: 24px;
+      min-height: 240px;
+    }
+    .social-cover .cover-copy > strong {
+      font-size: 25px;
+    }
+    .cover-platform-art {
+      margin-right: -30px;
+    }
+  }
+  @media (max-width: 600px) {
+    .social-profile .social-cover {
+      grid-template-columns: 1fr;
+      padding: 26px 24px 48px;
+      min-height: 360px;
+      gap: 4px;
+    }
+    .social-cover .cover-copy {
+      max-width: none;
+    }
+    .social-cover .cover-copy > strong {
+      font-size: 27px;
+    }
+    .social-cover .cover-copy > span {
+      font-size: 8px;
+      max-width: 300px;
+    }
+    .cover-platform-art {
+      width: 240px;
+      justify-self: center;
+      margin: 0;
+      height: 170px;
+    }
+  }
+</style>
