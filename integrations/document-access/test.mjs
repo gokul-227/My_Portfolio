@@ -188,3 +188,22 @@ test('request count and total storage caps reject before sending mail',()=>{
  for(const mode of ['count','bytes']){const s=service();if(mode==='count')for(let n=0;n<100;n++)s.records.set(`request:synthetic-${n}`,'{}');else s.records.set('synthetic-large','漢'.repeat(120000));
  assert.throws(()=>s.create(),/storage is full/);assert.equal(s.mail.length,0);}
 });
+
+test('decline and revoke retention ends at exactly seven days after closure',()=>{
+ for(const decision of ['decline','revoke']){
+  const s=service(),state=decision==='revoke'?s.approve():s.verify();s.advance(12345);
+  s.context.decideRequest(...state.review,decision,[]);const key=`request:${state.review[0]}`;
+  assert.equal(JSON.parse(s.records.get(key)).closedAt,s.now());
+  s.advance(7*86400000-1);s.context.cleanupPortfolio_();assert.equal(s.records.has(key),true);
+  s.advance(1);s.context.cleanupPortfolio_();assert.equal(s.records.has(key),false);
+ }
+});
+test('older closed records without closedAt use created time for safe cleanup',()=>{
+ const s=service();for(const state of ['declined','revoked'])s.records.set(`request:synthetic-${state}`,JSON.stringify({state,created:s.now()-7*86400000,reviewExpires:s.now()+7*86400000}));
+ s.context.cleanupPortfolio_();assert.equal([...s.records.keys()].some(k=>k.startsWith('request:')),false);
+});
+test('approved records retain expiry-based cleanup and live access expires independently',()=>{
+ const s=service(),state=s.approve(),key=`request:${state.review[0]}`;
+ s.advance(86400000);assert.throws(()=>s.context.downloadDocument(...state.access,'one'),/expired/);s.context.cleanupPortfolio_();assert.equal(s.records.has(key),true);
+ s.advance(7*86400000);s.context.cleanupPortfolio_();assert.equal(s.records.has(key),false);
+});

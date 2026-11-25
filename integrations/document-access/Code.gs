@@ -51,10 +51,10 @@ function verifyRequest(id,token) {
 function decideRequest(id,token,decision,selected) {
  return withLock_(() => {
   const r=load_(id);match_(r,token,'review');
-  if(decision==='revoke' && r.state==='approved') {r.state='revoked';r.accessHash='';save_(r);return 'Access revoked immediately.';}
+  if(decision==='revoke' && r.state==='approved') {r.state='revoked';r.closedAt=Date.now();r.accessHash='';save_(r);return 'Access revoked immediately.';}
   if(Date.now()>=r.reviewExpires) throw Error('This review link has expired.');
   if(r.state!=='pending') throw Error('This request was already handled.');
-  if(decision==='decline') {r.state='declined';save_(r);MailApp.sendEmail(r.email,'Document request update — Gokul Raja','Your document request has been reviewed and was not approved. You may contact '+OWNER_EMAIL+' for clarification.');return 'Request declined. No files were shared.';}
+  if(decision==='decline') {r.state='declined';r.closedAt=Date.now();save_(r);MailApp.sendEmail(r.email,'Document request update — Gokul Raja','Your document request has been reviewed and was not approved. You may contact '+OWNER_EMAIL+' for clarification.');return 'Request declined. No files were shared.';}
   if(decision!=='approve' || !Array.isArray(selected) || (!selected.length || selected.length>50)) throw Error('Select at least one file to approve.');
   if(!props_().getProperty('ready')) throw Error('Import private records before approving this request.');
   const allowed=eligible_(r).map(f=>f.key), keys=Array.from(new Set(selected));
@@ -134,7 +134,7 @@ function setupPortfolio_() {
 }
 function cleanupPortfolio_() {
  const p=props_(),now=Date.now();Object.entries(p.getProperties()).forEach(([k,v])=>{
-  if(k.startsWith('request:')){const r=JSON.parse(v),end=r.expires||r.reviewExpires||r.verifyExpires;if(now>end+7*DAY)p.deleteProperty(k);}
+  if(k.startsWith('request:')){const r=JSON.parse(v),end=r.closedAt||(['declined','revoked'].includes(r.state)?r.created:(r.expires||r.reviewExpires||r.verifyExpires));if(now>=end+7*DAY)p.deleteProperty(k);}
   if(k.startsWith('rate:')&&k.slice(5,15)<new Date(now-2*DAY).toISOString().slice(0,10))p.deleteProperty(k);
  });
 }
