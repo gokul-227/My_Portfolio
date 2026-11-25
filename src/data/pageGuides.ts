@@ -224,7 +224,7 @@ export const academicWork = [
 export const creativeWorkPackages = [
   {
     title: "Video editing & post-production",
-    icon: "layers",
+    icon: "camera",
     need: "Turn source footage into an organized, audience-aware edit for a defined platform or communication goal.",
     scope: [
       "Narrative structure, pacing and edit refinement",
@@ -238,7 +238,7 @@ export const creativeWorkPackages = [
   },
   {
     title: "Photo editing & image preparation",
-    icon: "spark",
+    icon: "palette",
     need: "Prepare images that communicate clearly and remain consistent across a set of assets.",
     scope: [
       "Selection, crop and composition refinement",
@@ -251,7 +251,7 @@ export const creativeWorkPackages = [
   },
   {
     title: "Graphic design & marketing assets",
-    icon: "document",
+    icon: "palette",
     need: "Translate a message or campaign brief into clear, coherent visual materials.",
     scope: [
       "Social graphics, thumbnails and presentation-oriented visuals",
@@ -264,7 +264,7 @@ export const creativeWorkPackages = [
   },
   {
     title: "Brand identity & visual consistency",
-    icon: "layers",
+    icon: "palette",
     need: "Establish or refine the visual system connecting a brand's materials.",
     scope: [
       "Logo and visual-direction exploration",
@@ -289,7 +289,7 @@ export const creativeWorkPackages = [
   },
   {
     title: "Creative direction & visual storytelling",
-    icon: "spark",
+    icon: "camera",
     need: "Connect the intended message with a practical visual approach before production expands.",
     scope: [
       "Audience, tone and narrative clarification",

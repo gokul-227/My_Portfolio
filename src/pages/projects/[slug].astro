@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import ProjectTechnologyStack from "../../components/ProjectTechnologyStack.astro";
 import Icon from "../../components/Icon.astro";
 import { projects } from "../../data/profile";
 import { projectInsights } from "../../data/projectInsights";
@@ -83,6 +84,7 @@ const sourceLabel = hasPublicSource
         <span>{p.organization}</span>
       </div>
     </div>
+    <ProjectTechnologyStack technologies={p.technologies} />
     <div class="tags" aria-label="Project technologies">
       {p.technologies.map((technology) => (
         <span class="badge">{technology}</span>

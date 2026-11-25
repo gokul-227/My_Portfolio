@@ -21,6 +21,10 @@ const artwork: Record<string, keyof typeof illustrationAssets> = {
   spark: "brain",
   phone: "phone",
   document: "books",
+  palette: "palette",
+  camera: "camera",
+  globe: "globe",
+  plug: "plug",
 };
 const illustration = artwork[name] ? illustrationAssets[artwork[name]] : null;
 const paths: Record<string, string> = {

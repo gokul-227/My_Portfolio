@@ -1,0 +1,66 @@
+---
+import TechnologyLogo from "./TechnologyLogo.astro";
+interface Props {
+  technologies: string[];
+  compact?: boolean;
+}
+const { technologies, compact = false } = Astro.props;
+const matchers: [RegExp, string][] = [
+  [/\baws\b|amazon|athena|glue|s3|lambda|redshift|dynamodb/i, "aws"],
+  [/google|\bgcp\b|bigquery/i, "gcp"],
+  [/azure/i, "azure"],
+  [/python/i, "python"],
+  [/spark/i, "spark"],
+  [/airflow/i, "airflow"],
+  [/postgres/i, "postgresql"],
+  [/terraform/i, "terraform"],
+  [/docker|container/i, "docker"],
+  [/kubernetes|\beks\b|\bgke\b/i, "kubernetes"],
+  [/react|next\.js|nextjs/i, "react"],
+  [/typescript/i, "typescript"],
+  [/node\.?js/i, "nodejs"],
+  [/github/i, "github"],
+];
+const brands = [
+  ...new Set(
+    technologies.flatMap((t) =>
+      matchers.filter(([pattern]) => pattern.test(t)).map(([, name]) => name),
+    ),
+  ),
+].slice(0, compact ? 4 : 6);
+---
+
+{brands.length > 0 && (
+  <div
+    class:list={["project-technology-stack", { compact }]}
+    aria-hidden="true"
+  >
+    {brands.map((name) => (
+      <TechnologyLogo name={name} size="sm" />
+    ))}
+  </div>
+)}
+<style>
+  .project-technology-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 20px 0;
+  }
+  .project-technology-stack :global(.technology-logo) {
+    width: 46px;
+    height: 46px;
+    padding: 9px;
+    border-radius: 12px;
+  }
+  .project-technology-stack.compact {
+    gap: 7px;
+    margin: 16px 0;
+  }
+  .project-technology-stack.compact :global(.technology-logo) {
+    width: 35px;
+    height: 35px;
+    padding: 6px;
+    border-radius: 10px;
+  }
+</style>

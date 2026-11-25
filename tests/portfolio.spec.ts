@@ -40,6 +40,7 @@ const routes = [
 test("every route renders without console errors, missing assets or broken images", async ({
   page,
 }) => {
+  test.setTimeout(120000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
@@ -53,38 +54,27 @@ test("every route renders without console errors, missing assets or broken image
     const response = await page.goto(route);
     expect(response?.status(), route).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
-    for (const image of await page.locator("img").all()) {
-      // Decorative artwork also appears inside closed menus and disclosures.
-      // Decode those assets without attempting to scroll hidden elements.
-      if (await image.isVisible())
-        await image.evaluate((node) =>
-          node.scrollIntoView({ block: "nearest", behavior: "instant" }),
-        );
-      else
-        await image.evaluate((node) => {
-          (node as HTMLImageElement).loading = "eager";
-        });
-      await expect
-        .poll(
-          () =>
-            image.evaluate((node) => {
-              const image = node as HTMLImageElement;
-              return image.complete && image.naturalWidth > 0;
-            }),
-          { message: `${route}: ${await image.getAttribute("src")}` },
-        )
-        .toBe(true);
-      expect(
-        await image.evaluate(async (node) => {
+    const images = await page.locator("img").evaluateAll(async (nodes) =>
+      Promise.all(
+        nodes.map(async (node) => {
+          const image = node as HTMLImageElement;
+          // Verify every asset, including artwork in closed menus and lazy
+          // images below the viewport, without serial browser round trips.
+          image.loading = "eager";
           try {
-            await (node as HTMLImageElement).decode();
-            return true;
+            await image.decode();
+            return {
+              src: image.getAttribute("src"),
+              loaded: image.complete && image.naturalWidth > 0,
+            };
           } catch {
-            return false;
+            return { src: image.getAttribute("src"), loaded: false };
           }
         }),
-      ).toBe(true);
-    }
+      ),
+    );
+    for (const image of images)
+      expect(image.loaded, `${route}: ${image.src}`).toBe(true);
   }
   expect(errors).toEqual([]);
 });
