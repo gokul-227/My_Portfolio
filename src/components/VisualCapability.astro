@@ -10,7 +10,7 @@ const { technologies, compact = false } = Astro.props;
 <div class:list={["technology-band", { compact }]} aria-hidden="true">
   {technologies.map((name) => (
     <span class="technology-medallion">
-      <TechnologyLogo name={name} size={compact ? "sm" : "md"} />
+      <TechnologyLogo name={name} size="md" />
     </span>
   ))}
 </div>

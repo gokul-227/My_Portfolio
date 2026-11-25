@@ -12,13 +12,23 @@ test("all seven certificate originals preview with native dialog and retain down
     await link.click();
     const dialog = page.getByRole("dialog", { name: "Certificate preview" });
     await expect(dialog).toBeVisible();
-    await expect(dialog.locator("img, iframe")).toHaveAttribute(
+    const preview =
+      (await link.getAttribute("data-cert-preview-image")) || href!;
+    await expect(dialog.locator("img")).toHaveJSProperty(
       "src",
-      new URL(href!, page.url()).href,
+      new URL(preview, page.url()).href,
     );
+    await expect(dialog.locator("iframe")).toHaveCount(0);
+    expect(
+      await dialog.locator("img").evaluate(async (image) => {
+        await (image as HTMLImageElement).decode();
+        return (image as HTMLImageElement).naturalWidth > 0;
+      }),
+    ).toBe(true);
     await expect(
       dialog.getByRole("link", { name: "Download original certificate" }),
     ).toHaveAttribute("href", new URL(href!, page.url()).href);
+    await page.keyboard.press("Tab");
     await page.keyboard.press("Escape");
     await expect(dialog).not.toBeVisible();
     await expect(link).toBeFocused();
@@ -57,8 +67,8 @@ test("German preview controls are localized", async ({ page }) => {
   await expect(
     dialog.getByRole("button", { name: "Vorschau schließen" }),
   ).toBeVisible();
-  await expect(dialog.locator("iframe")).toHaveAttribute(
-    "title",
+  await expect(dialog.locator("img")).toHaveAttribute(
+    "alt",
     /^Zertifikatsvorschau: /,
   );
 });

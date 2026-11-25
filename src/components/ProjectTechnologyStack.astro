@@ -36,7 +36,7 @@ const brands = [
     aria-hidden="true"
   >
     {brands.map((name) => (
-      <TechnologyLogo name={name} size="sm" />
+      <TechnologyLogo name={name} size={compact ? "sm" : "md"} />
     ))}
   </div>
 )}
@@ -47,20 +47,8 @@ const brands = [
     gap: 9px;
     margin: 20px 0;
   }
-  .project-technology-stack :global(.technology-logo) {
-    width: 46px;
-    height: 46px;
-    padding: 9px;
-    border-radius: 12px;
-  }
   .project-technology-stack.compact {
     gap: 7px;
     margin: 16px 0;
-  }
-  .project-technology-stack.compact :global(.technology-logo) {
-    width: 35px;
-    height: 35px;
-    padding: 6px;
-    border-radius: 10px;
   }
 </style>

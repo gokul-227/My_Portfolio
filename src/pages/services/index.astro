@@ -167,10 +167,19 @@ const serviceMarks = [
     flex-direction: column;
     align-items: flex-start;
   }
+  @supports (grid-template-rows: subgrid) {
+    .service-package {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 7;
+      row-gap: 0;
+      align-items: start;
+    }
+  }
   .service-package h2 {
-    font-size: 20px;
-    line-height: 1.45;
-    margin: 17px 0 14px;
+    font-size: var(--catalog-title-size);
+    line-height: 1.35;
+    margin: 0 0 16px;
   }
   .service-package > p,
   .service-package li {
@@ -229,7 +238,7 @@ const serviceMarks = [
   }
   @media (max-width: 520px) {
     .service-package h2 {
-      font-size: 19px;
+      font-size: var(--catalog-title-size);
     }
     .service-introduction > p {
       font-size: 15px;

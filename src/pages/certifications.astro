@@ -103,6 +103,11 @@ const azure = [
           <a
             href={`/certifications/${c.file}`}
             data-cert-preview
+            data-cert-preview-image={
+              c.file.endsWith(".pdf")
+                ? `/certifications/previews/${c.file.replace(/\.pdf$/, ".webp")}`
+                : undefined
+            }
             data-cert-title={c.title}
             aria-label={`View original ${c.title} certificate`}
           >
@@ -125,6 +130,11 @@ const azure = [
             class="button secondary"
             href={`/certifications/${c.file}`}
             data-cert-preview
+            data-cert-preview-image={
+              c.file.endsWith(".pdf")
+                ? `/certifications/previews/${c.file.replace(/\.pdf$/, ".webp")}`
+                : undefined
+            }
             data-cert-title={c.title}
           >
             View original certificate
@@ -147,6 +157,21 @@ const azure = [
     <div class="certification-grid">
       {azure.map((c) => (
         <article class="card card-pad">
+          <a
+            href={`/certifications/${c.file}`}
+            data-cert-preview
+            data-cert-preview-image={`/certifications/previews/${c.file.replace(/\.pdf$/, ".webp")}`}
+            data-cert-title={c.title}
+            aria-label={c.title}
+          >
+            <img
+              src={`/certifications/previews/${c.file.replace(/\.pdf$/, ".webp")}`}
+              width="2105"
+              height="1488"
+              alt=""
+              loading="lazy"
+            />
+          </a>
           <span class="eyebrow">MICROSOFT CERTIFIED</span>
           <h3>{c.title}</h3>
           <p class="small muted">Achieved {c.issued}</p>
@@ -155,6 +180,11 @@ const azure = [
             class="button secondary"
             href={`/certifications/${c.file}`}
             data-cert-preview
+            data-cert-preview-image={
+              c.file.endsWith(".pdf")
+                ? `/certifications/previews/${c.file.replace(/\.pdf$/, ".webp")}`
+                : undefined
+            }
             data-cert-title={c.title}
           >
             View original certificate PDF
@@ -266,15 +296,11 @@ const azure = [
           name.textContent = title;
           download.href = link.href;
           original.href = link.href;
-          const asset = document.createElement(
-            link.pathname.endsWith(".pdf") ? "iframe" : "img",
-          );
-          asset.setAttribute("src", link.href);
-          if (asset instanceof HTMLIFrameElement)
-            asset.title =
-              (german ? "Zertifikatsvorschau: " : "Certificate preview: ") +
-              title;
-          else asset.alt = title;
+          const asset = document.createElement("img");
+          asset.src = link.dataset.certPreviewImage || link.href;
+          asset.alt =
+            (german ? "Zertifikatsvorschau: " : "Certificate preview: ") +
+            title;
           content.replaceChildren(asset);
           dialog.showModal();
         });
@@ -284,9 +310,7 @@ const azure = [
       ?.addEventListener("click", () => dialog?.close());
     dialog?.addEventListener("keydown", (event) => {
       if (event.key !== "Tab") return;
-      const controls = dialog.querySelectorAll<HTMLElement>(
-        "button, a[href], iframe",
-      );
+      const controls = dialog.querySelectorAll<HTMLElement>("button, a[href]");
       const first = controls[0];
       const last = controls[controls.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -342,12 +366,6 @@ const azure = [
     height: auto;
     margin: auto;
   }
-  #certificate-content :global(iframe) {
-    width: 100%;
-    height: 60dvh;
-    min-height: 260px;
-    border: 1px solid var(--line);
-  }
   #certificate-name {
     overflow-wrap: anywhere;
   }
@@ -357,13 +375,28 @@ const azure = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
+  .certification-grid article > a:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1.6;
+    width: 100%;
+    padding: 12px;
+    margin: 0 0 20px;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
   .certification-grid img {
     width: 100%;
-    height: 240px;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
     object-fit: contain;
-    background: #22303e;
+    background: transparent;
     border-radius: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 0;
   }
   .certification-grid h3 {
     margin-top: 12px;
@@ -371,9 +404,6 @@ const azure = [
   @media (max-width: 640px) {
     .certification-grid {
       grid-template-columns: 1fr;
-    }
-    .certification-grid img {
-      height: auto;
     }
   }
 </style>

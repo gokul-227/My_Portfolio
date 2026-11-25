@@ -53,9 +53,9 @@ const fallback: Record<string, string> = {
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
-    width: 52px;
-    height: 52px;
-    padding: 9px;
+    width: var(--logo-md-size, 56px);
+    height: var(--logo-md-size, 56px);
+    padding: var(--logo-md-padding, 9px);
     border: 1px solid #dde5ef;
     border-radius: 14px;
     background: #fff;
@@ -76,15 +76,15 @@ const fallback: Record<string, string> = {
     object-fit: contain;
   }
   .technology-logo--sm {
-    width: 34px;
-    height: 34px;
-    padding: 6px;
+    width: var(--logo-sm-size, 36px);
+    height: var(--logo-sm-size, 36px);
+    padding: var(--logo-sm-padding, 6px);
     border-radius: 9px;
   }
   .technology-logo--lg {
-    width: 72px;
-    height: 72px;
-    padding: 13px;
+    width: var(--logo-lg-size, 72px);
+    height: var(--logo-lg-size, 72px);
+    padding: var(--logo-lg-padding, 13px);
     border-radius: 18px;
   }
   .technology-logo--concept {

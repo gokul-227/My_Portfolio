@@ -1,0 +1,206 @@
+/* Shared dimensional roles. Illustration scenes and editorial covers retain
+   their own proportions; equivalent interface elements use these tokens. */
+:root {
+  --page-title-size: clamp(32px, 3.1vw, 42px);
+  --section-title-size: 24px;
+  --subsection-title-size: 20px;
+  --catalog-title-size: 22px;
+  --section-art-box: 64px;
+  --section-art-image: 48px;
+  --subsection-art-box: 56px;
+  --subsection-art-image: 42px;
+  --section-heading-gap: 16px;
+  --panel-padding: 28px;
+  --catalog-art-height: 160px;
+  --catalog-art-image: 96px;
+  --logo-md-size: 56px;
+  --logo-sm-size: 36px;
+  --logo-lg-size: 72px;
+  --logo-md-padding: 9px;
+  --logo-sm-padding: 6px;
+  --logo-lg-padding: 13px;
+  --band-logo-size: var(--logo-md-size);
+}
+.detail-sections .case-study-section,
+.experience-layout .experience-card,
+.skills-grid > .skill-card,
+.card.card-pad {
+  padding: var(--panel-padding);
+}
+.experience-card > .experience-top {
+  padding: var(--panel-padding);
+  margin: calc(-1 * var(--panel-padding)) calc(-1 * var(--panel-padding)) 24px;
+}
+.chapter-heading {
+  min-width: 0;
+}
+.chapter-heading > h2,
+.chapter-heading > h3 {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.curriculum-grid .chapter-heading {
+  flex-direction: row;
+  align-items: center;
+}
+.curriculum-grid .chapter-heading h3,
+.academic-projects .chapter-heading h3 {
+  font-size: var(--subsection-title-size);
+}
+.social-main .section-bar .chapter-heading {
+  gap: var(--section-heading-gap);
+}
+.service-catalog .visual-service > h2,
+.creative-catalog > .card > h2,
+.visual-skill .skill-heading h2 {
+  font-size: var(--catalog-title-size);
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px;
+}
+.service-catalog,
+.creative-catalog,
+.skills-grid {
+  align-items: stretch;
+  gap: 24px;
+}
+.service-catalog .visual-service > .service-visual-top {
+  width: 100%;
+  height: var(--catalog-art-height);
+  min-height: var(--catalog-art-height);
+  margin: 0 0 24px;
+  padding: 16px;
+  gap: 16px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.service-catalog .service-visual-top > .illustrated-icon {
+  width: var(--catalog-art-image);
+  height: var(--catalog-art-image);
+  flex-shrink: 0;
+}
+.service-catalog .service-visual-top .technology-band.compact {
+  min-width: 0;
+  max-width: calc(100% - var(--catalog-art-image) - 16px);
+  flex: 1;
+  gap: 8px;
+  justify-content: flex-end;
+  margin: 0;
+}
+.creative-catalog > .card > .icon-tile {
+  height: var(--catalog-art-height);
+  width: 100%;
+  margin: 0 0 24px;
+  flex-shrink: 0;
+}
+.creative-catalog > .card > .icon-tile > .illustrated-icon {
+  width: var(--catalog-art-image);
+  height: var(--catalog-art-image);
+}
+.visual-skill > .technology-band {
+  min-height: var(--catalog-art-height);
+  align-content: center;
+  gap: 12px;
+}
+.visual-skill > .technology-band .technology-medallion,
+.visual-intro > .technology-band .technology-medallion,
+.service-detail-banner .technology-medallion,
+.visual-service .technology-band.compact .technology-medallion {
+  width: var(--band-logo-size);
+  height: var(--band-logo-size);
+  padding: 0;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+.visual-skill > .technology-band .technology-logo,
+.visual-intro > .technology-band .technology-logo,
+.service-detail-banner .technology-logo,
+.visual-service .technology-band.compact .technology-logo {
+  width: var(--band-logo-size);
+  height: var(--band-logo-size);
+  padding: 9px;
+  border-radius: 14px;
+}
+.service-detail-banner > .technology-band {
+  gap: 12px;
+}
+.creative-catalog > .card {
+  display: flex;
+  flex-direction: column;
+}
+.creative-catalog .creative-tool-note {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.service-package > .text-link {
+  align-self: stretch;
+}
+/* Shared grid tracks align artwork, titles, paragraphs and action rows without
+   clipping long German labels or forcing text into fixed-height containers. */
+@supports (grid-template-rows: subgrid) {
+  .service-catalog > .service-package {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 7;
+    row-gap: 0;
+  }
+  .creative-catalog > .card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 8;
+    row-gap: 0;
+  }
+}
+.page-profile-cover h1,
+.social-profile .profile-identity h1 {
+  font-size: 36px;
+  line-height: 1.15;
+}
+@media (max-width: 700px) {
+  :root {
+    --page-title-size: 32px;
+    --section-title-size: 22px;
+    --subsection-title-size: 20px;
+    --catalog-title-size: 20px;
+    --section-art-box: 52px;
+    --section-art-image: 40px;
+    --subsection-art-box: 52px;
+    --subsection-art-image: 40px;
+    --section-heading-gap: 13px;
+    --panel-padding: 22px;
+    --catalog-art-image: 80px;
+    --logo-md-size: 44px;
+    --logo-sm-size: 32px;
+    --logo-lg-size: 64px;
+    --logo-md-padding: 7px;
+    --logo-sm-padding: 5px;
+    --logo-lg-padding: 11px;
+  }
+  .service-catalog,
+  .creative-catalog,
+  .skills-grid {
+    gap: 20px;
+  }
+  .service-catalog .visual-service > .service-visual-top {
+    padding: 14px;
+    gap: 12px;
+  }
+  .service-catalog .service-visual-top .technology-band.compact {
+    max-width: calc(100% - var(--catalog-art-image) - 12px);
+  }
+  .visual-skill > .technology-band {
+    width: calc(100% + 2 * var(--panel-padding));
+    margin: calc(-1 * var(--panel-padding)) calc(-1 * var(--panel-padding)) 24px;
+    padding: 22px;
+  }
+  .visual-skill > .technology-band .technology-logo,
+  .visual-intro > .technology-band .technology-logo,
+  .service-detail-banner .technology-logo,
+  .visual-service .technology-band.compact .technology-logo {
+    padding: 7px;
+  }
+  .page-profile-cover h1,
+  .social-profile .profile-identity h1 {
+    font-size: 32px;
+  }
+}

@@ -2495,18 +2495,18 @@ body {
   border-radius: 22px;
   font-size: 13px;
 }
-.social-right-rail {
+.social-layout > .social-right-rail {
   gap: 16px;
 }
-.social-right-rail .rail-section {
+.social-layout > .social-right-rail .rail-section {
   padding: 21px;
 }
-.social-right-rail .rail-section > h2 {
+.social-layout > .social-right-rail .rail-section > h2 {
   font-size: 16px;
   line-height: 1.45;
   margin-bottom: 17px;
 }
-.social-right-rail .rail-section > p {
+.social-layout > .social-right-rail .rail-section > p {
   font-size: 13px;
   line-height: 1.8;
 }
@@ -2536,24 +2536,24 @@ body {
   line-height: 1.8;
   margin: 12px 0 0;
 }
-.social-right-rail .expertise-item {
+.social-layout > .social-right-rail .expertise-item {
   gap: 10px;
   margin-bottom: 20px;
 }
-.social-right-rail .expertise-item h3 {
+.social-layout > .social-right-rail .expertise-item h3 {
   font-size: 13px;
   line-height: 1.6;
 }
-.social-right-rail .expertise-item p {
+.social-layout > .social-right-rail .expertise-item p {
   font-size: 11px;
   line-height: 1.7;
 }
-.social-right-rail .icon-tile {
+.social-layout > .social-right-rail .icon-tile {
   width: 35px;
   height: 35px;
   border-radius: 7px;
 }
-.social-right-rail .text-link {
+.social-layout > .social-right-rail .text-link {
   font-size: 12px;
 }
 .freelance-rail > a {
@@ -2664,18 +2664,18 @@ body {
     grid-template-columns: 190px minmax(0, 1fr);
     gap: 20px;
   }
-  .social-right-rail {
+  .social-layout > .social-right-rail {
     grid-column: 2;
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
-  .social-right-rail > .rail-section:first-child {
+  .social-layout > .social-right-rail > .rail-section:first-child {
     grid-row: auto;
   }
-  .social-right-rail .rail-education {
+  .social-layout > .social-right-rail .rail-education {
     display: none;
   }
-  .social-right-rail .freelance-rail {
+  .social-layout > .social-right-rail .freelance-rail {
     grid-column: 2;
     grid-row: 1;
   }
@@ -2760,16 +2760,16 @@ body {
   .social-main {
     grid-column: 1;
   }
-  .social-right-rail {
+  .social-layout > .social-right-rail {
     grid-column: 2;
     display: grid;
     grid-template-columns: 1fr;
   }
-  .social-right-rail .freelance-rail {
+  .social-layout > .social-right-rail .freelance-rail {
     grid-column: auto;
     grid-row: auto;
   }
-  .social-right-rail .rail-education {
+  .social-layout > .social-right-rail .rail-education {
     display: block;
   }
   .page-shell.wide-shell {
@@ -2836,16 +2836,16 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
   .social-main,
-  .social-right-rail {
+  .social-layout > .social-right-rail {
     grid-column: auto;
   }
-  .social-right-rail {
+  .social-layout > .social-right-rail {
     grid-template-columns: 1fr 1fr;
   }
-  .social-right-rail .rail-education {
+  .social-layout > .social-right-rail .rail-education {
     display: none;
   }
-  .social-right-rail .freelance-rail {
+  .social-layout > .social-right-rail .freelance-rail {
     grid-column: 2;
     grid-row: 1;
   }
@@ -2903,7 +2903,7 @@ body {
   .sidebar-identity {
     display: none;
   }
-  .social-right-rail .rail-section > p {
+  .social-layout > .social-right-rail .rail-section > p {
     font-size: 14px;
   }
 }
@@ -3197,24 +3197,24 @@ body {
   .post-actions svg {
     width: 16px;
   }
-  .social-right-rail {
+  .social-layout > .social-right-rail {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-  .social-right-rail .freelance-rail {
+  .social-layout > .social-right-rail .freelance-rail {
     grid-column: auto;
     grid-row: auto;
   }
-  .social-right-rail .rail-section > h2 {
+  .social-layout > .social-right-rail .rail-section > h2 {
     font-size: 17px;
   }
-  .social-right-rail .expertise-item h3 {
+  .social-layout > .social-right-rail .expertise-item h3 {
     font-size: 14px;
   }
-  .social-right-rail .expertise-item p {
+  .social-layout > .social-right-rail .expertise-item p {
     font-size: 12px;
   }
-  .social-right-rail .text-link {
+  .social-layout > .social-right-rail .text-link {
     font-size: 13px;
   }
   .feed-end {
@@ -3853,5 +3853,10 @@ body {
 }
 
 /* German compounds must remain readable on narrow cards and headings. */
-html[lang="de"] main { overflow-wrap: anywhere; hyphens: auto; }
-html[lang="de"] .decision-grid > * { min-width: 0; }
+html[lang="de"] main {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+html[lang="de"] .decision-grid > * {
+  min-width: 0;
+}
