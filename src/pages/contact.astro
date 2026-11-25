@@ -1,4 +1,5 @@
 ---
+import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Icon from "../components/Icon.astro";
@@ -18,7 +19,10 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
     description="Hiring for a senior engineering role, planning a data platform or modernizing a cloud application? Let’s discuss the problem, the priorities and where I can contribute."
   />
   <section class="card card-pad" style="margin-bottom:24px">
-    <h2>Based in Berlin. Ready for a substantive engineering conversation.</h2>
+    <ChapterHeading
+      title="Based in Berlin. Ready for a substantive engineering conversation."
+      index={0}
+    />
     <p>
       For German and European hiring teams, I bring a combination of AWS
       solution architecture, data-platform engineering and hands-on backend
@@ -147,7 +151,7 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
         </div>
       </section>
       <section class="card card-pad">
-        <h2>Two ways I can contribute</h2>
+        <ChapterHeading title="Two ways I can contribute" index={1} />
         <h3>Senior engineering opportunities</h3>
         <p class="muted">
           Data platform engineering, cloud solution architecture, backend
@@ -165,7 +169,10 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
         </a>
       </section>
       <section class="card card-pad">
-        <h2>What we can cover in the first conversation</h2>
+        <ChapterHeading
+          title="What we can cover in the first conversation"
+          index={2}
+        />
         <ol>
           <li>
             <strong>Context:</strong> the role or business problem, the people
@@ -190,7 +197,7 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
     </div>
     <div class="stack">
       <section class="card contact-card">
-        <h2>Connect directly</h2>
+        <ChapterHeading title="Connect directly" index={3} />
         {[
           ["mail", "Email", profile.email, `mailto:${profile.email}`],
           ["linkedin", "LinkedIn", "Professional profile", profile.linkedin],
@@ -233,7 +240,7 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
         </div>
       </section>
       <section class="card card-pad">
-        <h2>Review my work first</h2>
+        <ChapterHeading title="Review my work first" index={4} />
         <p class="muted small">
           Explore enterprise case studies, independent products and the
           technical decisions behind them.
@@ -253,7 +260,7 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
         </div>
       </section>
       <section class="card card-pad">
-        <h2>Recruitment verification</h2>
+        <ChapterHeading title="Recruitment verification" index={5} />
         <p>
           Need an experience letter or another employment record for a hiring
           process? Use the dedicated request form so the purpose and document

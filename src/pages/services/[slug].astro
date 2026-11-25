@@ -1,4 +1,5 @@
 ---
+import ChapterHeading from "../../components/ChapterHeading.astro";
 import Layout from "../../layouts/Layout.astro";
 import VisualCapability from "../../components/VisualCapability.astro";
 import PageHeading from "../../components/PageHeading.astro";
@@ -64,7 +65,7 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
   <div class="content-grid">
     <div class="stack">
       <section class="card card-pad prose" id="client-problem">
-        <h2>When this engagement is useful</h2>
+        <ChapterHeading title="When this engagement is useful" index={0} />
         <ul>
           {insight.usefulWhen.map((item) => (
             <li>{item}</li>
@@ -73,7 +74,7 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
       </section>
       <section class="card card-pad prose" id="delivery-scope">
         <p class="eyebrow">WORK PACKAGE</p>
-        <h2>Scope we can define together</h2>
+        <ChapterHeading title="Scope we can define together" index={1} />
         {s.paragraphs.map((p) => (
           <p>{p}</p>
         ))}
@@ -94,7 +95,7 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
       </section>
       <section class="card card-pad" id="engagement-approach">
         <p class="eyebrow">ENGAGEMENT APPROACH</p>
-        <h2>How the work progresses</h2>
+        <ChapterHeading title="How the work progresses" index={2} />
         <ol class="service-stages visual-timeline">
           {insight.approach.map((stage) => (
             <li>
@@ -106,7 +107,10 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
       </section>
       <section class="card card-pad" id="acceptance-handover">
         <p class="eyebrow">DEFINITION OF DONE</p>
-        <h2>A result the team can review and own</h2>
+        <ChapterHeading
+          title="A result the team can review and own"
+          index={3}
+        />
         <p class="muted">
           Acceptance is agreed against the scope and the system's requirements.
           Handover makes the decisions, implementation and operating
@@ -134,7 +138,7 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
         <p class="muted">{insight.outcomeReview}</p>
       </section>
       <section class="card card-pad" id="related-work">
-        <h2>Review relevant engineering work</h2>
+        <ChapterHeading title="Review relevant engineering work" index={4} />
         <div class="related-service-work">
           {insight.relatedWork.map((work) => (
             <article>
@@ -147,7 +151,10 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
         </div>
       </section>
       <section class="card card-pad service-discovery-cta">
-        <h2>Bring the objective. We can define the next step.</h2>
+        <ChapterHeading
+          title="Bring the objective. We can define the next step."
+          index={5}
+        />
         <p>
           A short discovery conversation can clarify the existing system, the
           decision or delivery need, and what a useful first work package would
@@ -165,7 +172,7 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
     </div>
     <aside class="stack service-aside">
       <section class="card card-pad">
-        <h2>Useful discovery inputs</h2>
+        <ChapterHeading title="Useful discovery inputs" index={6} />
         <p class="small muted">
           A high-level description is enough for the first conversation.
         </p>
@@ -176,7 +183,7 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
         </ul>
       </section>
       <section class="card card-pad">
-        <h2>Collaboration & communication</h2>
+        <ChapterHeading title="Collaboration & communication" index={7} />
         <p class="muted">
           Based in Berlin, Germany. Technical discovery, documentation and
           handover can be conducted in English.
@@ -191,7 +198,7 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
         </a>
       </section>
       <section class="card card-pad">
-        <h2>Choose how to connect</h2>
+        <ChapterHeading title="Choose how to connect" index={8} />
         <div class="section-nav">
           <a href="/contact/">Direct contact & meeting options</a>
           <a href={profile.upwork}>Upwork profile</a>

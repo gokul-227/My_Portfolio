@@ -1,4 +1,5 @@
 ---
+import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
 import ProfileCard from "../components/ProfileCard.astro";
 import ExpertiseRail from "../components/ExpertiseRail.astro";
@@ -23,7 +24,10 @@ import {
       <SocialProfileHeader />
       <section class="card social-about" id="overview">
         <div class="section-bar">
-          <h2>AWS architecture. Senior data-platform engineering.</h2>
+          <ChapterHeading
+            title="AWS architecture. Senior data-platform engineering."
+            index={0}
+          />
           <a class="text-link" href="/about/">
             View full profile
           </a>
@@ -70,7 +74,7 @@ import {
       <section class="card home-capabilities" id="capabilities">
         <div class="section-bar">
           <div>
-            <h2>Technical capabilities</h2>
+            <ChapterHeading title="Technical capabilities" index={1} />
             <p>From architecture to implementation and operations</p>
           </div>
           <a class="text-link" href="/skills/">
@@ -81,7 +85,7 @@ import {
       </section>
       <section class="card home-client-context">
         <div class="section-bar">
-          <h2>Industries & engagement context</h2>
+          <ChapterHeading title="Industries & engagement context" index={2} />
           <a class="text-link" href="/experience/">
             Career journey
           </a>
@@ -102,7 +106,7 @@ import {
       </section>
       <section class="card home-highlights">
         <div class="section-bar">
-          <h2>Career & engineering highlights</h2>
+          <ChapterHeading title="Career & engineering highlights" index={3} />
         </div>
         <div class="highlight-list">
           {careerHighlights.map((h) => (
@@ -119,7 +123,7 @@ import {
       <section class="card social-featured" id="featured">
         <div class="section-bar">
           <div>
-            <h2>Featured</h2>
+            <ChapterHeading title="Featured" index={4} />
             <p>Current platforms & independent products</p>
           </div>
           <a class="text-link" href="/projects/">
@@ -157,7 +161,7 @@ import {
       </section>
       <section class="card social-career" id="career">
         <div class="section-bar">
-          <h2>Experience</h2>
+          <ChapterHeading title="Experience" index={5} />
           <a class="text-link" href="/experience/">
             View all roles
           </a>
@@ -183,7 +187,7 @@ import {
       </section>
       <section class="card home-services">
         <div class="section-bar">
-          <h2>How I can help</h2>
+          <ChapterHeading title="How I can help" index={6} />
           <a class="text-link" href="/services/">
             All services
           </a>
@@ -233,7 +237,7 @@ import {
         </div>
       </section>
       <div class="feed-heading" id="work-feed">
-        <h2>Projects & engineering work</h2>
+        <ChapterHeading title="Projects & engineering work" index={7} />
         <span>Selected case studies</span>
       </div>
       <div class="work-feed">
@@ -243,7 +247,7 @@ import {
       </div>
       <section class="card feed-end">
         <Icon name="layers" size={25} />
-        <h2>There’s more behind the profile.</h2>
+        <ChapterHeading title="There’s more behind the profile." index={8} />
         <p>
           See how requirements become architecture, processing workflows,
           validation and operating controls across enterprise platforms and

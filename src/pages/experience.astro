@@ -1,4 +1,6 @@
 ---
+import ChapterHeading from "../components/ChapterHeading.astro";
+import ProjectTechnologyStack from "../components/ProjectTechnologyStack.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Icon from "../components/Icon.astro";
@@ -75,6 +77,7 @@ import { companies } from "../data/companies";
                 </a>
               </div>
             </div>
+            <ProjectTechnologyStack technologies={e.technologies} />
             <p class="role-summary">{e.summary}</p>
             <div class="engagement-context">
               <h3>Professional context</h3>
@@ -98,9 +101,13 @@ import { companies } from "../data/companies";
               )}
             </div>
             <div class="experience-story">
-              {e.story.map((section) => (
+              {e.story.map((section, index) => (
                 <section>
-                  <h3>{section.title}</h3>
+                  <ChapterHeading
+                    title={section.title}
+                    level={3}
+                    index={index}
+                  />
                   {section.paragraphs.map((paragraph) => (
                     <p>{paragraph}</p>
                   ))}
@@ -248,7 +255,7 @@ import { companies } from "../data/companies";
   }
   .experience-top .employer-name {
     font-weight: 600;
-    color: var(--text);
+    color: #fff;
   }
   .experience-top .experience-date-location {
     display: flex;

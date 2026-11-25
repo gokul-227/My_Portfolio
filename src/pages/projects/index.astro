@@ -145,9 +145,10 @@ import { projects } from "../../data/profile";
     }
     const status = document.querySelector("#results-count");
     if (status)
-      status.textContent = document.documentElement.lang === "de"
-        ? `${count} ${count === 1 ? "Projekt" : "Projekte"}`
-        : `${count} ${count === 1 ? "project" : "projects"}`;
+      status.textContent =
+        document.documentElement.lang === "de"
+          ? `${count} ${count === 1 ? "Projekt" : "Projekte"}`
+          : `${count} ${count === 1 ? "project" : "projects"}`;
     const empty = document.querySelector<HTMLElement>("#empty-projects");
     if (empty) empty.hidden = count !== 0;
     buttons.forEach((b) =>

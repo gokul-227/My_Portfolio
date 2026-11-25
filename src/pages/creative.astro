@@ -1,4 +1,5 @@
 ---
+import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Icon from "../components/Icon.astro";
@@ -17,7 +18,10 @@ const briefEmail = `mailto:${profile.email}?subject=${encodeURIComponent("Creati
     description={creative.summary}
   />
   <section class="card card-pad creative-introduction">
-    <h2>A creative practice alongside engineering</h2>
+    <ChapterHeading
+      title="A creative practice alongside engineering"
+      index={0}
+    />
     <p>
       I combine visual storytelling with an organized production process:
       understand the audience, define the message, shape the material and refine
@@ -67,7 +71,10 @@ const briefEmail = `mailto:${profile.email}?subject=${encodeURIComponent("Creati
     <div class="stack">
       <section class="card card-pad">
         <p class="eyebrow">BRIEF TO HANDOVER</p>
-        <h2>A production process with clear review points</h2>
+        <ChapterHeading
+          title="A production process with clear review points"
+          index={1}
+        />
         <ol class="creative-stages">
           <li>
             <h3>Agree the brief</h3>
@@ -105,7 +112,7 @@ const briefEmail = `mailto:${profile.email}?subject=${encodeURIComponent("Creati
         </ol>
       </section>
       <section class="card card-pad">
-        <h2>What a complete handover includes</h2>
+        <ChapterHeading title="What a complete handover includes" index={2} />
         <ul class="deliverable-list">
           <li>
             The agreed asset list, with final versions clearly identified.
@@ -133,7 +140,7 @@ const briefEmail = `mailto:${profile.email}?subject=${encodeURIComponent("Creati
     </div>
     <aside class="stack">
       <section class="card card-pad">
-        <h2>Start with these inputs</h2>
+        <ChapterHeading title="Start with these inputs" index={3} />
         <ul>
           <li>What should the audience understand or do?</li>
           <li>Where will the content appear?</li>
@@ -148,7 +155,7 @@ const briefEmail = `mailto:${profile.email}?subject=${encodeURIComponent("Creati
         </a>
       </section>
       <section class="card card-pad">
-        <h2>Creative toolkit</h2>
+        <ChapterHeading title="Creative toolkit" index={4} />
         <div class="tags">
           {creative.tools.map((tool) => (
             <span class="badge">{tool}</span>
@@ -160,7 +167,7 @@ const briefEmail = `mailto:${profile.email}?subject=${encodeURIComponent("Creati
         </p>
       </section>
       <section class="card card-pad">
-        <h2>Choose your inquiry channel</h2>
+        <ChapterHeading title="Choose your inquiry channel" index={5} />
         <p class="muted">
           Discuss scope directly or use a freelance platform for your preferred
           contracting workflow.

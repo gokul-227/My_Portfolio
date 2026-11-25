@@ -1,4 +1,5 @@
 ---
+import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Icon from "../components/Icon.astro";
@@ -29,7 +30,7 @@ import { profile } from "../data/profile";
     </div>
   </PageHeading>
   <section class="card card-pad" style="margin-bottom:24px">
-    <h2>For recruiting and hiring teams</h2>
+    <ChapterHeading title="For recruiting and hiring teams" index={0} />
     <p>
       I’m based in Berlin and focus on senior opportunities in Germany and
       Europe where AWS architecture, data-platform engineering and backend
@@ -72,7 +73,7 @@ import { profile } from "../data/profile";
     </div>
   </section>
   <section class="card card-pad" style="margin-bottom:24px">
-    <h2>A practical route through my profile</h2>
+    <ChapterHeading title="A practical route through my profile" index={1} />
     <p>
       The PDF provides a portable career summary. The experience page adds
       employer and client context; the case studies explain the engineering work
@@ -96,7 +97,7 @@ import { profile } from "../data/profile";
     </p>
   </section>
   <section class="card card-pad">
-    <h2>Resume preview</h2>
+    <ChapterHeading title="Resume preview" index={2} />
     <p class="muted small">
       If your browser doesn’t display PDFs, use the download or Open PDF link
       above.

@@ -1,4 +1,5 @@
 ---
+import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import { profile, experience } from "../data/profile";
@@ -15,7 +16,10 @@ import access from "../data/document-access.json";
     description="For recruiters, hiring teams and authorized background-check partners. Tell me who you are, which records you need and the purpose of your request."
   />
   <section class="card card-pad" style="margin-bottom:24px">
-    <h2>Supporting a clear, professional hiring process</h2>
+    <ChapterHeading
+      title="Supporting a clear, professional hiring process"
+      index={0}
+    />
     <p>
       Recruiters, hiring managers and authorized background-check partners can
       request the records relevant to a specific employment review. Please
@@ -41,7 +45,7 @@ import access from "../data/document-access.json";
   <div class="contact-grid">
     <div class="stack">
       <section class="card card-pad">
-        <h2>Request a specific record</h2>
+        <ChapterHeading title="Request a specific record" index={1} />
         <p>
           Experience letters, relieving letters, joining or offer letters, and
           supporting employment records can be requested for a relevant company.
@@ -83,7 +87,7 @@ import access from "../data/document-access.json";
         </p>
       </section>
       <section class="card card-pad">
-        <h2>What happens next</h2>
+        <ChapterHeading title="What happens next" index={2} />
         <ol>
           <li>
             <strong>Identify the request.</strong> Choose the company and
@@ -107,7 +111,7 @@ import access from "../data/document-access.json";
     </div>
     <aside class="stack">
       <section class="card card-pad">
-        <h2>Private by default</h2>
+        <ChapterHeading title="Private by default" index={3} />
         <p>
           Employment records are not part of this public website or its GitHub
           repository. Sending a request does not grant access to a document or
@@ -119,7 +123,7 @@ import access from "../data/document-access.json";
         </p>
       </section>
       <section class="card card-pad">
-        <h2>Need a public document?</h2>
+        <ChapterHeading title="Need a public document?" index={4} />
         <p>
           The resume and original certification files are available without an
           employment-document request.
@@ -134,7 +138,7 @@ import access from "../data/document-access.json";
         </div>
       </section>
       <section class="card card-pad">
-        <h2>Questions about verification?</h2>
+        <ChapterHeading title="Questions about verification?" index={5} />
         <a href={`mailto:${access.ownerEmail}`}>{access.ownerEmail}</a>
       </section>
     </aside>

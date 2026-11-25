@@ -36,9 +36,7 @@ const serviceMarks = [
         data-service-package
       >
         <div class="service-visual-top">
-          <span class="service-number" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-          </span>
+          <Icon name={s.icon} size={96} />
           <VisualCapability technologies={serviceMarks[index]} compact />
         </div>
         <span class="icon-tile">

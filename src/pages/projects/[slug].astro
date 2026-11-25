@@ -1,4 +1,5 @@
 ---
+import ChapterHeading from "../../components/ChapterHeading.astro";
 import Layout from "../../layouts/Layout.astro";
 import ProjectTechnologyStack from "../../components/ProjectTechnologyStack.astro";
 import Icon from "../../components/Icon.astro";
@@ -71,40 +72,52 @@ const sourceLabel = hasPublicSource
     </span>
   </nav>
 
-  <header class="detail-header case-study-header">
-    <p class="eyebrow">
-      {projectType} · {readingMinutes} min read
-    </p>
-    <h1>{p.title}</h1>
-    <p>{p.summary}</p>
-    <div class="case-study-byline">
-      <img src="/images/gokul-raja.webp" alt="" width="38" height="38" />
-      <div>
-        <a href="/about/">Gokul Raja</a>
-        <span>{p.organization}</span>
+  <header class="detail-header case-study-header illustrated-case-header">
+    <div class="case-header-copy">
+      <p class="eyebrow">
+        {projectType} · {readingMinutes} min read
+      </p>
+      <h1>{p.title}</h1>
+      <p>{p.summary}</p>
+      <div class="case-study-byline">
+        <img src="/images/gokul-raja.webp" alt="" width="38" height="38" />
+        <div>
+          <a href="/about/">Gokul Raja</a>
+          <span>{p.organization}</span>
+        </div>
       </div>
-    </div>
-    <ProjectTechnologyStack technologies={p.technologies} />
-    <div class="tags" aria-label="Project technologies">
-      {p.technologies.map((technology) => (
-        <span class="badge">{technology}</span>
-      ))}
-    </div>
-    {(p.liveDemo || hasPublicSource) && (
-      <div class="button-row case-study-actions">
-        {p.liveDemo && (
-          <a class="button primary" href={p.liveDemo}>
-            <Icon name="external" size={17} />
-            Open live website
-          </a>
-        )}
-        {hasPublicSource && (
-          <a class="button secondary" href={p.github}>
-            <Icon name="github" size={17} />
-            Browse public source
-          </a>
-        )}
+      <ProjectTechnologyStack technologies={p.technologies} />
+      <div class="tags" aria-label="Project technologies">
+        {p.technologies.map((technology) => (
+          <span class="badge">{technology}</span>
+        ))}
       </div>
+      {(p.liveDemo || hasPublicSource) && (
+        <div class="button-row case-study-actions">
+          {p.liveDemo && (
+            <a class="button primary" href={p.liveDemo}>
+              <Icon name="external" size={17} />
+              Open live website
+            </a>
+          )}
+          {hasPublicSource && (
+            <a class="button secondary" href={p.github}>
+              <Icon name="github" size={17} />
+              Browse public source
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+    {p.image && (
+      <a
+        class="case-header-art"
+        href="#overview"
+        tabindex="-1"
+        aria-hidden="true"
+      >
+        <img src={p.image} width="700" height="400" alt="" loading="eager" />
+      </a>
     )}
   </header>
 
@@ -208,13 +221,13 @@ const sourceLabel = hasPublicSource
             )}
           </section>
         )}
-        {sections.map((section) => (
+        {sections.map((section, index) => (
           <section
             class="card case-study-section"
             id={sectionId(section.title)}
             data-case-study-section
           >
-            <h2>{section.title}</h2>
+            <ChapterHeading title={section.title} index={index} />
             {section.paragraphs.map((paragraph) => (
               <p>{paragraph}</p>
             ))}
@@ -395,7 +408,7 @@ const sourceLabel = hasPublicSource
   .case-study-byline span {
     display: block;
     font-size: 13px;
-    color: var(--muted);
+    color: #c2d4e2;
   }
   .case-study-actions {
     margin-top: 22px;
