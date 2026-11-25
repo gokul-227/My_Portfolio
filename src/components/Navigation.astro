@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import { profile } from "../data/profile";
 const path = Astro.url.pathname;
+const languagePath = path === "/404/" ? "/404.html" : path;
 const links = [
   ["/", "Home", "home"],
   ["/about/", "About", "user"],
@@ -22,8 +23,13 @@ const moreLinks = [
 <header class="site-header">
   <div class="nav-shell">
     <a href="/" class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        g<span>.</span>
+      <span class="brand-mark brand-monogram" aria-hidden="true">
+        <img
+          src="/images/brand/gr-monogram.svg"
+          alt=""
+          width="40"
+          height="40"
+        />
       </span>
       <span>
         Gokul Raja<span class="brand-sub">ENGINEERING & ARCHITECTURE</span>
@@ -80,6 +86,30 @@ const moreLinks = [
       </details>
     </nav>
     <div class="nav-actions">
+      <div class="language-picker" role="group" aria-label="Language">
+        <a
+          class="language-option"
+          data-header-language="en"
+          href={languagePath}
+          lang="en"
+          hreflang="en"
+          aria-current="page"
+          aria-label="EN: Read this page in English"
+        >
+          EN
+        </a>
+        <a
+          class="language-option language-switch"
+          data-header-language="de"
+          data-language-switch
+          href={`/de${languagePath}`}
+          lang="de"
+          hreflang="de"
+          aria-label="DE: Read this page in German"
+        >
+          DE
+        </a>
+      </div>
       <label class="theme-control">
         <Icon name="sun" size={18} />
         <span class="sr-only">Color theme</span>
@@ -111,6 +141,7 @@ const moreLinks = [
   </div>
 </header>
 <script>
+  const german = document.documentElement.lang === "de";
   const select = document.querySelector<HTMLSelectElement>("#theme-select");
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   function preference() {
@@ -144,7 +175,10 @@ const moreLinks = [
   const more = document.querySelector<HTMLDetailsElement>(".nav-more");
   function closeMenu() {
     toggle?.setAttribute("aria-expanded", "false");
-    toggle?.setAttribute("aria-label", "Open navigation");
+    toggle?.setAttribute(
+      "aria-label",
+      german ? "Navigation öffnen" : "Open navigation",
+    );
     nav?.classList.remove("is-open");
     if (more) more.open = false;
   }
@@ -153,7 +187,13 @@ const moreLinks = [
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute(
       "aria-label",
-      open ? "Close navigation" : "Open navigation",
+      open
+        ? german
+          ? "Navigation schließen"
+          : "Close navigation"
+        : german
+          ? "Navigation öffnen"
+          : "Open navigation",
     );
     nav?.classList.toggle("is-open", open);
   });
@@ -181,3 +221,70 @@ const moreLinks = [
     if (e.matches) closeMenu();
   });
 </script>
+<style>
+  .language-picker {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-alt);
+  }
+  .language-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 32px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--accent);
+    text-decoration: none;
+    border-radius: 5px;
+  }
+  .language-option[aria-current="page"] {
+    background: #0a66c2;
+    color: white;
+  }
+  .language-option:hover {
+    text-decoration: underline;
+  }
+  .language-option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .brand-monogram {
+    background: transparent;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .brand-monogram img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  @media (max-width: 380px) {
+    .nav-shell {
+      padding-inline: 8px;
+      gap: 4px;
+    }
+    .nav-actions {
+      gap: 4px;
+    }
+    .brand {
+      gap: 5px;
+    }
+    .theme-control select {
+      max-width: 55px;
+    }
+    .language-option {
+      min-width: 25px;
+    }
+    .nav-resume {
+      width: 31px;
+      height: 31px;
+      min-height: 31px;
+    }
+  }
+</style>

@@ -3,33 +3,38 @@ import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Icon from "../components/Icon.astro";
 import { creative, profile } from "../data/profile";
+import { creativeWorkPackages } from "../data/pageGuides";
+const briefEmail = `mailto:${profile.email}?subject=${encodeURIComponent("Creative project brief")}&body=${encodeURIComponent("Goal and audience:\nPlanned platform and formats:\nSource footage, images or brand assets:\nReferences and visual direction:\nRequired deliverables:\nTarget date and review contact:\n")}`;
 ---
 
 <Layout
   title="Creative, Video Editing & Digital Design Services"
-  description="Video editing, graphic design, brand identity, social content and visual storytelling services from Gokul Raja."
+  description="Video editing, photography post-production, graphic design, visual identity and social-content services, with clear briefs, review stages and deliverable handover."
 >
   <PageHeading
     eyebrow="CREATIVE & DIGITAL SERVICES"
-    title="Clear ideas. Considered visuals. Platform-ready delivery."
+    title="A clear message deserves considered visuals."
     description={creative.summary}
   />
   <section class="card card-pad creative-introduction">
     <h2>A creative practice alongside engineering</h2>
     <p>
-      I support visual communication through video, design and digital content.
-      The work starts with the message, audience and intended platform, then
-      connects creative direction with an organized production and review
-      process.
+      I combine visual storytelling with an organized production process:
+      understand the audience, define the message, shape the material and refine
+      the result through focused review. Engagements can range from one video or
+      image set to a coordinated collection of brand and social assets.
     </p>
     <p class="muted">
-      Engagements can cover a focused asset, a set of campaign materials or a
-      consistent content system. Scope, source material, usage requirements and
-      revision expectations are agreed before production.
+      Based in Berlin, I work from an agreed brief in English. The scope sets
+      out source material, creative direction, formats, revision rounds,
+      delivery dates and the files you need at handover.
     </p>
     <div class="button-row">
       <a class="button primary" href={profile.booking}>
         Discuss a creative project
+      </a>
+      <a class="button secondary" href={briefEmail}>
+        Send a creative brief
       </a>
       <a class="button secondary" href="/services/">
         Engineering & product services
@@ -37,70 +42,178 @@ import { creative, profile } from "../data/profile";
     </div>
   </section>
   <div class="skills-grid creative-catalog">
-    {creative.services.map((s) => (
+    {creativeWorkPackages.map((service) => (
       <section class="card card-pad">
         <span class="icon-tile">
-          <Icon name="spark" />
+          <Icon name={service.icon} />
         </span>
-        <h2 style="margin-top:18px">{s.title}</h2>
-        <p>{s.description}</p>
+        <h2 style="margin-top:18px">{service.title}</h2>
+        <p>{service.need}</p>
+        <h3>Possible scope</h3>
+        <ul>
+          {service.scope.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <h3>Agreed output</h3>
+        <p class="muted">{service.outputs}</p>
+        <p class="creative-tool-note">
+          <strong>Relevant tools:</strong> {service.tools}
+        </p>
       </section>
     ))}
   </div>
   <div class="content-grid" style="margin-top:24px">
     <div class="stack">
       <section class="card card-pad">
-        <h2>A structured creative workflow</h2>
-        <ol class="engineering-principles">
-          {creative.process.map((p) => (
-            <li>{p}</li>
-          ))}
+        <p class="eyebrow">BRIEF TO HANDOVER</p>
+        <h2>A production process with clear review points</h2>
+        <ol class="creative-stages">
+          <li>
+            <h3>Agree the brief</h3>
+            <p>
+              Clarify the audience, intended action, channel, visual references
+              and required deliverables. Review available source assets and
+              identify anything still needed before production begins.
+            </p>
+          </li>
+          <li>
+            <h3>Establish the direction</h3>
+            <p>
+              Align on a visual treatment, sample or initial structure
+              appropriate to the scope. Confirm the review contact and what
+              needs approval before developing the full asset set.
+            </p>
+          </li>
+          <li>
+            <h3>Produce and refine</h3>
+            <p>
+              Build the agreed edits or designs, then review consolidated
+              feedback against the brief. Keep changes, versions and approvals
+              clear so the final direction remains consistent.
+            </p>
+          </li>
+          <li>
+            <h3>Check and deliver</h3>
+            <p>
+              Review spelling, visual consistency, aspect ratio, resolution,
+              export settings and the agreed content. Deliver the final files
+              with an understandable folder structure and the agreed source or
+              editable material.
+            </p>
+          </li>
         </ol>
-        <p class="muted">
-          A clear brief and consolidated feedback help keep the visual direction
-          and final deliverables aligned with the intended use.
-        </p>
       </section>
       <section class="card card-pad">
-        <h2>Practical delivery considerations</h2>
+        <h2>What a complete handover includes</h2>
         <ul class="deliverable-list">
           <li>
-            Audience, message and brand direction defined before production.
+            The agreed asset list, with final versions clearly identified.
+          </li>
+          <li>Exports matched to the intended platform, size and format.</li>
+          <li>
+            Editable files or project sources where included in the scope.
           </li>
           <li>
-            Platform-specific formats, aspect ratios and export requirements.
+            Relevant font, stock-media and source-asset usage information
+            supplied for the project.
           </li>
           <li>
-            Organized source assets and an agreed review/revision process.
+            A record of approved variants and any remaining client-side
+            publishing steps.
           </li>
-          <li>
-            Consistency across related graphics, edits and campaign materials.
-          </li>
-          <li>Clear handover of the agreed final files and usage context.</li>
         </ul>
+        <p class="muted">
+          Success is reviewed against the communication goal, visual direction
+          and delivery requirements agreed in the brief. Campaign performance
+          can inform later iterations when the client has publishing and
+          audience data to share.
+        </p>
       </section>
     </div>
     <aside class="stack">
       <section class="card card-pad">
-        <h2>Creative toolkit</h2>
-        <div class="tags">
-          {creative.tools.map((t) => (
-            <span class="badge">{t}</span>
-          ))}
-        </div>
+        <h2>Start with these inputs</h2>
+        <ul>
+          <li>What should the audience understand or do?</li>
+          <li>Where will the content appear?</li>
+          <li>
+            Which footage, photographs, copy and brand assets are available?
+          </li>
+          <li>Which references show the direction you have in mind?</li>
+          <li>What formats, dates and approval steps matter?</li>
+        </ul>
+        <a class="button primary" href={briefEmail}>
+          Share your project brief
+        </a>
       </section>
       <section class="card card-pad">
-        <h2>Start with your brief</h2>
+        <h2>Creative toolkit</h2>
+        <div class="tags">
+          {creative.tools.map((tool) => (
+            <span class="badge">{tool}</span>
+          ))}
+        </div>
+        <p class="muted small">
+          Tools are chosen to suit the material, workflow and agreed handover
+          rather than prescribing one format for every project.
+        </p>
+      </section>
+      <section class="card card-pad">
+        <h2>Choose your inquiry channel</h2>
         <p class="muted">
-          Share the goal, audience, references, source assets and intended
-          platform.
+          Discuss scope directly or use a freelance platform for your preferred
+          contracting workflow.
         </p>
         <div class="section-nav">
           <a href="/contact/">Contact directly</a>
-          <a href={profile.upwork}>Upwork</a>
-          <a href={profile.fiverr}>Fiverr</a>
+          <a href={profile.booking}>Book a 30-minute call</a>
+          <a href={profile.upwork}>View Upwork profile</a>
+          <a href={profile.fiverr}>View Fiverr profile</a>
         </div>
       </section>
     </aside>
   </div>
 </Layout>
+<style>
+  .creative-catalog h3 {
+    font-size: 14px;
+    margin: 23px 0 9px;
+  }
+  .creative-catalog ul {
+    padding-left: 21px;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+  .creative-tool-note {
+    font-size: 12px;
+    line-height: 1.8;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .creative-stages {
+    padding-left: 22px;
+  }
+  .creative-stages li {
+    padding-left: 7px;
+    margin-bottom: 24px;
+  }
+  .creative-stages h3 {
+    font-size: 16px;
+    margin: 0 0 9px;
+  }
+  .creative-stages p {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.9;
+  }
+  aside ul {
+    padding-left: 20px;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+  aside .button {
+    margin-top: 13px;
+  }
+</style>

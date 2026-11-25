@@ -13,10 +13,24 @@ import { companies } from "../data/companies";
   <PageHeading
     eyebrow="EXPERIENCE & TECHNICAL OWNERSHIP"
     title="Platform engineering. Enterprise delivery."
-    description="The organizations, client contexts and engineering responsibilities behind my work — from healthcare data migration and governed lakehouses to connected application platforms."
+    description="From healthcare claims migration to governed AWS archival and connected engineering platforms: the systems I built, the decisions I worked through and the delivery responsibilities behind each role."
   />
   <div class="content-grid experience-layout">
     <div class="timeline">
+      <section class="card card-pad prose">
+        <p class="eyebrow">CAREER THROUGHLINE</p>
+        <h2>From moving data to engineering the platform around it.</h2>
+        <p>
+          My work has expanded from backend development and high-volume ETL into
+          cloud architecture, enterprise integration and platform delivery. Now
+          based in Berlin, I bring this background to conversations with
+          engineering teams across Germany and Europe. Across these roles, the
+          recurring challenge is the same: make data and services useful while
+          preserving validation, access control and operational clarity. Each
+          engagement below connects that technical scope with the client
+          context, applied skills and related case studies.
+        </p>
+      </section>
       {experience.map((e) => {
         const company = companies[e.companyKey];
         const relatedProjects = e.projectSlugs
@@ -199,8 +213,8 @@ import { companies } from "../data/companies";
       <section class="card card-pad">
         <h2>Discuss a role or a project</h2>
         <p class="muted small">
-          I welcome conversations about senior engineering opportunities and
-          focused consulting engagements.
+          Discuss a senior role in cloud, data or platform engineering, or a
+          consulting engagement covering architecture, integration or delivery.
         </p>
         <a class="button primary full" href="/contact/">
           Start a conversation

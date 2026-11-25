@@ -28,6 +28,73 @@ import { profile } from "../data/profile";
       </a>
     </div>
   </PageHeading>
+  <section class="card card-pad" style="margin-bottom:24px">
+    <h2>For recruiting and hiring teams</h2>
+    <p>
+      I’m based in Berlin and focus on senior opportunities in Germany and
+      Europe where AWS architecture, data-platform engineering and backend
+      implementation need to work together. My experience connects enterprise
+      data delivery with the practical work of building, testing and operating
+      cloud services.
+    </p>
+    <div class="resume-review-grid">
+      <div>
+        <h3>AWS solution architecture</h3>
+        <p>
+          Review how I approach service boundaries, security, infrastructure
+          automation and the cost of retaining and querying enterprise data.
+        </p>
+        <a href="/projects/inhouse-cloud-archival-solution/">
+          Explore the AWS archival platform
+        </a>
+      </div>
+      <div>
+        <h3>Senior data engineering</h3>
+        <p>
+          Explore metadata-driven pipelines, PySpark processing, historical data
+          management, orchestration and validation across enterprise workloads.
+        </p>
+        <a href="/projects/ciam-data-ingestion/">
+          Explore identity-data engineering
+        </a>
+      </div>
+      <div>
+        <h3>Backend and platform engineering</h3>
+        <p>
+          See integration workflows, API contracts, application data, delivery
+          automation and the operational responsibilities behind connected
+          systems.
+        </p>
+        <a href="/projects/api-system-integration/">
+          Explore enterprise API integration
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="card card-pad" style="margin-bottom:24px">
+    <h2>A practical route through my profile</h2>
+    <p>
+      The PDF provides a portable career summary. The experience page adds
+      employer and client context; the case studies explain the engineering work
+      in depth. Together they support both an initial screening conversation and
+      a detailed technical discussion.
+    </p>
+    <div class="button-row">
+      <a class="button secondary" href="/experience/">
+        Review the career timeline
+      </a>
+      <a class="button secondary" href="/certifications/">
+        Inspect original certifications
+      </a>
+      <a class="button secondary" href="/documents/">
+        Request employment verification
+      </a>
+    </div>
+    <p class="small muted" style="margin-top:20px">
+      Berlin, Germany · EU Blue Card holder; details on request · English fluent
+      · German B1, actively learning.
+    </p>
+  </section>
   <section class="card card-pad">
     <h2>Resume preview</h2>
     <p class="muted small">
@@ -46,3 +113,19 @@ import { profile } from "../data/profile";
     </object>
   </section>
 </Layout>
+<style>
+  .resume-review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .resume-review-grid p {
+    color: var(--muted);
+  }
+  @media (max-width: 800px) {
+    .resume-review-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

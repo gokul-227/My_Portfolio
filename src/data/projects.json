@@ -118,6 +118,17 @@
         "items": []
       },
       {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "Native geometry dependencies make runtime choice an application decision, not simply an infrastructure preference. Containerized delivery needs to preserve those dependencies while separating web-facing traffic from modeling workloads.",
+          "A useful architecture review starts with dependency and deployment boundaries before choosing a managed runtime."
+        ],
+        "items": [
+          "Decision to examine: Preserve runtime compatibility while modernizing delivery.",
+          "Technical walkthrough: Review which services can move independently, which artifacts must remain compatible and where a migration needs a coordinated release gate."
+        ]
+      },
+      {
         "title": "Delivery scope",
         "paragraphs": [
           "Ongoing neoBIM engagement. Public presentation is limited to high-level technical scope; internal code, endpoints, cloud identifiers and operational configurations are not reproduced."
@@ -244,6 +255,17 @@
           "The platform provides an architectural foundation for connected engineering workflows: shared identity, tenant-aware data access, reusable contracts and a controlled path from source changes to deployed services. Its significance is the integration of those concerns, rather than an unsupported claim about user scale or a completed production rollout."
         ],
         "items": []
+      },
+      {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "Authentication, project membership, relational state and long-running jobs meet at the API boundary. Separating background processing from synchronous requests makes failure and retry behavior easier to reason about.",
+          "This case is useful when a product needs reliable application workflows across several independently operated components."
+        ],
+        "items": [
+          "Decision to examine: Keep domain boundaries visible across a connected product.",
+          "Technical walkthrough: Trace one import or export from permission check through the job lifecycle and durable result; inspect what happens if deployment occurs during processing."
+        ]
       },
       {
         "title": "Delivery scope",
@@ -373,6 +395,17 @@
           "The result is an integrated product architecture covering work discovery and collaboration: public opportunities, professional profiles, communication, project organization and shared work artifacts. The live product is linked separately from this portfolio; source access is not advertised here."
         ],
         "items": []
+      },
+      {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "Public job discovery benefits from crawlable entry points; applications, collaboration and administration require server-enforced identity and ownership. The important boundary is the transition from public content to state-changing actions.",
+          "The work demonstrates how product navigation, durable data and backend permission rules need to evolve together."
+        ],
+        "items": [
+          "Decision to examine: Connect public discovery to protected workspace behavior.",
+          "Technical walkthrough: Walk through a public job, authenticated application and staff action; compare their authorization and persistence requirements."
+        ]
       },
       {
         "title": "Delivery scope",
@@ -505,6 +538,17 @@
           "The application demonstrates the engineering relationships behind a membership product: protected content, durable conversations, scoped media access and a transactional sandbox lifecycle. It provides a concrete full-stack implementation without implying that real billing, payouts or production media processing are already available."
         ],
         "items": []
+      },
+      {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "A pending sandbox checkout is not an active membership. Signed billing events and fresh media authorization keep content access tied to server-side entitlement state rather than a browser success screen.",
+          "The transferable value is disciplined access control around subscriptions and private content; real-money settlement remains outside the stated sandbox scope."
+        ],
+        "items": [
+          "Decision to examine: Treat paid access as an entitlement lifecycle.",
+          "Technical walkthrough: Review duplicate or delayed sandbox events, revoked membership and a direct request for a private media object."
+        ]
       },
       {
         "title": "Delivery scope",
@@ -657,6 +701,17 @@
         ]
       },
       {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "Copying records into Iceberg does not establish that deletion is safe. Schema, row-count and checksum reconciliation provide evidence before retention, legal-hold or purge rules can advance the lifecycle.",
+          "This is a data-governance problem as much as a storage problem: archived information must remain interpretable and recoverable."
+        ],
+        "items": [
+          "Decision to examine: Separate successful extraction from safe source removal.",
+          "Technical walkthrough: Follow one table from discovery through reconciliation and identify the evidence that permits or prevents the next lifecycle stage."
+        ]
+      },
+      {
         "title": "Delivery scope",
         "paragraphs": [
           "Enterprise delivery for NatWest Group. Source code, production data and internal configuration are confidential."
@@ -803,6 +858,17 @@
           "Reduced manual intervention for HCM-Taleo data exchange",
           "Centralized configuration and logging for maintainability",
           "Enabled faster troubleshooting and operational efficiency"
+        ]
+      },
+      {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "The middleware translates Eightfold requests into permitted HCM or Taleo operations. Endpoint configuration reduces duplicated routing logic, but authorization and error semantics must remain explicit for each operation.",
+          "This case is relevant to integrations where several vendor contracts must be mediated through one controlled API surface."
+        ],
+        "items": [
+          "Decision to examine: Centralize integration rules without hiding downstream failures.",
+          "Technical walkthrough: Inspect an invalid parameter, an unauthorized operation and a downstream timeout; explain what the caller and operator each need to see."
         ]
       },
       {
@@ -955,6 +1021,17 @@
           "Secured and auditable automated migration to Taleo SMB",
           "Enhanced reliability, monitoring, and alerting for stakeholders",
           "Enabled compliance with enterprise data handling policies"
+        ]
+      },
+      {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "An extracted HCM report and a successfully delivered Taleo file are different states. Airflow ordering, staging and DynamoDB execution metadata connect API extraction to the SMB handoff.",
+          "The value lies in making an otherwise opaque scheduled exchange observable to technical and operational stakeholders."
+        ],
+        "items": [
+          "Decision to examine: Make report transfer traceable across a file boundary.",
+          "Technical walkthrough: Trace a failed transfer after successful extraction and explain how execution metadata distinguishes re-extraction from delivery recovery."
         ]
       },
       {
@@ -1115,6 +1192,17 @@
           "Scalable, reusable pipelines improved operational efficiency",
           "Enhanced compliance with audit-ready logging and reporting",
           "Seamless integration with HCM APIs for Worker and Salary data"
+        ]
+      },
+      {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "A CSV record may be syntactically valid yet unsuitable for a Worker or Salary API. Pre-validation and explicit mappings reduce ambiguity before a sequential onboarding workflow creates downstream business state.",
+          "This case demonstrates the care required when batch data becomes state-changing business API calls."
+        ],
+        "items": [
+          "Decision to examine: Validate before crossing an irreversible business boundary.",
+          "Technical walkthrough: Review a missing required field and a failure between Worker and Salary operations; identify what reconciliation evidence an operator needs."
         ]
       },
       {
@@ -1282,6 +1370,17 @@
         ]
       },
       {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "A conformed identity analytics model must support new data while keeping the documented 13-month window consistent. Incremental loads and historical purges are coupled parts of the same dataset lifecycle.",
+          "The engineering value is a maintainable reporting foundation with visible retention behavior rather than an accumulating collection of extracts."
+        ],
+        "items": [
+          "Decision to examine: Balance incremental history with explicit retention.",
+          "Technical walkthrough: Compare a newly arrived event with an expiring historical record and trace both through the analytical tables and reporting layer."
+        ]
+      },
+      {
         "title": "Delivery scope",
         "paragraphs": [
           "Enterprise data-engineering work at eClerx. Customer identity records, internal reports and source code are not published."
@@ -1443,6 +1542,17 @@
           "Reduced manual efforts and turnaround time for reporting",
           "Enabled fully automated, auditable, and scalable data pipeline",
           "Stakeholders receive timely, accurate dashboards for decision-making"
+        ]
+      },
+      {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "Replacing a spreadsheet requires preserving the meaning of its calculations, not just reproducing its final cells. PySpark transformations, reporting-period selection and rolling-history management make those rules explicit.",
+          "The useful outcome is a repeatable reporting workflow whose calculations and execution can be investigated independently."
+        ],
+        "items": [
+          "Decision to examine: Turn spreadsheet logic into reviewable transformations.",
+          "Technical walkthrough: Select a representative business calculation and compare source inputs, transformation logic and the corresponding Tableau result."
         ]
       },
       {
@@ -1612,6 +1722,17 @@
         "items": []
       },
       {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "An upload event starts processing; it does not prove that PostgreSQL is ready for application queries. Validation, persistence and status notifications form the contract between asynchronous ingestion and synchronous APIs.",
+          "This case is valuable when modernizing file-driven applications without losing visibility into the business processing lifecycle."
+        ],
+        "items": [
+          "Decision to examine: Use ingestion status to connect files and application state.",
+          "Technical walkthrough: Trace an invalid spreadsheet and a successful upload through EventBridge, processing status and the transaction/search interfaces."
+        ]
+      },
+      {
         "title": "Future directions",
         "paragraphs": [
           "These items were identified as potential future enhancements, separate from the implemented scope."
@@ -1779,6 +1900,17 @@
           "Enterprise delivery at Aligned Automation. Future streaming and expanded observability ideas remain separate from the documented implemented scope."
         ],
         "items": []
+      },
+      {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "Learning datasets arrive with different source structures. Raw, refined and conformed stages allow cleansing and business rules to evolve before PostgreSQL and API consumers depend on the result.",
+          "This approach reduces the integration burden on consumers while retaining a clear place to inspect transformation decisions."
+        ],
+        "items": [
+          "Decision to examine: Expose a conformed model instead of source-specific formats.",
+          "Technical walkthrough: Choose one field that changes meaning between source and conformed layers; explain the rule and its downstream effect."
+        ]
       },
       {
         "title": "Future directions",
@@ -1952,6 +2084,17 @@
         "items": []
       },
       {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "An archive only serves its purpose if it can be interpreted and restored into an intended target. Configuration, validation evidence and restoration scripts must be considered alongside controlled source purge.",
+          "The case highlights recoverability as a design requirement rather than a task deferred until after operational data has been removed."
+        ],
+        "items": [
+          "Decision to examine: Design archival and restoration as related workflows.",
+          "Technical walkthrough: Review how an operator selects archival scope and later establishes that restored data matches the intended dataset."
+        ]
+      },
+      {
         "title": "Future directions",
         "paragraphs": [
           "These items were identified as potential future enhancements, separate from the implemented scope."
@@ -2103,6 +2246,17 @@
         ]
       },
       {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "Mainframe field layouts and copybooks encode assumptions that a cloud file format cannot recover automatically. Mapping and Syncsort conversion need reconciliation and business interpretation before Athena queryability is useful.",
+          "The work illustrates why migration acceptance needs both data completeness checks and stakeholder review of meaning."
+        ],
+        "items": [
+          "Decision to examine: Preserve meaning across legacy data representations.",
+          "Technical walkthrough: Walk through a copybook field, its mapped output and a reconciliation check; explain how a format-correct result could still be semantically wrong."
+        ]
+      },
+      {
         "title": "Delivery scope",
         "paragraphs": [
           "Enterprise work at IBM. Healthcare records, copybooks and internal implementation artifacts are not included in the public case study."
@@ -2245,6 +2399,17 @@
           "Improves data governance and auditability",
           "Reduces manual effort and operational overhead",
           "Scalable and reusable across multiple environments"
+        ]
+      },
+      {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "Archive-IO separates the archival job from the validation job and attaches reporting evidence to an execution. This makes the difference between data movement and reconciled completion visible in the workflow.",
+          "The personal implementation demonstrates an auditable workflow pattern; it does not establish enterprise retention compliance by itself."
+        ],
+        "items": [
+          "Decision to examine: Keep archival and validation independently inspectable.",
+          "Technical walkthrough: Inspect schema, row-count and checksum disagreement; identify how a failed validation should appear in job metadata and the PDF report."
         ]
       },
       {
@@ -2398,6 +2563,17 @@
         ]
       },
       {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "Flat-file upload requires a schema and integrity contract before orchestration turns it into an Iceberg dataset. Early validation provides a clearer failure boundary than relying on a later query error.",
+          "This case makes file onboarding, processing state and analytical consumption visible as one bounded personal engineering workflow."
+        ],
+        "items": [
+          "Decision to examine: Reject ambiguous files before expensive transformation.",
+          "Technical walkthrough: Compare an invalid upload, a valid transformation and an Athena query; explain which stage owns each failure."
+        ]
+      },
+      {
         "title": "Delivery scope",
         "paragraphs": [
           "Personal implementation with a verified private source repository. Public project content excludes credentials, real source files and internal cloud configuration."
@@ -2547,6 +2723,17 @@
         ]
       },
       {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "ArchiveLake coordinates connection metadata, table selection, Glue execution and independent validation. Supporting multiple source databases increases the importance of explicit schema assumptions and comparable job history.",
+          "The value is a reusable governance-oriented design exploration, with no implied production estate or independently audited compliance certification."
+        ],
+        "items": [
+          "Decision to examine: Separate source configuration from execution evidence.",
+          "Technical walkthrough: Choose two source schemas and identify which mappings can be shared and which must stay source-specific; inspect the resulting reconciliation records."
+        ]
+      },
+      {
         "title": "Delivery scope",
         "paragraphs": [
           "Personal implementation with a private source repository, covering multiple database families. Source available on request."
@@ -2690,6 +2877,17 @@
           "Accelerates data-driven decision making",
           "Reduces dependency on data engineers for queries",
           "Enables self-service analytics on data lakes"
+        ]
+      },
+      {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "LakeChat uses schema-aware rule-based SQL construction. Showing the generated SQL and execution context keeps the translation inspectable and defines a narrower capability than unrestricted natural-language reasoning.",
+          "This project connects dataset onboarding, query execution and visualization while making the limits of its question-to-SQL approach explicit."
+        ],
+        "items": [
+          "Decision to examine: Make constrained natural-language queries inspectable.",
+          "Technical walkthrough: Try a supported question and an ambiguous one; assess whether the schema mapping, SQL and result explain the behavior clearly."
         ]
       },
       {
@@ -2840,6 +3038,17 @@
         ]
       },
       {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "EngineerGPT uses document chunking, sentence-transformer embeddings and FAISS retrieval to construct extractive answers. Source references let the reader inspect the evidence rather than treating fluent wording as correctness.",
+          "The project demonstrates retrieval and evidence presentation; it does not claim a general-purpose generative assistant or independently benchmarked answer accuracy."
+        ],
+        "items": [
+          "Decision to examine: Favor source-grounded retrieval over unsupported answers.",
+          "Technical walkthrough: Ask a question with a clear source passage and one absent from the corpus; inspect chunk relevance, overlap and citation usefulness."
+        ]
+      },
+      {
         "title": "Delivery scope",
         "paragraphs": [
           "Personal implementation with a verified private source repository. Internal documents, embeddings and real knowledge-base content are not included in the public portfolio."
@@ -2983,6 +3192,17 @@
           "Improves system reliability and business insights",
           "Reduces manual data analysis effort",
           "Supports data-driven decision making"
+        ]
+      },
+      {
+        "title": "Engineering decision review",
+        "paragraphs": [
+          "Isolation Forest, Z-score and IQR embody different assumptions about unusual observations. Profiling, sensitivity controls and plotted context help users interpret flags rather than assuming every flagged value is an incident.",
+          "The useful capability is explainable exploration of time-series behavior; no fraud-detection accuracy or operational performance guarantee is implied."
+        ],
+        "items": [
+          "Decision to examine: Treat an anomaly as a review signal rather than a verdict.",
+          "Technical walkthrough: Compare detector outputs on the same series and inspect the effect of sensitivity; discuss seasonality, missing data and false positives."
         ]
       },
       {

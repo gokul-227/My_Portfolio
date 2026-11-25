@@ -1,30 +1,43 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
+import TechnologyLogo from "../components/TechnologyLogo.astro";
 const aws = [
   {
     title: "AWS Certified Solutions Architect – Associate",
     file: "aws-solution-architect-associate.jpg",
     issued: "8 July 2024",
     expires: "8 July 2027",
+    scope:
+      "Architecture choices across compute, storage, networking, security, resilience and cost. In my portfolio, that foundation connects to governed AWS data platforms and cloud modernization.",
+    project: "/projects/inhouse-cloud-archival-solution/",
   },
   {
     title: "AWS Certified Data Engineer – Associate",
     file: "aws-data-engineer-associate.jpg",
     issued: "28 October 2024",
     expires: "28 October 2027",
+    scope:
+      "Data ingestion, transformation, orchestration, storage and operational quality. Relevant work includes Glue and PySpark pipelines, lakehouse structures and historical data management.",
+    project: "/projects/ciam-data-ingestion/",
   },
   {
     title: "AWS Certified Developer – Associate",
     file: "aws-developer-associate.jpg",
     issued: "3 June 2024",
     expires: "3 June 2027",
+    scope:
+      "Application development and delivery on AWS, including service integration, access control, deployment and troubleshooting. Explore the backend and integration case studies for implementation context.",
+    project: "/projects/api-system-integration/",
   },
   {
     title: "AWS Certified Cloud Practitioner",
     file: "aws-cloud-practioner.jpg",
     issued: "31 May 2024",
     expires: "31 May 2027",
+    scope:
+      "The shared vocabulary of cloud concepts, service models, security responsibilities and commercial considerations. This foundation supports clear discussions with both technical and business stakeholders.",
+    project: "/skills/",
   },
 ];
 const azure = [
@@ -58,13 +71,38 @@ const azure = [
     title="Certifications, with the original records."
     description="A foundation in cloud architecture, data engineering, application development and Azure AI. Open the original certificate to inspect the credential and its dates."
   />
+  <section class="card card-pad" style="margin-bottom:28px">
+    <h2>Credentials in context</h2>
+    <p>
+      Certifications are one part of an engineering profile. My case studies
+      show how architecture, data processing, backend integration and operating
+      practices come together in actual work. For a hiring review, I recommend
+      considering the original credentials alongside the career timeline and
+      technical examples.
+    </p>
+    <div class="button-row">
+      <a class="button secondary" href="/experience/">
+        Career and client context
+      </a>
+      <a class="button secondary" href="/projects/">
+        Technical case studies
+      </a>
+      <a class="button secondary" href="/skills/">
+        Applied capabilities
+      </a>
+    </div>
+  </section>
   <section aria-labelledby="aws-heading" class="stack">
-    <h2 id="aws-heading">Amazon Web Services</h2>
+    <h2 id="aws-heading" class="provider-heading">
+      <TechnologyLogo name="aws" size="md" /> Amazon Web Services
+    </h2>
     <div class="certification-grid">
       {aws.map((c) => (
         <article class="card card-pad">
           <a
             href={`/certifications/${c.file}`}
+            data-cert-preview
+            data-cert-title={c.title}
             aria-label={`View original ${c.title} certificate`}
           >
             <img
@@ -76,14 +114,23 @@ const azure = [
             />
           </a>
           <h3>{c.title}</h3>
+          <p>{c.scope}</p>
           <p class="small muted">
             Issued {c.issued}
             <br />
             Valid until {c.expires}, as printed on the certificate.
           </p>
-          <a class="button secondary" href={`/certifications/${c.file}`}>
+          <a
+            class="button secondary"
+            href={`/certifications/${c.file}`}
+            data-cert-preview
+            data-cert-title={c.title}
+          >
             View original certificate
           </a>
+          <p style="margin-top:16px">
+            <a href={c.project}>Explore related engineering work</a>
+          </p>
         </article>
       ))}
     </div>
@@ -93,7 +140,9 @@ const azure = [
     class="stack"
     style="margin-top:32px"
   >
-    <h2 id="azure-heading">Microsoft Azure</h2>
+    <h2 id="azure-heading" class="provider-heading">
+      <TechnologyLogo name="azure" size="md" /> Microsoft Azure
+    </h2>
     <div class="certification-grid">
       {azure.map((c) => (
         <article class="card card-pad">
@@ -101,7 +150,12 @@ const azure = [
           <h3>{c.title}</h3>
           <p class="small muted">Achieved {c.issued}</p>
           <p>{c.status}</p>
-          <a class="button secondary" href={`/certifications/${c.file}`}>
+          <a
+            class="button secondary"
+            href={`/certifications/${c.file}`}
+            data-cert-preview
+            data-cert-title={c.title}
+          >
             View original certificate PDF
           </a>
         </article>
@@ -123,8 +177,180 @@ const azure = [
       .
     </p>
   </section>
+  <section class="card card-pad" style="margin-top:24px">
+    <h2>Cloud and AI learning in practice</h2>
+    <p>
+      The Azure records reflect a foundation in cloud services and AI concepts,
+      including an earlier Azure AI Engineer credential. My current applied-AI
+      project work includes knowledge retrieval, conversational analytics and
+      anomaly detection, while AWS remains the primary platform in my enterprise
+      data-engineering experience.
+    </p>
+    <p>
+      For a technical conversation, I can walk through a project's architecture,
+      explain the choice of services and discuss how validation, access
+      boundaries and operating requirements influenced implementation.
+    </p>
+    <a class="button primary" href="/contact/">
+      Arrange a technical conversation
+    </a>
+  </section>
+  <dialog id="certificate-viewer" aria-labelledby="certificate-viewer-title">
+    <div class="certificate-viewer-bar">
+      <h2 id="certificate-viewer-title">Certificate preview</h2>
+      <button
+        type="button"
+        class="button secondary"
+        id="certificate-close"
+        autofocus
+      >
+        Close preview
+      </button>
+    </div>
+    <p id="certificate-name"></p>
+    <div id="certificate-content"></div>
+    <div class="button-row">
+      <a class="button primary" id="certificate-download" download>
+        Download original certificate
+      </a>
+      <a
+        class="button secondary"
+        id="certificate-open"
+        target="_blank"
+        rel="noopener"
+      >
+        Open original in a new tab
+      </a>
+    </div>
+    <p class="small muted">
+      If the preview does not load, open or download the original certificate.
+    </p>
+  </dialog>
+  <script>
+    const dialog = document.querySelector<HTMLDialogElement>(
+      "#certificate-viewer",
+    );
+    const content = document.querySelector<HTMLDivElement>(
+      "#certificate-content",
+    );
+    const name =
+      document.querySelector<HTMLParagraphElement>("#certificate-name");
+    const download = document.querySelector<HTMLAnchorElement>(
+      "#certificate-download",
+    );
+    const original =
+      document.querySelector<HTMLAnchorElement>("#certificate-open");
+    let opener: HTMLAnchorElement | null = null;
+    document
+      .querySelectorAll<HTMLAnchorElement>("a[data-cert-preview]")
+      .forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            !dialog?.showModal ||
+            !content ||
+            !name ||
+            !download ||
+            !original
+          )
+            return;
+          event.preventDefault();
+          opener = link;
+          const title = link.dataset.certTitle || "";
+          const german = document.documentElement.lang === "de";
+          name.textContent = title;
+          download.href = link.href;
+          original.href = link.href;
+          const asset = document.createElement(
+            link.pathname.endsWith(".pdf") ? "iframe" : "img",
+          );
+          asset.setAttribute("src", link.href);
+          if (asset instanceof HTMLIFrameElement)
+            asset.title =
+              (german ? "Zertifikatsvorschau: " : "Certificate preview: ") +
+              title;
+          else asset.alt = title;
+          content.replaceChildren(asset);
+          dialog.showModal();
+        });
+      });
+    document
+      .querySelector("#certificate-close")
+      ?.addEventListener("click", () => dialog?.close());
+    dialog?.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") return;
+      const controls = dialog.querySelectorAll<HTMLElement>(
+        "button, a[href], iframe",
+      );
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    });
+    dialog?.addEventListener("close", () => {
+      content?.replaceChildren();
+      opener?.focus();
+    });
+  </script>
 </Layout>
 <style>
+  .provider-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #certificate-viewer {
+    width: min(1100px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    box-sizing: border-box;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  #certificate-viewer::backdrop {
+    background: rgb(0 0 0 / 0.72);
+  }
+  .certificate-viewer-bar {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #certificate-viewer-title {
+    font-size: 22px;
+  }
+  #certificate-content {
+    margin: 16px 0;
+  }
+  #certificate-content :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: auto;
+  }
+  #certificate-content :global(iframe) {
+    width: 100%;
+    height: 60dvh;
+    min-height: 260px;
+    border: 1px solid var(--line);
+  }
+  #certificate-name {
+    overflow-wrap: anywhere;
+  }
+
   .certification-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

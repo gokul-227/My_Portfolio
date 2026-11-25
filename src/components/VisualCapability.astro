@@ -1,0 +1,16 @@
+---
+import TechnologyLogo from "./TechnologyLogo.astro";
+interface Props {
+  technologies: string[];
+  compact?: boolean;
+}
+const { technologies, compact = false } = Astro.props;
+---
+
+<div class:list={["technology-band", { compact }]} aria-hidden="true">
+  {technologies.map((name) => (
+    <span class="technology-medallion">
+      <TechnologyLogo name={name} size={compact ? "sm" : "md"} />
+    </span>
+  ))}
+</div>

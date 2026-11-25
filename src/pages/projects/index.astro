@@ -8,13 +8,77 @@ import { projects } from "../../data/profile";
 
 <Layout
   title="Projects & Case Studies"
-  description="Sixteen enterprise case studies and personal projects spanning AWS data platforms, backend integration, analytics and applied AI."
+  description="Twenty technical case studies across cloud platforms, data engineering, integration and applied AI, with architecture decisions, validation and delivery scope."
 >
   <PageHeading
     eyebrow="SELECTED WORK & EXPLORATIONS"
     title="Ideas engineered into systems."
-    description="Explore enterprise case studies and personal projects in cloud architecture, data platforms, integration and applied AI."
+    description="Explore 20 technical case studies: the problem, my contribution, the architecture and the decisions behind the work. Enterprise delivery and independent engineering are clearly identified."
   />
+  <section
+    class="discovery-grid"
+    aria-label="Explore work by engineering challenge"
+  >
+    {[
+      {
+        title: "AWS architecture & platform engineering",
+        description:
+          "Service boundaries, runtime constraints and coordinated delivery.",
+        slug: "neobim-cloud-platform",
+        query: "cloud",
+      },
+      {
+        title: "Senior data engineering & governance",
+        description:
+          "Reconciliation, retention and recoverable data lifecycles.",
+        slug: "inhouse-cloud-archival-solution",
+        query: "archival",
+      },
+      {
+        title: "Backend integration & modernization",
+        description:
+          "Business APIs, conformed models and observable workflows.",
+        slug: "csv-to-api-migration",
+        query: "API",
+      },
+      {
+        title: "Applied AI & product engineering",
+        description:
+          "Grounded retrieval, inspectable analytics and protected product experiences.",
+        slug: "aws-engineering-knowledge-chatbot",
+        query: "AI",
+      },
+    ].map((path) => (
+      <article class="card discovery-card">
+        <p class="eyebrow">Explore a technical challenge</p>
+        <h2>{path.title}</h2>
+        <p>{path.description}</p>
+        <a href={`/projects/${path.slug}/`}>
+          Read a relevant case study <span aria-hidden="true">→</span>
+        </a>
+        <a
+          class="small"
+          href={`/projects/?q=${encodeURIComponent(path.query)}`}
+        >
+          Search related projects
+        </a>
+      </article>
+    ))}
+  </section>
+  <section class="card review-guide" aria-labelledby="review-guide-title">
+    <h2 id="review-guide-title">Built for a technical conversation</h2>
+    <p>
+      Each case study connects the engineering problem to implementation
+      boundaries, data flow, security, validation and operations. Start with the
+      decision brief, then explore the details that matter to your role or
+      project.
+    </p>
+    <p class="small muted">
+      Professional work is presented without confidential source code or
+      internal data. Independent projects state their scope and limitations;
+      future directions are separated from documented capabilities.
+    </p>
+  </section>
   <div class="card filter-bar" id="project-controls" hidden>
     <div class="filter-buttons" role="group" aria-label="Filter projects">
       <button type="button" data-filter="all" aria-pressed="true">
@@ -81,7 +145,9 @@ import { projects } from "../../data/profile";
     }
     const status = document.querySelector("#results-count");
     if (status)
-      status.textContent = `${count} ${count === 1 ? "project" : "projects"}`;
+      status.textContent = document.documentElement.lang === "de"
+        ? `${count} ${count === 1 ? "Projekt" : "Projekte"}`
+        : `${count} ${count === 1 ? "project" : "projects"}`;
     const empty = document.querySelector<HTMLElement>("#empty-projects");
     if (empty) empty.hidden = count !== 0;
     buttons.forEach((b) =>
@@ -105,3 +171,41 @@ import { projects } from "../../data/profile";
     input?.focus();
   });
 </script>
+
+<style>
+  .discovery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .discovery-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .discovery-card h2 {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .discovery-card p {
+    margin: 0;
+  }
+  .discovery-card > a {
+    margin-top: auto;
+  }
+  .discovery-card > a.small {
+    margin-top: 0;
+  }
+  .review-guide {
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 650px) {
+    .discovery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

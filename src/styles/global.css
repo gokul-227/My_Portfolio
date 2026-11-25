@@ -3851,3 +3851,7 @@ body {
     overflow-y: auto;
   }
 }
+
+/* German compounds must remain readable on narrow cards and headings. */
+html[lang="de"] main { overflow-wrap: anywhere; hyphens: auto; }
+html[lang="de"] .decision-grid > * { min-width: 0; }

@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
-    "build": "astro build",
+    "build": "astro build && node scripts/build-locales.mjs",
     "preview": "astro preview --host 127.0.0.1",
     "typecheck": "astro check",
     "lint": "eslint .",
     "validate": "node scripts/validate-build.mjs",
     "test": "playwright test",
-    "test:documents": "node --test integrations/document-access/test.mjs"
+    "test:documents": "node --test integrations/document-access/test.mjs",
+    "translations:extract": "astro build && node scripts/extract-translations.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -24,6 +25,7 @@
     "@playwright/test": "^1.65.1",
     "eslint": "^10.15.0",
     "eslint-plugin-astro": "^3.2.1",
+    "parse5": "^8.1.1",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.5",

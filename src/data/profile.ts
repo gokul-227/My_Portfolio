@@ -31,7 +31,7 @@ export const services = [
     icon: "chart",
     paragraphs: [
       "Review cloud usage and workload behavior to identify avoidable cost, inefficient processing and operational bottlenecks. Recommendations connect engineering decisions with service-level needs and delivery constraints.",
-      "The work begins with a baseline and a clear measurement plan. Changes are prioritized by impact, effort and risk, then verified against the workload rather than presented as guaranteed percentage savings.",
+      "The work begins with a baseline and a clear measurement plan. Changes are prioritized by impact, effort and risk, then verified against the workload baseline.",
     ],
     items: [
       "Compute, storage and database usage review",
@@ -178,7 +178,7 @@ export const services = [
     icon: "spark",
     paragraphs: [
       "Integrate AI and analytical capabilities into useful application workflows. My project work includes retrieval-augmented knowledge assistants, conversational analytics and anomaly-detection applications.",
-      "The emphasis is on a defined use case, appropriate data access, observable behavior and evaluation. Model output is not treated as automatically correct, and project exploration is distinguished from a verified production capability.",
+      "The emphasis is on a defined use case, appropriate data access, observable behavior and evaluation. Retrieval relevance, source attribution, access boundaries and human review guide the evaluation of each application.",
     ],
     items: [
       "Document retrieval, semantic search and RAG workflows",
@@ -252,20 +252,22 @@ export const profile = {
     "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0pIiHOGC-vTIy67QTeH71-SnaigieUkq32RI7SM2dOy5DcLRhO_m0Mq0ezhh77dtovt8HN7K2X",
   resume: "/resume/Gokul-Raja-Resume.pdf",
   summary:
-    "Senior Data Platform Engineer and Cloud Solution Architect with experience since 2018 across AWS architecture, data engineering, backend systems and enterprise integration. I combine technical design with hands-on implementation to build secure, maintainable platforms and data-driven products.",
+    "Berlin-based Senior Data Platform Engineer and AWS Cloud Solution Architect with engineering experience since 2018. I connect architecture with hands-on Python, PySpark and SQL delivery, helping teams build governed data platforms, reliable integrations and maintainable cloud infrastructure.",
   about: [
     "I’m a Senior Data Platform Engineer and Cloud Solution Architect based in Berlin, with engineering experience since 2018. My background connects AWS solution architecture, enterprise data engineering, backend development and application integration across banking, insurance, healthcare, retail and engineering software.",
-    "My work spans the delivery lifecycle: understanding requirements, evaluating architecture options, implementing pipelines and services, validating data, automating infrastructure and supporting reliable operations. I bring hands-on Python, PySpark and SQL engineering together with service design, governance and infrastructure as code.",
+    "I work across the delivery lifecycle, from understanding the business workflow to designing service boundaries, building pipelines and APIs, validating data and automating infrastructure. I connect Python, PySpark and SQL implementation with access controls, orchestration and operating documentation so a solution remains understandable after the first release.",
     "AWS is the primary foundation of my cloud experience, including serverless systems, governed data lakes, archival platforms and ETL/ELT workflows. My broader platform work includes Google Cloud and additional Azure technologies, with choices guided by workload requirements rather than a one-size-fits-all stack.",
     "Since 1 July 2026, I’ve worked at neoBIM as a Senior Data Platform Engineer & Senior Cloud Solution Architect. The role connects cloud and data-platform concerns with the application, modeling and integration needs of neoBIM and PLIERA.",
     "I also develop independent products, including Remote AI Platform and FollowersOnly, and explore applied AI through knowledge retrieval, conversational analytics and anomaly detection. This work connects product thinking, frontend experiences, backend services and delivery practices in complete application workflows.",
-    "I value clear technical ownership, readable systems, practical documentation and collaborative delivery. I’m interested in senior engineering roles and consulting engagements where architecture decisions must translate into dependable implementation and measurable operational improvement.",
+    "I work with application engineers, data teams, QA and business stakeholders to turn requirements into testable delivery criteria. Architecture reviews, client walkthroughs, reconciliation and operational handover are part of the engineering work. Based in Berlin, I’m interested in conversations with teams across Germany and Europe about senior cloud and data-platform roles and consulting engagements that connect technical decisions with hands-on delivery.",
   ],
   languages: ["English · Fluent", "German · B1, actively learning"],
   education: {
     degree: "Bachelor of Technology",
     field: "Information Technology",
-    institution: "Anna University, India",
+    institution: "Adhiyamaan College of Engineering",
+    university: "Anna University, Chennai, India",
+    location: "Hosur, Tamil Nadu, India",
     dates: "July 2015 – April 2019",
   },
 };
@@ -590,19 +592,19 @@ export const capabilityAreas = [
     title: "Cloud solution architecture",
     icon: "cloud",
     description:
-      "Architecture decisions for secure, scalable application and data workloads, grounded in implementation and operating requirements.",
+      "Choose service boundaries, runtimes and data flows around security, reliability, cost and the team’s operating requirements.",
   },
   {
     title: "Data platforms & engineering",
     icon: "database",
     description:
-      "Ingestion, ETL/ELT, lakehouses, archival systems, orchestration and dependable analytical datasets.",
+      "Build the path from source ingestion to validated datasets: PySpark processing, lakehouse tables, orchestration and controlled archival.",
   },
   {
     title: "Backend & enterprise integration",
     icon: "layers",
     description:
-      "APIs, serverless services and integration workflows that connect products, databases and enterprise systems.",
+      "Connect products and enterprise systems through Python services, clear API contracts, validation and observable failure handling.",
   },
   {
     title: "Software products & applied AI",
@@ -614,19 +616,19 @@ export const capabilityAreas = [
     title: "Infrastructure & delivery",
     icon: "terminal",
     description:
-      "Infrastructure as code, deployment automation, operational visibility and clear recovery paths.",
+      "Make infrastructure and releases repeatable with Terraform, CloudFormation, CI/CD, monitoring and documented recovery paths.",
   },
   {
     title: "Technical ownership",
     icon: "briefcase",
     description:
-      "Requirements, architecture reviews, implementation planning, documentation and collaboration through delivery.",
+      "Translate stakeholder requirements into implementation plans, reviewable changes, validation evidence and a usable operational handover.",
   },
 ];
 export const careerHighlights = [
   {
     title: "Enterprise AWS delivery",
-    text: "Professional work across governed archival platforms, customer-identity analytics, healthcare integration and historical data migration.",
+    text: "From high-volume healthcare migration to governed archival and identity analytics: pipelines, access controls and validation built into the same delivery.",
     href: "/experience/",
   },
   {
@@ -675,7 +677,7 @@ export const academicProjects = [
     title: "Election prediction",
     context: "Academic analytical exploration",
     description:
-      "Explored a prediction problem using election-related information as an educational exercise in data preparation, analytical reasoning and result interpretation. It is presented as academic work, without a claimed forecasting accuracy or real-world deployment.",
+      "Explored a prediction problem using election-related information as an educational exercise in data preparation, analytical reasoning and result interpretation. The emphasis was data preparation, analytical reasoning and interpreting the limits of predictive output.",
   },
 ];
 export const curriculumAreas = [

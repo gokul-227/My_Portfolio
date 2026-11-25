@@ -3,6 +3,8 @@ import Navigation from "../components/Navigation.astro";
 import Icon from "../components/Icon.astro";
 import { profile } from "../data/profile";
 import "../styles/global.css";
+import "../styles/enhancements.css";
+import "../styles/portfolio-visuals.css";
 interface Props {
   title: string;
   description?: string;
@@ -16,7 +18,7 @@ const {
   noindex = false,
 } = Astro.props;
 const canonical = new URL(
-  Astro.url.pathname,
+  Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname,
   "https://gokul-raja.com",
 );
 ---
@@ -29,10 +31,24 @@ const canonical = new URL(
     <title>{title} | Gokul Raja</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={canonical} />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href={
+        new URL(
+          `/de${Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname}`,
+          "https://gokul-raja.com",
+        )
+      }
+    />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={`${title} | Gokul Raja`} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="de_DE" />
     <meta property="og:url" content={canonical} />
     <meta
       property="og:image"
@@ -48,7 +64,11 @@ const canonical = new URL(
       content="https://gokul-raja.com/images/social-card.png"
     />
     <meta name="theme-color" content="#1556b8" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="/images/brand/gr-monogram.svg"
+      type="image/svg+xml"
+    />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline>
       try {
@@ -76,7 +96,12 @@ const canonical = new URL(
         jobTitle: profile.headline,
         url: "https://gokul-raja.com/",
         image: "https://gokul-raja.com/images/gokul-raja.webp",
-        sameAs: [profile.linkedin, profile.github, profile.upwork, profile.fiverr],
+        sameAs: [
+          profile.linkedin,
+          profile.github,
+          profile.upwork,
+          profile.fiverr,
+        ],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Berlin",
@@ -112,6 +137,24 @@ const canonical = new URL(
         <span>Cloud architecture. Reliable data. Thoughtful engineering.</span>
       </div>
       <nav aria-label="Footer">
+        <a
+          href={
+            Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname
+          }
+          data-language-link="en"
+          lang="en"
+          hreflang="en"
+        >
+          English
+        </a>
+        <a
+          href={`/de${Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname}`}
+          data-language-link="de"
+          lang="de"
+          hreflang="de"
+        >
+          Deutsch
+        </a>
         <a href="/services/">Services</a>
         <a href="/resume/">Resume</a>
         <a href={profile.linkedin}>

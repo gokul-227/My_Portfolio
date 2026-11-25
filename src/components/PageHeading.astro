@@ -5,9 +5,22 @@ interface Props {
   description?: string;
 }
 const { eyebrow, title, description } = Astro.props;
+const topic = Astro.url.pathname.split("/")[1] || "home";
 ---
 
-<div class="page-heading">
+<div class="page-heading enterprise-heading" data-topic={topic}>
+  <svg class="heading-art" viewBox="0 0 260 160" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.5">
+      <rect x="99" y="51" width="62" height="58" rx="12" />
+      <rect x="12" y="12" width="44" height="42" rx="10" />
+      <rect x="204" y="22" width="44" height="42" rx="10" />
+      <rect x="25" y="113" width="44" height="35" rx="9" />
+      <rect x="201" y="112" width="44" height="35" rx="9" />
+      <path d="M56 33h24v46h19m-30 51h13V80h17m62 0h25V43h18m-43 37h25v49h15" />
+      <circle cx="130" cy="80" r="16" />
+      <path d="m122 80 6 6 11-13" />
+    </g>
+  </svg>
   <p class="eyebrow">{eyebrow}</p>
   <h1>{title}</h1>
   {description && <p>{description}</p>}

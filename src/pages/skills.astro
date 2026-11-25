@@ -1,36 +1,85 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
+import VisualCapability from "../components/VisualCapability.astro";
 import Icon from "../components/Icon.astro";
-import { skills, capabilityAreas } from "../data/profile";
+import { skills, capabilityAreas, profile } from "../data/profile";
+import { skillApplications } from "../data/pageGuides";
+const categoryMarks = [
+  ["aws", "terraform"],
+  ["aws", "github"],
+  ["gcp", "docker", "kubernetes"],
+  ["azure"],
+  ["python", "typescript"],
+  ["spark", "airflow", "python"],
+  ["postgresql", "spark"],
+  ["python", "postgresql"],
+  ["react", "typescript", "nodejs"],
+  ["python", "ai"],
+  ["terraform", "docker", "github"],
+  ["testing", "github"],
+  ["architecture", "data"],
+  ["leadership"],
+];
 const sectionId = (name: string) =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const guidance = (name: string) =>
+  skillApplications.find((item) =>
+    name.toLowerCase().startsWith(item.match.toLowerCase()),
+  );
 ---
 
 <Layout
   title="Skills & Technical Expertise"
-  description="Explore Gokul Raja’s skills across AWS solution architecture, Google Cloud, Azure, data engineering, backend development, applied AI and software delivery."
+  description="Gokul Raja’s cloud, data, backend and applied-AI capabilities connected to architecture decisions, quality practices and real engineering projects."
 >
   <PageHeading
-    eyebrow="TECHNICAL CAPABILITIES"
-    title="Architecture, engineering and the work between them."
-    description="A structured view of my cloud, data, backend and product-engineering toolkit, together with the delivery and quality practices that make systems maintainable."
+    eyebrow="TECHNICAL CAPABILITIES & APPLIED WORK"
+    title="A toolkit backed by engineering decisions."
+    description="Cloud services and programming languages matter most when they solve a defined problem. Here is how my technical foundation connects to architecture, implementation, verification and the teams who operate the result."
   />
-  <section class="card card-pad expertise-intro">
-    <h2>Depth where it matters. Context across the stack.</h2>
+  <section class="card card-pad expertise-intro visual-intro">
+    <VisualCapability
+      technologies={["aws", "gcp", "azure", "python", "terraform"]}
+    />
+    <h2>Primary depth, broader platform context</h2>
     <p>
       AWS architecture, Python, PySpark, SQL, enterprise data platforms and
       integration form the strongest foundation of my professional experience.
-      Google Cloud, additional Azure technologies, software-product work and
-      applied-AI projects broaden the problems I can assess and the solutions I
-      can contribute to.
+      Google Cloud platform work, additional Azure technologies and
+      software-product projects broaden the systems I can contribute to.
     </p>
     <p class="muted">
-      AWS is my primary cloud platform. The categories below connect
-      professional delivery, platform knowledge and hands-on project
-      implementation across data engineering, Azure, Google Cloud and
-      application development.
+      The sections distinguish implementation practice, platform knowledge and
+      project-based application. The relevant case studies show the context
+      behind the technology names and make the scope easier to evaluate.
     </p>
+  </section>
+  <section class="card card-pad skill-decision-section">
+    <h2>What I bring to a technical discussion</h2>
+    <div class="decision-grid">
+      <article>
+        <h3>Architecture choices</h3>
+        <p>
+          Translate workload requirements into clear service boundaries, data
+          flows and operational tradeoffs.
+        </p>
+      </article>
+      <article>
+        <h3>Implementation ownership</h3>
+        <p>
+          Connect pipeline, API, infrastructure and interface changes into an
+          understandable end-to-end workflow.
+        </p>
+      </article>
+      <article>
+        <h3>Quality & operation</h3>
+        <p>
+          Define how correctness, access, failures and recovery are verified,
+          then leave the documentation needed to continue the work.
+        </p>
+      </article>
+    </div>
   </section>
   <nav class="skill-section-nav" aria-label="Technical skill categories">
     {skills.map((s) => (
@@ -38,40 +87,136 @@ const sectionId = (name: string) =>
     ))}
   </nav>
   <div class="skills-grid">
-    {skills.map((s) => (
-      <section class="card skill-card" id={sectionId(s.name)}>
-        <div class="skill-heading">
-          <span class="icon-tile">
-            <Icon name={s.icon} />
-          </span>
-          <h2>{s.name}</h2>
-        </div>
-        <p class="skill-context">{s.description}</p>
-        <div class="tags">
-          {s.items.map((t) => (
-            <span class="badge">{t}</span>
-          ))}
-        </div>
-      </section>
-    ))}
+    {skills.map((s, index) => {
+      const guide = guidance(s.name);
+      return (
+        <section
+          class:list={[
+            "card",
+            "skill-card",
+            "visual-skill",
+            `accent-${index % 4}`,
+            { "cloud-skill": index < 4 },
+          ]}
+          id={sectionId(s.name)}
+          data-skill-category
+        >
+          <VisualCapability technologies={categoryMarks[index]} />
+          <div class="skill-heading">
+            <span class="icon-tile">
+              <Icon name={s.icon} />
+            </span>
+            <h2>{s.name}</h2>
+          </div>
+          <p class="skill-context">{s.description}</p>
+          <details class="capability-disclosure" data-skill-disclosure>
+            <summary>Explore the technical toolkit</summary>
+            <div class="tags">
+              {s.items.map((t) => (
+                <span class="badge">{t}</span>
+              ))}
+            </div>
+          </details>
+          {guide && (
+            <details class="skill-application capability-disclosure">
+              <summary>See applied practice & project evidence</summary>
+              <div class="disclosure-content">
+                <h3>Applied practice</h3>
+                <p>{guide.practice}</p>
+                <h3>A decision I help clarify</h3>
+                <p>{guide.decision}</p>
+                <div class="skill-evidence-links">
+                  {guide.work.map((work) => (
+                    <a href={work.href}>{work.title}</a>
+                  ))}
+                </div>
+              </div>
+            </details>
+          )}
+        </section>
+      );
+    })}
   </div>
   <section class="card card-pad" style="margin-top:24px">
-    <h2>How these capabilities come together</h2>
+    <h2>Capabilities that connect across the delivery lifecycle</h2>
     <div class="capability-grid">
       {capabilityAreas.map((c) => (
-        <div>
+        <article>
           <h3>{c.title}</h3>
           <p>{c.description}</p>
-        </div>
+        </article>
       ))}
     </div>
+    <p class="muted">
+      For a senior engineering role or a consulting engagement, the useful
+      question is how these capabilities fit your system, team and delivery
+      need. I’m based in Berlin and can discuss the technical scope and handover
+      in English.
+    </p>
     <div class="button-row">
-      <a class="button primary" href="/projects/">
+      <a class="button primary" href={profile.booking}>
+        Discuss the technical fit
+      </a>
+      <a class="button secondary" href="/projects/">
         Review project case studies
       </a>
       <a class="button secondary" href="/services/">
-        Explore consulting services
+        Explore delivery work packages
       </a>
     </div>
   </section>
 </Layout>
+<style>
+  .skill-decision-section {
+    margin-top: 23px;
+  }
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 24px;
+  }
+  .decision-grid h3 {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .decision-grid p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin: 0;
+  }
+  .skill-application {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .skill-application h3 {
+    font-size: 13px;
+    letter-spacing: 0;
+    margin: 0 0 7px;
+  }
+  .skill-application p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--muted);
+    margin-bottom: 17px;
+  }
+  .skill-evidence-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 15px;
+  }
+  .skill-evidence-links a {
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 760px) {
+    .decision-grid {
+      grid-template-columns: 1fr;
+      gap: 21px;
+    }
+  }
+</style>

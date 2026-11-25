@@ -2,7 +2,14 @@ import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 const origin = process.argv[2] || "https://gokul-raja-com.web.app";
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
-for (const file of ["index.html", "resume/Gokul-Raja-Resume.pdf"]) {
+for (const file of [
+  "index.html",
+  "de/index.html",
+  "documents/index.html",
+  "de/documents/index.html",
+  "sitemap-de.xml",
+  "resume/Gokul-Raja-Resume.pdf",
+]) {
   const response = await fetch(origin + "/" + file, {
     headers: { "Cache-Control": "no-cache" },
   });
@@ -13,4 +20,6 @@ for (const file of ["index.html", "resume/Gokul-Raja-Resume.pdf"]) {
   )
     throw new Error(`${file}: deployed bytes do not match the verified build`);
 }
-console.log("Published homepage and approved resume match the verified build.");
+console.log(
+  "Published English and German homepages, request pages, German sitemap and approved resume match the verified build.",
+);

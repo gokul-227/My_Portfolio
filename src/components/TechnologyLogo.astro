@@ -1,0 +1,114 @@
+---
+import Icon from "./Icon.astro";
+import { technologyBranding } from "../data/technologyBranding";
+interface Props {
+  name: string;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+const { name, size = "md", class: className = "" } = Astro.props;
+const brand = technologyBranding[name];
+const fallback: Record<string, string> = {
+  architecture: "layers",
+  data: "database",
+  ai: "spark",
+  testing: "check",
+  leadership: "briefcase",
+  git: "code",
+  security: "shield",
+  backend: "terminal",
+  cloud: "cloud",
+};
+---
+
+<span
+  class:list={[
+    "technology-logo",
+    `technology-logo--${size}`,
+    { "technology-logo--concept": !brand },
+    className,
+  ]}
+  aria-hidden="true"
+  data-technology={name}
+>
+  {brand ? (
+    <img
+      src={brand.src}
+      width="48"
+      height="48"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <Icon
+      name={fallback[name] || "layers"}
+      size={size === "sm" ? 20 : size === "lg" ? 36 : 28}
+    />
+  )}
+</span>
+<style>
+  .technology-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    padding: 9px;
+    border: 1px solid #dde5ef;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 3px 10px #16395908;
+    vertical-align: middle;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .technology-logo[data-technology="spark"] {
+    background: #202d3d;
+    border-color: #35465b;
+  }
+  .technology-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .technology-logo--sm {
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+    border-radius: 9px;
+  }
+  .technology-logo--lg {
+    width: 72px;
+    height: 72px;
+    padding: 13px;
+    border-radius: 18px;
+  }
+  .technology-logo--concept {
+    background: var(--brand-soft, #edf5ff);
+    color: var(--blue, #0a66c2);
+    border-color: var(--line, #dde5ef);
+  }
+  .technology-logo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px #16395916;
+  }
+  :global([data-theme="dark"]) .technology-logo {
+    border-color: #ffffff20;
+  }
+  :global([data-theme="dark"]) .technology-logo--concept {
+    background: #17334d;
+    color: #8bc4ff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .technology-logo {
+      transition: none;
+    }
+    .technology-logo:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,275 @@
+/* Visual hierarchy shared by the skills and consulting surfaces. */
+.technology-band {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 22px;
+}
+.technology-medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: #fff;
+  border: 1px solid #dce3eb;
+  border-radius: 16px;
+  box-shadow: 0 5px 14px #13223809;
+}
+.technology-band.compact {
+  margin: 0;
+  gap: 7px;
+}
+.technology-band.compact .technology-medallion {
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+}
+.visual-intro {
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid #3478d2;
+  background: linear-gradient(125deg, var(--surface) 65%, var(--soft));
+}
+.visual-intro > p {
+  max-width: 920px;
+}
+.accent-0 {
+  --capability-accent: #3478d2;
+  --capability-wash: #3478d20c;
+}
+.accent-1 {
+  --capability-accent: #8961c5;
+  --capability-wash: #8961c50c;
+}
+.accent-2 {
+  --capability-accent: #219276;
+  --capability-wash: #2192760c;
+}
+.accent-3 {
+  --capability-accent: #c67b22;
+  --capability-wash: #c67b220c;
+}
+.visual-skill,
+.visual-service {
+  position: relative;
+  border-top: 4px solid var(--capability-accent);
+  background: linear-gradient(
+    155deg,
+    var(--surface) 65%,
+    var(--capability-wash)
+  );
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+.visual-skill .skill-heading {
+  align-items: flex-start;
+}
+.visual-skill .skill-heading h2 {
+  line-height: 1.4;
+}
+.visual-skill .skill-heading .icon-tile {
+  display: none;
+}
+.visual-skill .skill-context {
+  min-height: 3em;
+}
+.visual-skill.cloud-skill {
+  border-top-width: 5px;
+}
+.capability-disclosure {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 2px;
+  width: 100%;
+}
+.capability-disclosure summary {
+  padding: 16px 2px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+  cursor: pointer;
+  color: var(--text);
+}
+.capability-disclosure summary::marker {
+  color: var(--capability-accent, var(--primary));
+}
+.capability-disclosure summary:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.capability-disclosure[open] summary {
+  margin-bottom: 6px;
+}
+.capability-disclosure .tags {
+  padding-bottom: 10px;
+}
+.disclosure-content {
+  padding: 0 2px 8px;
+}
+.service-visual-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+.service-number {
+  font-size: 34px;
+  font-weight: 750;
+  color: var(--capability-accent);
+  letter-spacing: -2px;
+  line-height: 1;
+}
+.visual-service > .icon-tile {
+  display: none;
+}
+.visual-service > h2 {
+  margin-top: 0;
+}
+.visual-service .service-deliverables {
+  margin: 10px 0 20px;
+}
+.visual-service .service-deliverables summary {
+  font-size: 14px;
+}
+.visual-service > .text-link {
+  border-top: 1px solid var(--line);
+  width: 100%;
+  padding-top: 16px;
+}
+.service-detail-banner {
+  border-top: 4px solid var(--capability-accent);
+  border-radius: 14px;
+  padding: 20px 24px 0;
+  background: linear-gradient(110deg, var(--soft), var(--surface));
+  margin-bottom: 24px;
+}
+.visual-timeline {
+  list-style: none;
+  counter-reset: delivery-step;
+  padding-left: 0 !important;
+}
+.visual-timeline li {
+  counter-increment: delivery-step;
+  position: relative;
+  border-left: 2px solid var(--line);
+  margin: 0 !important;
+  padding: 0 0 30px 46px !important;
+}
+.visual-timeline li:last-child {
+  padding-bottom: 0 !important;
+  border-left-color: transparent;
+}
+.visual-timeline li::before {
+  content: counter(delivery-step, decimal-leading-zero);
+  position: absolute;
+  left: -17px;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 2px solid #3478d2;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+}
+.visual-timeline h3 {
+  margin-top: 0;
+}
+.visual-acceptance > div {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-top: 3px solid #219276;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.visual-acceptance > div + div {
+  border-top-color: #8961c5;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .visual-skill:hover,
+  .visual-service:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px #14253a12;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visual-intro .technology-medallion {
+    animation: capability-arrive 0.45s ease both;
+  }
+  .visual-intro .technology-medallion:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .visual-intro .technology-medallion:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .visual-intro .technology-medallion:nth-child(4) {
+    animation-delay: 0.15s;
+  }
+  .visual-intro .technology-medallion:nth-child(5) {
+    animation-delay: 0.2s;
+  }
+}
+@keyframes capability-arrive {
+  from {
+    transform: translateY(7px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual-skill,
+  .visual-service,
+  .technology-medallion {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+@media (max-width: 600px) {
+  .technology-medallion {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+  }
+  .technology-band {
+    gap: 9px;
+  }
+  .technology-band.compact .technology-medallion {
+    width: 38px;
+    height: 38px;
+  }
+  .visual-acceptance > div {
+    padding: 16px;
+  }
+  .service-detail-banner {
+    padding: 16px 16px 0;
+  }
+  .visual-timeline li {
+    padding-left: 30px !important;
+  }
+  .service-visual-top {
+    gap: 8px;
+  }
+}
+.visual-skill[id^="aws-"] {
+  --capability-accent: #c67b22;
+  --capability-wash: #c67b220c;
+}
+.visual-skill[id^="google-cloud"] {
+  --capability-accent: #4285f4;
+  --capability-wash: #4285f40c;
+}
+.visual-skill[id^="azure-"] {
+  --capability-accent: #0078d4;
+  --capability-wash: #0078d40c;
+}

@@ -207,3 +207,35 @@ test('approved records retain expiry-based cleanup and live access expires indep
  s.advance(86400000);assert.throws(()=>s.context.downloadDocument(...state.access,'one'),/expired/);s.context.cleanupPortfolio_();assert.equal(s.records.has(key),true);
  s.advance(7*86400000);s.context.cleanupPortfolio_();assert.equal(s.records.has(key),false);
 });
+
+test('German form, verification email and owner review preserve language and submitted details',()=>{
+ const s=service();const form=s.context.doGet({parameter:{lang:'de'}}).html;
+ assert.match(form,/<html lang="de">/);assert.match(form,/Ihr vollständiger Name/);assert.match(form,/Bestätigungs-E-Mail senden/);assert.match(form,/v.language="de"/);assert.match(form,/placeholder="z. B. Arbeitszeugnis/);
+ assert.doesNotMatch(form,/>Your full name|>Send verification email/);
+ const submitted=s.input({language:'de',name:'Purpose',organization:'Organization',documents:'Name',purpose:'Keep this exact English purpose text: Name & Status <internal>.'});
+ assert.match(s.context.submitRequest(submitted),/Prüfen Sie Ihr E-Mail-Postfach/);
+ const initial=s.link(s.mail.at(-1));assert.match(s.mail.at(-1).subject,/Bestätigen Sie/);assert.match(s.mail.at(-1).body,/&lang=de/);
+ assert.equal(JSON.parse(s.records.get(`request:${initial[0]}`)).language,'de');
+ const verify=s.context.doGet({parameter:{action:'verify',id:initial[0],token:initial[1]}}).html;assert.match(verify,/Bestätigen Sie, dass/);assert.match(verify,/E-Mail bestätigen und zur Prüfung/);
+ assert.match(s.context.verifyRequest(...initial),/Ihre E-Mail-Adresse wurde bestätigt/);
+ const review=s.link(s.mail.at(-1));assert.match(s.mail.at(-1).subject,/Dokumentenfreigabe angefragt/);assert.match(s.mail.at(-1).body,/&lang=de/);assert.match(s.mail.at(-1).body,/Keep this exact English purpose text: Name & Status <internal>\./);
+ const html=s.context.doGet({parameter:{action:'review',id:review[0],token:review[1]}}).html;
+ assert.match(html,/Anfrage prüfen/);assert.match(html,/Ausgewählte Dateien für 24 Stunden freigeben/);
+ assert.match(html,/<dd>Purpose<\/dd>/);assert.match(html,/<dd>Organization<\/dd>/);assert.match(html,/<dd>Name<\/dd>/);
+ assert.match(html,/Keep this exact English purpose text: Name &amp; Status &lt;internal&gt;\./);
+ assert.match(s.context.decideRequest(...review,'decline',[]),/Die Anfrage wurde abgelehnt/);assert.match(s.mail.at(-1).subject,/Aktualisierung Ihrer Dokumentenanfrage/);assert.match(s.mail.at(-1).body,/nicht genehmigt/);
+});
+test('German access approval, denied files, expiry and revocation retain all security checks',()=>{
+ const s=service();s.context.submitRequest(s.input({language:'de'}));const initial=s.link(s.mail.at(-1));s.context.verifyRequest(...initial);const review=s.link(s.mail.at(-1));
+ assert.throws(()=>s.context.decideRequest(...review,'approve',['foreign']),/nicht zulässige Datei/);
+ assert.match(s.context.decideRequest(...review,'approve',['one']),/Genehmigt/);const access=s.link(s.mail.at(-1));assert.match(s.mail.at(-1).subject,/Dokumentenzugriff genehmigt/);assert.match(s.mail.at(-1).body,/24 Stunden/);assert.match(s.mail.at(-1).body,/&lang=de/);
+ const html=s.context.doGet({parameter:{action:'access',id:access[0],token:access[1]}}).html;assert.match(html,/Freigegeben für/);assert.match(html,/Herunterladen: one.pdf/);
+ assert.equal(s.context.downloadDocument(...access,'one').data,'AQID');assert.throws(()=>s.context.downloadDocument(...access,'two'),/nicht freigegeben/);
+ s.advance(86400000);assert.throws(()=>s.context.downloadDocument(...access,'one'),/abgelaufen/);assert.match(s.context.doGet({parameter:{action:'access',id:access[0],token:access[1]}}).html,/Der Zugriff ist abgelaufen/);
+ assert.match(s.context.decideRequest(...review,'revoke',[]),/sofortiger Wirkung/);assert.throws(()=>s.context.downloadDocument(...access,'one'),/ungültig/);
+});
+test('German invalid input and invalid-link pages are localized; unknown language defaults to English',()=>{
+ const s=service();assert.throws(()=>s.context.submitRequest(s.input({language:'de',email:'invalid'})),/alle Felder/);
+ const html=s.context.doGet({parameter:{lang:'de',action:'access',id:'invalid',token:'invalid'}}).html;assert.match(html,/Ungültige Anfrage/);assert.match(html,/Zurück zu den Dokumentenanfragen/);assert.match(html,/https:\/\/gokul-raja.com\/de\/documents\//);
+ assert.match(s.context.doGet({parameter:{lang:'fr'}}).html,/<html lang="en">/);
+});

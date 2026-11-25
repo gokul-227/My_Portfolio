@@ -17,6 +17,47 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
     title="A strong platform starts with a clear conversation."
     description="Hiring for a senior engineering role, planning a data platform or modernizing a cloud application? Let’s discuss the problem, the priorities and where I can contribute."
   />
+  <section class="card card-pad" style="margin-bottom:24px">
+    <h2>Based in Berlin. Ready for a substantive engineering conversation.</h2>
+    <p>
+      For German and European hiring teams, I bring a combination of AWS
+      solution architecture, data-platform engineering and hands-on backend
+      delivery. For project partners, I can help turn an architectural question
+      or a product requirement into a clear implementation scope.
+    </p>
+    <p class="small muted">
+      EU Blue Card holder; details on request. English fluent; German B1 and
+      actively improving. Technical discussions can be conducted in English.
+    </p>
+    <div class="contact-brief-grid">
+      <div>
+        <h3>Hiring for a senior role?</h3>
+        <p>
+          Share the role, engineering challenges, team context, location and
+          working model. Relevant case studies can then guide a focused
+          discussion about the work.
+        </p>
+        <a
+          href={`mailto:${profile.email}?subject=${encodeURIComponent("Senior engineering opportunity — Germany / Europe")}&body=${encodeURIComponent("Hello Gokul,\n\nCompany and role:\nEngineering challenges:\nTeam context:\nLocation and working model:\nJob description or link:\nPreferred conversation time:\n")}`}
+        >
+          Discuss an engineering opportunity
+        </a>
+      </div>
+      <div>
+        <h3>Planning a project?</h3>
+        <p>
+          Describe the problem, current systems, intended users and the outcome
+          you need. A useful starting point is a bounded work package with clear
+          acceptance and handover criteria.
+        </p>
+        <a
+          href={`mailto:${profile.email}?subject=${encodeURIComponent("Cloud, data or software project brief")}&body=${encodeURIComponent("Hello Gokul,\n\nProblem to solve:\nCurrent systems and technology:\nUsers and stakeholders:\nExpected deliverables:\nTiming and constraints:\nPreferred conversation platform:\n")}`}
+        >
+          Share a project brief
+        </a>
+      </div>
+    </div>
+  </section>
   <div class="contact-grid">
     <div class="stack">
       <section
@@ -123,6 +164,29 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
           Explore engineering services
         </a>
       </section>
+      <section class="card card-pad">
+        <h2>What we can cover in the first conversation</h2>
+        <ol>
+          <li>
+            <strong>Context:</strong> the role or business problem, the people
+            involved and the systems already in place.
+          </li>
+          <li>
+            <strong>Engineering priorities:</strong> data flows, integration
+            boundaries, reliability, security and delivery constraints.
+          </li>
+          <li>
+            <strong>Fit and scope:</strong> where my experience is relevant,
+            what needs closer investigation and what a useful next step would
+            look like.
+          </li>
+        </ol>
+        <p>
+          For a project engagement, a follow-up can define deliverables,
+          responsibilities, dependencies and acceptance criteria before
+          implementation begins.
+        </p>
+      </section>
     </div>
     <div class="stack">
       <section class="card contact-card">
@@ -188,6 +252,31 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
           </a>
         </div>
       </section>
+      <section class="card card-pad">
+        <h2>Recruitment verification</h2>
+        <p>
+          Need an experience letter or another employment record for a hiring
+          process? Use the dedicated request form so the purpose and document
+          scope are clear.
+        </p>
+        <a href="/documents/">Request supporting employment documents</a>
+      </section>
     </div>
   </div>
 </Layout>
+<style>
+  .contact-brief-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 20px;
+  }
+  .contact-brief-grid p {
+    color: var(--muted);
+  }
+  @media (max-width: 700px) {
+    .contact-brief-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

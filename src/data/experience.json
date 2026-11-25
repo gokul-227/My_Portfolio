@@ -52,6 +52,14 @@
           "Bring cloud architecture, data-platform requirements and application integration into the same technical discussion.",
           "Consider security, monitoring, storage lifecycle and recovery alongside feature delivery."
         ]
+      },
+      {
+        "title": "Architecture decisions that span the product",
+        "paragraphs": [
+          "Modeling workloads, API services and browser applications have different runtime and persistence needs. I assess these boundaries together: where a service runs, how identity crosses that boundary, what data persists and how environment-specific changes reach users. This links cloud design to the behavior of the engineering product.",
+          "My contribution brings AWS and Python experience into a platform toolkit that also includes Google Cloud, PostgreSQL and Terraform. The delivery priority is a coherent operating model across services, configuration, data access and release workflows."
+        ],
+        "items": []
       }
     ]
   },
@@ -97,6 +105,14 @@
           "Orchestrated archival, validation and purge steps through Airflow.",
           "Implemented governance and access controls as part of the platform design."
         ]
+      },
+      {
+        "title": "Making archival a governed operation",
+        "paragraphs": [
+          "The critical dependency is the sequence from extraction to validation to controlled purge. Metadata-driven jobs and Airflow orchestration make that sequence explicit, while Iceberg tables preserve a queryable representation of retained data. Access through Lake Formation, IAM and KMS is considered alongside the data lifecycle.",
+          "This work connected three practical objectives: replace a licensing dependency, keep historical records accessible and reduce repetitive operational handling. The resulting responsibilities span pipeline code, table behavior, orchestration and cross-account security rather than ETL transformations alone."
+        ],
+        "items": []
       }
     ]
   },
@@ -155,6 +171,14 @@
           "Automated recurring preparation and reporting steps across the AWS analytics pipeline.",
           "Supported near-real-time reporting models and executive dashboard turnaround."
         ]
+      },
+      {
+        "title": "Connecting technical execution to reporting needs",
+        "paragraphs": [
+          "The Cox and Lilly workstreams had different consumers but shared an engineering need: repeatable preparation with visible failures and useful downstream data. Incremental processing and historical retention served identity analytics; conformed models and automated scheduling served recurring business scorecards.",
+          "I connected pipeline changes with Terraform/Jenkins delivery and CloudWatch/SES monitoring. That combination made performance improvements part of a repeatable workflow and gave support teams a clearer route from an alert to the affected processing stage."
+        ],
+        "items": []
       }
     ]
   },
@@ -222,6 +246,14 @@
           "Implemented data validation and transformations for the HCM/Taleo workflows.",
           "Supported reusable, parameterized pipeline configuration and infrastructure automation."
         ]
+      },
+      {
+        "title": "Working across system and team boundaries",
+        "paragraphs": [
+          "Recruitment and HCM workflows depend on precise field mappings and the sequence of business operations. I connected API middleware, file transformation and orchestration so endpoint configuration, authentication and processing status could be handled consistently across the integration.",
+          "The engagement required working across the Code Experts employment context, Perficient delivery and Worley’s enterprise systems. Technical walkthroughs, configuration and operational reporting helped make those interfaces understandable to the teams consuming and supporting them."
+        ],
+        "items": []
       }
     ]
   },
@@ -285,6 +317,14 @@
           "Integrated file and database sources through reusable ingestion and transformation steps.",
           "Connected EventBridge and Lambda triggers to the processing workflow."
         ]
+      },
+      {
+        "title": "Bringing application and data delivery together",
+        "paragraphs": [
+          "GT Connect and LRL connected user-facing capabilities with ingestion and data services. I worked across these layers: backend endpoints for consumption, Glue transformations for preparation and event-driven orchestration for execution. This kept application behavior connected to the data workflow that supported it.",
+          "Infrastructure definitions and delivery pipelines were part of that implementation. CloudFormation and CodePipeline connected the application and data changes to repeatable environments, while logs and job tracking supported investigation after deployment."
+        ],
+        "items": []
       }
     ]
   },
@@ -330,6 +370,14 @@
           "Delivered infrastructure changes through Terraform across DEV, QA and PROD.",
           "Kept data lifecycle operations connected to logging, reporting and operational control."
         ]
+      },
+      {
+        "title": "Balancing operational storage with recoverability",
+        "paragraphs": [
+          "An archival platform has to preserve the relationship between data removed from an operational database and data that can later be inspected or restored. My work connected extraction, AWS storage, purge execution and recovery monitoring within one lifecycle.",
+          "I paired pipeline and execution changes with Terraform delivery across DEV, QA and PROD. This made environment consistency part of the solution and supported a clearer progression from implementation through validation to operational use."
+        ],
+        "items": []
       }
     ]
   },
@@ -375,6 +423,14 @@
           "Supported reconciliation and 99.9% validation accuracy.",
           "Worked through UAT, client walkthroughs and performance optimization activities."
         ]
+      },
+      {
+        "title": "Preserving meaning through legacy modernization",
+        "paragraphs": [
+          "Historical claims migration required understanding both the legacy source layout and the analytical target. I worked on transformation and reconciliation together, so record movement could be checked against the reporting requirements instead of relying on job status alone.",
+          "UAT, client walkthroughs and performance investigation connected implementation with acceptance. This experience shaped my approach to later data platforms: make mappings explicit, investigate discrepancies and give consuming teams evidence they can use to assess the result."
+        ],
+        "items": []
       }
     ]
   },
@@ -420,6 +476,14 @@
           "Performed unit testing, debugging and issue resolution.",
           "Collaborated with senior engineers and QA teams through development and staging workflows."
         ]
+      },
+      {
+        "title": "Building an engineering foundation through delivery",
+        "paragraphs": [
+          "The internship connected backend code with the surrounding development process. Python and SQL tasks were reviewed in the context of existing application behavior, while API tests and debugging helped identify the effects of a change beyond the function being edited.",
+          "Working alongside senior engineers and QA established a practical discipline of reproducing issues, checking changes in development and staging, and communicating what had been completed. These habits became a foundation for later integration and data-platform responsibilities."
+        ],
+        "items": []
       }
     ]
   }

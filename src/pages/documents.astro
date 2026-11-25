@@ -14,6 +14,30 @@ import access from "../data/document-access.json";
     title="The right documents, shared with your approval."
     description="For recruiters, hiring teams and authorized background-check partners. Tell me who you are, which records you need and the purpose of your request."
   />
+  <section class="card card-pad" style="margin-bottom:24px">
+    <h2>Supporting a clear, professional hiring process</h2>
+    <p>
+      Recruiters, hiring managers and authorized background-check partners can
+      request the records relevant to a specific employment review. Please
+      identify your organization, the company engagement you are verifying and
+      the reason each document is needed.
+    </p>
+    <p>
+      A focused request helps me review the purpose, choose the appropriate
+      record and consider whether personal or financial information should be
+      redacted before release. Public career context is available immediately on
+      the experience page; the resume and original certifications can be
+      reviewed without requesting private employment records.
+    </p>
+    <div class="button-row">
+      <a class="button secondary" href="/experience/">
+        Review employment and client context
+      </a>
+      <a class="button secondary" href="/resume/">
+        View the public resume
+      </a>
+    </div>
+  </section>
   <div class="contact-grid">
     <div class="stack">
       <section class="card card-pad">
@@ -130,9 +154,16 @@ import access from "../data/document-access.json";
       if (endpoint) {
         const url = new URL(endpoint);
         url.searchParams.set("company", select.value);
+        if (document.documentElement.lang === "de")
+          url.searchParams.set("lang", "de");
         link.href = url.href;
       } else {
-        link.href = `mailto:${link.dataset.email}?subject=${encodeURIComponent(`Employment document request — ${select.selectedOptions[0].text}`)}&body=${encodeURIComponent("Name:\nOrganization:\nRequested documents:\nPurpose:\n")}`;
+        const german = document.documentElement.lang === "de";
+        const subject = `${german ? "Anfrage beruflicher Nachweise" : "Employment document request"} — ${select.selectedOptions[0].text}`;
+        const body = german
+          ? "Name:\nOrganisation:\nGewünschte Nachweise:\nZweck:\n"
+          : "Name:\nOrganization:\nRequested documents:\nPurpose:\n";
+        link.href = `mailto:${link.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       }
     };
     select.addEventListener("change", update);
