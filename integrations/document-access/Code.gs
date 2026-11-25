@@ -22,11 +22,13 @@ function rate_(email) {
 }
 function submitRequest(input) {
  return withLock_(() => {
-  if (!props_().getProperty('ready')) throw Error('Document requests are being configured. Please email '+OWNER_EMAIL+'.');
+  if (!props_().getProperty('ready') && !props_().getProperty('requestsReady')) throw Error('Document requests are being configured. Please email '+OWNER_EMAIL+'.');
   if (!input || input.website || !Number.isFinite(Number(input.started)) || Date.now()-Number(input.started)<3000 || Date.now()-Number(input.started)>DAY) throw Error('Please reload the form and try again.');
   const email=clean_(input.email,254).toLowerCase(), name=clean_(input.name,120), organization=clean_(input.organization,160), purpose=clean_(input.purpose,1800), company=clean_(input.company,40), documents=clean_(input.documents,600);
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || !name || !organization || purpose.length<20 || !COMPANIES[company] || !documents || input.consent!==true) throw Error('Complete all fields and consent to the request process.');
   if(Utilities.newBlob(JSON.stringify({email,name,organization,purpose,documents})).getBytes().length>5000) throw Error('Please shorten the request details.');
+  const stored=Object.entries(props_().getProperties());
+  if(stored.filter(([k])=>k.startsWith('request:')).length>=100 || Utilities.newBlob(JSON.stringify(Object.fromEntries(stored))).getBytes().length>=350000) throw Error('Request storage is full. Please email '+OWNER_EMAIL+' instead.');
   rate_(email);
   const id=Utilities.getUuid().replace(/-/g,''), verification=token_(), now=Date.now();
   const r={id,email,name,organization,purpose,company,documents,created:now,state:'unverified',verifyHash:hash_(verification),verifyExpires:now+DAY};
@@ -54,6 +56,7 @@ function decideRequest(id,token,decision,selected) {
   if(r.state!=='pending') throw Error('This request was already handled.');
   if(decision==='decline') {r.state='declined';save_(r);MailApp.sendEmail(r.email,'Document request update — Gokul Raja','Your document request has been reviewed and was not approved. You may contact '+OWNER_EMAIL+' for clarification.');return 'Request declined. No files were shared.';}
   if(decision!=='approve' || !Array.isArray(selected) || (!selected.length || selected.length>50)) throw Error('Select at least one file to approve.');
+  if(!props_().getProperty('ready')) throw Error('Import private records before approving this request.');
   const allowed=eligible_(r).map(f=>f.key), keys=Array.from(new Set(selected));
   if(keys.some(k=>!allowed.includes(k))) throw Error('An unapproved file was selected.');
   const access=token_();r.allowed=keys;r.accessHash=hash_(access);r.expires=Date.now()+DAY;r.state='approved';save_(r);
@@ -85,7 +88,7 @@ function doGet(e) {
    if(action==='review') {
     if(r.state!=='approved' && Date.now()>=r.reviewExpires)throw Error('Review expired.');
     body='<h2>Review request</h2><dl><dt>Name</dt><dd>'+escape_(r.name)+'</dd><dt>Verified email</dt><dd>'+escape_(r.email)+'</dd><dt>Organization</dt><dd>'+escape_(r.organization)+'</dd><dt>Requested</dt><dd>'+escape_(r.documents)+'</dd><dt>Purpose</dt><dd>'+escape_(r.purpose)+'</dd><dt>Status</dt><dd>'+escape_(r.state)+'</dd></dl>';
-    if(r.state==='pending') {body+='<p>Only checked files will be accessible. The link expires 24 hours after approval. Downloads cannot be recalled after they have been saved.</p><form id="review">'+eligible_(r).map(f=>'<label class="check"><input type="checkbox" name="files" value="'+f.key+'">'+escape_(f.label)+'</label>').join('')+'<button name="action" value="approve">Approve selected files for 24 hours</button> <button name="action" value="decline" class="secondary">Decline</button></form><script>document.getElementById("review").onsubmit=function(e){e.preventDefault();var selected=Array.from(this.querySelectorAll("input:checked")).map(e=>e.value);call("decideRequest",'+args+'.concat([e.submitter.value,selected]));};</script>';}
+    if(r.state==='pending') {if(!eligible_(r).length)body+='<p>No records imported yet; import records before approving this request.</p>';body+='<p>Only checked files will be accessible. The link expires 24 hours after approval. Downloads cannot be recalled after they have been saved.</p><form id="review">'+eligible_(r).map(f=>'<label class="check"><input type="checkbox" name="files" value="'+f.key+'">'+escape_(f.label)+'</label>').join('')+(eligible_(r).length?'<button name="action" value="approve">Approve selected files for 24 hours</button> ':'')+'<button name="action" value="decline" class="secondary">Decline</button></form><script>document.getElementById("review").onsubmit=function(e){e.preventDefault();var selected=Array.from(this.querySelectorAll("input:checked")).map(e=>e.value);call("decideRequest",'+args+'.concat([e.submitter.value,selected]));};</script>';}
     if(r.state==='approved')body+='<p>Expires '+escape_(new Date(r.expires).toISOString())+'</p><button id="revoke">Revoke access now</button><script>document.getElementById("revoke").onclick=function(){call("decideRequest",'+args+'.concat(["revoke",[]]));};</script>';
    }
    if(action==='access') {
@@ -99,6 +102,14 @@ function doGet(e) {
 function page_(body) {
  return HtmlService.createHtmlOutput('<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><style>body{font:16px/1.6 system-ui;background:#f3f5f7;color:#162435;margin:0}main{max-width:760px;margin:32px auto;padding:28px;background:white;border:1px solid #dce3ea;border-radius:12px}label{display:block;margin:18px 0}input,select,textarea{box-sizing:border-box;display:block;width:100%;padding:12px;border:1px solid #64748b;border-radius:6px;font:inherit}button{background:#0a66c2;color:white;border:0;border-radius:6px;padding:12px 18px;font:inherit;cursor:pointer;margin:4px 0}button:disabled{opacity:.6;cursor:wait}.secondary{background:#465468}.check{display:flex;gap:12px;align-items:flex-start}.check input{width:auto;margin-top:8px}a{color:#075eaf}dd{overflow-wrap:anywhere}#status{white-space:pre-wrap}#status.error{color:#a21515}@media(max-width:600px){main{margin:12px;padding:20px}}</style><script>var started=Date.now();function status(message,error){var s=document.getElementById("status");s.textContent=message;s.className=error?"error":"";}function call(method,args){document.querySelectorAll("button").forEach(b=>b.disabled=true);google.script.run.withSuccessHandler(function(m){status(m,false);document.querySelectorAll("form").forEach(f=>f.hidden=true);}).withFailureHandler(function(e){status(e.message,true);document.querySelectorAll("button").forEach(b=>b.disabled=false);})[method].apply(null,args);}</script></head><body><main><a href="https://gokul-raja.com/">Gokul Raja</a><h1>Private document access</h1><div id="status" role="status" aria-live="polite"></div>'+body+'<hr><p>Questions? <a href="mailto:'+OWNER_EMAIL+'">'+OWNER_EMAIL+'</a></p><p>Private files remain in owner-controlled storage. No file is made publicly searchable. Approval is specific to this request and its selected files.</p></main></body></html>').setTitle('Private document access — Gokul Raja');
 }
+/** Enable email requests without importing or accessing Drive files. */
+function activateRequests() {
+ if(Session.getActiveUser().getEmail() !== OWNER_EMAIL) throw Error('Only the owner can activate document requests.');
+ return withLock_(() => { ensureCleanup_(); props_().setProperty('requestsReady','true'); return 'Email requests activated. Documents still require private import and explicit approval.'; });
+}
+function ensureCleanup_() {
+ if(!ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='cleanupPortfolio_')) ScriptApp.newTrigger('cleanupPortfolio_').timeBased().everyDays(1).create();
+}
 /** Editor entry point. Never trust the effective user of an execute-as-owner web app. */
 function initializePortfolio() {
  if (Session.getActiveUser().getEmail() !== OWNER_EMAIL) throw Error('Only the owner can initialize private document storage.');
@@ -108,18 +119,17 @@ function initializePortfolio() {
 function setupPortfolio_() {
  const p=props_();if(p.getProperty('ready'))throw Error('Already configured; no source files were changed.');
  const found=DriveApp.getFilesByName('Portfolio career documents - private setup.zip');if(!found.hasNext())throw Error('Upload the private setup ZIP first.');const zip=found.next();if(found.hasNext())throw Error('More than one setup ZIP found.');
- const folder=DriveApp.createFolder('Portfolio career documents — PRIVATE');folder.setSharing(DriveApp.Access.PRIVATE,DriveApp.Permission.NONE);
+ const folder=DriveApp.createFolder('Portfolio career documents — PRIVATE');folder.setSharing(DriveApp.Access.PRIVATE,DriveApp.Permission.VIEW);
  const blobs=Utilities.unzip(zip.getBlob());let count=0;
  blobs.forEach(blob=>{
   const path=blob.getName();if(!/\.(pdf|jpg|jpeg|png|xls|xlsx)$/i.test(path)||/format|template/i.test(path))return;
   const company=/Maxcurve/i.test(path)?'natwest':/Aligned Automation/i.test(path)?'aligned-automation':/Artech/i.test(path)?'ibm':/Code Expert/i.test(path)?'code-experts':/Eclerx/i.test(path)?'eclerx':/IPrimed/i.test(path)?'iprimed':/Infosys/i.test(path)?'infosys':/NeoBIM/i.test(path)?'neobim':/Certifications/i.test(path)?'certifications':null;
   if(!company)return;
-  const file=folder.createFile(blob).setName(path.split('/').pop());file.setSharing(DriveApp.Access.PRIVATE,DriveApp.Permission.NONE);
+  const file=folder.createFile(blob).setName(path.split('/').pop());file.setSharing(DriveApp.Access.PRIVATE,DriveApp.Permission.VIEW);
   const key=Utilities.getUuid().replace(/-/g,'');p.setProperty('file:'+key,JSON.stringify({key,fileId:file.getId(),company,name:file.getName(),label:path}));count++;
  });
  if(!count)throw Error('No approved document types were imported.');
- p.setProperty('rootFolderId',folder.getId());p.setProperty('ready','true');
- ScriptApp.newTrigger('cleanupPortfolio_').timeBased().everyDays(1).create();
+ p.setProperty('rootFolderId',folder.getId());ensureCleanup_();p.setProperty('ready','true');
  return 'Private setup complete: '+count+' documents. No files are shared publicly.';
 }
 function cleanupPortfolio_() {

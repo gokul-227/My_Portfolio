@@ -1,1 +1,5 @@
-{ "endpoint": "", "ownerEmail": "gokulraj22797@gmail.com" }
+{
+  "endpoint": "https://script.google.com/macros/s/AKfycbxGPc_DWIllAdjxQqWy7ZquJL07384AzqB2_jDylEVbUHrMltA9SeOMiJ1qmx6TLzo9/exec",
+  "ownerEmail": "gokulraj22797@gmail.com",
+  "recordsReady": false
+}

@@ -18,7 +18,7 @@ function service() {
     LockService:{getScriptLock:()=>({waitLock(){assert.equal(locked,false);locked=true;},releaseLock(){locked=false;}})},
     Utilities:{newBlob:value=>({getBytes:()=>[...Buffer.from(value,'utf8')]}),getUuid:()=>String(++serial).padStart(32,'0'),DigestAlgorithm:{SHA_256:'sha256'},computeDigest:(_,v)=>[...createHash('sha256').update(v).digest()],base64Encode:b=>Buffer.from(b).toString('base64')},
     MailApp:{getRemainingDailyQuota:()=>1000,sendEmail:(...args)=>mail.push(typeof args[0]==='object'?args[0]:{to:args[0],subject:args[1],body:args[2]})},
-    ScriptApp:{getService:()=>({getUrl:()=> 'https://synthetic.invalid/exec'})},
+    ScriptApp:{getProjectTriggers:()=>[],getService:()=>({getUrl:()=> 'https://synthetic.invalid/exec'})},
     DriveApp:{getFileById:id=>({getBlob:()=>{reads.push(id);return {getBytes:()=>[1,2,3],getContentType:()=> 'application/pdf'};}})},
     HtmlService:{createHtmlOutput:html=>({html,setTitle(){return this;}})},
   });
@@ -151,4 +151,40 @@ test('initialization requires active owner identity; anonymous and other RPC use
  s.context.Session.getActiveUser=()=>({getEmail:()=> owner});
  assert.throws(()=>s.context.initializePortfolio(),/Already configured/);
  assert.doesNotMatch(source,/getEffectiveUser\(/);
+});
+
+test('owner importer uses private VIEW sharing, creates catalogue, readiness and daily cleanup',()=>{
+ const s=service();s.records.clear();const shares=[],files=[],triggers=[];
+ const owner=source.match(/const OWNER_EMAIL = '([^']+)'/)[1];s.context.Session.getActiveUser=()=>({getEmail:()=>owner});
+ const blobs=['Code Expert/Experience.pdf','Infosys/record.png','Infosys/template.pdf','Other/unmapped.pdf','Infosys/script.js'].map(name=>({getName:()=>name}));
+ let zipRead=false;
+ s.context.DriveApp={Access:{PRIVATE:'PRIVATE'},Permission:{VIEW:'VIEW'},getFilesByName:name=>{assert.equal(name,'Portfolio career documents - private setup.zip');return {hasNext:()=>!zipRead,next:()=>{zipRead=true;return {getBlob:()=>({syntheticZip:true})};}};},createFolder:()=>({setSharing:(access,permission)=>{assert.equal(access,'PRIVATE');assert.equal(permission,'VIEW');shares.push('folder');},getId:()=> 'synthetic-folder',createFile:blob=>{let name=blob.getName();const id=`synthetic-file-${files.length}`;files.push(id);return {setName(value){name=value;return this;},setSharing(access,permission){assert.equal(access,'PRIVATE');assert.equal(permission,'VIEW');shares.push(id);},getId:()=>id,getName:()=>name};}})};
+ s.context.Utilities.unzip=blob=>{assert.equal(blob.syntheticZip,true);return blobs;};
+ s.context.ScriptApp.newTrigger=name=>({timeBased:()=>({everyDays:days=>({create:()=>triggers.push({name,days})})})});
+ assert.match(s.context.initializePortfolio(),/2 documents/);
+ assert.equal(s.records.get('ready'),'true');assert.equal(s.records.get('rootFolderId'),'synthetic-folder');
+ const catalogue=[...s.records].filter(([key])=>key.startsWith('file:')).map(([,value])=>JSON.parse(value));
+ assert.deepEqual(catalogue.map(f=>f.company),['code-experts','infosys']);assert.equal(shares.length,3);
+ assert.deepEqual(triggers,[{name:'cleanupPortfolio_',days:1}]);
+ assert.throws(()=>s.context.initializePortfolio(),/Already configured/);
+});
+
+test('requests-only activation is owner protected, idempotent and never touches Drive',()=>{
+ const s=service();s.records.clear();assert.throws(()=>s.context.activateRequests(),/Only the owner/);
+ s.context.Session.getActiveUser=()=>({getEmail:()=>source.match(/const OWNER_EMAIL = '([^']+)'/)[1]});
+ let registered=false,created=0;s.context.ScriptApp.getProjectTriggers=()=>registered?[{getHandlerFunction:()=> 'cleanupPortfolio_'}]:[];
+ s.context.ScriptApp.newTrigger=()=>({timeBased:()=>({everyDays:()=>({create:()=>{registered=true;created++;}})})});
+ s.context.activateRequests();s.context.activateRequests();assert.equal(created,1);assert.equal(s.records.get('requestsReady'),'true');assert.equal(s.records.has('ready'),false);
+ const {review}=s.verify();const html=s.context.doGet({parameter:{action:'review',id:review[0],token:review[1]}}).html;
+ assert.match(html,/No records imported yet/);assert.doesNotMatch(html,/value="approve"/);assert.match(html,/value="decline"/);
+ assert.throws(()=>s.context.decideRequest(...review,'approve',['one']),/Import private records|unapproved/);assert.equal(s.reads.length,0);assert.equal(s.mail.length,2);
+});
+test('failed cleanup registration never activates requests',()=>{
+ const s=service();s.records.clear();s.context.Session.getActiveUser=()=>({getEmail:()=>source.match(/const OWNER_EMAIL = '([^']+)'/)[1]});
+ s.context.ScriptApp.newTrigger=()=>{throw Error('Synthetic trigger failure');};
+ assert.throws(()=>s.context.activateRequests(),/trigger failure/);assert.equal(s.records.has('requestsReady'),false);assert.equal(s.records.has('ready'),false);
+});
+test('request count and total storage caps reject before sending mail',()=>{
+ for(const mode of ['count','bytes']){const s=service();if(mode==='count')for(let n=0;n<100;n++)s.records.set(`request:synthetic-${n}`,'{}');else s.records.set('synthetic-large','漢'.repeat(120000));
+ assert.throws(()=>s.create(),/storage is full/);assert.equal(s.mail.length,0);}
 });

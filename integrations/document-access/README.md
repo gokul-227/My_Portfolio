@@ -27,3 +27,9 @@ The service source is versioned here. Firebase CI does not update Apps Script de
 ## Tests
 
 `npm run test:documents` covers verification/approval, file scoping, token isolation, replay, exact expiry, revocation, expired reviews, email failure rollback, UTF-8 property limits and setup readiness. Browser tests cover the portfolio document-request entry and company selection. Live authorization/import and end-to-end delivery must also be verified before calling the service complete.
+
+### Activate email requests before importing documents
+
+Run `activateRequests` in the Apps Script editor as the configured owner. This checks the active account, registers the daily cleanup trigger idempotently, and enables email verification and owner review without accessing Drive. It does not import or share files. An empty company catalogue displays an import reminder and permits decline only; approval still requires eligible imported files selected by the owner.
+
+After the private ZIP is uploaded manually to the owner's Drive, run `initializePortfolio` to import it. Requests-only activation does not bypass the private importer or its repeat guard. Both activation paths require successful cleanup-trigger registration before marking readiness. Requests stop with an email-contact fallback at 100 retained requests or 350,000 bytes of stored properties.
