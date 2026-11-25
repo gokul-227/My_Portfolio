@@ -45,7 +45,7 @@
       {
         "title": "Infrastructure, data and delivery discipline",
         "paragraphs": [
-          "The supplied neoBIM and PLIERA codebases document cloud infrastructure, data persistence, object storage, identity, CI/CD and environment-specific deployment workflows. That context informs my focus on safe change: infrastructure as code, controlled migrations, observability and predictable release paths.",
+          "The platform spans cloud infrastructure, data persistence, object storage, identity, CI/CD and environment-specific deployment workflows. My focus is on safe change: infrastructure as code, controlled migrations, observability and predictable release paths.",
           "The engineering toolkit includes AWS and Python alongside Google Cloud, PostgreSQL, Terraform, Cloudflare and TypeScript. The emphasis is on choosing an appropriate platform for the workload rather than treating one cloud or runtime as the answer to every requirement."
         ],
         "items": [
@@ -324,7 +324,7 @@
         "title": "Repeatable infrastructure and delivery",
         "paragraphs": [
           "The work extended beyond writing ETL transformations. Environment-specific infrastructure, execution controls and deployment consistency were part of making the archival workflow useful to operational teams.",
-          "Terraform supported provisioning across development, quality assurance and production environments. The source case study also describes an operational interface and logging/reporting concerns, which placed emphasis on workflows that people could trigger, inspect and support."
+          "Terraform supported provisioning across development, quality assurance and production environments. An operational interface, logs and reporting made workflows easier to trigger, inspect and support."
         ],
         "items": [
           "Delivered infrastructure changes through Terraform across DEV, QA and PROD.",
