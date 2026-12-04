@@ -33,7 +33,7 @@ Shared presentation components include the refreshed navigation and page/chapter
 
 ## 5. SEO, accessibility and performance
 
-All generated pages receive localized titles/descriptions, canonical and language-alternate links, social metadata and appropriate structured data. The build emits bilingual search indexes and a sitemap. Hosting headers include CSP hashes derived from the production HTML plus content-type, referrer, framing, caching and transport protections.
+All generated pages receive localized titles/descriptions, canonical and language-alternate links, social metadata and appropriate structured data. The build emits bilingual search indexes and a sitemap. Hosting headers include CSP hashes derived from the production HTML plus content-type, referrer, framing, caching and transport protections. The production dependency lockfile was refreshed to patched `cross-spawn` and `minimatch` releases; `npm audit` reports zero vulnerabilities.
 
 Keyboard navigation, skip links, semantic landmarks, focusable controls, alt text and reduced motion were reviewed. Automated axe checks passed for tested key routes in light/dark modes and mobile navigation; these checks do not constitute a manual screen-reader audit.
 

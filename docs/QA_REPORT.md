@@ -14,6 +14,7 @@
 | Astro/TypeScript diagnostics | Pass | `npm run typecheck`; 76 files, 0 errors, 0 warnings, 0 hints |
 | Document/contact service security tests | Pass | `npm run test:documents`; 35/35 tests |
 | Browser end-to-end suite | Pass | `npm test`; 47/47 tests |
+| Dependency audit | Pass | `npm audit`; 0 vulnerabilities; patched `cross-spawn` and `minimatch` in the lockfile |
 | Patch whitespace check | Pass | `git diff --check` |
 
 ## Browser and accessibility coverage
@@ -28,6 +29,7 @@
 ## Security and privacy checks
 
 - The public output allowlist and source assertions reject personal contact details. Public email remains `contact@gokul-raja.com`.
+- The updated dependency lockfile resolves the open `cross-spawn` and `minimatch` advisories; npm audit reports zero vulnerabilities.
 - Firebase Hosting is configured with CSP script hashes generated from built files, frame/content/referrer protections and explicit cache rules. The production response headers still require post-deployment verification.
 - The document-access backend has 35 mocked tests for identity gating, selected-file approvals, email verification, exact 24-hour access expiry, revocation, rate/size/count limits, rollback behavior, language preservation and private Drive sharing.
 - The document/contact Apps Script runtime is **not live-verified**. The private document catalogue is not imported and the live endpoint is intentionally unset; website forms retain a visible email fallback. Mock tests do not establish Google account authorization, live email delivery, Drive ACLs or end-to-end approval.
