@@ -1,0 +1,138 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import { insights, type EngineeringInsight } from "../../data/insights";
+export function getStaticPaths() {
+  return insights.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+interface Props {
+  article: EngineeringInsight;
+}
+const { article } = Astro.props;
+const id = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-$/g, "");
+---
+
+<Layout
+  title={article.title}
+  description={article.summary}
+  structuredData={{
+    "@type": "TechArticle",
+    headline: article.title,
+    description: article.summary,
+    datePublished: article.published,
+    author: {
+      "@type": "Person",
+      name: "Gokul Raja",
+      url: "https://gokul-raja.com/",
+    },
+    mainEntityOfPage: `https://gokul-raja.com/insights/${article.slug}/`,
+    inLanguage: "en",
+  }}
+>
+  <PageHeading
+    eyebrow="Engineering insights"
+    title={article.title}
+    description={article.summary}
+  />
+  <div class="content-grid insight-layout">
+    <article class="stack">
+      <section class="card card-pad">
+        <p class="eyebrow">{article.kind}</p>
+        <p class="small muted">
+          <time datetime={article.published}>Published 4 December 2026</time>
+        </p>
+        <p>
+          Design guidance and reference analysis. Examples illustrate review
+          questions; they do not claim new client implementations or
+          independently measured outcomes.
+        </p>
+      </section>
+      {article.sections.map((section) => (
+        <section class="card card-pad prose" id={id(section.title)}>
+          <h2>{section.title}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          {section.items.length > 0 && (
+            <ul>
+              {section.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+      <section class="card card-pad" id="references">
+        <h2>Primary technical references</h2>
+        <ul>
+          {article.references.map((reference) => (
+            <li>
+              <a href={reference.url}>{reference.title}</a>
+            </li>
+          ))}
+        </ul>
+        <p class="small muted">
+          Reviewed against primary documentation on 4 December 2026. Runtime
+          limits and provider behavior should be rechecked for the intended
+          version and environment.
+        </p>
+      </section>
+      <section class="card card-pad">
+        <h2>Related implementation context</h2>
+        <ul>
+          {article.related.map((related) => (
+            <li>
+              <a href={related.href}>{related.label}</a>
+            </li>
+          ))}
+        </ul>
+        <div class="button-row">
+          <a class="button primary" href="/contact/">
+            Discuss a technical decision
+          </a>
+          <a class="button secondary" href="/insights/">
+            All engineering insights
+          </a>
+        </div>
+      </section>
+    </article>
+    <aside class="card card-pad insight-nav">
+      <h2>In this engineering note</h2>
+      <nav aria-label="In this engineering note">
+        {article.sections.map((section) => (
+          <a href={`#${id(section.title)}`}>{section.title}</a>
+        ))}
+        <a href="#references">Primary technical references</a>
+      </nav>
+    </aside>
+  </div>
+</Layout>
+<style>
+  .insight-layout {
+    align-items: start;
+  }
+  .insight-layout .prose p {
+    max-width: 76ch;
+  }
+  .insight-nav h2 {
+    font-size: 18px;
+  }
+  .insight-nav nav a {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .insight-layout li {
+    margin: 12px 0;
+    line-height: 1.75;
+  }
+</style>

@@ -20,7 +20,7 @@ export function walk(node, visit, parents = []) {
 const excluded = new Set(["script", "style", "code", "pre", "kbd", "samp"]);
 const attrs = new Set(["alt", "aria-label", "placeholder", "title"]);
 export function units(html) {
-  const document = parse(html),
+  const document = parse(html, { scriptingEnabled: false }),
     result = [];
   walk(document, (node, parents) => {
     if (

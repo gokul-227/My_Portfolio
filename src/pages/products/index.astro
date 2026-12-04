@@ -1,0 +1,90 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import { products } from "../../data/products";
+---
+
+<Layout
+  title="Products"
+  description="Two independent ventures with distinct users and architectures. Explore their product decisions, implementation boundaries and current maturity."
+>
+  <PageHeading
+    eyebrow="Independent products"
+    title="Founder engineering, from product intent to operating systems."
+    description="Two independent ventures with distinct users and architectures. Explore their product decisions, implementation boundaries and current maturity."
+  />
+  <div class="product-collection">
+    {products.map((p) => (
+      <article class="card product-overview">
+        <a href={`/products/${p.slug}/`}>
+          <img
+            src={p.image}
+            alt={`${p.name} public website`}
+            width="960"
+            height="600"
+            loading="lazy"
+          />
+        </a>
+        <div class="card-pad">
+          <p class="eyebrow">Product dossier</p>
+          <h2>
+            <a href={`/products/${p.slug}/`}>{p.name}</a>
+          </h2>
+          <p class="product-pitch">{p.pitch}</p>
+          <p>{p.summary}</p>
+          <h3>Live public surface</h3>
+          <p>{p.live}</p>
+          <div class="button-row">
+            <a class="button primary" href={`/products/${p.slug}/`}>
+              Read the technical dossier
+            </a>
+            <a class="button secondary" href={p.website}>
+              Visit live product
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <section class="card card-pad" style="margin-top:24px">
+    <p class="eyebrow">Evidence checked: 4 December 2026</p>
+    <p>
+      Screenshots and readiness checks establish only the public surface
+      observed. Repository features, external services and future work are
+      identified separately.
+    </p>
+  </section>
+</Layout>
+<style>
+  .product-collection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .product-overview {
+    overflow: hidden;
+    min-width: 0;
+  }
+  .product-overview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .product-overview h2 {
+    margin-bottom: 14px;
+  }
+  .product-overview h3 {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+  .product-pitch {
+    font-weight: 600;
+    color: var(--text);
+  }
+  @media (max-width: 800px) {
+    .product-collection {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -2,25 +2,24 @@
 import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
-import VisualCapability from "../components/VisualCapability.astro";
 import Icon from "../components/Icon.astro";
 import { skills, capabilityAreas, profile } from "../data/profile";
 import { skillApplications } from "../data/pageGuides";
-const categoryMarks = [
-  ["aws", "terraform"],
-  ["aws", "github"],
-  ["gcp", "docker", "kubernetes"],
-  ["azure"],
-  ["python", "typescript"],
-  ["spark", "airflow", "python"],
-  ["postgresql", "spark"],
-  ["python", "postgresql"],
-  ["react", "typescript", "nodejs"],
-  ["python", "ai"],
-  ["terraform", "docker", "github"],
-  ["testing", "github"],
-  ["architecture", "data"],
-  ["leadership"],
+const applicationLabels = [
+  "Professional implementation",
+  "Applied in enterprise projects",
+  "Applied in platform projects",
+  "Foundational knowledge",
+  "Professional implementation",
+  "Applied in enterprise projects",
+  "Applied in enterprise projects",
+  "Professional implementation",
+  "Applied in independent products",
+  "Applied in independent products",
+  "Professional implementation",
+  "Professional implementation",
+  "Professional implementation",
+  "Professional implementation",
 ];
 const sectionId = (name: string) =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -40,9 +39,6 @@ const guidance = (name: string) =>
     description="Cloud services and programming languages matter most when they solve a defined problem. Here is how my technical foundation connects to architecture, implementation, verification and the teams who operate the result."
   />
   <section class="card card-pad expertise-intro visual-intro">
-    <VisualCapability
-      technologies={["aws", "gcp", "azure", "python", "terraform"]}
-    />
     <details class="capability-disclosure expertise-context">
       <summary>Primary depth, broader platform context</summary>
       <p>
@@ -78,7 +74,7 @@ const guidance = (name: string) =>
           id={sectionId(s.name)}
           data-skill-category
         >
-          <VisualCapability technologies={categoryMarks[index]} />
+          <p class="application-label">{applicationLabels[index]}</p>
           <div class="skill-heading">
             <span class="icon-tile">
               <Icon name={s.icon} />
@@ -86,6 +82,19 @@ const guidance = (name: string) =>
             <h2>{s.name}</h2>
           </div>
           <p class="skill-context">{s.description}</p>
+          {guide && (
+            <p class="skill-evidence-preview">
+              <a href={guide.work[0].href}>{guide.work[0].title}</a>
+            </p>
+          )}
+          {index === 3 && (
+            <p class="muted small">
+              Azure fundamentals and historical AI credentials support platform
+              discussions. See the original certification records and their
+              validity dates.
+            </p>
+          )}
+
           <details class="capability-disclosure" data-skill-disclosure>
             <summary>Explore the technical toolkit</summary>
             <div class="tags">
@@ -114,6 +123,37 @@ const guidance = (name: string) =>
       );
     })}
   </div>
+  <section
+    class="capability-label-guide"
+    aria-labelledby="evidence-labels-heading"
+  >
+    <h2 id="evidence-labels-heading">
+      Read the evidence, not a proficiency score.
+    </h2>
+    <div class="career-evolution">
+      <article>
+        <h3>Professional implementation</h3>
+        <p>
+          Capabilities applied in professional delivery. Related cases show the
+          actual technical contribution and operating context.
+        </p>
+      </article>
+      <article>
+        <h3>Applied in independent products</h3>
+        <p>
+          Implementation demonstrated through product repositories and project
+          work; maturity and deployment status are assessed separately.
+        </p>
+      </article>
+      <article>
+        <h3>Working and foundational knowledge</h3>
+        <p>
+          Broader platform understanding, study and credentials. This label does
+          not imply the same implementation depth as my core AWS and data work.
+        </p>
+      </article>
+    </div>
+  </section>
   <section class="card card-pad skill-decision-section">
     <ChapterHeading title="What I bring to a technical discussion" index={0} />
     <div class="decision-grid">
@@ -173,6 +213,53 @@ const guidance = (name: string) =>
   </section>
 </Layout>
 <style>
+  .application-label {
+    font-size: 11px;
+    font-weight: 650;
+    color: var(--primary);
+    margin: 0 0 16px;
+    letter-spacing: 0.02em;
+  }
+  .skill-evidence-preview {
+    font-size: 13px;
+    font-weight: 650;
+    margin: 16px 0;
+  }
+  .capability-label-guide {
+    padding: 28px 0;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .capability-label-guide h2 {
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+  .capability-label-guide h3 {
+    font-size: 16px;
+  }
+  .capability-label-guide p {
+    font-size: 13px;
+  }
+  .skill-card {
+    padding: 26px;
+  }
+  .skill-heading {
+    margin-bottom: 14px;
+  }
+  .skill-heading .icon-tile {
+    width: 36px;
+    height: 36px;
+  }
+  .skill-heading h2 {
+    font-size: 20px;
+  }
+  .skill-context {
+    font-size: 14px;
+  }
+  .expertise-intro {
+    margin-bottom: 20px;
+  }
+
   .skill-decision-section {
     margin-top: 23px;
   }

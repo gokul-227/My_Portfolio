@@ -60,22 +60,21 @@ import { academicWork } from "../data/pageGuides";
       </section>
       <section class="card card-pad">
         <p class="eyebrow">FOUNDATIONS & PROJECT PRACTICE</p>
-        <ChapterHeading
-          title="From software concepts to working applications"
-          index={0}
-        />
-        <div class="curriculum-grid">
-          {curriculumAreas.map((area, index) => (
-            <div>
-              <ChapterHeading title={area.title} level={3} index={index} />
-              <ul>
-                {area.items.map((t) => (
-                  <li>{t}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <details class="education-foundations">
+          <summary>From software concepts to working applications</summary>
+          <div class="curriculum-grid">
+            {curriculumAreas.map((area, index) => (
+              <div>
+                <ChapterHeading title={area.title} level={3} index={index} />
+                <ul>
+                  {area.items.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
       </section>
       <section class="card card-pad">
         <p class="eyebrow">ACADEMIC PROJECTS</p>
@@ -94,13 +93,15 @@ import { academicWork } from "../data/pageGuides";
               <span class="academic-context">{p.context}</span>
               <ChapterHeading title={p.title} level={3} index={index} />
               <p>{p.purpose}</p>
-              <h4>Technical design considerations</h4>
-              <ul>
-                {p.designFocus.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-              <p class="muted">{p.learning}</p>
+              <details class="academic-design">
+                <summary>Technical design considerations</summary>
+                <ul>
+                  {p.designFocus.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                <p class="muted">{p.learning}</p>
+              </details>
             </article>
           ))}
         </div>
@@ -177,6 +178,41 @@ import { academicWork } from "../data/pageGuides";
 </Layout>
 
 <style>
+  .education-foundations summary {
+    font-size: 20px;
+    font-weight: 650;
+    cursor: pointer;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .education-foundations[open] summary {
+    margin-bottom: 26px;
+  }
+  .academic-design {
+    margin-top: 16px;
+  }
+  .academic-design summary {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--primary);
+    cursor: pointer;
+  }
+  .academic-projects article h3 {
+    font-size: 20px;
+  }
+  .academic-projects .chapter-heading {
+    padding: 0;
+    border: 0;
+    margin: 12px 0;
+  }
+  .academic-projects article > p {
+    font-size: 14px;
+  }
+  .academic-context {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
   .college-logo {
     display: flex;
     align-items: center;

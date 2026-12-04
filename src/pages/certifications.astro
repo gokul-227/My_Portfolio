@@ -72,27 +72,6 @@ const azure = [
     title="Certifications, with the original records."
     description="A foundation in cloud architecture, data engineering, application development and Azure AI. Open the original certificate to inspect the credential and its dates."
   />
-  <section class="card card-pad" style="margin-bottom:28px">
-    <ChapterHeading title="Credentials in context" index={0} />
-    <p>
-      Certifications are one part of an engineering profile. My case studies
-      show how architecture, data processing, backend integration and operating
-      practices come together in actual work. For a hiring review, I recommend
-      considering the original credentials alongside the career timeline and
-      technical examples.
-    </p>
-    <div class="button-row">
-      <a class="button secondary" href="/experience/">
-        Career and client context
-      </a>
-      <a class="button secondary" href="/projects/">
-        Technical case studies
-      </a>
-      <a class="button secondary" href="/skills/">
-        Applied capabilities
-      </a>
-    </div>
-  </section>
   <section aria-labelledby="aws-heading" class="stack">
     <h2 id="aws-heading" class="provider-heading">
       <TechnologyLogo name="aws" size="md" /> Amazon Web Services
@@ -119,6 +98,7 @@ const azure = [
               loading="lazy"
             />
           </a>
+          <p class="credential-status">Within the printed validity period</p>
           <h3>{c.title}</h3>
           <p>{c.scope}</p>
           <p class="small muted">
@@ -207,6 +187,27 @@ const azure = [
       </a>
       .
     </p>
+  </section>
+  <section class="card card-pad" style="margin-top:28px">
+    <ChapterHeading title="Credentials in context" index={0} />
+    <p>
+      Certifications are one part of an engineering profile. My case studies
+      show how architecture, data processing, backend integration and operating
+      practices come together in actual work. For a hiring review, I recommend
+      considering the original credentials alongside the career timeline and
+      technical examples.
+    </p>
+    <div class="button-row">
+      <a class="button secondary" href="/experience/">
+        Career and client context
+      </a>
+      <a class="button secondary" href="/projects/">
+        Technical case studies
+      </a>
+      <a class="button secondary" href="/skills/">
+        Applied capabilities
+      </a>
+    </div>
   </section>
   <section class="card card-pad" style="margin-top:24px">
     <ChapterHeading title="Cloud and AI learning in practice" index={2} />
@@ -328,6 +329,51 @@ const azure = [
   </script>
 </Layout>
 <style>
+  .credential-status {
+    font-size: 11px;
+    font-weight: 650;
+    color: var(--primary);
+    margin: 18px 0 9px;
+  }
+  .provider-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 23px;
+    margin-bottom: 24px;
+  }
+  .certification-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .certification-grid article > p {
+    font-size: 14px;
+  }
+  .certification-grid article h3 {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  .certification-grid article > a:first-child {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .certification-grid article > a:first-child img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .certificate-modal {
+    z-index: 100;
+  }
+  @media (max-width: 700px) {
+    .certification-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .provider-heading {
     display: flex;
     align-items: center;

@@ -94,6 +94,12 @@ function downloadDocumentImpl_(id,token,key) {
  });
 }
 function doGet(e) {
+ if(e && e.parameter && e.parameter.action==='status')return HtmlService.createHtmlOutput(JSON.stringify({runtimeVersion:'contact-v1',contactEnabled:props_().getProperty('contactsReady')==='true',documentRequestEnabled:!!(props_().getProperty('ready')||props_().getProperty('requestsReady'))}));
+ if(e && e.parameter && e.parameter.action==='contact-verify') {
+  const p=e.parameter, language=language_(p.lang);
+  try{const record=loadContact_(p.id,p.token);return contactPage_(contactText_('Confirm your email to send the inquiry to Gokul. This grants no document access.','Bestätigen Sie Ihre E-Mail-Adresse, um Ihre Anfrage an Gokul zu senden. Dadurch wird kein Dokumentenzugriff gewährt.',record.language),record.language,false,[p.id,p.token]);}
+  catch(error){return contactPage_(contactText_('This contact link is invalid, expired or already used.','Dieser Kontaktlink ist ungültig, abgelaufen oder bereits verwendet.',language),language,true);}
+ }
  let language=language_(e && e.parameter && e.parameter.lang);
  try {
   const p=e.parameter||{},action=p.action||'request';let body='';
@@ -139,7 +145,7 @@ function page_(body,language) {
 }
 /** Enable email requests without importing or accessing Drive files. */
 function activateRequests() {
- if(Session.getActiveUser().getEmail() !== OWNER_EMAIL) throw Error('Only the owner can activate document requests.');
+ assertOwner_();
  return withLock_(() => { ensureCleanup_(); props_().setProperty('requestsReady','true'); return 'Email requests activated. Documents still require private import and explicit approval.'; });
 }
 function ensureCleanup_() {
@@ -147,7 +153,7 @@ function ensureCleanup_() {
 }
 /** Editor entry point. Never trust the effective user of an execute-as-owner web app. */
 function initializePortfolio() {
- if (Session.getActiveUser().getEmail() !== OWNER_EMAIL) throw Error('Only the owner can initialize private document storage.');
+ assertOwner_();
  return withLock_(() => setupPortfolio_());
 }
 /** Private importer called only through the authenticated editor entry point. */
@@ -170,6 +176,75 @@ function setupPortfolio_() {
 function cleanupPortfolio_() {
  const p=props_(),now=Date.now();Object.entries(p.getProperties()).forEach(([k,v])=>{
   if(k.startsWith('request:')){const r=JSON.parse(v),end=r.closedAt||(['declined','revoked'].includes(r.state)?r.created:(r.expires||r.reviewExpires||r.verifyExpires));if(now>=end+7*DAY)p.deleteProperty(k);}
+  if(k.startsWith('contact:')){const r=JSON.parse(v);if(now>=(r.closedAt||r.expires)+6*DAY)p.deleteProperty(k);}
+  if(k.startsWith('contact-rate:')&&k.slice(13,23)<new Date(now-2*DAY).toISOString().slice(0,10))p.deleteProperty(k);
   if(k.startsWith('rate:')&&k.slice(5,15)<new Date(now-2*DAY).toISOString().slice(0,10))p.deleteProperty(k);
  });
+}
+
+/** Identity is private configuration, never the public notification alias. */
+function assertOwner_() {
+ const configured=String(props_().getProperty('ownerAccountEmail')||'').trim().toLowerCase();
+ const active=String(Session.getActiveUser().getEmail()||'').trim().toLowerCase();
+ if(!configured || !active || active!==configured) throw Error('Only the owner can administer this service. Configure ownerAccountEmail privately in Script Properties.');
+}
+function activateContacts() { assertOwner_();return withLock_(()=>{ensureCleanup_();props_().setProperty('contactsReady','true');return 'Contact verification enabled. No documents imported or shared.';}); }
+const CONTACT_FIELDS = {
+ hiring: ['company','position','employmentType','location','arrangement','teamContext','jobDescription'],
+ consulting: ['company','problem','stack','service','scope','timeline','budget'],
+ founder: ['productIdea','technicalChallenge','objective']
+};
+function contactText_(english,german,language) { return language==='de'?german:english; }
+function contactError_(language) { return contactText_('Please check all required fields, their lengths and your consent.','Bitte prüfen Sie alle Pflichtfelder, deren Länge und Ihre Einwilligung.',language); }
+function contactField_(input,key,max,required,language) {
+ const value=input[key];if(value!==undefined && typeof value!=='string')throw Error(contactError_(language));
+ const text=String(value||'').trim();if(text.length>max || (required&&!text) || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(text))throw Error(contactError_(language));return text;
+}
+function submitContact(input) {
+ const language=language_(input&&input.language);
+ return withLock_(()=>{
+  if(!props_().getProperty('contactsReady'))throw Error(contactText_('Contact forms are not available yet. Please email '+OWNER_EMAIL+'.','Kontaktformulare sind noch nicht verfügbar. Bitte schreiben Sie an '+OWNER_EMAIL+'.',language));
+  if(!input || input.website || !Number.isFinite(Number(input.started)) || Date.now()-Number(input.started)<3000 || Date.now()-Number(input.started)>DAY)throw Error(contactText_('Please reload the form and try again.','Bitte laden Sie das Formular neu und versuchen Sie es erneut.',language));
+  const journey=contactField_(input,'journey',20,true,language), fields=CONTACT_FIELDS[journey];if(!Array.isArray(fields))throw Error(contactError_(language));
+  const name=contactField_(input,'name',120,true,language),email=contactField_(input,'email',254,true,language).toLowerCase();
+  if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)||/[\r\n]/.test(name)||input.consent!==true)throw Error(contactError_(language));
+  const details={};fields.forEach(key=>details[key]=contactField_(input,key,['teamContext','jobDescription','problem','scope','productIdea','technicalChallenge','objective'].includes(key)?1800:300,key!=='budget',language));
+  if(journey==='hiring' && (!['permanent','contract','other'].includes(details.employmentType)||!['onsite','hybrid','remote','discuss'].includes(details.arrangement)))throw Error(contactError_(language));
+  const accepted=['journey','name','email','language','website','started','consent'].concat(fields);if(Object.keys(input).some(key=>!accepted.includes(key)))throw Error(contactError_(language));
+  const json=JSON.stringify({name,email,journey,details});if(Utilities.newBlob(json).getBytes().length>6500)throw Error(contactError_(language));
+  const properties=props_().getProperties(),stored=Object.entries(properties);
+  if(stored.filter(([key])=>key.startsWith('contact:')).length>=50 || Utilities.newBlob(JSON.stringify(properties)).getBytes().length>=350000)throw Error(contactText_('Contact storage is full. Please email '+OWNER_EMAIL+'.','Der Kontaktspeicher ist voll. Bitte schreiben Sie an '+OWNER_EMAIL+'.',language));
+  const day=new Date().toISOString().slice(0,10),globalKey='contact-rate:'+day,emailKey=globalKey+':'+hash_(email),count=Number(props_().getProperty(globalKey)||0),personal=Number(props_().getProperty(emailKey)||0);
+  if(count>=15||personal>=2||MailApp.getRemainingDailyQuota()<10)throw Error(contactText_('Contact request limit reached. Please email '+OWNER_EMAIL+'.','Das Limit für Kontaktanfragen ist erreicht. Bitte schreiben Sie an '+OWNER_EMAIL+'.',language));
+  props_().setProperty(globalKey,String(count+1));props_().setProperty(emailKey,String(personal+1));
+  const id=Utilities.getUuid().replace(/-/g,''),token=token_(),record={id,name,email,journey,details,language,created:Date.now(),expires:Date.now()+DAY,state:'unverified',verifyHash:hash_(token)};
+  props_().setProperty('contact:'+id,JSON.stringify(record));
+  try {MailApp.sendEmail({to:email,subject:contactText_('Confirm your contact request — Gokul Raja','Bestätigen Sie Ihre Kontaktanfrage — Gokul Raja',language),body:contactText_('Confirm your email within 24 hours by opening the link and selecting the confirmation button. This sends your inquiry to Gokul; it does not request or grant employment-document access. If you did not make this request, ignore this email.\n\n','Bestätigen Sie Ihre E-Mail-Adresse innerhalb von 24 Stunden über den Link und die Bestätigungsschaltfläche. Erst danach wird Ihre Anfrage an Gokul gesendet. Dadurch wird kein Zugriff auf Beschäftigungsnachweise beantragt oder gewährt. Falls Sie die Anfrage nicht gestellt haben, ignorieren Sie diese E-Mail.\n\n',language)+url_('contact-verify',id,token,language)});}
+  catch(error){props_().deleteProperty('contact:'+id);throw Error(contactText_('Verification email could not be sent. Please email '+OWNER_EMAIL+'.','Die Bestätigungs-E-Mail konnte nicht gesendet werden. Bitte schreiben Sie an '+OWNER_EMAIL+'.',language));}
+  return contactText_('Check your email and confirm your address within 24 hours. Your inquiry reaches Gokul only after confirmation. No documents have been requested or shared.','Prüfen Sie Ihr Postfach und bestätigen Sie Ihre Adresse innerhalb von 24 Stunden. Ihre Anfrage erreicht Gokul erst nach der Bestätigung. Es wurden keine Dokumente angefordert oder freigegeben.',language);
+ });
+}
+function loadContact_(id,token) {
+ if(!/^[a-f0-9]{32}$/.test(id||''))throw Error('Invalid contact link.');
+ const raw=props_().getProperty('contact:'+id);if(!raw)throw Error('Invalid contact link.');const record=JSON.parse(raw);match_(record,token,'verify');
+ if(record.state!=='unverified'||Date.now()>=record.expires)throw Error('Contact verification expired or already used.');return record;
+}
+function verifyContact(id,token) {
+ return withLock_(()=>{const record=loadContact_(id,token);const language=record.language;
+  const labels={company:'Company / Unternehmen',position:'Position',employmentType:'Employment type / Beschäftigungsart',location:'Location / Standort',arrangement:'Working model / Arbeitsmodell',teamContext:'Team context / Teamkontext',jobDescription:'Job description / Stellenbeschreibung',problem:'Business problem / Geschäftliche Herausforderung',stack:'Technology stack / Technologiestack',service:'Required service / Benötigte Leistung',scope:'Scope / Umfang',timeline:'Timeline / Zeitrahmen',budget:'Budget (optional)',productIdea:'Product idea / Produktidee',technicalChallenge:'Technical challenge / Technische Herausforderung',objective:'Collaboration objective / Kooperationsziel'};
+  const body='Verified address / Bestätigte Adresse: '+record.email+'\nName: '+record.name+'\nJourney / Anliegen: '+record.journey+'\n\n'+Object.entries(record.details).map(([key,value])=>labels[key]+':\n'+value).join('\n\n')+'\n\nEmail verification confirms address control only; employer, identity and claims have not been independently verified. No private-document access is granted. / Die E-Mail-Bestätigung belegt nur die Kontrolle der Adresse. Arbeitgeber, Identität und Angaben wurden nicht unabhängig geprüft. Kein Dokumentenzugriff wird gewährt.';
+  // Persist delivered state only after MailApp succeeds; the lock prevents concurrent replay.
+  try{MailApp.sendEmail({to:OWNER_EMAIL,replyTo:record.email,subject:'Portfolio inquiry / Portfolio-Anfrage: '+record.journey,body});}catch(error){throw Error(contactText_('Your inquiry could not be delivered. Please try confirming again or email '+OWNER_EMAIL+'.','Ihre Anfrage konnte nicht zugestellt werden. Bitte bestätigen Sie erneut oder schreiben Sie an '+OWNER_EMAIL+'.',language));}
+  record.state='delivered';record.closedAt=Date.now();props_().setProperty('contact:'+record.id,JSON.stringify(record));
+  return contactText_('Your verified inquiry has been sent to Gokul. This confirms delivery to the configured mailbox, not an accepted engagement or a response time.','Ihre bestätigte Anfrage wurde an Gokul gesendet. Dies bestätigt die Übergabe an das konfigurierte Postfach, jedoch keine Auftragsannahme oder Antwortfrist.',language);
+ });
+}
+function contactPage_(message,language,error,confirmation) {
+ const title=contactText_('Contact request — Gokul Raja','Kontaktanfrage — Gokul Raja',language);
+ const confirmationMarkup=confirmation?'<button id="confirm">'+contactText_('Confirm email and send inquiry','E-Mail bestätigen und Anfrage senden',language)+'</button><script>document.getElementById("confirm").onclick=function(){var b=this;b.disabled=true;google.script.run.withSuccessHandler(function(message){document.getElementById("contact-status").textContent=message;b.hidden=true;}).withFailureHandler(function(){document.getElementById("contact-status").textContent='+JSON.stringify(contactText_('Confirmation failed or the link expired. Please contact '+OWNER_EMAIL+'.','Die Bestätigung ist fehlgeschlagen oder der Link abgelaufen. Bitte schreiben Sie an '+OWNER_EMAIL+'.',language))+';b.disabled=false;}).verifyContact.apply(null,'+JSON.stringify(confirmation).replace(/</g,'\\u003c')+');};</script>':'';
+ return HtmlService.createHtmlOutput('<!doctype html><html lang="'+language+'"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>'+title+'</title><style>body{font:16px/1.7 system-ui;background:#f3f5f7;color:#172c44}main{max-width:680px;margin:32px auto;padding:28px;background:#fff;border-radius:12px}button,a{font:inherit}button{padding:12px 18px;background:#1759b9;color:#fff;border:0;border-radius:8px}a{color:#1759b9}</style></head><body><main><h1>'+title+'</h1><p id="contact-status" role="'+(error?'alert':'status')+'">'+escape_(message)+'</p>'+confirmationMarkup+'<p><a href="https://gokul-raja.com/'+(language==='de'?'de/':'')+'contact/">'+contactText_('Return to contact options','Zurück zu den Kontaktmöglichkeiten',language)+'</a></p><p>'+contactText_('Request records expire after 24 hours if unverified and are removed within seven days thereafter. Delivered request records are removed within seven days. Email copies remain in the relevant mailboxes; ask '+OWNER_EMAIL+' about deletion. Do not send sensitive documents or credentials.','Nicht bestätigte Anfragen verfallen nach 24 Stunden und werden innerhalb der folgenden sieben Tage gelöscht. Datensätze zugestellter Anfragen werden innerhalb von sieben Tagen gelöscht. E-Mail-Kopien verbleiben in den jeweiligen Postfächern; Löschanfragen richten Sie an '+OWNER_EMAIL+'. Senden Sie keine sensiblen Dokumente oder Zugangsdaten.',language)+'</p></main></body></html>').setTitle(title);
+}
+function doPost(event) {
+ const input=Object.assign({},event&&event.parameter||{}),language=language_(input.language);
+ try{input.consent=input.consent==='yes';return contactPage_(submitContact(input),language,false);}catch(error){return contactPage_(String(error.message||contactError_(language)),language,true);}
 }

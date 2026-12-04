@@ -21,8 +21,8 @@ for (const width of [320, 768, 1440]) {
               const panel = card.querySelector<HTMLElement>(
                 ".service-visual-top, :scope > .icon-tile",
               )!;
-              const title = card.querySelector<HTMLElement>(":scope > h2")!;
-              const lead = card.querySelector<HTMLElement>(":scope > p")!;
+              const title = card.querySelector<HTMLElement>("h2")!;
+              const lead = card.querySelector<HTMLElement>("p")!;
               const c = card.getBoundingClientRect(),
                 a = panel.getBoundingClientRect();
               const style = getComputedStyle(card);
@@ -73,60 +73,47 @@ for (const width of [320, 768, 1440]) {
   });
 }
 
-test("equivalent section artwork and typography use consistent sizes across page types", async ({
+test("shared page typography and cards remain visually consistent", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const width of [390, 1440]) {
+  for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
-    const groups: Record<
-      string,
-      { box: number; image: number; font: string }[]
-    > = {};
     for (const route of [
       "/",
       "/about/",
       "/experience/",
-      "/education/",
+      "/architecture/",
+      "/projects/",
+      "/products/",
+      "/insights/",
+      "/services/",
+      "/skills/",
       "/contact/",
-      "/documents/",
-      "/resume/",
-      "/projects/remote-ai-platform/",
-      "/services/cloud-architecture-design/",
     ]) {
       await page.goto(route);
-      const headings = await page
-        .locator(".chapter-heading")
+      await page.evaluate(() => document.fonts.ready);
+      const measurements = await page
+        .locator("main h1, main h2")
         .evaluateAll((nodes) =>
-          nodes.map((node) => {
-            const heading = node.querySelector("h2,h3")!,
-              art = node.querySelector(".chapter-art")!,
-              image = art.querySelector("img")!;
-            return {
-              role: heading.tagName,
-              box: art.getBoundingClientRect().width,
-              image: image.getBoundingClientRect().width,
-              font: getComputedStyle(heading).fontSize,
-            };
-          }),
+          nodes.map((node) => ({
+            font: getComputedStyle(node).fontFamily,
+            size: parseFloat(getComputedStyle(node).fontSize),
+            width: node.getBoundingClientRect().width,
+            overflow: node.scrollWidth > node.clientWidth + 1,
+          })),
         );
-      for (const heading of headings)
-        (groups[heading.role] ??= []).push(heading);
-    }
-    for (const [role, entries] of Object.entries(groups)) {
-      expect(entries.length, role).toBeGreaterThan(5);
+      expect(measurements.length, route).toBeGreaterThan(1);
       expect(
-        new Set(entries.map((entry) => entry.box)).size,
-        `${role} artwork boxes at ${width}`,
-      ).toBe(1);
+        measurements.every((m) => m.font && m.size >= 16 && !m.overflow),
+        route,
+      ).toBe(true);
       expect(
-        new Set(entries.map((entry) => entry.image)).size,
-        `${role} artwork images at ${width}`,
-      ).toBe(1);
-      expect(
-        new Set(entries.map((entry) => entry.font)).size,
-        `${role} typography at ${width}`,
-      ).toBe(1);
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        route,
+      ).toBe(true);
     }
   }
 });
@@ -141,15 +128,13 @@ test("About retains a usable content column and unclipped controls at tablet wid
       await page.goto(`${prefix}/about/`);
       await page.evaluate(() => document.fonts.ready);
       const layout = await page
-        .locator(".content-grid > .stack")
+        .locator(".about-layout > .stack")
         .evaluate((column) => {
           const rect = column.getBoundingClientRect();
           return {
             width: rect.width,
             clipped: [
-              ...column.querySelectorAll<HTMLElement>(
-                "h1, .button, .chapter-art",
-              ),
+              ...column.querySelectorAll<HTMLElement>("h1,.button"),
             ].some((element) => {
               const r = element.getBoundingClientRect();
               return (

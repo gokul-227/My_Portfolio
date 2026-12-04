@@ -33,6 +33,14 @@ import { companies } from "../data/companies";
           context, applied skills and related case studies.
         </p>
       </section>
+      <div class="career-controls" hidden>
+        <button class="button secondary" data-career-expand>
+          Expand all role details
+        </button>
+        <button class="button secondary" data-career-collapse>
+          Collapse all role details
+        </button>
+      </div>
       {experience.map((e) => {
         const company = companies[e.companyKey];
         const relatedProjects = e.projectSlugs
@@ -100,35 +108,41 @@ import { companies } from "../data/companies";
                 </p>
               )}
             </div>
-            <div class="experience-story">
-              {e.story.map((section, index) => (
-                <section>
-                  <ChapterHeading
-                    title={section.title}
-                    level={3}
-                    index={index}
-                  />
-                  {section.paragraphs.map((paragraph) => (
-                    <p>{paragraph}</p>
-                  ))}
-                  {section.items.length > 0 && (
-                    <ul>
-                      {section.items.map((item) => (
-                        <li>{item}</li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
-              ))}
-            </div>
-            <section class="responsibilities-section">
-              <h3>Responsibilities & delivery outcomes</h3>
-              <ul>
-                {e.highlights.map((highlight) => (
-                  <li>{highlight}</li>
+            <details class="role-detail">
+              <summary>
+                Role scope, responsibilities and outcomes{" "}
+                <span class="sr-only">{company.name}</span>
+              </summary>
+              <div class="experience-story">
+                {e.story.map((section, index) => (
+                  <section>
+                    <ChapterHeading
+                      title={section.title}
+                      level={3}
+                      index={index}
+                    />
+                    {section.paragraphs.map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))}
+                    {section.items.length > 0 && (
+                      <ul>
+                        {section.items.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
                 ))}
-              </ul>
-            </section>
+              </div>
+              <section class="responsibilities-section">
+                <h3>Responsibilities & delivery outcomes</h3>
+                <ul>
+                  {e.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+              </section>
+            </details>
             {relatedProjects.length > 0 && (
               <section class="related-case-studies">
                 <h3>Explore the related work</h3>
@@ -231,7 +245,59 @@ import { companies } from "../data/companies";
   </div>
 </Layout>
 
+<script>
+  const roles = [
+    ...document.querySelectorAll<HTMLDetailsElement>(".role-detail"),
+  ];
+  document
+    .querySelector<HTMLElement>(".career-controls")
+    ?.removeAttribute("hidden");
+  document
+    .querySelector("[data-career-expand]")
+    ?.addEventListener("click", () =>
+      roles.forEach((role) => (role.open = true)),
+    );
+  document
+    .querySelector("[data-career-collapse]")
+    ?.addEventListener("click", () =>
+      roles.forEach((role) => (role.open = false)),
+    );
+  function openLinkedRole() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const role = document
+      .getElementById(id)
+      ?.querySelector<HTMLDetailsElement>(".role-detail");
+    if (role) role.open = true;
+  }
+  openLinkedRole();
+  window.addEventListener("hashchange", openLinkedRole);
+</script>
 <style>
+  .career-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .career-controls[hidden] {
+    display: none;
+  }
+  .role-detail {
+    margin: 24px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .role-detail > summary {
+    cursor: pointer;
+    padding: 18px 0;
+    font-weight: 650;
+    line-height: 1.6;
+  }
+  .role-detail > summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+  }
+
   .experience-heading {
     min-width: 0;
   }

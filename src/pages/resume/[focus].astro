@@ -1,0 +1,227 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import experience from "../../data/experience.json";
+import { profile } from "../../data/profile";
+const variants = [
+  {
+    slug: "ats",
+    title: "ATS-friendly engineering profile",
+    summary:
+      "Senior cloud and software engineering experience across enterprise applications, AWS data platforms, backend integration and independent products.",
+  },
+  {
+    slug: "architecture",
+    title: "Cloud architecture profile",
+    summary:
+      "Cloud solution architecture grounded in implementation: service boundaries, data lifecycle, identity, infrastructure delivery and operational ownership.",
+  },
+  {
+    slug: "software",
+    title: "Software engineering profile",
+    summary:
+      "Backend and software engineering across Python services, enterprise API integration, application data and independent full-stack products.",
+  },
+  {
+    slug: "data",
+    title: "Data engineering profile",
+    summary:
+      "Data-platform engineering across ingestion, PySpark processing, archival, migration, reconciliation and governed historical data.",
+  },
+];
+export function getStaticPaths() {
+  return ["ats", "architecture", "software", "data"].map((focus) => ({
+    params: { focus },
+  }));
+}
+const variant = variants.find((v) => v.slug === Astro.params.focus)!;
+---
+
+<Layout title={variant.title} description={variant.summary}>
+  <article class="card card-pad printable-resume">
+    <header>
+      <p class="eyebrow">{variant.title}</p>
+      <h1>Gokul Raja</h1>
+      <p class="resume-position">
+        Senior Cloud & Software Engineer | AWS Solution Architect | Data
+        Platform & Backend Engineering
+      </p>
+      <p>{variant.summary}</p>
+      <p>
+        Berlin, Germany · EU Blue Card holder; details on request · English
+        fluent · German B1, actively learning.
+      </p>
+      <p>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a> ·{" "}
+        <a href="https://gokul-raja.com">gokul-raja.com</a> ·{" "}
+        <a href={profile.linkedin}>LinkedIn</a>
+      </p>
+      <div class="button-row print-controls">
+        <button class="button primary" id="print-profile" type="button">
+          Print / save as PDF
+        </button>
+        <a
+          class="button secondary"
+          href={profile.resume}
+          download="Resume_Gokul.pdf"
+        >
+          Download original resume · PDF
+        </a>
+        <a href="/resume/">All resume options</a>
+      </div>
+    </header>
+    <section>
+      <h2>Professional experience</h2>
+      {experience.map((role) => (
+        <section class="resume-role">
+          <h3>{role.role}</h3>
+          <p class="role-meta">
+            <strong>{role.organization}</strong>
+            <br />
+            {role.dates} · {role.location}
+          </p>
+          <p>{role.summary}</p>
+          <ul>
+            {role.highlights
+              .slice(0, variant.slug === "ats" ? 2 : 3)
+              .map((item) => (
+                <li>{item}</li>
+              ))}
+          </ul>
+          <p class="resume-tools">{role.technologies.join(" · ")}</p>
+        </section>
+      ))}
+    </section>
+    <section>
+      <h2>Independent product engineering</h2>
+      <p>
+        Remote AI Platform and Meet-Date-Party connect product design, backend
+        implementation, data models and deployment. Product dossiers distinguish
+        observed live surfaces, repository implementation and sandbox
+        capabilities.
+      </p>
+      <p>
+        <a href="/products/remote-ai-platform/">Remote AI Platform</a> ·{" "}
+        <a href="/products/meet-date-party/">Meet-Date-Party</a>
+      </p>
+    </section>
+    <section>
+      <h2>Education and credentials</h2>
+      <p>
+        B.Tech Information Technology · Adhiyamaan College of Engineering,
+        Hosur, Tamil Nadu · Anna University, Chennai, India · July 2015–April
+        2019.
+      </p>
+      <p>
+        AWS and Microsoft Azure credential records include original certificates
+        and issue / expiry dates. Historical credentials are identified on the
+        certifications page.
+      </p>
+      <p>
+        <a href="/certifications/">Review original credentials</a>
+      </p>
+    </section>
+    <p class="resume-source">
+      This focused profile uses the same eight-role career record as the
+      website. It is a supplementary printable summary; the original
+      downloadable resume remains the supplied PDF.
+    </p>
+  </article>
+</Layout>
+<script>
+  document
+    .querySelector("#print-profile")
+    ?.addEventListener("click", () => window.print());
+</script>
+<style>
+  .printable-resume {
+    max-width: 900px;
+    margin: auto;
+  }
+  .printable-resume h1 {
+    font-size: 38px;
+  }
+  .resume-position {
+    font-weight: 650;
+    color: var(--text);
+  }
+  .printable-resume > section {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .resume-role {
+    break-inside: avoid;
+    margin-top: 30px;
+  }
+  .resume-role h3 {
+    margin-bottom: 8px;
+  }
+  .role-meta,
+  .resume-tools,
+  .resume-source {
+    font-size: 14px;
+  }
+  .resume-tools,
+  .resume-source {
+    color: var(--muted);
+  }
+  .resume-source {
+    border-top: 1px solid var(--line);
+    margin-top: 30px;
+    padding-top: 20px;
+  }
+  @media print {
+    :global(nav),
+    :global(.site-footer),
+    :global(.skip-link),
+    .print-controls {
+      display: none !important;
+    }
+    :global(body) {
+      background: white !important;
+      color: #111 !important;
+    }
+    :global(.page-shell) {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      max-width: none !important;
+    }
+    .printable-resume {
+      padding: 0 !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      max-width: none !important;
+    }
+    .printable-resume h1 {
+      font-size: 25px;
+    }
+    .printable-resume h2 {
+      font-size: 18px;
+    }
+    .printable-resume h3 {
+      font-size: 15px;
+    }
+    .printable-resume p,
+    .printable-resume li {
+      font-size: 11px;
+      line-height: 1.45;
+      color: #111;
+    }
+    .resume-role {
+      margin-top: 18px;
+    }
+    .printable-resume > section {
+      margin-top: 20px;
+      padding-top: 14px;
+    }
+    .printable-resume a {
+      color: #111;
+      text-decoration: none;
+    }
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+  }
+</style>

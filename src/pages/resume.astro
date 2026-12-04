@@ -19,7 +19,7 @@ import { profile } from "../data/profile";
       <a
         class="button primary"
         href={profile.resume}
-        download="Gokul-Raja-Resume.pdf"
+        download="Resume_Gokul.pdf"
       >
         <Icon name="download" size={18} />
         Download resume · PDF
@@ -95,6 +95,28 @@ import { profile } from "../data/profile";
       Berlin, Germany · EU Blue Card holder; details on request · English fluent
       · German B1, actively learning.
     </p>
+  </section>
+  <section class="card card-pad" style="margin-bottom:24px">
+    <h2>Focused profiles for technical review</h2>
+    <p>
+      These single-column, printable profiles use the same verified career
+      history. Choose a focus, then print or save a PDF from your browser. The
+      original resume download above is unchanged.
+    </p>
+    <div class="button-row">
+      <a class="button secondary" href="/resume/ats/">
+        ATS-friendly profile
+      </a>
+      <a class="button secondary" href="/resume/architecture/">
+        Architecture profile
+      </a>
+      <a class="button secondary" href="/resume/software/">
+        Software engineering profile
+      </a>
+      <a class="button secondary" href="/resume/data/">
+        Data engineering profile
+      </a>
+    </div>
   </section>
   <section class="card card-pad">
     <ChapterHeading title="Resume preview" index={2} />

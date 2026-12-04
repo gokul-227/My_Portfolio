@@ -1,0 +1,235 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+---
+
+<Layout
+  title="Search"
+  description="Search the portfolio across professional experience, projects, architecture decisions, services, technical expertise and engineering articles."
+  noindex
+>
+  <PageHeading
+    eyebrow="Portfolio search"
+    title="Find the work behind the expertise."
+    description="Search the portfolio across professional experience, projects, architecture decisions, services, technical expertise and engineering articles."
+  />
+  <section class="card card-pad search-panel">
+    <form id="site-search-form" role="search">
+      <label for="site-query">Search the entire portfolio</label>
+      <div class="search-controls">
+        <input
+          id="site-query"
+          name="q"
+          type="search"
+          maxlength="120"
+          placeholder="Try AWS, migration, Python or API integration"
+          autocomplete="off"
+        />
+        <label for="search-category" class="sr-only">
+          Content type
+        </label>
+        <select id="search-category" name="category">
+          <option value="">All content</option>
+          <option value="projects">Projects</option>
+          <option value="architecture">Architecture & Engineering</option>
+          <option value="products">Products & Ventures</option>
+          <option value="services">Services</option>
+          <option value="insights">Engineering insights</option>
+          <option value="experience">Experience</option>
+          <option value="skills">Technical expertise</option>
+        </select>
+        <button class="button primary" type="submit">
+          Search
+        </button>
+      </div>
+    </form>
+    <p id="search-status" role="status" aria-live="polite">
+      Enter a topic to search published portfolio pages.
+    </p>
+    <div id="search-results"></div>
+    <noscript>
+      <p>
+        Interactive search needs JavaScript. Browse the project, architecture,
+        service and article libraries using the navigation links.
+      </p>
+    </noscript>
+  </section>
+</Layout>
+<script>
+  interface Entry {
+    title: string;
+    description: string;
+    url: string;
+    category: string;
+    text: string;
+  }
+  const form = document.querySelector<HTMLFormElement>("#site-search-form")!;
+  const input = document.querySelector<HTMLInputElement>("#site-query")!;
+  const category =
+    document.querySelector<HTMLSelectElement>("#search-category")!;
+  const status = document.querySelector<HTMLElement>("#search-status")!;
+  const results = document.querySelector<HTMLElement>("#search-results")!;
+  const german = document.documentElement.lang === "de";
+  const copy = german
+    ? {
+        loading: "Veröffentlichte Seiten werden durchsucht …",
+        empty:
+          "Keine passenden Seiten. Versuchen Sie einen anderen Begriff oder Inhaltstyp.",
+        error:
+          "Die Suche ist derzeit nicht verfügbar. Nutzen Sie bitte die Navigation.",
+        ready:
+          "Geben Sie ein Thema ein, um veröffentlichte Portfolioseiten zu durchsuchen.",
+        count: (n: number) => `${n} passende Seiten`,
+        open: "Seite öffnen",
+      }
+    : {
+        loading: "Searching published pages …",
+        empty: "No matching pages. Try another term or content type.",
+        error:
+          "Search is currently unavailable. Please use the navigation links.",
+        ready: "Enter a topic to search published portfolio pages.",
+        count: (n: number) => `${n} matching pages`,
+        open: "Open page",
+      };
+  const params = new URLSearchParams(location.search);
+  input.value = (params.get("q") || "").slice(0, 120);
+  category.value = params.get("category") || "";
+  let data: Promise<Entry[]> | undefined;
+  let request = 0;
+  const normalize = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  async function search() {
+    const sequence = ++request;
+    const q = input.value.trim().slice(0, 120);
+    results.replaceChildren();
+    if (!q && !category.value) {
+      status.textContent = copy.ready;
+      return;
+    }
+    status.textContent = copy.loading;
+    try {
+      data ??= fetch(`/search-index-${german ? "de" : "en"}.json`).then((r) => {
+        if (!r.ok) throw Error("search");
+        return r.json();
+      });
+      const entries = await data;
+      if (sequence !== request) return;
+      const tokens = normalize(q).split(/\s+/).filter(Boolean);
+      const aliases: Record<string, string[]> = german
+        ? {
+            metadata: ["metadaten"],
+            iceberg: ["iceberg"],
+            aws: ["aws"],
+            python: ["python"],
+            migration: ["migration"],
+            serverless: ["serverlos"],
+            tenant: ["mandanten"],
+            api: ["api"],
+          }
+        : {};
+      const found = entries
+        .filter(
+          (e) =>
+            (!category.value || e.category === category.value) &&
+            tokens.every((token) => {
+              const searchable = normalize(
+                `${e.title} ${e.description} ${e.text}`,
+              );
+              return (
+                searchable.includes(token) ||
+                (aliases[token] || []).some((alias) =>
+                  searchable.includes(alias),
+                )
+              );
+            }),
+        )
+        .map((e) => ({
+          e,
+          score: tokens.reduce(
+            (n, t) =>
+              n +
+              (normalize(e.title).includes(t) ? 10 : 0) +
+              (normalize(e.description).includes(t) ? 3 : 0),
+            0,
+          ),
+        }))
+        .sort(
+          (a, b) =>
+            b.score - a.score ||
+            a.e.title.localeCompare(b.e.title, german ? "de" : "en"),
+        );
+      status.textContent = found.length ? copy.count(found.length) : copy.empty;
+      for (const { e } of found) {
+        const article = document.createElement("article");
+        article.className = "search-result";
+        const h = document.createElement("h2");
+        const a = document.createElement("a");
+        a.href = e.url;
+        a.textContent = e.title;
+        h.append(a);
+        const p = document.createElement("p");
+        p.textContent = e.description;
+        article.append(h, p);
+        results.append(article);
+      }
+    } catch {
+      data = undefined;
+      if (sequence === request) status.textContent = copy.error;
+    }
+  }
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const url = new URL(location.href);
+    url.search = "";
+    if (input.value.trim()) url.searchParams.set("q", input.value.trim());
+    if (category.value) url.searchParams.set("category", category.value);
+    history.replaceState(null, "", url);
+    void search();
+  });
+  input.addEventListener("input", () => {
+    void search();
+  });
+  category.addEventListener("change", () => form.requestSubmit());
+  if (input.value || category.value) void search();
+</script>
+<style>
+  .search-panel {
+    max-width: 1000px;
+    margin: auto;
+  }
+  .search-controls {
+    display: flex;
+    gap: 12px;
+    margin: 12px 0 24px;
+  }
+  .search-controls input {
+    flex: 1;
+    min-width: 0;
+  }
+  .search-controls input,
+  .search-controls select {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--surface);
+  }
+  :global(.search-result) {
+    border-top: 1px solid var(--line);
+    padding: 24px 0;
+  }
+  :global(.search-result h2) {
+    font-size: 22px;
+  }
+  :global(.search-result p) {
+    margin-bottom: 0;
+  }
+  @media (max-width: 720px) {
+    .search-controls {
+      flex-direction: column;
+    }
+  }
+</style>

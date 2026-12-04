@@ -182,10 +182,33 @@ for (const file of htmlFiles) {
     ) {
       try {
         const data = JSON.parse(node.childNodes[0]?.value || "{}");
-        if (data.url?.startsWith(SITE)) data.url = SITE + "/de/";
-        if (data.jobTitle && dictionary[data.jobTitle])
-          data.jobTitle = dictionary[data.jobTitle];
-        data.inLanguage = "de";
+        function localizeSchema(value) {
+          if (Array.isArray(value)) return value.map(localizeSchema);
+          if (!value || typeof value !== "object") return value;
+          for (const [key, child] of Object.entries(value)) {
+            if (
+              ["url", "item", "@id", "mainEntityOfPage"].includes(key) &&
+              typeof child === "string"
+            )
+              value[key] = localizedUrl(child);
+            else if (
+              ["name", "headline", "description", "jobTitle"].includes(key) &&
+              typeof child === "string" &&
+              dictionary[normalize(child)]
+            )
+              value[key] = dictionary[normalize(child)];
+            else if (child && typeof child === "object")
+              value[key] = localizeSchema(child);
+          }
+          if (
+            ["Person", "Article", "TechArticle", "Service", "WebPage"].includes(
+              value["@type"],
+            )
+          )
+            value.inLanguage = "de";
+          return value;
+        }
+        localizeSchema(data);
         node.childNodes[0].value = JSON.stringify(data).replace(
           /</g,
           "\\u003c",

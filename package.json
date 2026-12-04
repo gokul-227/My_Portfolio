@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
-    "build": "astro build && node scripts/build-locales.mjs",
+    "build": "astro build && node scripts/build-locales.mjs && node scripts/build-search-index.mjs && node scripts/build-security-policy.mjs",
     "preview": "astro preview --host 127.0.0.1",
     "typecheck": "astro check",
     "lint": "eslint .",

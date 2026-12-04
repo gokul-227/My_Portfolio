@@ -18,21 +18,21 @@ const briefEmail = `mailto:${profile.email}?subject=${encodeURIComponent("Creati
     description={creative.summary}
   />
   <section class="card card-pad creative-introduction">
-    <ChapterHeading
-      title="A creative practice alongside engineering"
-      index={0}
-    />
-    <p>
-      I combine visual storytelling with an organized production process:
-      understand the audience, define the message, shape the material and refine
-      the result through focused review. Engagements can range from one video or
-      image set to a coordinated collection of brand and social assets.
-    </p>
-    <p class="muted">
-      Based in Berlin, I work from an agreed brief in English. The scope sets
-      out source material, creative direction, formats, revision rounds,
-      delivery dates and the files you need at handover.
-    </p>
+    <details class="creative-practice">
+      <summary>A creative practice alongside engineering</summary>
+      <p>
+        I combine visual storytelling with an organized production process:
+        understand the audience, define the message, shape the material and
+        refine the result through focused review. Engagements can range from one
+        video or image set to a coordinated collection of brand and social
+        assets.
+      </p>
+      <p class="muted">
+        Based in Berlin, I work from an agreed brief in English. The scope sets
+        out source material, creative direction, formats, revision rounds,
+        delivery dates and the files you need at handover.
+      </p>
+    </details>
     <div class="button-row">
       <a class="button primary" href={profile.booking}>
         Discuss a creative project
@@ -53,12 +53,14 @@ const briefEmail = `mailto:${profile.email}?subject=${encodeURIComponent("Creati
         </span>
         <h2 class="catalog-title">{service.title}</h2>
         <p>{service.need}</p>
-        <h3>Possible scope</h3>
-        <ul>
-          {service.scope.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
+        <details class="creative-scope">
+          <summary>Possible scope</summary>
+          <ul>
+            {service.scope.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </details>
         <h3>Agreed output</h3>
         <p class="muted">{service.outputs}</p>
         <p class="creative-tool-note">
@@ -183,6 +185,44 @@ const briefEmail = `mailto:${profile.email}?subject=${encodeURIComponent("Creati
   </div>
 </Layout>
 <style>
+  .creative-practice summary {
+    font-size: 18px;
+    font-weight: 650;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .creative-practice[open] summary {
+    margin-bottom: 20px;
+  }
+  .creative-scope {
+    border-top: 1px solid var(--line);
+    margin-top: 22px;
+    padding-top: 14px;
+  }
+  .creative-scope summary {
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    color: var(--primary);
+  }
+  .creative-catalog .catalog-title {
+    font-size: 21px;
+    margin: 18px 0 14px;
+  }
+  .creative-catalog > section > p {
+    font-size: 14px;
+  }
+  .creative-introduction .button-row {
+    margin-top: 24px;
+  }
+  .creative-catalog .icon-tile {
+    width: 36px;
+    height: 36px;
+  }
+  .creative-tool-note {
+    font-size: 11px;
+  }
+
   .creative-catalog h3 {
     font-size: 14px;
     margin: 23px 0 9px;

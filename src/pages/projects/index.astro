@@ -4,6 +4,43 @@ import PageHeading from "../../components/PageHeading.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import Icon from "../../components/Icon.astro";
 import { projects } from "../../data/profile";
+const projectTopics = (project: (typeof projects)[number]) => {
+  const technology = project.technologies.join(" ");
+  const topics: string[] = [];
+  if (/\bAWS\b|Amazon/i.test(technology)) topics.push("aws");
+  if (
+    /Cloud Architecture|Google Cloud|AWS|Cloud Run|Cloudflare/i.test(technology)
+  )
+    topics.push("cloud");
+  if (/FastAPI|Lambda|API Gateway/i.test(technology)) topics.push("backend");
+  if (/PySpark|Glue|Athena|Airflow|Iceberg/i.test(technology))
+    topics.push("data");
+  if (/Terraform|CloudFormation|Jenkins|CI\/CD|Containers/i.test(technology))
+    topics.push("devops");
+  if (project.architectureImage) topics.push("design");
+  if (
+    /RAG|FAISS|scikit-learn/i.test(technology) ||
+    /conversational-analytics/.test(project.slug)
+  )
+    topics.push("ai");
+  if (
+    ["remote-ai-platform", "followers-only", "pliera-platform"].includes(
+      project.slug,
+    )
+  )
+    topics.push("saas");
+  return topics.join(" ");
+};
+const topicFilters = [
+  { key: "aws", label: "AWS" },
+  { key: "cloud", label: "Cloud Architecture" },
+  { key: "backend", label: "Backend" },
+  { key: "data", label: "Data Engineering" },
+  { key: "devops", label: "DevOps" },
+  { key: "design", label: "System Design" },
+  { key: "ai", label: "AI" },
+  { key: "saas", label: "SaaS" },
+];
 ---
 
 <Layout
@@ -88,8 +125,22 @@ import { projects } from "../../data/profile";
         Enterprise
       </button>
       <button type="button" data-filter="personal" aria-pressed="false">
-        Personal
+        Independent
       </button>
+    </div>
+    <div
+      class="filter-buttons topic-filters"
+      role="group"
+      aria-label="Filter by technical focus"
+    >
+      <button type="button" data-topic="all" aria-pressed="true">
+        Every technical focus
+      </button>
+      {topicFilters.map((topic) => (
+        <button type="button" data-topic={topic.key} aria-pressed="false">
+          {topic.label}
+        </button>
+      ))}
     </div>
     <label class="search-field">
       <Icon name="search" size={18} />
@@ -102,12 +153,19 @@ import { projects } from "../../data/profile";
       />
     </label>
   </div>
+  <p class="small muted">
+    Technical filters reflect the recorded stack. System Design includes cases
+    with a technical diagram; SaaS identifies application-platform and
+    membership-product work.
+  </p>
   <p class="results-count" id="results-count" role="status" aria-live="polite">
     {projects.length} projects
   </p>
   <div class="project-grid">
     {projects.map((p) => (
-      <ProjectCard project={p} />
+      <div class="project-topic-wrap" data-topics={projectTopics(p)}>
+        <ProjectCard project={p} />
+      </div>
     ))}
   </div>
   <div class="card empty-state" id="empty-projects" hidden>
@@ -132,15 +190,31 @@ import { projects } from "../../data/profile";
   const buttons = [
     ...document.querySelectorAll<HTMLButtonElement>("[data-filter]"),
   ];
-  let category = "all";
+  const topics = [
+    ...document.querySelectorAll<HTMLButtonElement>("[data-topic]"),
+  ];
+  const params = new URLSearchParams(location.search);
+  let focus = topics.some(
+    (button) => button.dataset.topic === params.get("focus"),
+  )
+    ? params.get("focus")!
+    : "all";
+  let category = buttons.some(
+    (button) => button.dataset.filter === params.get("category"),
+  )
+    ? params.get("category")!
+    : "all";
   function update() {
     const query = input?.value.trim().toLowerCase() || "";
     let count = 0;
     for (const card of cards) {
       const show =
         (category === "all" || card.dataset.category === category) &&
+        (focus === "all" ||
+          card.parentElement?.dataset.topics?.split(" ").includes(focus)) &&
         query.split(/\s+/).every((word) => card.dataset.search?.includes(word));
       card.hidden = !show;
+      if (card.parentElement) card.parentElement.hidden = !show;
       if (show) count++;
     }
     const status = document.querySelector("#results-count");
@@ -149,8 +223,24 @@ import { projects } from "../../data/profile";
         document.documentElement.lang === "de"
           ? `${count} ${count === 1 ? "Projekt" : "Projekte"}`
           : `${count} ${count === 1 ? "project" : "projects"}`;
+    const url = new URL(location.href);
+    for (const [key, value] of [
+      ["q", input?.value.trim() || ""],
+      ["focus", focus],
+      ["category", category],
+    ]) {
+      if (value && value !== "all") url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(null, "", url);
     const empty = document.querySelector<HTMLElement>("#empty-projects");
     if (empty) empty.hidden = count !== 0;
+    topics.forEach((button) =>
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.topic === focus),
+      ),
+    );
     buttons.forEach((b) =>
       b.setAttribute("aria-pressed", String(b.dataset.filter === category)),
     );
@@ -161,12 +251,19 @@ import { projects } from "../../data/profile";
       update();
     }),
   );
+  topics.forEach((button) =>
+    button.addEventListener("click", () => {
+      focus = button.dataset.topic || "all";
+      update();
+    }),
+  );
   if (input)
     input.value = new URLSearchParams(window.location.search).get("q") || "";
   update();
   input?.addEventListener("input", update);
   document.querySelector("#reset-projects")?.addEventListener("click", () => {
     category = "all";
+    focus = "all";
     if (input) input.value = "";
     update();
     input?.focus();
@@ -174,6 +271,23 @@ import { projects } from "../../data/profile";
 </script>
 
 <style>
+  .project-topic-wrap {
+    min-width: 0;
+    display: flex;
+  }
+  .project-topic-wrap[hidden] {
+    display: none;
+  }
+  .project-topic-wrap :global(.project-card) {
+    width: 100%;
+  }
+  .topic-filters {
+    flex-basis: 100%;
+  }
+  .filter-bar {
+    flex-wrap: wrap;
+  }
+
   .discovery-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -199,6 +313,11 @@ import { projects } from "../../data/profile";
   }
   .discovery-card > a.small {
     margin-top: 0;
+  }
+  @media (max-width: 640px) {
+    .discovery-grid {
+      grid-template-columns: 1fr;
+    }
   }
   .review-guide {
     padding: 24px;

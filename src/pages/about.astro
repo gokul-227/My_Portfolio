@@ -1,9 +1,7 @@
 ---
 import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
-import Icon from "../components/Icon.astro";
 import CapabilityPanel from "../components/CapabilityPanel.astro";
-import ExpertiseRail from "../components/ExpertiseRail.astro";
 import {
   profile,
   experience,
@@ -17,50 +15,41 @@ import {
   title="About & Professional Profile"
   description="Meet Gokul Raja, a Berlin-based Senior Data Platform Engineer and Cloud Solution Architect with experience since 2018 across AWS, enterprise data engineering, backend services and product delivery."
 >
-  <div class="content-grid">
+  <div class="about-layout">
     <div class="stack">
-      <section class="card">
-        <div class="page-profile-cover">
-          <div>
-            <p class="eyebrow" style="color:#b9d6ff">
-              PROFESSIONAL PROFILE
-            </p>
-            <h1>{profile.name}</h1>
-            <p>{profile.headline}</p>
-          </div>
-          <img
-            class="profile-large"
-            src="/images/gokul-raja.webp"
-            width="104"
-            height="104"
-            alt="Gokul Raja"
-          />
-        </div>
-        <div class="profile-details">
-          <div class="profile-meta">
-            <span>
-              <Icon name="pin" size={16} />
-              {profile.location}
-            </span>
+      <section class="about-hero">
+        <div>
+          <p class="eyebrow">ABOUT GOKUL RAJA</p>
+          <h1>Cloud and software engineering, connected.</h1>
+          <p>
+            I’m a Berlin-based engineer whose work connects architecture with
+            hands-on software, data and platform delivery. My career has grown
+            from enterprise data foundations into integration, governed cloud
+            platforms and independent product development.
+          </p>
+          <div class="hero-meta">
             <span>Engineering experience since 2018</span>
-            <a href={profile.linkedin}>LinkedIn</a>
-            <a href={profile.github}>GitHub</a>
+            <span>EU Blue Card holder; details on request</span>
           </div>
-          <p>{profile.summary}</p>
           <div class="button-row">
-            <a class="button primary" href={profile.booking}>
-              Discuss a role or project
+            <a class="button primary" href="/experience/">
+              Explore my experience
             </a>
             <a
               class="button secondary"
               href={profile.resume}
-              download="Gokul-Raja-Resume.pdf"
+              download="Resume_Gokul.pdf"
             >
-              <Icon name="download" size={16} />
               Download resume
             </a>
           </div>
         </div>
+        <img
+          src="/images/gokul-raja.webp"
+          width="180"
+          height="180"
+          alt="Gokul Raja"
+        />
       </section>
       <section class="card card-pad prose">
         <p class="eyebrow">PROFESSIONAL SUMMARY</p>
@@ -71,6 +60,34 @@ import {
         {profile.about.map((p) => (
           <p>{p}</p>
         ))}
+      </section>
+      <section class="card card-pad">
+        <ChapterHeading title="How my engineering scope has evolved" />
+        <div class="career-evolution">
+          <article>
+            <h3>Enterprise data foundations</h3>
+            <p>
+              Migration, transformation and validation work established a
+              practical understanding of data correctness, dependencies and
+              operational constraints.
+            </p>
+          </article>
+          <article>
+            <h3>Integration and cloud platforms</h3>
+            <p>
+              API integration, governed archival and cloud delivery extended
+              that foundation into service contracts, identity boundaries and
+              infrastructure.
+            </p>
+          </article>
+          <article>
+            <h3>Connected product engineering</h3>
+            <p>
+              Current platform work and independent products bring architecture,
+              backend systems, user workflows and delivery practices together.
+            </p>
+          </article>
+        </div>
       </section>
       <section class="card card-pad">
         <ChapterHeading title="What I bring to a team" index={1} />
@@ -213,6 +230,5 @@ import {
         </div>
       </section>
     </div>
-    <ExpertiseRail />
   </div>
 </Layout>

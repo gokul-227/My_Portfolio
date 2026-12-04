@@ -1,0 +1,295 @@
+[
+  {
+    "slug": "enterprise-archival-platform",
+    "title": "A governed archival platform for enterprise data",
+    "status": "Sanitized professional architecture",
+    "summary": "An engineering view of the archival work recorded in the NatWest case study: data movement, validation, controlled retention and operational ownership. This representation deliberately omits customer identifiers, internal topology and confidential implementation detail.",
+    "tags": ["AWS", "Data platforms", "Lakehouse", "Migration", "Security"],
+    "nodes": [
+      {
+        "label": "Sources",
+        "detail": "Operational datasets and approved extraction boundaries."
+      },
+      {
+        "label": "Ingestion",
+        "detail": "Configuration-led processing and accountable execution."
+      },
+      {
+        "label": "Validation",
+        "detail": "Reconciliation before archival acceptance."
+      },
+      {
+        "label": "Controlled archive",
+        "detail": "Access, retention and retrieval responsibilities."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Problem and business constraints",
+        "body": "Archival work must make historical information usable without keeping every operational system in its original form. The source case describes enterprise archival and migration responsibilities; the purpose here is to explain the engineering boundaries rather than disclose a bank’s private environment."
+      },
+      {
+        "title": "Functional and non-functional requirements",
+        "body": "Extract the agreed scope, preserve agreed metadata, validate transferred records and support authorized retrieval. Reliability, traceability and controlled access matter alongside throughput. Retention periods, recovery objectives and approved access groups must come from the data owner; no universal SLA is implied."
+      },
+      {
+        "title": "Component and data boundaries",
+        "body": "Keep extraction configuration, transformation logic, execution metadata and archived payloads distinct. A run identifier connects ingestion, validation and disposition. Lakehouse or object-storage choices should reflect schema evolution and retrieval needs; exact internal services and account boundaries are intentionally not reproduced."
+      },
+      {
+        "title": "Failure handling and operational ownership",
+        "body": "A failed validation is a blocked handover, not a successful migration. Preserve the source until acceptance, retain reconciliation evidence and make retry behavior explicit. Operators need run status, rejected records and a named escalation path. A recovery exercise should prove retrieval rather than merely demonstrate that an upload completed."
+      },
+      {
+        "title": "Scaling, security and cost",
+        "body": "Partition work by measurable data boundaries and watch skew, file sizes and query patterns. Apply least-privilege access and separate lifecycle policy from business approval. Model storage, processing, retrieval and ongoing support together. The original case study contains the reported project metrics; this architecture adds no new performance or savings claims."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "ADR: acceptance before retirement",
+        "context": "Moving bytes does not prove that records remain complete or retrievable.",
+        "decision": "Gate archival acceptance on reconciliation and owner sign-off.",
+        "alternative": "Retire the source immediately after the extraction job completes.",
+        "consequence": "The gate adds operational steps and temporary overlap, but makes unresolved data exceptions visible before retirement. This is a recommended decision pattern, not a published internal customer ADR."
+      }
+    ],
+    "related": ["/projects/inhouse-cloud-archival-solution/", "/experience/"]
+  },
+  {
+    "slug": "enterprise-api-integration",
+    "title": "Enterprise API integration with accountable handovers",
+    "status": "Sanitized professional architecture",
+    "summary": "A system-boundary view of the recorded API integration work: contracts, validation, status tracking and coordination across enterprise applications.",
+    "tags": [
+      "Backend",
+      "Enterprise applications",
+      "Event-driven systems",
+      "Security"
+    ],
+    "nodes": [
+      {
+        "label": "Source application",
+        "detail": "Owns the originating business record."
+      },
+      {
+        "label": "Integration boundary",
+        "detail": "Authenticates, validates and maps the contract."
+      },
+      {
+        "label": "Target API",
+        "detail": "Accepts or rejects a clearly identified operation."
+      },
+      {
+        "label": "Operations",
+        "detail": "Tracks outcomes and resolves exceptions."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Problem and requirements",
+        "body": "Enterprise integrations join systems with different ownership, identifiers and release schedules. Agree the system of record, field-level mapping, allowed operations and acceptance criteria before implementation. Define what a caller receives when the downstream system is unavailable; a timeout alone does not establish whether an operation happened."
+      },
+      {
+        "title": "API contracts and low-level design",
+        "body": "Separate input validation, domain mapping, transport and response interpretation. Propagate a correlation identifier and preserve the originating business key. Version incompatible contracts rather than silently changing the meaning of an existing field. Keep credentials outside application code and avoid placing personal data in diagnostic logs."
+      },
+      {
+        "title": "Authentication and authorization",
+        "body": "Service authentication establishes the calling system; authorization must still constrain which records and actions it can access. Credential rotation and permission changes need a responsible owner. The public case does not disclose private customer authentication mechanisms, endpoint names or payloads."
+      },
+      {
+        "title": "Failure, recovery and delivery topology",
+        "body": "Classify validation failures, transient transport errors and business rejections separately. Retry only when the operation is safe to repeat or the receiver supports deduplication. Reconciliation resolves ambiguous outcomes. Queue-backed processing is a design option when delivery can be asynchronous; it is not claimed as the topology of every recorded integration."
+      },
+      {
+        "title": "Operational and cost trade-offs",
+        "body": "Track failed operations, processing age and reconciliation backlog rather than relying only on HTTP success counts. Synchronous calls simplify immediate feedback but couple availability; asynchronous processing adds queue ownership and delayed consistency. Choose the simplest model that satisfies the actual business deadline and support capacity."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "ADR: make ambiguous outcomes explicit",
+        "context": "A request can succeed at the receiver while its response is lost.",
+        "decision": "Record a durable operation key and reconcile before replaying an uncertain write.",
+        "alternative": "Retry every timeout as though the receiver performed no work.",
+        "consequence": "Requires status storage and a reconciliation process; avoids treating transport behavior as proof of business state. This is an explanatory design recommendation."
+      }
+    ],
+    "related": ["/projects/api-system-integration/", "/experience/"]
+  },
+  {
+    "slug": "remote-ai-workspace",
+    "title": "A multi-domain workspace with explicit write boundaries",
+    "status": "Repository-backed product architecture",
+    "summary": "Remote AI Platform brings professional workflows into a shared product. Its repository separates web applications, API domains and background processing; the public product dossier records what was actually observed live.",
+    "tags": ["SaaS", "Distributed systems", "Backend", "AI", "DevOps"],
+    "nodes": [
+      {
+        "label": "Web clients",
+        "detail": "Next.js user and administration interfaces."
+      },
+      {
+        "label": "Domain API",
+        "detail": "FastAPI routes and explicit application boundaries."
+      },
+      {
+        "label": "Persistence",
+        "detail": "PostgreSQL state and database migrations."
+      },
+      {
+        "label": "Background execution",
+        "detail": "Redis and Celery worker / scheduler responsibilities."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Product and functional boundaries",
+        "body": "The repository contains multiple professional workspace domains, not one generic chatbot. Separate browser interaction, API authorization, persistent state and asynchronous tasks. Product documentation and route presence establish implementation scope; they do not prove every authenticated user journey or external provider configuration."
+      },
+      {
+        "title": "Identity, authorization and AI actions",
+        "body": "Treat an assistant suggestion and a committed application write as different steps. The source includes confirmation boundaries for assistant writes. Tenant and object access must be checked in the API even when the interface hides an action. This dossier does not claim that every route has independently passed a complete tenant-isolation audit."
+      },
+      {
+        "title": "Deployment and low-level responsibilities",
+        "body": "The inspected production composition declares PostgreSQL, Redis, API, worker, scheduler and Caddy services. Database migrations belong to release control, not arbitrary request handling. Background jobs need bounded attempts, inspectable state and a recovery path. Avoid inferring deployment topology from an older README when executable configuration differs."
+      },
+      {
+        "title": "Availability, observability and scaling",
+        "body": "Readiness checks observed API dependencies, database, Redis, worker and scheduler at the inspection time. Those checks do not substitute for backups, restore exercises or end-to-end product acceptance. Independent process boundaries permit different scaling decisions, but capacity and high-availability claims require measurement and deployment evidence."
+      },
+      {
+        "title": "Cost and current limits",
+        "body": "Account for persistent infrastructure, background execution, storage, external AI requests and operational attention. Payment capabilities are gated and WebSocket behavior is configuration dependent. No revenue, customer adoption, uptime guarantee or universal provider readiness is claimed here. The product dossier separates live observations from implemented and future scope."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "ADR: explicit confirmation for AI writes",
+        "context": "Generated suggestions can have application side effects.",
+        "decision": "Keep proposed actions distinguishable from confirmed execution and recheck permissions at the write boundary.",
+        "alternative": "Treat generated text as automatic authorization to mutate application data.",
+        "consequence": "Adds a confirmation step and state handling. Source evidence supports the boundary; a complete adversarial audit remains a separate verification activity."
+      }
+    ],
+    "related": [
+      "/products/remote-ai-platform/",
+      "/projects/remote-ai-platform/"
+    ]
+  },
+  {
+    "slug": "resilient-serverless-ingestion",
+    "title": "A replay-safe serverless ingestion design",
+    "status": "Reference design · not a customer deployment",
+    "summary": "An educational AWS design for asynchronous ingestion with explicit duplicate handling, quarantine and recovery. It demonstrates design reasoning without presenting a hypothetical topology as delivered client work.",
+    "tags": ["AWS", "Serverless", "Event-driven systems", "Data platforms"],
+    "nodes": [
+      {
+        "label": "Producer",
+        "detail": "Emits a stable event identifier and schema version."
+      },
+      {
+        "label": "Queue boundary",
+        "detail": "Buffers work and exposes delivery age."
+      },
+      {
+        "label": "Consumer",
+        "detail": "Validates and records an idempotent result."
+      },
+      {
+        "label": "Recovery",
+        "detail": "Quarantines failures for controlled replay."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Requirements and assumptions",
+        "body": "Assume independent events, tolerable asynchronous completion and payloads that fit the chosen transport limits. Accept valid events, reject incompatible schemas, identify duplicates and expose stalled work. Latency, peak volume and retention remain workload inputs rather than invented service guarantees."
+      },
+      {
+        "title": "High-level and low-level design",
+        "body": "An API or object arrival creates a versioned work envelope. An SQS queue buffers accepted work; Lambda is a candidate consumer when runtime and resource requirements fit. Keep the event identifier, payload reference, schema version and attempt metadata separate. Store a durable processing result keyed by the business operation, not by an ephemeral invocation identifier."
+      },
+      {
+        "title": "Security and data movement",
+        "body": "Give the producer only submission rights and the consumer only the storage and result permissions it needs. Keep large payloads in controlled object storage and send references where appropriate. Validate every referenced object and prevent a caller-supplied path from widening its data access. Encrypt and classify data according to its actual sensitivity."
+      },
+      {
+        "title": "Failure, scaling and recovery",
+        "body": "Use bounded retry with backoff for transient failures; quarantine invalid or exhausted work. Track oldest-message age, retry counts and dead-letter growth. Limit concurrency to protect downstream capacity. Replay after correcting the cause and preserve the original operation key. At-least-once delivery does not provide exactly-once business effects by itself."
+      },
+      {
+        "title": "Cost and alternatives",
+        "body": "Measure invocations, runtime, queue requests, storage, logs and operational support. Containers may be more appropriate for long-running work, specialized dependencies or sustained utilization. A queue adds state and ownership; use direct synchronous handling when that simpler model satisfies the business contract."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "ADR: idempotent effects before automatic retries",
+        "context": "Retries can repeat a successful business write after a lost response.",
+        "decision": "Design a stable operation key and atomic duplicate handling before enabling replay.",
+        "alternative": "Assume each queue delivery is unique.",
+        "consequence": "Requires durable state and explicit conflict behavior. Validate concurrent duplicates and crash recovery in tests; no throughput claim is made."
+      }
+    ],
+    "related": ["/insights/metadata-driven-pipelines/", "/services/"]
+  },
+  {
+    "slug": "multi-account-landing-zone",
+    "title": "A controlled AWS foundation for growing teams",
+    "status": "Reference design · not a customer deployment",
+    "summary": "A practical design discussion for account boundaries, identity, release control and operational ownership before migrating an application estate.",
+    "tags": ["AWS", "Migration", "Security", "DevOps", "Cloud architecture"],
+    "nodes": [
+      {
+        "label": "Identity boundary",
+        "detail": "Federated access and named operational ownership."
+      },
+      {
+        "label": "Account structure",
+        "detail": "Separate production, non-production and shared responsibilities."
+      },
+      {
+        "label": "Release control",
+        "detail": "Reviewed infrastructure changes and environment promotion."
+      },
+      {
+        "label": "Operations",
+        "detail": "Audit, cost allocation, incident and recovery readiness."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Problem, requirements and scope",
+        "body": "A cloud foundation should make ownership and blast radius clear before workloads multiply. Agree environment separation, identity lifecycle, audit retention, network connectivity and cost attribution. Account count and organizational hierarchy are implementation choices; start from real risk and team responsibilities rather than a decorative reference diagram."
+      },
+      {
+        "title": "Identity, networking and security",
+        "body": "Use a controlled identity entry point, short-lived role access and a tested emergency procedure. Separate workload permissions from deployment permissions. Explicitly decide public ingress, private service communication, DNS ownership and egress needs. Policies should be testable; an account boundary is not a substitute for application authorization."
+      },
+      {
+        "title": "Infrastructure delivery and topology",
+        "body": "Keep infrastructure definitions reviewed and versioned, with environment-specific inputs and protected state. CI should obtain scoped temporary cloud credentials rather than reuse a personal administrator key. Plan drift detection, rollback constraints and changes that cannot be reversed by simply reverting a Git commit."
+      },
+      {
+        "title": "Migration, failure and recovery",
+        "body": "Inventory application dependencies before choosing rehost, replatform or refactor. Define a cutover owner, reconciliation checks, a rollback window and a point beyond which rollback requires data repair. Test restoration and required access in a separate recovery exercise. Multi-region operation is a deliberate business decision, not a default badge of maturity."
+      },
+      {
+        "title": "Observability, cost and team handover",
+        "body": "Collect useful audit events, workload signals and cost allocation data with retention appropriate to the risk. Separate platform alarms from application symptoms. Budgets support investigation but are not hard spending caps. Document who handles an alert and how they obtain access; an unowned dashboard does not create operational readiness."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "ADR: environment isolation with proportionate complexity",
+        "context": "A shared administrator boundary can couple experimentation to production risk.",
+        "decision": "Separate production access and deployment controls, then add account boundaries according to ownership and risk.",
+        "alternative": "Either keep everything under one unrestricted identity or create many accounts without an operating model.",
+        "consequence": "Improves containment but adds identity, networking and support work. The reference must be adapted and tested before production use."
+      }
+    ],
+    "related": ["/insights/migration-cutover/", "/services/"]
+  }
+]

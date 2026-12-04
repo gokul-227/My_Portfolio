@@ -18,24 +18,23 @@ const services = Array.from(
   serviceSource.matchAll(/slug: "([^"]+)"/g),
   (match) => match[1],
 );
-const routes = [
-  "/",
-  ...[
-    "about",
-    "experience",
-    "projects",
-    "skills",
-    "education",
-    "contact",
-    "resume",
-    "services",
-    "creative",
-    "certifications",
-    "documents",
-  ].map((name) => `/${name}/`),
-  ...projects.map((project) => `/projects/${project.slug}/`),
-  ...services.map((slug) => `/services/${slug}/`),
-];
+function builtHtmlFiles(directory: string, prefix = ""): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const relative = `${prefix}${entry.name}`;
+    return entry.isDirectory()
+      ? builtHtmlFiles(`${directory}/${entry.name}`, `${relative}/`)
+      : entry.name.endsWith(".html")
+        ? [relative]
+        : [];
+  });
+}
+const builtFiles = builtHtmlFiles("dist");
+const englishFiles = builtFiles.filter(
+  (file) => !file.startsWith("de/") && file !== "404.html",
+);
+const routeFor = (file: string) => "/" + file.replace(/index\.html$/, "");
+const routes = englishFiles.map(routeFor).sort();
+
 const german = Object.assign(
   {},
   ...readdirSync("src/i18n/de")
@@ -44,8 +43,27 @@ const german = Object.assign(
 ) as Record<string, string>;
 const normalize = (value: string) => value.replace(/\s+/g, " ").trim();
 
-test("all 44 source pages have complete German counterparts and no untranslated English prose", () => {
-  expect(routes).toHaveLength(43);
+test("every built source page has a German counterpart and no untranslated English prose", () => {
+  expect(routes.length).toBeGreaterThanOrEqual(43);
+  expect(projects.length).toBeGreaterThanOrEqual(20);
+  expect(services.length).toBeGreaterThanOrEqual(11);
+  for (const route of [
+    "/architecture/",
+    "/products/",
+    "/insights/",
+    "/search/",
+  ])
+    expect(routes).toContain(route);
+  expect(
+    builtFiles
+      .filter((file) => file.startsWith("de/"))
+      .map((file) => file.slice(3))
+      .sort(),
+  ).toEqual(builtFiles.filter((file) => !file.startsWith("de/")).sort());
+  for (const project of projects)
+    expect(routes).toContain(`/projects/${project.slug}/`);
+  for (const service of services)
+    expect(routes).toContain(`/services/${service}/`);
   for (const route of [...routes, "/404.html"]) {
     const relative = route.endsWith(".html")
       ? route.slice(1)

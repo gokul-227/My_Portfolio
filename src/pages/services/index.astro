@@ -1,22 +1,34 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import PageHeading from "../../components/PageHeading.astro";
-import VisualCapability from "../../components/VisualCapability.astro";
 import Icon from "../../components/Icon.astro";
-import { services, profile, serviceEngagements } from "../../data/profile";
+import { services, profile } from "../../data/profile";
 import { serviceInsights } from "../../data/serviceInsights";
-const serviceMarks = [
-  ["aws", "terraform"],
-  ["aws", "data"],
-  ["aws", "azure"],
-  ["terraform", "github", "docker"],
-  ["spark", "postgresql"],
-  ["spark", "airflow"],
-  ["react", "typescript"],
-  ["python", "postgresql"],
-  ["python", "ai"],
-  ["aws", "gcp", "azure"],
-  ["architecture", "testing"],
+const engagementModels = [
+  {
+    title: "Architecture assessment",
+    text: "A bounded review of the current system, requirements and risks, resulting in options, decision records and a prioritized recommendation.",
+  },
+  {
+    title: "Fixed-scope implementation",
+    text: "A defined feature, integration, pipeline or infrastructure change with agreed inputs, acceptance tests and handover artifacts.",
+  },
+  {
+    title: "Migration engagement",
+    text: "A sequenced transition covering dependencies, data movement, validation, cutover and recovery decisions, sized to the actual system.",
+  },
+  {
+    title: "Technical consulting",
+    text: "Focused technical analysis and workshops to resolve a decision, investigate a delivery problem or shape an implementation plan.",
+  },
+  {
+    title: "Ongoing engineering support",
+    text: "Agreed engineering capacity for maintenance, improvements, documentation and operational follow-up within your team’s workflow.",
+  },
+  {
+    title: "Fractional architecture guidance",
+    text: "A recurring architecture contribution around reviews, technical decisions and delivery alignment, with clear ownership and availability.",
+  },
 ];
 ---
 
@@ -35,9 +47,8 @@ const serviceMarks = [
         class={`card card-pad service-package visual-service accent-${index % 4}`}
         data-service-package
       >
-        <div class="service-visual-top">
-          <Icon name={s.icon} size={96} />
-          <VisualCapability technologies={serviceMarks[index]} compact />
+        <div class="service-visual-top" aria-hidden="true">
+          <Icon name={s.icon} size={32} />
         </div>
         <span class="icon-tile">
           <Icon name={s.icon} />
@@ -64,9 +75,6 @@ const serviceMarks = [
     class="card card-pad service-introduction visual-intro"
     style="margin-top:24px"
   >
-    <VisualCapability
-      technologies={["aws", "python", "terraform", "postgresql", "react"]}
-    />
     <h2>A useful engagement starts with a specific problem</h2>
     <p>
       A platform decision, unreliable pipeline, integration gap or cross-stack
@@ -90,11 +98,83 @@ const serviceMarks = [
       </a>
     </div>
   </section>
+  <section
+    class="service-transition-section"
+    aria-labelledby="migration-support-heading"
+  >
+    <div class="section-intro">
+      <div>
+        <p class="eyebrow">MIGRATION & CONTINUITY</p>
+        <h2 id="migration-support-heading">
+          Plan the transition. Keep the system understandable.
+        </h2>
+      </div>
+    </div>
+    <div class="evidence-grid">
+      <article class="card evidence-card">
+        <h3>Cloud migration & modernization</h3>
+        <p>
+          For teams moving a legacy application or data workload, the useful
+          deliverable is an executable transition plan backed by validation.
+        </p>
+        <ul>
+          <li>
+            Map dependencies, data movement, identity and operating
+            requirements.
+          </li>
+          <li>
+            Define migration increments, reconciliation checks, cutover and
+            rollback decisions.
+          </li>
+          <li>
+            Hand over the target architecture, implementation changes and
+            operating guidance.
+          </li>
+        </ul>
+        <a href="/services/cloud-architecture-design/" class="text-link">
+          Review the architecture engagement
+        </a>
+        <a
+          href="/projects/healthcare-application-modernization-on-aws/"
+          class="text-link"
+        >
+          Healthcare modernization case study
+        </a>
+      </article>
+      <article class="card evidence-card">
+        <h3>Cloud maintenance & ongoing engineering</h3>
+        <p>
+          For an existing platform, define the systems, change backlog and
+          operating responsibilities before agreeing continuing support.
+        </p>
+        <ul>
+          <li>
+            Review release procedures, observability, dependencies and recovery
+            documentation.
+          </li>
+          <li>
+            Prioritize fixes, controlled upgrades and improvements with your
+            technical owners.
+          </li>
+          <li>
+            Agree review cadence, access, availability and escalation
+            responsibilities in the proposal.
+          </li>
+        </ul>
+        <a href="/services/cloud-infrastructure-automation/" class="text-link">
+          Review platform engineering support
+        </a>
+        <a href="/projects/inhouse-cloud-archival-solution/" class="text-link">
+          Enterprise platform case study
+        </a>
+      </article>
+    </div>
+  </section>
   <section class="card card-pad engagement-options">
     <p class="eyebrow">WORKING ARRANGEMENTS</p>
     <h2>Choose the right level of involvement</h2>
     <div class="capability-grid">
-      {serviceEngagements.map((e) => (
+      {engagementModels.map((e) => (
         <article>
           <h3>{e.title}</h3>
           <p>{e.text}</p>
@@ -107,6 +187,22 @@ const serviceMarks = [
       collaboration. Responsibilities, access, delivery boundaries and review
       points are agreed with the team.
     </p>
+  </section>
+  <section class="card card-pad proposal-basis">
+    <h2>A proposal shaped around the actual work</h2>
+    <p>
+      Commercial terms are agreed through a project-based or custom proposal
+      after discovery. Scope, assumptions, deliverables, access, review points
+      and acceptance criteria are documented before implementation.
+    </p>
+    <p class="muted">
+      For ongoing work, availability, response expectations and operational
+      ownership are explicitly agreed. No standard price or service-level
+      commitment is implied by this service catalogue.
+    </p>
+    <a class="text-link" href="/contact/#consulting-inquiry">
+      Start with your requirements
+    </a>
   </section>
   <section class="card card-pad delivery-expectations">
     <h2>What a well-scoped engagement should leave behind</h2>
@@ -162,6 +258,53 @@ const serviceMarks = [
   </section>
 </Layout>
 <style>
+  .service-transition-section,
+  .proposal-basis {
+    margin-top: 32px;
+  }
+  .service-transition-section ul {
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .service-transition-section .text-link {
+    display: block;
+  }
+  .service-visual-top {
+    width: 48px;
+    height: 48px;
+    justify-content: center;
+    margin: 0 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--primary);
+    background: var(--surface-alt);
+  }
+  .service-number {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+  .service-package .icon-tile {
+    width: 38px;
+    height: 38px;
+  }
+  .engagement-options .capability-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+  }
+  .engagement-options .capability-grid p {
+    font-size: 14px;
+  }
+  .engagement-options .capability-grid h3 {
+    font-size: 18px;
+  }
+  @media (max-width: 760px) {
+    .engagement-options .capability-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .service-package {
     display: flex;
     flex-direction: column;
@@ -169,11 +312,9 @@ const serviceMarks = [
   }
   @supports (grid-template-rows: subgrid) {
     .service-package {
-      display: grid;
-      grid-template-rows: subgrid;
-      grid-row: span 7;
-      row-gap: 0;
-      align-items: start;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
   .service-package h2 {
@@ -194,8 +335,10 @@ const serviceMarks = [
   }
   .service-package .service-trigger {
     font-size: 14px;
-    margin-bottom: 3px;
+    margin-bottom: 12px;
   }
+  .service-package .service-deliverables { margin-top: 12px; width: 100%; }
+  .service-package .text-link { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
   .service-package ul {
     padding-left: 20px;
     margin-top: 2px;

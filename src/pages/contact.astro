@@ -1,4 +1,6 @@
 ---
+import { contactBriefs, contactFormsEnabled } from "../data/contactBriefs";
+import documentAccess from "../data/document-access.json";
 import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
@@ -61,6 +63,133 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
         </a>
       </div>
     </div>
+  </section>
+  <section
+    class="card card-pad contact-request-center"
+    aria-labelledby="contact-request-heading"
+  >
+    <h2 id="contact-request-heading">Tell me what you are working on</h2>
+    <p>
+      Choose the relevant inquiry. Your email must be verified before your brief
+      is sent to Gokul. Contact inquiries cannot grant access to employment
+      documents.
+    </p>
+    {!contactFormsEnabled && (
+      <p class="contact-service-notice" role="status">
+        Verified contact forms are being configured. Please use email or the
+        booking options below; these forms are not accepting submissions yet.
+      </p>
+    )}
+    <p class="small muted">
+      Provide only information needed to discuss your inquiry. Do not include
+      passwords, identity documents, financial records or confidential source
+      code. Request records expire after 24 hours if unverified and are deleted
+      within the following seven days. Delivered request records are deleted
+      within seven days; email copies remain in the relevant mailboxes. For
+      deletion questions, contact the address below.
+    </p>
+    <div class="contact-forms">
+      {contactBriefs.map((brief) => (
+        <details class="contact-journey" id={`${brief.journey}-inquiry`}>
+          <summary>{brief.title}</summary>
+          <form
+            action={documentAccess.endpoint}
+            method="post"
+            data-contact-form
+            data-contact-enabled={String(contactFormsEnabled)}
+          >
+            <input type="hidden" name="journey" value={brief.journey} />
+            <input
+              type="hidden"
+              name="language"
+              value="en"
+              data-contact-language
+            />
+            <input
+              type="hidden"
+              name="started"
+              value="0"
+              data-contact-started
+            />
+            <fieldset disabled={!contactFormsEnabled}>
+              <legend>{brief.title}</legend>
+              <label>
+                Your full name
+                <input
+                  name="name"
+                  required
+                  maxlength="120"
+                  autocomplete="name"
+                />
+              </label>
+              <label>
+                Email address
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  maxlength="254"
+                  autocomplete="email"
+                />
+              </label>
+              {brief.fields.map((field) => (
+                <label>
+                  {field.label}
+                  {"options" in field ? (
+                    <select name={field.name} required>
+                      <option value="">Select an option</option>
+                      {field.options.map(([value, label]) => (
+                        <option value={value}>{label}</option>
+                      ))}
+                    </select>
+                  ) : "multiline" in field ? (
+                    <textarea
+                      name={field.name}
+                      required
+                      maxlength={field.max}
+                      rows="4"
+                    ></textarea>
+                  ) : (
+                    <input
+                      name={field.name}
+                      required={!("optional" in field)}
+                      maxlength={field.max}
+                    />
+                  )}
+                </label>
+              ))}
+              <div class="contact-honeypot" aria-hidden="true">
+                <label>
+                  Leave blank
+                  <input name="website" tabindex="-1" autocomplete="off" />
+                </label>
+              </div>
+              <label class="contact-consent">
+                <input name="consent" type="checkbox" value="yes" required />
+                <span>
+                  I consent to my inquiry being verified by email, delivered to
+                  Gokul and retained as described above. I understand this does
+                  not request employment documents.
+                </span>
+              </label>
+              <button type="submit" class="button primary">
+                Send verification email
+              </button>
+            </fieldset>
+            <p data-contact-status role="status" aria-live="polite"></p>
+          </form>
+        </details>
+      ))}
+    </div>
+    <noscript>
+      <p>
+        JavaScript is required for the anti-spam form timing check. Please use
+        email or booking instead.
+      </p>
+    </noscript>
+    <p>
+      <a href={`mailto:${profile.email}`}>Email instead</a>
+    </p>
   </section>
   <div class="contact-grid">
     <div class="stack">
@@ -284,6 +413,150 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
   @media (max-width: 700px) {
     .contact-brief-grid {
       grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const revealJourney = () => {
+    const id = location.hash.slice(1);
+    if (
+      !["hiring-inquiry", "consulting-inquiry", "founder-inquiry"].includes(id)
+    )
+      return;
+    const journey = document.getElementById(id);
+    if (journey instanceof HTMLDetailsElement) journey.open = true;
+  };
+  revealJourney();
+  window.addEventListener("hashchange", revealJourney);
+  for (const form of document.querySelectorAll<HTMLFormElement>(
+    "[data-contact-form]",
+  )) {
+    const german = document.documentElement.lang === "de";
+    const language = form.querySelector<HTMLInputElement>(
+      "[data-contact-language]",
+    );
+    const started = form.querySelector<HTMLInputElement>(
+      "[data-contact-started]",
+    );
+    if (language) language.value = german ? "de" : "en";
+    if (started) started.value = String(Date.now());
+    form.addEventListener("submit", (event) => {
+      if (form.dataset.contactEnabled !== "true") {
+        event.preventDefault();
+        return;
+      }
+      if (!form.reportValidity()) {
+        event.preventDefault();
+        return;
+      }
+      const status = form.querySelector<HTMLElement>("[data-contact-status]");
+      if (status)
+        status.textContent = german
+          ? "Ihre Anfrage wird an den Bestätigungsdienst übermittelt. Bitte warten Sie auf dessen Rückmeldung."
+          : "Submitting to the verification service. Please wait for its response.";
+      // Native navigation receives the actual server success/error page. Never treat an opaque cross-origin response as delivery.
+      form.setAttribute("aria-busy", "true");
+    });
+  }
+</script>
+<style>
+  .contact-request-center {
+    margin-bottom: 26px;
+  }
+  .contact-forms {
+    display: grid;
+    gap: 14px;
+    margin: 24px 0;
+  }
+  .contact-journey {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0 20px;
+    overflow: hidden;
+  }
+  .contact-journey > summary {
+    cursor: pointer;
+    padding: 20px 0;
+    font-weight: 700;
+    font-size: 17px;
+  }
+  .contact-journey > summary:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+  .contact-journey form {
+    padding-bottom: 20px;
+  }
+  .contact-journey fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .contact-journey legend {
+    font-weight: 650;
+    margin-bottom: 16px;
+  }
+  .contact-journey label {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+    font-size: 14px;
+  }
+  .contact-journey input,
+  .contact-journey select,
+  .contact-journey textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+  }
+  .contact-journey textarea {
+    resize: vertical;
+  }
+  .contact-journey .contact-consent {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .contact-consent input {
+    width: auto;
+    margin-top: 5px;
+  }
+  .contact-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .contact-journey button {
+    justify-self: start;
+  }
+  .contact-service-notice {
+    border-left: 3px solid var(--primary);
+    padding: 12px 16px;
+    background: var(--soft);
+  }
+  .contact-journey fieldset:disabled {
+    opacity: 0.65;
+  }
+  @media (max-width: 600px) {
+    .contact-journey fieldset {
+      grid-template-columns: 1fr;
+    }
+    .contact-journey {
+      padding: 0 15px;
     }
   }
 </style>

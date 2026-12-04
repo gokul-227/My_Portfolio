@@ -1,0 +1,103 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import cases from "../../data/architecture.json";
+const categories = [
+  "AWS architecture",
+  "Enterprise applications",
+  "Distributed systems",
+  "Backend architecture",
+  "Data platforms",
+  "Lakehouse architecture",
+  "Migration & modernization",
+  "Event-driven systems",
+  "Serverless architecture",
+  "Multi-tenant SaaS",
+  "Security architecture",
+  "DevOps & platform engineering",
+];
+---
+
+<Layout
+  title="Architecture & Engineering"
+  description="Architecture decisions, system boundaries and operational trade-offs: professional case representations, repository-backed products and clearly labelled reference designs."
+>
+  <PageHeading
+    eyebrow="Architecture & Engineering"
+    title="Design decisions, made inspectable."
+    description="Architecture decisions, system boundaries and operational trade-offs: professional case representations, repository-backed products and clearly labelled reference designs."
+  />
+  <section class="card card-pad">
+    <h2>Three kinds of evidence</h2>
+    <p>
+      Professional representations omit confidential customer topology. Product
+      architectures refer to inspected repositories. Reference designs explain
+      an approach and are explicitly not claims of customer delivery.
+    </p>
+    <div class="tag-list">
+      {categories.map((c) => (
+        <span class="tag">{c}</span>
+      ))}
+    </div>
+  </section>
+  <div class="dossier-grid">
+    {cases.map((c) => (
+      <article class="card card-pad">
+        <p class="eyebrow">{c.status}</p>
+        <h2>
+          <a href={`/architecture/${c.slug}/`}>{c.title}</a>
+        </h2>
+        <p>{c.summary}</p>
+        <div class="tag-list">
+          {c.tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+        <a class="text-link" href={`/architecture/${c.slug}/`}>
+          Explore the architecture <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    ))}
+  </div>
+  <section class="card card-pad">
+    <h2>From requirements to an operating system</h2>
+    <p>
+      Start with the business outcome and constraints. Establish functional and
+      non-functional requirements, define boundaries, compare alternatives,
+      record decisions, implement, test failure paths, and hand over an
+      observable system with accountable owners.
+    </p>
+    <a class="button primary" href="/contact/#consulting-inquiry">
+      Discuss an architecture review
+    </a>
+  </section>
+</Layout>
+<style>
+  .dossier-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 24px 0;
+  }
+  .dossier-grid article {
+    min-width: 0;
+  }
+  .dossier-grid h2 {
+    font-size: 23px;
+  }
+  .text-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-weight: 600;
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  @media (max-width: 760px) {
+    .dossier-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

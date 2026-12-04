@@ -239,7 +239,7 @@ export const services = [
 export const profile = {
   name: "Gokul Raja",
   initials: "GR",
-  headline: "Senior Data Platform Engineer & Cloud Solution Architect",
+  headline: "Senior Cloud & Software Engineer | AWS Solution Architect | Data Platform & Backend Engineering",
   location: "Berlin, Germany",
   email: "contact@gokul-raja.com",
   phone: "+49 152 58450297",

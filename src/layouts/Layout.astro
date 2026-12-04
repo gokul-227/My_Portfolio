@@ -3,23 +3,55 @@ import Navigation from "../components/Navigation.astro";
 import Icon from "../components/Icon.astro";
 import { profile } from "../data/profile";
 import "../styles/global.css";
-import "../styles/enhancements.css";
-import "../styles/portfolio-visuals.css";
-import "../styles/premium.css";
-import "../styles/editorial.css";
-import "../styles/consistency.css";
+import "../styles/design-system.css";
 interface Props {
   title: string;
   description?: string;
   wide?: boolean;
   noindex?: boolean;
+  structuredData?: Record<string, unknown>;
 }
 const {
   title,
   description = profile.summary,
   wide = false,
   noindex = false,
+  structuredData,
 } = Astro.props;
+const segments = Astro.url.pathname.split("/").filter(Boolean);
+const sectionNames: Record<string, string> = {
+  architecture: "Architecture & Engineering",
+  projects: "Projects",
+  products: "Products & Ventures",
+  services: "Services",
+  insights: "Engineering insights",
+};
+const breadcrumb = segments.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://gokul-raja.com/",
+        },
+        ...segments.map((segment, index) => ({
+          "@type": "ListItem",
+          position: index + 2,
+          name:
+            index === segments.length - 1
+              ? title
+              : sectionNames[segment] || segment,
+          item:
+            "https://gokul-raja.com/" +
+            segments.slice(0, index + 1).join("/") +
+            "/",
+        })),
+      ],
+    }
+  : undefined;
 const canonical = new URL(
   Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname,
   "https://gokul-raja.com",
@@ -73,6 +105,21 @@ const canonical = new URL(
       name="twitter:image"
       content="https://gokul-raja.com/images/social-card.png"
     />
+    {breadcrumb && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(breadcrumb).replace(/</g, "\\u003c")}
+      />
+    )}
+    {structuredData && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          ...structuredData,
+        }).replace(/</g, "\\u003c")}
+      />
+    )}
     <meta name="theme-color" content="#1556b8" />
     <link
       rel="icon"
@@ -127,9 +174,6 @@ const canonical = new URL(
       Skip to content
     </a>
     <Navigation />
-    <div class="reading-progress" aria-hidden="true">
-      <span class="reading-progress-fill"></span>
-    </div>
     <main
       id="main"
       class:list={["page-shell", { "wide-shell": wide }]}
@@ -163,7 +207,13 @@ const canonical = new URL(
         >
           Deutsch
         </a>
+        <a href="/architecture/">Architecture & Engineering</a>
+        <a href="/products/">Products & Ventures</a>
         <a href="/services/">Services</a>
+        <a href="/education/">Education</a>
+        <a href="/certifications/">Certifications</a>
+        <a href="/documents/">Documents</a>
+        <a href="/creative/">Creative work</a>
         <a href="/resume/">Resume</a>
         <a href={profile.linkedin}>
           LinkedIn <Icon name="external" size={13} />
@@ -175,8 +225,5 @@ const canonical = new URL(
       </nav>
       <p>© {new Date().getFullYear()} Gokul Raja</p>
     </footer>
-    <script>
-      import "../scripts/presentation";
-    </script>
   </body>
 </html>

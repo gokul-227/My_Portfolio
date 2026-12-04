@@ -1,0 +1,201 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import ArchitectureFigure from "../../components/ArchitectureFigure.astro";
+import { products, type ProductDossier } from "../../data/products";
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+interface Props {
+  product: ProductDossier;
+}
+const { product: p } = Astro.props;
+const sectionId = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-$/g, "");
+---
+
+<Layout title={p.name} description={p.summary}>
+  <PageHeading eyebrow="Product dossier" title={p.name} description={p.pitch} />
+  <div class="content-grid product-detail">
+    <div class="stack">
+      <section class="card card-pad prose">
+        <p>{p.summary}</p>
+        <div class="button-row">
+          <a class="button primary" href={p.website}>
+            Visit live product
+          </a>
+          <a class="button secondary" href={p.repository}>
+            Public source repository
+          </a>
+        </div>
+        <p class="small muted">
+          Source visibility verified anonymously on GitHub on 4 December 2026.
+        </p>
+      </section>
+      <figure class="card product-screen">
+        <img
+          src={p.image}
+          alt={`${p.name} public website`}
+          width="960"
+          height="600"
+        />
+        <figcaption>
+          Public website captured on 4 December 2026. This is a real public
+          page, not a product mockup.
+        </figcaption>
+      </figure>
+      <section
+        class="card card-pad maturity"
+        aria-labelledby="maturity-heading"
+      >
+        <h2 id="maturity-heading">Live public surface</h2>
+        <p>{p.live}</p>
+        <h3>Implemented scope and limits</h3>
+        <p>{p.boundary}</p>
+      </section>
+      <section class="card card-pad">
+        <h2>Architecture at a glance</h2>
+        <ArchitectureFigure
+          title={p.name}
+          boundary="The diagram summarizes system boundaries; it is not a claim that every optional integration is active."
+          nodes={[
+            { label: "Browser application", detail: "Next.js · React" },
+            {
+              label: "Application API",
+              detail:
+                p.slug === "remote-ai-platform"
+                  ? "FastAPI"
+                  : "Next.js · Fastify",
+            },
+            {
+              label: "Domain services",
+              detail:
+                p.slug === "remote-ai-platform"
+                  ? "Python · SQLAlchemy"
+                  : "TypeScript · Prisma",
+            },
+            {
+              label: "Private data and background work",
+              detail:
+                p.slug === "remote-ai-platform"
+                  ? "PostgreSQL · Redis · Celery"
+                  : "PostgreSQL · PostGIS",
+            },
+          ]}
+          diagram={
+            p.slug === "remote-ai-platform"
+              ? `flowchart LR
+  Web[Next.js and React] --> API[FastAPI]
+  Admin[Staff console] --> API
+  API --> DB[(PostgreSQL)]
+  API --> Cache[(Redis)]
+  Worker[Celery worker and scheduler] --> DB
+  Worker --> Cache`
+              : `flowchart LR
+  Web[Next.js and React] --> Discovery[Discovery API handlers]
+  Web --> Dating[Private Fastify dating service]
+  Discovery --> Geo[(PostgreSQL and PostGIS)]
+  Dating --> DatingDB[(Dating PostgreSQL)]
+  Discovery --> Media[Private media routes]`
+          }
+        />
+      </section>
+      {p.sections.map((section) => (
+        <section class="card card-pad prose" id={sectionId(section.title)}>
+          <h2>{section.title}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          {section.items.length > 0 && (
+            <ul>
+              {section.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+      <section class="card card-pad">
+        <div class="button-row">
+          <a class="button primary" href="/contact/">
+            Discuss product or platform engineering
+          </a>
+          {p.legacy && (
+            <a class="button secondary" href={p.legacy}>
+              Legacy creator case study
+            </a>
+          )}
+          <a class="button secondary" href="/products/">
+            All independent products
+          </a>
+        </div>
+      </section>
+    </div>
+    <aside class="stack product-sidebar">
+      <section class="card card-pad">
+        <h2>Technology foundation</h2>
+        <div class="tags">
+          {p.stack.map((technology) => (
+            <span class="badge">{technology}</span>
+          ))}
+        </div>
+      </section>
+      <nav class="card card-pad" aria-label="Product dossier">
+        <h2>Product dossier</h2>
+        {p.sections.map((section) => (
+          <a href={`#${sectionId(section.title)}`}>{section.title}</a>
+        ))}
+      </nav>
+      <section class="card card-pad">
+        <p class="eyebrow">Evidence checked: 4 December 2026</p>
+        <p class="small muted">
+          Screenshots and readiness checks establish only the public surface
+          observed. Repository features, external services and future work are
+          identified separately.
+        </p>
+      </section>
+    </aside>
+  </div>
+</Layout>
+<style>
+  .product-detail {
+    align-items: start;
+  }
+  .product-screen {
+    overflow: hidden;
+    margin: 0;
+  }
+  .product-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .product-screen figcaption,
+  .architecture-boundaries figcaption {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 16px;
+    line-height: 1.6;
+  }
+  .product-sidebar nav a {
+    display: block;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.5;
+    font-size: 14px;
+  }
+  .product-sidebar nav h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .maturity h3 {
+    font-size: 17px;
+    margin-top: 24px;
+  }
+</style>

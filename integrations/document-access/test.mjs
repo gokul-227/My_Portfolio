@@ -8,7 +8,7 @@ import test from 'node:test';
 const source = readFileSync(new URL('./Code.gs', import.meta.url), 'utf8');
 function service() {
   let now = Date.UTC(2030, 0, 1), serial = 0, locked = false;
-  const records = new Map([['ready', 'true']]), mail = [], reads = [];
+  const records = new Map([['ready', 'true'],['ownerAccountEmail','owner@example.invalid']]), mail = [], reads = [];
   const file = (key, company) => records.set(`file:${key}`, JSON.stringify({key, company, fileId:`synthetic-${key}`, name:`${key}.pdf`, label:`Synthetic ${key}`}));
   file('one', 'ibm'); file('two', 'ibm'); file('foreign', 'infosys');
   const context = vm.createContext({
@@ -147,15 +147,15 @@ test('initialization requires active owner identity; anonymous and other RPC use
  const s=service();assert.throws(()=>s.context.initializePortfolio(),/Only the owner/);
  s.context.Session.getActiveUser=()=>({getEmail:()=> 'someone@example.invalid'});
  assert.throws(()=>s.context.initializePortfolio(),/Only the owner/);
- const owner=source.match(/const OWNER_EMAIL = '([^']+)'/)[1];
+ const owner='owner@example.invalid';
  s.context.Session.getActiveUser=()=>({getEmail:()=> owner});
  assert.throws(()=>s.context.initializePortfolio(),/Already configured/);
  assert.doesNotMatch(source,/getEffectiveUser\(/);
 });
 
 test('owner importer uses private VIEW sharing, creates catalogue, readiness and daily cleanup',()=>{
- const s=service();s.records.clear();const shares=[],files=[],triggers=[];
- const owner=source.match(/const OWNER_EMAIL = '([^']+)'/)[1];s.context.Session.getActiveUser=()=>({getEmail:()=>owner});
+ const s=service();s.records.clear();s.records.set('ownerAccountEmail','owner@example.invalid');const shares=[],files=[],triggers=[];
+ const owner='owner@example.invalid';s.context.Session.getActiveUser=()=>({getEmail:()=>owner});
  const blobs=['Code Expert/Experience.pdf','Infosys/record.png','Infosys/template.pdf','Other/unmapped.pdf','Infosys/script.js'].map(name=>({getName:()=>name}));
  let zipRead=false;
  s.context.DriveApp={Access:{PRIVATE:'PRIVATE'},Permission:{VIEW:'VIEW'},getFilesByName:name=>{assert.equal(name,'Portfolio career documents - private setup.zip');return {hasNext:()=>!zipRead,next:()=>{zipRead=true;return {getBlob:()=>({syntheticZip:true})};}};},createFolder:()=>({setSharing:(access,permission)=>{assert.equal(access,'PRIVATE');assert.equal(permission,'VIEW');shares.push('folder');},getId:()=> 'synthetic-folder',createFile:blob=>{let name=blob.getName();const id=`synthetic-file-${files.length}`;files.push(id);return {setName(value){name=value;return this;},setSharing(access,permission){assert.equal(access,'PRIVATE');assert.equal(permission,'VIEW');shares.push(id);},getId:()=>id,getName:()=>name};}})};
@@ -171,7 +171,7 @@ test('owner importer uses private VIEW sharing, creates catalogue, readiness and
 
 test('requests-only activation is owner protected, idempotent and never touches Drive',()=>{
  const s=service();s.records.clear();assert.throws(()=>s.context.activateRequests(),/Only the owner/);
- s.context.Session.getActiveUser=()=>({getEmail:()=>source.match(/const OWNER_EMAIL = '([^']+)'/)[1]});
+ s.records.set('ownerAccountEmail','owner@example.invalid');s.context.Session.getActiveUser=()=>({getEmail:()=>'owner@example.invalid'});
  let registered=false,created=0;s.context.ScriptApp.getProjectTriggers=()=>registered?[{getHandlerFunction:()=> 'cleanupPortfolio_'}]:[];
  s.context.ScriptApp.newTrigger=()=>({timeBased:()=>({everyDays:()=>({create:()=>{registered=true;created++;}})})});
  s.context.activateRequests();s.context.activateRequests();assert.equal(created,1);assert.equal(s.records.get('requestsReady'),'true');assert.equal(s.records.has('ready'),false);
@@ -180,7 +180,7 @@ test('requests-only activation is owner protected, idempotent and never touches 
  assert.throws(()=>s.context.decideRequest(...review,'approve',['one']),/Import private records|unapproved/);assert.equal(s.reads.length,0);assert.equal(s.mail.length,2);
 });
 test('failed cleanup registration never activates requests',()=>{
- const s=service();s.records.clear();s.context.Session.getActiveUser=()=>({getEmail:()=>source.match(/const OWNER_EMAIL = '([^']+)'/)[1]});
+ const s=service();s.records.clear();s.records.set('ownerAccountEmail','owner@example.invalid');s.context.Session.getActiveUser=()=>({getEmail:()=>'owner@example.invalid'});
  s.context.ScriptApp.newTrigger=()=>{throw Error('Synthetic trigger failure');};
  assert.throws(()=>s.context.activateRequests(),/trigger failure/);assert.equal(s.records.has('requestsReady'),false);assert.equal(s.records.has('ready'),false);
 });
@@ -238,4 +238,45 @@ test('German invalid input and invalid-link pages are localized; unknown languag
  const s=service();assert.throws(()=>s.context.submitRequest(s.input({language:'de',email:'invalid'})),/alle Felder/);
  const html=s.context.doGet({parameter:{lang:'de',action:'access',id:'invalid',token:'invalid'}}).html;assert.match(html,/Ungültige Anfrage/);assert.match(html,/Zurück zu den Dokumentenanfragen/);assert.match(html,/https:\/\/gokul-raja.com\/de\/documents\//);
  assert.match(s.context.doGet({parameter:{lang:'fr'}}).html,/<html lang="en">/);
+});
+
+function contactInput(s,extra={}) {return {journey:'hiring',name:'Synthetic Hiring Team',email:'hiring@example.invalid',company:'Synthetic Company',position:'Platform Engineer',employmentType:'permanent',location:'Berlin',arrangement:'hybrid',teamContext:'Synthetic platform team context',jobDescription:'Synthetic job description for a test only',language:'en',consent:true,website:'',started:s.now()-4000,...extra};}
+function contactReady(s){s.records.set('contactsReady','true');}
+function contactLink(s){const u=new URL(s.mail.at(-1).body.match(/https:\/\/synthetic\.invalid\/exec\?\S+/)[0]);return [u.searchParams.get('id'),u.searchParams.get('token')];}
+test('contact requires separate readiness, validates every hiring field and rejects injection and consent bypass',()=>{
+ const s=service();assert.throws(()=>s.context.submitContact(contactInput(s)),/not available/);contactReady(s);
+ for(const field of ['company','position','employmentType','location','arrangement','teamContext','jobDescription'])assert.throws(()=>s.context.submitContact(contactInput(s,{[field]:''})),/check all/);
+ for(const extra of [{email:'bad\r\nBcc: other@example.invalid'},{name:'name\nBcc: bad'},{company:'x'.repeat(301)},{consent:'true'},{employmentType:'unknown'},{arrangement:'unknown'},{journey:'review'},{token:'injected'},{website:'bot'},{started:s.now()}])assert.throws(()=>s.context.submitContact(contactInput(s,extra)));
+ assert.equal(s.mail.length,0);assert.equal(s.reads.length,0);
+});
+test('all three contact journeys validate independently; optional budget may be blank',()=>{
+ const s=service();contactReady(s);const shared={name:'Synthetic Founder',email:'founder@example.invalid',language:'de',consent:true,website:'',started:s.now()-4000};
+ s.context.submitContact({...shared,journey:'founder',productIdea:'Synthetic product idea',technicalChallenge:'Synthetic technical challenge',objective:'Synthetic collaboration objective'});
+ assert.match(s.mail.at(-1).subject,/Bestätigen/);
+ s.context.submitContact({...shared,email:'client@example.invalid',journey:'consulting',company:'Synthetic Startup',problem:'Synthetic business problem',stack:'Python / AWS',service:'Architecture review',scope:'Synthetic delivery scope',timeline:'To be agreed',budget:''});
+ assert.equal(s.mail.length,2);assert.equal([...s.records].filter(([key])=>key.startsWith('request:')).length,0);
+});
+test('contact GET is nonmutating; verified delivery is one-use and cannot cross document namespaces',()=>{
+ const s=service();contactReady(s);s.context.submitContact(contactInput(s));const args=contactLink(s);assert.equal(s.mail.length,1);
+ assert.match(s.context.doGet({parameter:{action:'contact-verify',id:args[0],token:args[1]}}).html,/Confirm your email/);assert.equal(s.mail.length,1);
+ assert.throws(()=>s.context.verifyRequest(...args));assert.throws(()=>s.context.decideRequest(...args,'approve',['one']));assert.throws(()=>s.context.downloadDocument(...args,'one'));
+ assert.match(s.context.verifyContact(...args),/sent to Gokul/);assert.equal(s.mail.at(-1).to,'contact@gokul-raja.com');assert.equal(s.mail.at(-1).replyTo,'hiring@example.invalid');
+ assert.throws(()=>s.context.verifyContact(...args),/already used/);assert.equal(s.mail.length,2);assert.equal(s.reads.length,0);
+ const doc=s.create();assert.throws(()=>s.context.verifyContact(...doc),/Invalid contact/);
+});
+test('contact expiry, rate, byte limits and cleanup remain independent of private documents',()=>{
+ const s=service();contactReady(s);s.context.submitContact(contactInput(s));const args=contactLink(s);s.advance(86400000);assert.throws(()=>s.context.verifyContact(...args),/expired/);
+ s.advance(7*86400000);s.context.cleanupPortfolio_();assert.equal(s.records.has('contact:'+args[0]),false);assert.equal(s.records.get('ready'),'true');
+ const rate=service();contactReady(rate);rate.context.submitContact(contactInput(rate));rate.context.submitContact(contactInput(rate));assert.throws(()=>rate.context.submitContact(contactInput(rate)),/limit reached/);assert.equal(rate.records.has('rate:'+new Date(rate.now()).toISOString().slice(0,10)),false);
+ const bytes=service();contactReady(bytes);assert.throws(()=>bytes.context.submitContact(contactInput(bytes,{teamContext:'漢'.repeat(1800),jobDescription:'漢'.repeat(1800)})),/check all/);assert.equal(bytes.mail.length,0);
+});
+test('contact mail failure rolls back submission and retains retryable verification without granting access',()=>{
+ const s=service();contactReady(s);s.context.MailApp.sendEmail=()=>{throw Error('Synthetic mail failure');};assert.throws(()=>s.context.submitContact(contactInput(s)),/could not be sent/);assert.equal([...s.records.keys()].some(key=>key.startsWith('contact:')),false);
+ const retry=service();contactReady(retry);retry.context.submitContact(contactInput(retry));const args=contactLink(retry);retry.context.MailApp.sendEmail=()=>{throw Error('Synthetic mail failure');};assert.throws(()=>retry.context.verifyContact(...args),/could not be delivered/);assert.equal(JSON.parse(retry.records.get('contact:'+args[0])).state,'unverified');assert.equal(retry.reads.length,0);
+});
+test('owner alias is not an authentication identity; private owner property and status stay isolated',()=>{
+ const s=service();s.records.delete('ownerAccountEmail');s.context.Session.getActiveUser=()=>({getEmail:()=> 'contact@gokul-raja.com'});assert.throws(()=>s.context.activateContacts(),/Only the owner/);
+ s.records.set('ownerAccountEmail','owner@example.invalid');assert.throws(()=>s.context.activateContacts(),/Only the owner/);
+ const status=s.context.doGet({parameter:{action:'status'}}).html;assert.match(status,/contact-v1/);assert.doesNotMatch(status,/owner@example|file:|Hash|token/);
+ assert.match(s.context.doPost({parameter:{journey:'hiring',language:'de'}}).html,/Kontaktformulare sind noch nicht verfügbar/);
 });

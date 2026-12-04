@@ -33,6 +33,14 @@ const routes = [
   "/creative/",
   "/certifications/",
   "/documents/",
+  "/architecture/",
+  "/products/",
+  "/insights/",
+  "/search/",
+  "/resume/ats/",
+  "/resume/architecture/",
+  "/resume/software/",
+  "/resume/data/",
   ...services.map((service) => `/services/${service.slug}/`),
   ...projects.map((p) => `/projects/${p.slug}/`),
 ];
@@ -89,7 +97,7 @@ test("all project filters, search, empty state and reset work together", async (
   await expect(page.locator("[data-project]:visible")).toHaveCount(
     projects.length,
   );
-  await page.getByRole("button", { name: "Personal", exact: true }).click();
+  await page.getByRole("button", { name: "Independent", exact: true }).click();
   await expect(page.locator("[data-project]:visible")).toHaveCount(
     projects.filter((project) => project.category === "Personal").length,
   );
@@ -109,19 +117,18 @@ test("all project filters, search, empty state and reset work together", async (
   await expect(page.locator("[data-project]:visible")).toHaveCount(1);
   await expect(page.getByRole("status")).toHaveText("1 project");
   await page.goto("/");
-  await page
-    .getByLabel("Search projects and technologies", { exact: true })
-    .fill(query);
-  await page
-    .getByLabel("Search projects and technologies", { exact: true })
-    .press("Enter");
+  await page.getByRole("link", { name: "Search portfolio" }).click();
+  const siteSearch = page.locator('main input[type="search"]');
+  await siteSearch.fill(query);
+  await siteSearch.press("Enter");
+  await expect(page).toHaveURL(/\/search\//);
   await expect
     .poll(() => new URL(page.url()).searchParams.get("q"))
     .toBe(query);
-  await expect(page.getByLabel("Search projects", { exact: true })).toHaveValue(
-    query,
-  );
-  await expect(page.locator("[data-project]:visible")).toHaveCount(1);
+  await expect(page.locator('main input[type="search"]')).toHaveValue(query);
+  await expect(
+    page.locator('main a[href="/projects/aws-engineering-knowledge-chatbot/"]'),
+  ).toBeVisible();
 });
 
 test("theme follows system, persists manual choice and responds to system changes", async ({
@@ -187,7 +194,7 @@ test("resume is the exact approved file and all eight roles are retained", async
     page.waitForEvent("download"),
     page.locator("a.nav-resume").click(),
   ]);
-  expect(download.suggestedFilename()).toBe("Gokul-Raja-Resume.pdf");
+  expect(download.suggestedFilename()).toBe("Resume_Gokul.pdf");
   await page.goto("/experience/");
   expect(experience).toHaveLength(8);
   for (const role of experience) {
@@ -221,7 +228,11 @@ for (const theme of ["light", "dark"] as const) {
       "/creative/",
       "/certifications/",
       "/documents/",
-      "/services/software-product-engineering/",
+      "/architecture/",
+      "/products/",
+      "/insights/",
+      "/search/",
+      "/resume/ats/",
       "/services/cloud-architecture-design/",
       "/resume/",
       "/projects/aws-engineering-knowledge-chatbot/",
@@ -260,7 +271,11 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
       "/creative/",
       "/certifications/",
       "/documents/",
-      "/services/software-product-engineering/",
+      "/architecture/",
+      "/products/",
+      "/insights/",
+      "/search/",
+      "/resume/ats/",
       "/projects/inhouse-cloud-archival-solution/",
     ]) {
       await page.goto(route);
@@ -322,7 +337,11 @@ for (const theme of ["light", "dark"] as const) {
       "/creative/",
       "/certifications/",
       "/documents/",
-      "/services/software-product-engineering/",
+      "/architecture/",
+      "/products/",
+      "/insights/",
+      "/search/",
+      "/resume/ats/",
     ]) {
       await page.goto(route);
       const results = await new AxeBuilder({ page })
@@ -428,9 +447,23 @@ test("profile identity and current professional summary remain visible on the ho
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Gokul Raja",
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Engineering cloud platforms. Building reliable software.",
   );
+  const hero = page.locator(".executive-hero");
+  await expect(
+    hero.getByText("Senior Cloud & Software Engineer", { exact: true }),
+  ).toBeVisible();
+  await expect(hero.getByText("Gokul Raja", { exact: true })).toBeVisible();
+  await expect(
+    hero.getByText("Berlin, Germany", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    hero.getByText("EU Blue Card holder; details on request", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    hero.getByRole("link", { name: "Download resume", exact: true }),
+  ).toHaveAttribute("download", "Resume_Gokul.pdf");
   await expect(page.getByAltText(/Gokul Raja/).first()).toHaveAttribute(
     "src",
     "/images/gokul-raja.webp",
@@ -469,7 +502,7 @@ test("all seven original certification records are linked and unchanged", async 
   }
 });
 
-test("eleven services have detailed pages and More navigation supports keyboard access", async ({
+test("eleven services have detailed pages and Engineering navigation supports keyboard access", async ({
   page,
 }) => {
   expect(services).toHaveLength(11);
@@ -491,15 +524,24 @@ test("eleven services have detailed pages and More navigation supports keyboard 
   await more.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(".nav-more")).toHaveAttribute("open", "");
+  await expect(more).toHaveText("Engineering");
   for (const label of [
-    "Skills & expertise",
-    "Education",
-    "Certifications",
-    "Documents",
-    "Contact",
+    "Architecture & Engineering",
+    "Projects",
+    "Technical Expertise",
+    "Insights",
   ])
     await expect(
       page.locator(".nav-more").getByRole("link", { name: label, exact: true }),
+    ).toBeVisible();
+  for (const label of [
+    "Education",
+    "Certifications",
+    "Documents",
+    "Creative work",
+  ])
+    await expect(
+      page.locator("footer").getByRole("link", { name: label, exact: true }),
     ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".nav-more")).not.toHaveAttribute("open", "");
@@ -509,9 +551,9 @@ test("eleven services have detailed pages and More navigation supports keyboard 
   await more.click();
   await page
     .locator(".nav-more")
-    .getByRole("link", { name: "Certifications", exact: true })
+    .getByRole("link", { name: "Architecture & Engineering", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/certifications\//);
+  await expect(page).toHaveURL(/\/architecture\//);
 });
 
 test("document requests preserve each selected employer without exposing private records", async ({
@@ -532,6 +574,10 @@ test("document requests preserve each selected employer without exposing private
     .locator('main a[href$=".pdf"]')
     .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
   expect(
-    pdfLinks.every((href) => href === "/resume/Gokul-Raja-Resume.pdf"),
+    pdfLinks.every((href) =>
+      ["/resume/Gokul-Raja-Resume.pdf", "/resume/Resume_Gokul.pdf"].includes(
+        href || "",
+      ),
+    ),
   ).toBe(true);
 });

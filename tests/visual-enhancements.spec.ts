@@ -31,7 +31,7 @@ test("skill categories retain their complete toolkit and reveal practice through
   }
 });
 
-test("all eleven visual service cards preserve expandable work packages and detail navigation", async ({
+test("all eleven service cards preserve expandable work packages and detail navigation", async ({
   page,
 }) => {
   for (const prefix of ["", "/de"]) {
@@ -39,7 +39,7 @@ test("all eleven visual service cards preserve expandable work packages and deta
     const packages = page.locator("[data-service-package]");
     await expect(packages).toHaveCount(11);
     for (const card of await packages.all()) {
-      await expect(card.locator(".technology-band")).toBeVisible();
+      await expect(card.locator(".service-visual-top svg")).toBeVisible();
       const disclosure = card.locator("details");
       await expect(disclosure.locator("li").first()).toBeHidden();
       await disclosure.locator("summary").click();
@@ -54,7 +54,7 @@ test("all eleven visual service cards preserve expandable work packages and deta
   await expect(page.locator(".visual-acceptance > div")).toHaveCount(2);
 });
 
-test("technology marks load locally and reduced motion disables decorative motion", async ({
+test("service illustrations render and reduced motion disables decorative motion", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -65,22 +65,10 @@ test("technology marks load locally and reduced motion disables decorative motio
     "/de/skills/",
   ]) {
     await page.goto(route);
-    const logos = page.locator(".technology-band img");
-    expect(await logos.count()).toBeGreaterThan(0);
-    for (const logo of await logos.all()) {
-      await logo.scrollIntoViewIfNeeded();
-      await expect(logo).toHaveAttribute("alt", "");
-      expect(await logo.getAttribute("src")).toMatch(/^\/images\//);
-      await expect
-        .poll(() =>
-          logo.evaluate(
-            (node) =>
-              (node as HTMLImageElement).complete &&
-              (node as HTMLImageElement).naturalWidth > 0,
-          ),
-        )
-        .toBe(true);
-    }
+    if (route.endsWith("/skills/") || route === "/de/skills/")
+      expect(await page.locator(".skill-heading svg").count()).toBeGreaterThan(0);
+    if (route === "/services/")
+      expect(await page.locator(".service-visual-top svg").count()).toBe(11);
     const motion = await page
       .locator(".technology-medallion, .visual-service, .visual-skill")
       .evaluateAll((nodes) =>

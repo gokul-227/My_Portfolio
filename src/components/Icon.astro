@@ -1,32 +1,10 @@
 ---
-import { illustrationAssets } from "../data/illustrationAssets";
 interface Props {
   name?: string;
   size?: number;
   class?: string;
 }
 const { name = "layers", size = 20, class: className = "" } = Astro.props;
-const artwork: Record<string, keyof typeof illustrationAssets> = {
-  home: "globe",
-  user: "briefcase",
-  briefcase: "briefcase",
-  layers: "desktop",
-  code: "laptop",
-  education: "books",
-  cloud: "cloud",
-  database: "chart",
-  chart: "chart",
-  terminal: "gear",
-  shield: "shield",
-  spark: "brain",
-  phone: "phone",
-  document: "books",
-  palette: "palette",
-  camera: "camera",
-  globe: "globe",
-  plug: "plug",
-};
-const illustration = artwork[name] ? illustrationAssets[artwork[name]] : null;
 const paths: Record<string, string> = {
   home: "m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",
   user: "M20 21v-2a7 7 0 0 0-14 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8",
@@ -57,40 +35,17 @@ const paths: Record<string, string> = {
 };
 ---
 
-{illustration ? (
-  <img
-    src={illustration.src}
-    width={size}
-    height={size}
-    alt=""
-    aria-hidden="true"
-    class:list={["illustrated-icon", className]}
-    loading="lazy"
-    decoding="async"
-  />
-) : name === "github" ? (
-  <img
-    src="/images/technology/github.svg"
-    width={size}
-    height={size}
-    alt=""
-    aria-hidden="true"
-    class:list={["official-ui-logo", className]}
-    loading="lazy"
-  />
-) : (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.65"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    class={className}
-    aria-hidden="true"
-  >
-    <path d={paths[name] || paths.layers} />
-  </svg>
-)}
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  <path d={paths[name] || paths.layers} />
+</svg>

@@ -1,7 +1,6 @@
 ---
 import ChapterHeading from "../../components/ChapterHeading.astro";
 import Layout from "../../layouts/Layout.astro";
-import VisualCapability from "../../components/VisualCapability.astro";
 import PageHeading from "../../components/PageHeading.astro";
 import { services, profile } from "../../data/profile";
 import { serviceInsights } from "../../data/serviceInsights";
@@ -12,19 +11,6 @@ export function getStaticPaths() {
   }));
 }
 const { service: s } = Astro.props;
-const serviceMarks: Record<string, string[]> = {
-  "cloud-architecture-design": ["aws", "terraform"],
-  "cloud-cost-optimization": ["aws", "data"],
-  "cloud-data-security-and-governance": ["aws", "azure"],
-  "cloud-infrastructure-automation": ["terraform", "github", "docker"],
-  "data-engineering-warehousing": ["spark", "postgresql"],
-  "real-time-data-processing": ["spark", "airflow"],
-  "software-product-engineering": ["react", "typescript"],
-  "backend-api-engineering": ["python", "postgresql"],
-  "applied-ai-data-applications": ["python", "ai"],
-  "multi-cloud-platform-advisory": ["aws", "gcp", "azure"],
-  "architecture-delivery-review": ["architecture", "testing"],
-};
 const insight = serviceInsights[s.slug];
 if (!insight) throw new Error(`Missing engagement guidance for ${s.slug}`);
 const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + " — project discussion")}&body=${encodeURIComponent("Hello Gokul,\n\nI would like to discuss " + s.title + ".\n\nOur objective:\n\nCurrent system or constraints:\n\nExpected delivery timeframe:\n\n")}`;
@@ -32,6 +18,18 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
 
 <Layout
   title={s.title}
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.title,
+    description: insight.lead,
+    url: `https://gokul-raja.com/services/${s.slug}/`,
+    provider: {
+      "@type": "Person",
+      name: "Gokul Raja",
+      url: "https://gokul-raja.com/",
+    },
+  }}
   description={`${s.title}: defined work packages, technical deliverables, acceptance criteria and handover with Gokul Raja, based in Berlin, Germany.`}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -39,9 +37,6 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
     <span aria-hidden="true">/</span>
     <span>{s.title}</span>
   </nav>
-  <div class="service-detail-banner accent-0">
-    <VisualCapability technologies={serviceMarks[s.slug]} />
-  </div>
   <PageHeading
     eyebrow="SCOPED ENGINEERING & TECHNICAL CONSULTING"
     title={s.title}
@@ -211,6 +206,32 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
   </div>
 </Layout>
 <style>
+  .service-page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 20px 0;
+    margin: 20px 0 28px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .service-primary-actions {
+    margin-top: -8px;
+    margin-bottom: 16px;
+  }
+  .service-step h3 {
+    font-size: 18px;
+  }
+  .service-page-nav a {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .content-grid > .stack > section {
+    scroll-margin-top: 100px;
+  }
+
   .service-primary-actions {
     margin: 0 0 24px;
   }
