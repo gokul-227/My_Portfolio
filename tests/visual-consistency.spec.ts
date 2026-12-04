@@ -64,8 +64,14 @@ for (const width of [320, 768, 1440]) {
           );
           const peer = rows[index + 1];
           if (peer && Math.abs(peer.top - row.top) < 1) {
-            expect(Math.abs(peer.title - row.title)).toBeLessThan(1);
-            expect(Math.abs(peer.lead - row.lead)).toBeLessThan(1);
+            expect(
+              Math.abs(peer.title - row.title),
+              `${prefix}/${route} row ${index}: title start alignment`,
+            ).toBeLessThan(1);
+            expect(
+              Math.abs(peer.lead - row.lead),
+              `${prefix}/${route} row ${index}: lead start alignment`,
+            ).toBeLessThan(1);
           }
         }
       }
