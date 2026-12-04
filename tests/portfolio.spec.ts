@@ -420,8 +420,8 @@ test("contact offers marketplace profiles and a real 30-minute booking path", as
   ).toBeVisible();
   await expect(page.getByText(/Europe\/Berlin · adjusts/)).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "gokul.227.r@gmail.com", exact: true }),
-  ).toHaveAttribute("href", "mailto:gokul.227.r@gmail.com");
+    page.getByRole("link", { name: "contact@gokul-raja.com", exact: true }),
+  ).toHaveAttribute("href", "mailto:contact@gokul-raja.com");
 });
 
 test("profile identity and current professional summary remain visible on the homepage", async ({

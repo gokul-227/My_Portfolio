@@ -241,8 +241,7 @@ export const profile = {
   initials: "GR",
   headline: "Senior Data Platform Engineer & Cloud Solution Architect",
   location: "Berlin, Germany",
-  email: "gokul.227.r@gmail.com",
-  phone: "+49 152 58450297",
+  email: "contact@gokul-raja.com",
   linkedin: "https://www.linkedin.com/in/gokul-07/",
   github: "https://github.com/gokul-227",
   upwork:
