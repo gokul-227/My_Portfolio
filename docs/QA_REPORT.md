@@ -2,7 +2,9 @@
 
 **Date:** 5 December 2026 (Europe/Berlin)  
 **Source branch:** `feat/portfolio-transformation-2026-12-04`  
-**Verified build:** local Astro production build, before release
+**Verified release:** commit `612a37096210f97ca2a478a0d28c4b75b6d49e1a`
+
+**GitHub Actions:** [run 47447588600](https://github.com/gokul-227/My_Portfolio/actions/runs/47447588600) — success
 
 ## Executed checks
 
@@ -15,6 +17,9 @@
 | Document/contact service security tests | Pass | `npm run test:documents`; 35/35 tests |
 | Browser end-to-end suite | Pass | `npm test`; 47/47 tests |
 | Dependency audit | Pass | `npm audit`; 0 vulnerabilities; patched `cross-spawn` and `minimatch` in the lockfile |
+| GitHub CI and Hosting deployment | Pass | GitHub Actions run 47447588600; verification completed before modern Hosting deployment |
+| Custom-domain deployment verification | Pass | `node scripts/verify-deployment.mjs https://gokul-raja.com`; 24 representative EN/DE artifacts byte-match `dist`, security headers match |
+| Legacy Hosting preservation | Pass | `gokul-portfolio-227.web.app` returned HTTP 200 and homepage SHA-256 remained `340152c8291636436967864889fd1066954445b88e1e7450e1cec025f4c23457` before and after release |
 | Patch whitespace check | Pass | `git diff --check` |
 
 ## Browser and accessibility coverage
@@ -42,9 +47,7 @@
 - Tests verify the approved original resume PDF remains byte-identical and downloads as `Resume_Gokul.pdf`. Its source document has not been edited or regenerated.
 - Third-party booking/provider pages and authenticated product flows are external; local route checks do not prove their availability to every visitor.
 
-## Release checks outstanding at report creation
+## Remaining limitations
 
-- Push and CI status for the final feature head.
-- Direct modern Firebase Hosting deploy and byte/header verification against `gokul-raja.com`.
-- Independent check that legacy `gokul-portfolio-227.web.app` is unchanged.
-- Live Apps Script setup, private-file import and email/request lifecycle remain a separate operational dependency; forms stay disabled until that service passes live verification.
+- Live Apps Script setup, private-file import and the email/request lifecycle remain a separate operational dependency; forms stay disabled until that service passes live verification.
+- No Lighthouse/Core Web Vitals lab run or manual screen-reader session was performed.

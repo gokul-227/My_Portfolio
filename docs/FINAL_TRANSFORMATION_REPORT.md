@@ -45,7 +45,9 @@ The final local checks passed: production build; generated-site validation for 1
 
 ## 7. Release and remaining limitations
 
-Source implementation and local verification are complete. Hosting deployment and CI/live verification will be reported only after those commands and remote checks complete. The Firebase targets are separate: modern `gokul-raja-com` is the release destination; legacy `gokul-portfolio-227.web.app` must remain untouched.
+Source implementation is deployed from commit `612a37096210f97ca2a478a0d28c4b75b6d49e1a`. [GitHub Actions run 47447588600](https://github.com/gokul-227/My_Portfolio/actions/runs/47447588600) completed lint, typecheck, production build, route validation, all 47 browser tests, all 35 document/contact security checks, then deployed and verified modern Hosting. `https://gokul-raja.com` now serves the release; 24 representative English/German artifacts match the verified build byte-for-byte and expected security headers are present. The modern Firebase target is `gokul-raja-com`.
+
+Legacy Hosting `https://gokul-portfolio-227.web.app` was checked before and after release: both responses were HTTP 200 and the homepage SHA-256 remained `340152c8291636436967864889fd1066954445b88e1e7450e1cec025f4c23457`. The legacy `Portfolio` Hosting target and repository were not modified. Main-branch CI is configured to verify each update and deploy only modern Hosting.
 
 Google Apps Script still needs account authorization, private file catalogue import, live email/request approval verification and endpoint configuration. Until this external setup is proven, the live document/contact request forms remain disabled and visitors receive the public email fallback. Mock tests validate source logic only.
 
