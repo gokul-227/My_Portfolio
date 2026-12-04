@@ -106,6 +106,8 @@ test("all 44 source pages have complete German counterparts and no untranslated 
 test("every English and German route has matching language, canonical, hreflang and top language switch", async ({
   page,
 }) => {
+  // Iterates every route in both locales; exceeds the 60s default on CI runners.
+  test.setTimeout(240_000);
   for (const route of routes) {
     for (const locale of ["en", "de"] as const) {
       const localized = locale === "de" ? `/de${route}` : route;
