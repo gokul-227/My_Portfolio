@@ -51,6 +51,7 @@ for (const locale of ["en", "de"])
   if (inventory.includes(`search-index-${locale}.json`))
     selected.add(`search-index-${locale}.json`);
 const requiredHeaders = {
+  "cache-control": "public, max-age=0, must-revalidate",
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
   "x-frame-options": "SAMEORIGIN",

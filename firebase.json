@@ -32,6 +32,19 @@
           {
             "key": "Content-Security-Policy",
             "value": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/_astro/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
           }
         ]
       },
