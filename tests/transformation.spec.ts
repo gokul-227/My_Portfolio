@@ -186,9 +186,18 @@ test("release HTML preserves public contact privacy, structured metadata and iso
 test("homepage connects founder evidence and engineering process to distinct contact journeys in both languages", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
   for (const prefix of ["", "/de"]) {
     await page.goto(`${prefix}/`);
     const hero = page.locator(".executive-hero");
+    const bounds = await hero.boundingBox();
+    expect(
+      bounds?.width,
+      "Executive opening must use the page width rather than a narrow social feed",
+    ).toBeGreaterThan(1000);
+    await expect(
+      page.locator("main .social-shortcuts, main .social-right-rail"),
+    ).toHaveCount(0);
     await expect(
       hero.locator(`a[href="${prefix}/contact/#consulting-inquiry"]`),
     ).toBeVisible();

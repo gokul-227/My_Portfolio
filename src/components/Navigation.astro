@@ -37,7 +37,7 @@ const moreLinks = [
         />
       </span>
       <span>
-        Gokul Raja<span class="brand-sub">CLOUD & SOFTWARE ENGINEERING</span>
+        Gokul Raja<span class="brand-sub">SOFTWARE & CLOUD ARCHITECTURE</span>
       </span>
     </a>
     <form class="network-search" action="/search/" role="search">
@@ -56,7 +56,7 @@ const moreLinks = [
       </button>
     </form>
     <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
-      {links.map(([href, label, icon]) => (
+      {links.map(([href, label]) => (
         <a
           href={href}
           class:list={{
@@ -68,7 +68,6 @@ const moreLinks = [
               : undefined
           }
         >
-          <Icon name={icon} size={19} />
           <span>{label}</span>
         </a>
       ))}
@@ -83,7 +82,7 @@ const moreLinks = [
               href={href}
               aria-current={path.startsWith(href) ? "page" : undefined}
             >
-              <Icon name={icon} size={18} />
+              <Icon name={icon} size={18} variant="line" />
               {label}
             </a>
           ))}
@@ -127,8 +126,11 @@ const moreLinks = [
           <option value="dark">Dark</option>
         </select>
       </label>
+      <a class="button primary studio-nav-contact" href="/contact/">
+        Contact
+      </a>
       <a
-        class="button primary nav-resume"
+        class="button secondary nav-resume"
         aria-label="Resume download"
         href={profile.resume}
         download="Resume_Gokul.pdf"
@@ -306,6 +308,110 @@ const moreLinks = [
       width: 31px;
       height: 31px;
       min-height: 31px;
+    }
+  }
+</style>
+
+<style>
+  .site-header {
+    border-top: 3px solid var(--text);
+  }
+  .site-header .nav-shell {
+    max-width: 1440px;
+    min-height: 82px;
+    gap: 24px;
+  }
+  .site-header .brand {
+    gap: 12px;
+    font-size: 17px;
+    letter-spacing: -0.04em;
+  }
+  .site-header .brand-sub {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    margin-top: 5px;
+  }
+  .site-header .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 0;
+    background: transparent;
+  }
+  .site-header .main-nav {
+    align-items: center;
+    gap: 4px;
+  }
+  .site-header .main-nav > a {
+    display: flex;
+    flex-direction: row;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 0;
+    border-radius: 0;
+  }
+  .site-header .main-nav > a.active {
+    box-shadow: inset 0 -2px var(--primary);
+    background: transparent;
+  }
+  .site-header .nav-more > summary {
+    min-height: 46px;
+    font-size: 13px;
+  }
+  .site-header .nav-resume,
+  .studio-nav-contact {
+    min-height: 42px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .site-header .studio-nav-contact {
+    display: inline-flex;
+  }
+  @media (max-width: 1399px) {
+    .site-header .studio-nav-contact {
+      display: none;
+    }
+    .site-header .nav-shell {
+      gap: 16px;
+    }
+  }
+  @media (max-width: 1100px) {
+    .site-header .nav-shell {
+      min-height: 72px;
+    }
+    .site-header .main-nav {
+      top: 75px;
+    }
+  }
+  @media (max-width: 600px) {
+    .site-header .nav-shell {
+      min-height: 66px;
+      padding: 0 16px;
+      gap: 10px;
+    }
+    .site-header .brand {
+      font-size: 14px;
+      gap: 8px;
+    }
+    .site-header .brand-mark {
+      width: 28px;
+      height: 28px;
+    }
+    .site-header .brand-sub {
+      display: none;
+    }
+    .site-header .main-nav {
+      top: 69px;
+    }
+    .site-header .main-nav > a {
+      justify-content: flex-start;
+      min-height: 48px;
+      padding: 12px;
+    }
+    .site-header .nav-resume {
+      border-radius: 4px;
     }
   }
 </style>

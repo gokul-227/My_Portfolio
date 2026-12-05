@@ -43,7 +43,7 @@ Latest local Lighthouse 13.7 measurements (5 December 2026, 10:01 Europe/Berlin)
 
 # Current phase verification — 5 December 2026
 
-This section supersedes earlier completion and deployment claims below. Governing brief: `../My_Portfolio.md`. Starting HEAD: `8849879`; branch: `feat/portfolio-transformation-2026-12-04`. Current changes are local and uncommitted; no deployment was performed in this execution.
+This section supersedes earlier completion and deployment claims below. Governing brief: `../My_Portfolio.md`. The latest continuation started from `c4f27d06bbf4bbc56fc6e0ab9f936c76e3c424ea` on `feat/portfolio-transformation-2026-12-04`.
 
 ## Phase acceptance
 
@@ -51,15 +51,15 @@ This section supersedes earlier completion and deployment claims below. Governin
 | --- | --- |
 | 1 — Repository intelligence | Compared modern Astro source with separate legacy repository; read source routes, shared components/data, localization, integrations, tests and existing audit evidence. Modern target remains `gokul-raja-com`; unrelated legacy log modification preserved. |
 | 2 — Brand and architecture | Existing IA/content/design documents retained. Hero and homepage metadata now share Senior Cloud & Software Engineer / AWS Solution Architect positioning. Official employment titles remain intact. |
-| 3 — Design system | Preserved shared responsive cards, navigation, themes, diagrams and existing rich visual system. Added a responsive product grid using shared tokens. Screenshot review caught compressed German section headings and clipped hero actions at 320px; stacked section links/actions now preserve readable headings and complete controls. Regression assertions check heading width and action bounds. |
-| 4 — Home and About | Existing About retained. Added distinct engineering/consulting hero actions, moved dedicated founder evidence ahead of capabilities, and added the nine-step engineering approach and four conversion paths. |
-| 5 — Experience and Architecture | Eight roles and five substantive architecture dossiers retained, with chronology, employer/client distinctions, diagrams, decisions and implementation boundaries. |
-| 6 — Projects and Products | Preserved all twenty cases and two product dossiers. Homepage curates three enterprise projects (archival, integration, current platform) plus two independent products. Replaced duplicate featured-work feed with founder evidence; legacy project links remain. |
+| 3 — Design system | Rebuilt the shared enterprise visual layer around an editorial heading system, topic-specific architecture diagrams, angular surfaces, fine rules, larger case imagery and restrained navy/teal/off-white color. Retained responsive behavior, dark theme, controls, original assets and reduced-motion support. |
+| 4 — Home and About | Replaced the social-profile/side-rail homepage silhouette with a full-width architect portfolio: identity and delivery-system hero, three detailed enterprise cases, attributed NatWest outcomes, architectural judgment, engineering range, founder products with maturity boundaries, career evidence, delivery discipline and separate hiring/consulting/founder conversion paths. About's existing evidence and detail remain available. |
+| 5 — Experience and Architecture | Eight roles and five substantive architecture dossiers remain. Architecture cases now place diagrams, decisions and consequences before general review prompts, with employer/client context and implementation boundaries. |
+| 6 — Projects and Products | Preserved all twenty cases and two product dossiers. The Projects index now opens with three flagship cases (archival, API integration, current platform) before retaining discovery, filters and the full library. Founder products remain visible on Home and in their dedicated dossiers. |
 | 7 — Services and Consulting | Eleven detailed service routes retained; hiring, consulting and founder journeys are distinct. Architecture/migration/product entry points resolve to substantive destinations. |
 | 8 — Expertise and supporting | Skills, education, seven original certificates, original resume and four printable variants retained. Contact/document source passes 35 security tests. **Live Google service activation and private import remain incomplete.** |
-| 9 — German localization | Added reviewed translations for new homepage content and metadata; strict bilingual build and matching-route tests cover every generated page. |
-| 10 — SEO, accessibility, performance | Metadata, canonical/hreflang, bilingual search/sitemap and generated security policy validated. Expanded axe rules to include WCAG 2.2 AA. Added reproducible WebP derivatives: 510,429 original bytes → 74,442 derivative bytes (85% reduction). Originals and licenses retained. |
-| 11 — Testing and refinement | Build, validation, lint, Astro diagnostics, backend security suite and browser suite rerun. Every non-error content page checked at 320, 768 and 1440 pixels in both languages; error pages covered by generated-output validation. |
+| 9 — German localization | Added reviewed German strings for the new Home, navigation, architecture/project evidence and shared heading system; strict bilingual generation and matching-route tests cover every generated page. |
+| 10 — SEO, accessibility, performance | Metadata, canonical/hreflang, bilingual search/sitemap and generated security policy validated. Axe checks exposed and fixed low-contrast text in the new conversion section and existing experience/case-study headers; test coverage remains WCAG 2.2 AA. Existing reproducible WebP derivatives remain in place (85% reduction for optimized artwork); originals and licenses retained. |
+| 11 — Testing and refinement | Build, validation, lint, Astro diagnostics, backend security suite and browser suite rerun. Every non-error content page checked at 320, 768 and 1440 pixels in both languages; error pages covered by generated-output validation. Desktop and mobile Chrome Lighthouse accessibility, best-practice, SEO and agentic-browsing audits each scored 100 with no failed audits; these runs did not measure performance. |
 | 12 — Final engineering review | Recruiter identity, engineering evidence, architecture reasoning, founder ownership and consulting paths reviewed. Current source evidence is separated from historical release records and unresolved external integration. |
 
 ## Current quality evidence
@@ -69,7 +69,7 @@ This section supersedes earlier completion and deployment claims below. Governin
 - ESLint and Astro diagnostics pass; no errors, warnings or hints.
 - 35/35 document/contact security tests pass with synthetic service dependencies.
 - 49/49 Playwright checks pass, including all content routes at desktop/tablet/mobile widths, bilingual navigation/search/filtering, founder detail/return navigation, contact deep links, credentials, themes, reduced motion and automated axe checks.
-- Lighthouse 13.7 local production-preview results: mobile **100 performance / 100 accessibility / 100 best practices / 100 SEO**; desktop **100 / 100 / 100 / 100**. Mobile LCP 0.9s, desktop LCP 0.2s; both report zero blocking time and zero layout shift. These are single local lab runs, not production field Core Web Vitals or full WCAG certification. Reports: `lighthouse-completion-mobile.report.html` and `lighthouse-completion-desktop.report.html` (JSON counterparts included).
+- Current Chrome Lighthouse navigation audits on the new Home: desktop and mobile each scored **100 accessibility / 100 best practices / 100 SEO / 100 agentic browsing**, with zero failed audits. That audit did not measure performance. The previous Lighthouse performance measurements in the archived reports predate this latest layout and are not represented as current results.
 - Responsive homepage screenshots captured after decoding lazy images; original screenshots remain under `/tmp/portfolio-completion-{en,de}-{320,768,1440}.png` for local review.
 
 ## External dependencies and release boundary

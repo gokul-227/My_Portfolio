@@ -29,7 +29,7 @@ Latest local Lighthouse 13.7 measurements (5 December 2026, 10:01 Europe/Berlin)
 
 # Current QA — 5 December 2026
 
-Current local working tree based on `8849879`. Historical release results below are retained for context and do not describe a new deployment.
+Latest redesign integration began from `c4f27d06bbf4bbc56fc6e0ab9f936c76e3c424ea`. The new full-width homepage, shared visual system, selected case presentations and German dictionaries are locally verified; publication status for this continuation is recorded above when available.
 
 | Check | Current result |
 | --- | --- |
@@ -39,9 +39,9 @@ Current local working tree based on `8849879`. Historical release results below 
 | Document/contact source tests | 35 passed; mocked external dependencies |
 | Playwright suite | 49 passed; every content route at 320/768/1440 pixels in both languages |
 | Automated accessibility | Existing primary-page/light/dark/mobile checks expanded with `wcag22aa`; pass |
-| Lighthouse mobile | Performance 100; accessibility 100; best practices 100; SEO 100; LCP 0.9s, TBT 0ms, CLS 0 |
-| Lighthouse desktop | Performance 100; accessibility 100; best practices 100; SEO 100; LCP 0.2s, TBT 0ms, CLS 0 |
-| Current production homepage | HTTP 200; current local changes not deployed |
+| Lighthouse mobile | 100 accessibility, 100 best practices, 100 SEO, 100 agentic browsing; this navigation audit did not measure performance |
+| Lighthouse desktop | 100 accessibility, 100 best practices, 100 SEO, 100 agentic browsing; this navigation audit did not measure performance |
+| Current production homepage | Previous release responds HTTP 200; latest redesign awaits CI publication |
 | Live contact/document runtime | Not verified; public status request lacks expected `contact-v1` contract; activation flags remain disabled |
 
 Lighthouse JSON/HTML evidence is in `lighthouse-completion-{mobile,desktop}.report.*`. These are local single-run lab measurements. Original image sources remain; WebP derivatives reduce the affected asset bytes by 85%, and can be regenerated with `node scripts/optimize-artwork.mjs`. Full-page screenshots force lazy images to decode before capture. Manual review caught narrow German heading compression and clipped hero actions; responsive CSS and dedicated width/bounds assertions fix these cases.

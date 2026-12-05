@@ -1,5 +1,4 @@
 ---
-import EngineeringVisual from "./EngineeringVisual.astro";
 interface Props {
   eyebrow: string;
   title: string;
@@ -11,107 +10,281 @@ const topic =
     .split("/")
     .filter(Boolean)
     .filter((segment) => segment !== "de")[0] || "home";
+const lenses: Record<string, string[]> = {
+  architecture: [
+    "Requirements",
+    "System boundaries",
+    "Trade-offs",
+    "Operating model",
+  ],
+  experience: [
+    "Business context",
+    "Engineering scope",
+    "Implementation",
+    "Outcomes",
+  ],
+  projects: ["Problem", "Architecture", "Contribution", "Evidence"],
+  products: ["Product intent", "Application", "Domain services", "Operations"],
+  services: ["Assessment", "Scope", "Delivery", "Handover"],
+  skills: ["Capability", "Practice", "Project evidence", "Delivery"],
+  insights: ["Question", "Constraints", "Decision", "Lessons"],
+  contact: ["Context", "Priorities", "Scope", "Conversation"],
+  documents: ["Request", "Verification", "Owner approval", "Scoped access"],
+  certifications: ["Credential", "Issuer", "Validity", "Original record"],
+  education: ["Foundations", "Practice", "Systems thinking", "Application"],
+  resume: ["Role focus", "Experience", "Evidence", "Resume"],
+  creative: ["Brief", "Direction", "Craft", "Delivery"],
+  search: ["Question", "Discovery", "Evidence", "Context"],
+};
+const lens = lenses[topic] || [
+  "Context",
+  "Architecture",
+  "Implementation",
+  "Operations",
+];
+const sectionIndex = String(
+  Math.max(0, Object.keys(lenses).indexOf(topic)) + 1,
+).padStart(2, "0");
 ---
 
-<div class="page-heading enterprise-heading premium-heading" data-topic={topic}>
+<header class="page-heading studio-page-heading" data-topic={topic}>
   <div class="heading-copy">
-    <p class="eyebrow">{eyebrow}</p>
+    <div class="studio-section-id">
+      <span class="section-coordinate" aria-hidden="true">
+        GR / {sectionIndex}
+      </span>
+      <p class="eyebrow">{eyebrow}</p>
+    </div>
     <h1>{title}</h1>
     {description && <p class="heading-description">{description}</p>}
     <slot />
   </div>
-  <div class="heading-visual">
-    <EngineeringVisual topic={topic} />
+  <div class="studio-review-lens" aria-hidden="true">
+    <div class="lens-caption">
+      <span>Review lens</span>
+      <span class="lens-coordinate">{sectionIndex} / 04</span>
+    </div>
+    <div class="lens-diagram">
+      <div class="lens-central-line"></div>
+      {lens.map((label, index) => (
+        <div class={`lens-node lens-node-${index}`}>
+          <span class="lens-node-index">0{index + 1}</span>
+          <span>{label}</span>
+          <span class="lens-node-port"></span>
+        </div>
+      ))}
+    </div>
+    <div class="lens-baseline">
+      <span></span>
+      <i></i>
+      <span></span>
+    </div>
   </div>
-</div>
+</header>
+
 <style>
-  .page-heading.enterprise-heading.premium-heading {
+  .studio-page-heading {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 245px;
-    gap: 26px;
-    align-items: center;
-    overflow: hidden;
-    background:
-      radial-gradient(ellipse at 100% 0%, #287e8b 0%, transparent 68%),
-      linear-gradient(115deg, #12283f, #183d55);
-    color: #fff;
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 34px 32px;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.43fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: stretch;
+    padding: 18px 0 52px;
+    margin: 0 0 48px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     position: relative;
-    isolation: isolate;
   }
-  .premium-heading .heading-copy .eyebrow {
-    color: #a7e7dc;
+  .studio-page-heading::after {
+    content: none;
   }
-  .premium-heading .heading-copy h1 {
-    color: #fff;
-  }
-  .premium-heading .heading-copy {
-    position: relative;
-    z-index: 1;
-    min-width: 0;
-  }
-  .premium-heading .heading-copy h1 {
-    font-size: var(--page-title-size);
-    line-height: 1.14;
-    letter-spacing: -1.1px;
-    margin: 12px 0 18px;
-  }
-  .premium-heading .heading-description {
-    font-size: 15px;
-    line-height: 1.85;
-    color: #d0dfeb;
-    margin-bottom: 0;
-    max-width: 760px;
-  }
-  .premium-heading .heading-visual {
+  .heading-copy {
     min-width: 0;
     align-self: center;
   }
-  .premium-heading::after {
+  .studio-section-id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .section-coordinate {
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    padding-right: 18px;
+    border-right: 1px solid var(--line);
+  }
+  .studio-page-heading .eyebrow {
+    margin: 0;
+    font-size: 10px;
+    color: var(--enterprise-accent);
+    letter-spacing: 0.14em;
+  }
+  .studio-page-heading h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+    max-width: 20ch;
+    margin: 0 0 28px;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  .studio-page-heading .heading-description {
+    font-size: 16px;
+    line-height: 1.85;
+    max-width: 69ch;
+    color: var(--muted);
+    margin: 0;
+  }
+  .studio-review-lens {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #142c3d;
+    border: 1px solid #294759;
+    padding: 24px;
+    color: #e8f1f5;
+  }
+  .lens-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    color: #c4d6e0;
+  }
+  .lens-coordinate {
+    color: #9dc9c2;
+    font-variant-numeric: tabular-nums;
+  }
+  .lens-diagram {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 18px;
+    position: relative;
+    margin: 28px 0;
+  }
+  .lens-central-line {
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 50%;
+    width: 1px;
+    background: #769aa5;
+  }
+  .lens-node {
+    min-width: 0;
+    position: relative;
+    border: 1px solid #567483;
+    background: #1d394a;
+    padding: 12px 10px;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .lens-node-index {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: #a4d2c8;
+  }
+  .lens-node:nth-of-type(even)::after {
     content: "";
     position: absolute;
-    width: 300px;
-    height: 300px;
-    right: -90px;
-    top: -95px;
-    background: radial-gradient(circle, #34b5b515, transparent 70%);
-    z-index: -1;
-    pointer-events: none;
+    width: 18px;
+    height: 1px;
+    background: #769aa5;
+    right: -19px;
+    top: 50%;
   }
-  @media (max-width: 900px) {
-    .page-heading.enterprise-heading.premium-heading {
-      grid-template-columns: minmax(0, 1fr) 185px;
+  .lens-node-port {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border: 1px solid #a4d2c8;
+    border-radius: 50%;
+    right: -3px;
+    top: calc(50% - 2px);
+    background: #142c3d;
+  }
+  .lens-node-1 .lens-node-port,
+  .lens-node-3 .lens-node-port {
+    right: auto;
+    left: -3px;
+  }
+  .lens-baseline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 8px;
+  }
+  .lens-baseline span {
+    flex: 1;
+    height: 1px;
+    background: #496574;
+  }
+  .lens-baseline i {
+    width: 6px;
+    height: 6px;
+    border: 1px solid #9dc9c2;
+    transform: rotate(45deg);
+  }
+  @media (max-width: 1000px) {
+    .studio-page-heading {
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 28px;
+    }
+    .studio-review-lens {
+      padding: 20px;
+    }
+    .studio-page-heading h1 {
+      font-size: clamp(38px, 5vw, 56px);
+    }
+  }
+  @media (max-width: 700px) {
+    .studio-page-heading {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      padding: 8px 0 32px;
+      margin-bottom: 32px;
+    }
+    .studio-section-id {
       gap: 12px;
-      padding: 28px;
+      margin-bottom: 22px;
     }
-    .premium-heading .heading-copy h1 {
-      font-size: var(--page-title-size);
+    .section-coordinate {
+      padding-right: 12px;
     }
-    .premium-heading .heading-visual {
-      margin-right: -20px;
+    .studio-page-heading h1 {
+      font-size: clamp(36px, 9vw, 48px);
+      max-width: 22ch;
+      margin-bottom: 22px;
     }
-  }
-  @media (max-width: 600px) {
-    .page-heading.enterprise-heading.premium-heading {
-      grid-template-columns: 1fr;
-      padding: 25px 23px;
-      gap: 8px;
+    .studio-page-heading .heading-description {
+      font-size: 15px;
     }
-    .premium-heading .heading-copy h1 {
-      font-size: var(--page-title-size);
-      letter-spacing: -0.8px;
+    .studio-review-lens {
+      padding: 20px;
     }
-    .premium-heading .heading-visual {
-      width: 100%;
-      max-width: 260px;
-      justify-self: center;
-      margin: 0;
+    .lens-diagram {
+      margin: 20px 0;
+      gap: 18px;
     }
-    .premium-heading .heading-description {
-      font-size: 14px;
-      line-height: 1.8;
+    .lens-node {
+      min-height: 66px;
     }
   }
 </style>
