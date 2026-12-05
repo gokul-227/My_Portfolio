@@ -1,5 +1,15 @@
 # Enterprise design integration verification — 5 December 2026
 
+## Latest redesign release — 5 December 2026, 11:05 Europe/Berlin
+
+- Commit `9917821d49dd42b7a016352961f9c4d087595a59`; [CI run 47507155949](https://github.com/gokul-227/My_Portfolio/actions/runs/47507155949) passed verification and deployed the modern Hosting target.
+- 49/49 browser tests and 35/35 document/contact source tests passed, with lint, Astro diagnostics, bilingual build and 126-page output validation.
+- Live deployment verification matched 24 representative EN/DE artifacts on both `gokul-raja.com` and `gokul-raja-com.web.app`. Legacy homepage hash remains `340152c8291636436967864889fd1066954445b88e1e7450e1cec025f4c23457`.
+- Desktop and mobile Lighthouse navigation audits reported 100 for accessibility, best practices, SEO and agentic browsing. These audits did not measure performance.
+- Google Apps Script readiness, private import and live mail/approval/download lifecycle remain separate and unverified.
+
+The earlier release records below are historical.
+
 ## Verified publication — 5 December 2026, 10:13 Europe/Berlin
 
 - Design implementation: `304fc517083bcdedcc4e63266621e10388cc4717`.

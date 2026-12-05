@@ -1,5 +1,14 @@
 # Enterprise architecture presentation — 5 December 2026
 
+## Latest redesigned release — 5 December 2026, 11:05 Europe/Berlin
+
+- Commit `9917821d49dd42b7a016352961f9c4d087595a59` passed [CI run 47507155949](https://github.com/gokul-227/My_Portfolio/actions/runs/47507155949), including lint, typecheck, strict bilingual build, 126-output validation, 49 Playwright checks and 35 document/contact tests; the modern-only Hosting deploy succeeded.
+- Live checks for `https://gokul-raja.com` and `https://gokul-raja-com.web.app` each matched 24 representative EN/DE artifacts to verified output and confirmed HTML/security headers. Legacy Hosting still returns the preserved SHA-256 `340152c8291636436967864889fd1066954445b88e1e7450e1cec025f4c23457`.
+- The updated homepage and project/architecture case presentations are live. Manual Chrome review covered local desktop and mobile layouts; responsive route checks and desktop/mobile Lighthouse accessibility, best-practice, SEO and agentic audits pass. Lighthouse performance was not measured for this release.
+- Private Google document import and live contact email/approval flow remain outside this visual deployment and are not represented as verified.
+
+This release supersedes the earlier current-source statements below; the dated prior checkpoint is retained as history.
+
 ## Verified publication — 5 December 2026, 10:13 Europe/Berlin
 
 - Design implementation: `304fc517083bcdedcc4e63266621e10388cc4717`.
