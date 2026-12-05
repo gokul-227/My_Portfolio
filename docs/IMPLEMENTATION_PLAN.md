@@ -35,3 +35,8 @@ Original PDF archive preference requested. Apps Script runtime must be authorize
 The existing twelve-phase implementation was inspected against `../My_Portfolio.md` from HEAD `8849879`. Remaining homepage positioning/founder/process gaps and performance-image overhead were implemented locally. Current phase-by-phase acceptance and quality evidence supersede earlier release assertions in `FINAL_TRANSFORMATION_REPORT.md` and `QA_REPORT.md`.
 
 Current source checks pass; live contact/private-document setup remains an external dependency, so end-to-end live-service completion is not claimed. Current changes have not been committed, pushed or deployed in this execution. Existing modern and legacy deployment targets remain unchanged.
+
+
+## Final release checkpoint
+
+Three-agent enterprise visual/content integration and parent navigation/career work are published from design commit `304fc51` and cache follow-up `a3c4c9c`. Both CI runs passed; final artifacts/security/cache headers match at custom domain and modern origin, and legacy homepage hashes match. See `RELEASE-2026-12-05.md` for current proof and separate live Google-service limitations. Earlier local/uncommitted status above is historical.

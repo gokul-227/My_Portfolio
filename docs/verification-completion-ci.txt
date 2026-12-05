@@ -1,0 +1,3 @@
+verify	Run npm run validate	2026-12-05T09:08:57.1322526Z Validated 126 HTML pages, their local assets and fragment links, 35 legacy redirects, metadata, public allowlist and resume PDF.
+verify	Run npm test	2026-12-05T09:12:26.5139401Z   49 passed (3.2m)
+verify	Run npm run test:documents	2026-12-05T09:12:28.1131838Z ℹ pass 35

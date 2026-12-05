@@ -1,5 +1,21 @@
 # Enterprise design integration verification — 5 December 2026
 
+## Verified publication — 5 December 2026, 10:13 Europe/Berlin
+
+- Design implementation: `304fc517083bcdedcc4e63266621e10388cc4717`.
+- Final runtime/cache configuration: `a3c4c9cc3d8c49ff0e9b2a693d0c5d0c088c7063`.
+- [Final CI run 47502688420](https://github.com/gokul-227/My_Portfolio/actions/runs/47502688420): verification and modern Hosting deployment succeeded. All 49 browser checks and 35 backend source tests passed, with build/lint/types/output validation.
+- `https://gokul-raja.com` and `https://gokul-raja-com.web.app`: 24 representative EN/DE artifacts per origin match verified local bytes; required security and HTML revalidation headers pass.
+- General content now sends `public, max-age=0, must-revalidate`; fingerprinted Astro assets and fonts send the expected one-year immutable policy. Image caching remains one day. Live checks verified each policy.
+- Chrome DevTools MCP verified the deployed blueprint, architectural-judgment section, primary Architecture link, two founder products and a 1440px viewport/document width match. An old cached tab may require one hard refresh because previous cache policies cannot be revoked retroactively.
+- Legacy homepage before/after SHA-256 remains `340152c8291636436967864889fd1066954445b88e1e7450e1cec025f4c23457`. The legacy repository and unrelated debug-log modification were preserved.
+- Machine-readable proof: `verification-completion-live.json`; CI summary: `verification-completion-ci.txt`.
+
+The visual/content/static-site release is live. Contact/private-document runtime update, private import and an authorized end-to-end mail/approval/download lifecycle remain unverified; disabled forms retain email/booking fallback. Browser access is now working, so its earlier unavailability is no longer the setup blocker. No message was sent and no private files were imported during this execution.
+
+---
+
+
 The richer architecture-focused presentation passes all 49 Playwright checks, all 35 mocked backend security tests, build, 126-output validation, ESLint and Astro diagnostics. Coverage includes all content routes at desktop/tablet/mobile widths, bilingual copy/navigation, founder and inquiry paths, and WCAG 2.2 AA automated checks. Architecture/product/insight detail destinations were added to the accessibility route set.
 
 The first integration run found two light-theme accessibility failures on the architecture index: 10px teal eyebrow text on the pale card surface. The shared light accent changed to `#176f6b` (5.59:1 on `#f5f8fa`); a full rerun passes. Tests were not weakened.

@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-05T09:13:52.645Z",
+  "sourceCommit": "a3c4c9cc3d8c49ff0e9b2a693d0c5d0c088c7063",
+  "designCommit": "304fc517083bcdedcc4e63266621e10388cc4717",
+  "ci": "https://github.com/gokul-227/My_Portfolio/actions/runs/47502688420",
+  "verifiedArtifactsPerOrigin": 24,
+  "origins": [
+    "https://gokul-raja.com",
+    "https://gokul-raja-com.web.app"
+  ],
+  "legacyBefore": "340152c8291636436967864889fd1066954445b88e1e7450e1cec025f4c23457",
+  "legacyAfter": "340152c8291636436967864889fd1066954445b88e1e7450e1cec025f4c23457",
+  "cacheChecks": [
+    {
+      "path": "/",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/de/about/",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/_astro/CapabilityPanel.0WeCHRjS.css",
+      "status": 200,
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/images/fluent/cloud.webp",
+      "status": 200,
+      "cacheControl": "public, max-age=86400"
+    },
+    {
+      "path": "/fonts/InterVariable.woff2",
+      "status": 200,
+      "cacheControl": "public, max-age=31536000, immutable"
+    }
+  ]
+}
