@@ -10,7 +10,7 @@ The public download is a byte-for-byte copy of `../Resume /Resume/Resume_Gokul.p
 
 ## Identity and positioning
 
-Name Gokul Raja comes from supplied resumes. Current public LinkedIn About/headline and November resumes agree on Berlin, email `gokul.227.r@gmail.com`, phone `+49 152 58450297`, GitHub `gokul-227`, LinkedIn `/in/gokul-07`, and cloud/data/backend positioning. Older phone numbers and the old GitHub account link were replaced accordingly.
+Name Gokul Raja comes from supplied resumes. Current public LinkedIn About/headline and November resumes agree on Berlin, public email `contact@gokul-raja.com` (the only address; forwarded to the owner), phone `+49 152 58450297`, GitHub `gokul-227`, LinkedIn `/in/gokul-07`, and cloud/data/backend positioning. Older phone numbers and the old GitHub account link were replaced accordingly.
 
 Professional copy was rewritten for readability while preserving the source themes: cloud architecture, data engineering, serverless systems, backend APIs, modernization, data quality, governance, automation and delivery ownership. The site avoids conflicting aggregate experience totals and legal work-eligibility claims. The user-selected PDF retains its original wording, including 8+ years and EU Blue Card. No credential, job, result or qualification was invented.
 
