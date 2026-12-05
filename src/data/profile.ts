@@ -239,7 +239,8 @@ export const services = [
 export const profile = {
   name: "Gokul Raja",
   initials: "GR",
-  headline: "Senior Cloud & Software Engineer | AWS Solution Architect | Data Platform & Backend Engineering",
+  headline:
+    "Senior Cloud & Software Engineer | AWS Solution Architect | Data Platform & Backend Engineering",
   location: "Berlin, Germany",
   email: "contact@gokul-raja.com",
   phone: "+49 152 58450297",
@@ -252,14 +253,14 @@ export const profile = {
     "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0pIiHOGC-vTIy67QTeH71-SnaigieUkq32RI7SM2dOy5DcLRhO_m0Mq0ezhh77dtovt8HN7K2X",
   resume: "/resume/Gokul-Raja-Resume.pdf",
   summary:
-    "Berlin-based Senior Data Platform Engineer and AWS Cloud Solution Architect with engineering experience since 2018. I connect architecture with hands-on Python, PySpark and SQL delivery, helping teams build governed data platforms, reliable integrations and maintainable cloud infrastructure.",
+    "I design cloud platforms and the software, data flows and delivery systems around them. Berlin-based Senior Cloud & Software Engineer with experience since 2018, connecting AWS solution architecture with Python services, enterprise integration, governed data platforms and hands-on implementation.",
   about: [
-    "I’m a Senior Data Platform Engineer and Cloud Solution Architect based in Berlin, with engineering experience since 2018. My background connects AWS solution architecture, enterprise data engineering, backend development and application integration across banking, insurance, healthcare, retail and engineering software.",
+    "I connect system architecture with the engineering work that makes it real: service contracts, data models, secure access, deployment and operational controls. My experience since 2018 spans enterprise data platforms, backend integration and cloud delivery across banking, insurance, healthcare, retail and engineering software.",
     "I work across the delivery lifecycle, from understanding the business workflow to designing service boundaries, building pipelines and APIs, validating data and automating infrastructure. I connect Python, PySpark and SQL implementation with access controls, orchestration and operating documentation so a solution remains understandable after the first release.",
     "AWS is the primary foundation of my cloud experience, including serverless systems, governed data lakes, archival platforms and ETL/ELT workflows. My broader platform work includes Google Cloud and additional Azure technologies, with choices guided by workload requirements rather than a one-size-fits-all stack.",
     "Since 1 July 2026, I’ve worked at neoBIM as a Senior Data Platform Engineer & Senior Cloud Solution Architect. The role connects cloud and data-platform concerns with the application, modeling and integration needs of neoBIM and PLIERA.",
-    "I also develop independent products, including Remote AI Platform and FollowersOnly, and explore applied AI through knowledge retrieval, conversational analytics and anomaly detection. This work connects product thinking, frontend experiences, backend services and delivery practices in complete application workflows.",
-    "I work with application engineers, data teams, QA and business stakeholders to turn requirements into testable delivery criteria. Architecture reviews, client walkthroughs, reconciliation and operational handover are part of the engineering work. Based in Berlin, I’m interested in conversations with teams across Germany and Europe about senior cloud and data-platform roles and consulting engagements that connect technical decisions with hands-on delivery.",
+    "I independently develop Remote AI Platform and Meet-Date-Party, connecting product requirements with frontend workflows, backend services, account boundaries and delivery automation. Their technical dossiers distinguish repository implementation, observed public behavior and work that still needs production acceptance.",
+    "My contribution is continuity between architectural intent and a reviewable result. I work with engineers, QA and business stakeholders to make requirements testable, explain trade-offs, validate the implementation and leave clear operating guidance. For a hiring team or consulting client, that means technical decisions connected to delivery rather than a handoff between disconnected disciplines.",
   ],
   languages: ["English · Fluent", "German · B1, actively learning"],
   education: {
@@ -638,7 +639,7 @@ export const careerHighlights = [
   },
   {
     title: "Independent product engineering",
-    text: "Remote AI Platform and FollowersOnly connect product interfaces with accounts, backend workflows, data and delivery automation.",
+    text: "Remote AI Platform and Meet-Date-Party connect product interfaces with accounts, backend workflows, data and delivery automation.",
     href: "/projects/",
   },
 ];

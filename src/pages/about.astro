@@ -13,14 +13,14 @@ import {
 
 <Layout
   title="About & Professional Profile"
-  description="Meet Gokul Raja, a Berlin-based Senior Data Platform Engineer and Cloud Solution Architect with experience since 2018 across AWS, enterprise data engineering, backend services and product delivery."
+  description="Gokul Raja connects software and cloud architecture with implementation: enterprise integration, governed data platforms, reliable delivery and independent product engineering. Based in Berlin; engineering experience since 2018."
 >
   <div class="about-layout">
     <div class="stack">
       <section class="about-hero">
         <div>
           <p class="eyebrow">ABOUT GOKUL RAJA</p>
-          <h1>Cloud and software engineering, connected.</h1>
+          <h1>Architecture that holds up in implementation.</h1>
           <p>
             I’m a Berlin-based engineer whose work connects architecture with
             hands-on software, data and platform delivery. My career has grown
@@ -54,12 +54,59 @@ import {
       <section class="card card-pad prose">
         <p class="eyebrow">PROFESSIONAL SUMMARY</p>
         <ChapterHeading
-          title="Berlin-based. Focused on cloud architecture and data platforms."
+          title="System-level thinking. Hands-on engineering."
           index={0}
         />
         {profile.about.map((p) => (
           <p>{p}</p>
         ))}
+      </section>
+      <section class="card card-pad architecture-evidence-section">
+        <p class="eyebrow">Architecture in practice</p>
+        <ChapterHeading title="The architecture lens I bring" index={1} />
+        <p>
+          Three examples of how I connect design questions with recorded
+          engineering work. Professional diagrams are sanitized; the linked
+          cases explain the implementation context.
+        </p>
+        <div class="career-evolution">
+          <article>
+            <h3>Data correctness is an architecture decision.</h3>
+            <p>
+              Governed archival joins ingestion, reconciliation, access and
+              retention. The acceptance boundary matters as much as the
+              processing pipeline.
+            </p>
+            <a
+              class="text-link"
+              href="/architecture/enterprise-archival-platform/"
+            >
+              Inspect the archival architecture
+            </a>
+          </article>
+          <article>
+            <h3>Integration needs accountable boundaries.</h3>
+            <p>
+              API contracts, identity checks and traceable outcomes make
+              cross-system workflows understandable when a dependency fails or a
+              business record is rejected.
+            </p>
+            <a class="text-link" href="/projects/api-system-integration/">
+              Inspect the integration case
+            </a>
+          </article>
+          <article>
+            <h3>Delivery is part of the design.</h3>
+            <p>
+              The platform is not finished at the diagram. Infrastructure,
+              environment boundaries, release checks and recovery guidance must
+              connect to the application.
+            </p>
+            <a class="text-link" href="/projects/neobim-cloud-platform/">
+              Inspect current platform work
+            </a>
+          </article>
+        </div>
       </section>
       <section class="card card-pad">
         <ChapterHeading title="How my engineering scope has evolved" />

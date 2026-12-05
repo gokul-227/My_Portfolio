@@ -24,9 +24,43 @@ const categories = [
 >
   <PageHeading
     eyebrow="Architecture & Engineering"
-    title="Design decisions, made inspectable."
+    title="The decisions behind a dependable system."
     description="Architecture decisions, system boundaries and operational trade-offs: professional case representations, repository-backed products and clearly labelled reference designs."
   />
+  <section
+    class="architecture-review-frame"
+    aria-labelledby="architecture-review-heading"
+  >
+    <h2 id="architecture-review-heading">
+      A system review starts with three questions.
+    </h2>
+    <div class="dossier-grid">
+      <article class="card card-pad">
+        <p class="eyebrow">01 / Boundaries</p>
+        <h3>What belongs together?</h3>
+        <p>
+          Define service responsibilities, data ownership and API contracts
+          before choosing runtimes or infrastructure.
+        </p>
+      </article>
+      <article class="card card-pad">
+        <p class="eyebrow">02 / Quality attributes</p>
+        <h3>What must remain true under failure?</h3>
+        <p>
+          Make correctness, access, recovery and availability requirements
+          explicit; compare the cost and complexity of satisfying them.
+        </p>
+      </article>
+      <article class="card card-pad">
+        <p class="eyebrow">03 / Delivery and operation</p>
+        <h3>How will the team change and run it?</h3>
+        <p>
+          Connect infrastructure and releases with validation, observability,
+          accountable owners and a practical rollback path.
+        </p>
+      </article>
+    </div>
+  </section>
   <section class="card card-pad">
     <h2>Three kinds of evidence</h2>
     <p>
@@ -79,6 +113,9 @@ const categories = [
     gap: 24px;
     margin: 24px 0;
   }
+  .architecture-review-frame .dossier-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .dossier-grid article {
     min-width: 0;
   }
@@ -96,7 +133,8 @@ const categories = [
     gap: 8px;
   }
   @media (max-width: 760px) {
-    .dossier-grid {
+    .dossier-grid,
+    .architecture-review-frame .dossier-grid {
       grid-template-columns: 1fr;
     }
   }

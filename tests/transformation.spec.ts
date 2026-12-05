@@ -182,3 +182,93 @@ test("release HTML preserves public contact privacy, structured metadata and iso
     expect(html, file).toContain("application/ld+json");
   }
 });
+
+test("homepage connects founder evidence and engineering process to distinct contact journeys in both languages", async ({
+  page,
+}) => {
+  for (const prefix of ["", "/de"]) {
+    await page.goto(`${prefix}/`);
+    const hero = page.locator(".executive-hero");
+    await expect(
+      hero.locator(`a[href="${prefix}/contact/#consulting-inquiry"]`),
+    ).toBeVisible();
+    await expect(hero.locator(`a[href="${prefix}/projects/"]`)).toBeVisible();
+    const founder = page.locator("#work-feed");
+    for (const slug of ["remote-ai-platform", "meet-date-party"]) {
+      const link = founder
+        .locator(`a[href="${prefix}/products/${slug}/"]`)
+        .first();
+      await expect(link).toBeVisible();
+      await link.click();
+      await expect(page.locator("h1")).toHaveCount(1);
+      await page.goBack();
+      await expect(founder).toBeVisible();
+    }
+    await expect(page.locator("#engineering-approach li")).toHaveCount(9);
+    await page
+      .locator(`.feed-end a[href="${prefix}/contact/#hiring-inquiry"]`)
+      .click();
+    await expect(page.locator("#hiring-inquiry")).toHaveAttribute("open", "");
+    await page.goBack();
+    await page
+      .locator(`.feed-end a[href="${prefix}/contact/#founder-inquiry"]`)
+      .click();
+    await expect(page.locator("#founder-inquiry")).toHaveAttribute("open", "");
+  }
+});
+
+test("every published content page fits desktop, tablet and mobile in both languages", async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const prefix of ["", "/de"]) {
+      for (const file of english) {
+        const route = prefix + routeFor(file);
+        expect((await page.goto(route))?.status(), route).toBe(200);
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth + 1,
+          ),
+          `${route} at ${width}px`,
+        ).toBe(true);
+        if (file === "index.html") {
+          const layout = await page.evaluate(() => ({
+            headingWidths: [
+              ...document.querySelectorAll(".section-bar .chapter-heading h2"),
+            ]
+              .filter((node) => (node.textContent?.length || 0) > 35)
+              .map((node) => node.getBoundingClientRect().width),
+            clippedActions: [
+              ...document.querySelectorAll(".profile-actions a"),
+            ].filter((node) => {
+              const rect = node.getBoundingClientRect();
+              const parent = node.parentElement!.getBoundingClientRect();
+              return (
+                rect.left < parent.left - 1 || rect.right > parent.right + 1
+              );
+            }).length,
+          }));
+          expect(layout.clippedActions, route).toBe(0);
+          for (const width of layout.headingWidths)
+            expect(width, route).toBeGreaterThan(130);
+          await page.locator("img").evaluateAll(async (images) => {
+            await Promise.all(
+              images.map(async (node) => {
+                const image = node as HTMLImageElement;
+                image.loading = "eager";
+                await image.decode();
+              }),
+            );
+          });
+          await page.screenshot({
+            path: `/tmp/portfolio-completion-${prefix ? "de" : "en"}-${width}.png`,
+            fullPage: true,
+          });
+        }
+      }
+    }
+  }
+});

@@ -8,11 +8,12 @@ export interface TechnologyBrand {
   bytes: number;
   archivePath?: string;
 }
-/** Original vendor/project assets downloaded2026-11-25. See docs/TECHNOLOGY-ASSETS.md. */
+/** SHA-256 and bytes describe preserved original assets; PNG src paths use generated WebP derivatives.
+ * Original vendor/project assets downloaded2026-11-25. See docs/TECHNOLOGY-ASSETS.md. */
 export const technologyBranding: Record<string, TechnologyBrand> = {
   aws: {
     label: "AWS",
-    src: "/images/technology/aws.png",
+    src: "/images/technology/aws.webp",
     source: "https://aws.amazon.com/architecture/icons/",
     assetUrl:
       "https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_179x109.png",
@@ -22,7 +23,7 @@ export const technologyBranding: Record<string, TechnologyBrand> = {
   },
   gcp: {
     label: "Google Cloud",
-    src: "/images/technology/gcp.png",
+    src: "/images/technology/gcp.webp",
     source: "https://cloud.google.com/icons",
     assetUrl: "https://www.gstatic.com/cgc/super_cloud_gradient.png",
     note: "Google Cloud brand artwork; Google brand and trademark guidelines apply.",
@@ -70,7 +71,7 @@ export const technologyBranding: Record<string, TechnologyBrand> = {
   },
   postgresql: {
     label: "PostgreSQL",
-    src: "/images/technology/postgresql.png",
+    src: "/images/technology/postgresql.webp",
     source: "https://www.postgresql.org/about/press/",
     assetUrl: "https://www.postgresql.org/media/img/about/press/elephant.png",
     note: "PostgreSQL Slonik elephant supplied by the project press page; PostgreSQL trademark policy applies.",

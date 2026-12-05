@@ -1,0 +1,19 @@
+{
+  "Architecture": "Architektur",
+  "Engineering decisions carried into implementation.": "Technische Entscheidungen bis zur Umsetzung tragen.",
+  "A TECHNICAL OWNERSHIP REVIEW": "TECHNISCHE VERANTWORTUNG IM ÜBERBLICK",
+  "Review the decisions behind the delivery.": "Die Entscheidungen hinter der Umsetzung nachvollziehen.",
+  "Evaluate my experience through the boundaries I worked on, the implementation I contributed and the controls that made the result maintainable.": "Bewerten Sie meine Erfahrung anhand der Systemgrenzen, an denen ich gearbeitet habe, meines Beitrags zur Umsetzung und der Kontrollen für einen wartbaren Betrieb.",
+  "01 · System architecture": "01 · Systemarchitektur",
+  "Data lifecycle and acceptance boundaries": "Datenlebenszyklus und Abnahmekriterien",
+  "Archival, reconciliation, controlled retention and retrieval responsibilities.": "Archivierung, Datenabgleich, geregelte Aufbewahrung und Verantwortung für den Abruf.",
+  "02 · Backend engineering": "02 · Backend-Entwicklung",
+  "Contracts between enterprise systems": "Schnittstellenverträge zwischen Unternehmenssystemen",
+  "Endpoint controls, configuration, validation and traceable API operations.": "Endpunktkontrollen, Konfiguration, Validierung und nachvollziehbare API-Abläufe.",
+  "03 · Platform delivery": "03 · Plattformbereitstellung",
+  "Infrastructure connected to application needs": "Infrastruktur passend zu den Anforderungen der Anwendung",
+  "Runtime boundaries, service integration and controlled release workflows.": "Laufzeitgrenzen, Dienstintegration und kontrollierte Release-Prozesse.",
+  "04 · Independent products": "04 · Eigene Produkte",
+  "Product intent translated into working systems": "Produktziele in funktionierende Systeme übersetzen",
+  "Frontend, APIs, identity, persistence and deployment, with maturity stated explicitly.": "Frontend, APIs, Identität, Datenspeicherung und Bereitstellung – mit transparent ausgewiesenem Reifegrad."
+}

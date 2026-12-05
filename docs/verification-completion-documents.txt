@@ -1,0 +1,47 @@
+
+> gokul-professional-portfolio@1.0.0 test:documents
+> node --test integrations/document-access/test.mjs
+
+✔ verification gates owner review and GET does not mutate state (3.673333ms)
+✔ approval exposes selected same-company bytes only; every download rechecks authorization (1.027875ms)
+✔ server expires access at exactly 24h, including a stale access page (0.860042ms)
+✔ revocation invalidates already rendered access links immediately (0.58125ms)
+✔ decline and malformed email never grant access; personal rate limit enforced (0.812542ms)
+✔ expired verification and mismatched request bearer fail without sending owner email (0.409416ms)
+✔ all storage/setup utilities remain private RPC names and no public Drive sharing exists (0.106417ms)
+✔ rendered RPC bridge preserves arguments and success/failure handlers through apply (0.62975ms)
+✔ missing and nonfinite form timestamps cannot bypass minimum dwell time (0.385833ms)
+✔ late approval remains revocable after original review deadline (0.635709ms)
+✔ setup ready guard prevents duplicate private imports (0.355583ms)
+✔ verification expires at exact deadline (0.458958ms)
+✔ failed access notification rolls approval back without issuing a usable bearer (0.466ms)
+✔ failed verification email removes the unusable request record (0.450791ms)
+✔ multibyte UTF8 budget rejects oversized submissions before persistence or mail (0.4335ms)
+✔ save byte guard preserves existing record when oversized (0.505167ms)
+✔ approval cannot exceed fifty selected files (0.344334ms)
+✔ unconfigured endpoint refuses submissions and sends no emails (0.223917ms)
+✔ initialization requires active owner identity; anonymous and other RPC users fail (0.25375ms)
+✔ owner importer uses private VIEW sharing, creates catalogue, readiness and daily cleanup (0.784916ms)
+✔ requests-only activation is owner protected, idempotent and never touches Drive (0.597167ms)
+✔ failed cleanup registration never activates requests (0.247083ms)
+✔ request count and total storage caps reject before sending mail (6.768917ms)
+✔ decline and revoke retention ends at exactly seven days after closure (1.263458ms)
+✔ older closed records without closedAt use created time for safe cleanup (0.270625ms)
+✔ approved records retain expiry-based cleanup and live access expires independently (0.368875ms)
+✔ German form, verification email and owner review preserve language and submitted details (0.665208ms)
+✔ German access approval, denied files, expiry and revocation retain all security checks (0.880875ms)
+✔ German invalid input and invalid-link pages are localized; unknown language defaults to English (1.416958ms)
+✔ contact requires separate readiness, validates every hiring field and rejects injection and consent bypass (0.646292ms)
+✔ all three contact journeys validate independently; optional budget may be blank (0.359ms)
+✔ contact GET is nonmutating; verified delivery is one-use and cannot cross document namespaces (0.508584ms)
+✔ contact expiry, rate, byte limits and cleanup remain independent of private documents (0.904458ms)
+✔ contact mail failure rolls back submission and retains retryable verification without granting access (0.484708ms)
+✔ owner alias is not an authentication identity; private owner property and status stay isolated (0.244875ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.838667

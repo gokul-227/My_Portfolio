@@ -50,13 +50,13 @@ The site links to the saved Google Calendar appointment page: 30-minute slots, M
 
 The profile includes company identities and detailed career stories, 20 extended technical case studies, 14 categorized skills domains, 11 engineering service categories, creative capabilities and academic project context. Seven original AWS/Azure certificate files are published unchanged; their SHA-256 source mapping is in `src/data/certification-files.json`. The Azure AI Engineer Associate record is historical and its printed expiry is shown.
 
-`/documents/` provides company-specific verification requests. The separate Apps Script service source, security tests and owner setup are in `integrations/document-access/`. The deployed Apps Script service uses `gokulraj22797@gmail.com` for requests and approval notifications. Requests-only activation supports verified email submissions before private-file import; server-side approval remains blocked until the import is complete. The source configuration records whether the private records are ready. Private employment documents and upload archives must never be committed or published. Approved service access expires exactly 24 hours after approval and can be revoked earlier.
+`/documents/` provides company-specific verification requests. The separate Apps Script service source, security tests and owner setup are in `integrations/document-access/`. The public notification address is `contact@gokul-raja.com`; the private owner Google login is configured separately in Script Properties and must not be committed. Contact forms remain disabled until the updated runtime and an authorized self-request are verified live. Requests-only activation supports verified email submissions before private-file import; server-side approval remains blocked until the import is complete. The source configuration records whether the private records are ready. Private employment documents and upload archives must never be committed or published. Approved service access expires exactly 24 hours after approval and can be revoked earlier.
 
 ## Full English and German website
 
 English: https://gokul-raja.com/ · German: https://gokul-raja.com/de/
 
-Every page has a corresponding translated page and an EN/DE switch. The production build creates 88 static HTML files: 44 per language, including each language's error page. All20 projects, all11 services and all main pages are translated. The original selected resume and issuer certificate files remain unchanged; the German resume page identifies the downloadable PDF as English.
+Every page has a corresponding translated page and an EN/DE switch. The production build creates 126 static HTML files: 63 per language, including each language's error page. All20 projects, all11 services and all main pages are translated. The original selected resume and issuer certificate files remain unchanged; the German resume page identifies the downloadable PDF as English.
 
 English Astro/data content is the source. Reviewed German dictionaries live in `src/i18n/de/`. `scripts/build-locales.mjs` translates text and accessibility/SEO attributes, localizes internal routes and mailto briefs, preserves original assets and external source links, and generates a German sitemap. Each page has its own canonical URL and English/German hreflang links. Search, result counts, mobile navigation and document requests retain the selected language.
 
@@ -75,3 +75,12 @@ The header uses an original GR monogram at `public/images/brand/gr-monogram.svg`
 Skills and services use14 locally hosted official vendor/project marks, category accents, expandable toolkits, delivery timelines and restrained motion. Asset provenance and exact hashes are recorded in `src/data/technologyBranding.ts` and `docs/TECHNOLOGY-ASSETS.md`. Generic architecture, testing and leadership concepts use neutral icons rather than invented vendor logos. Motion is disabled when `prefers-reduced-motion: reduce` is active; content remains usable without animation.
 
 The education page identifies Adhiyamaan College of Engineering, Hosur, Tamil Nadu, affiliated with Anna University, Chennai, India, with the college's official logo and website link. Certificate links work directly without JavaScript; with JavaScript, all7 originals open in an image/PDF dialog with keyboard controls and download/new-tab alternatives. Original credential files remain unchanged.
+
+
+## Transformation verification — 5 December 2026
+
+The portfolio includes Architecture & Engineering dossiers, two independent product dossiers, engineering insights, site-wide bilingual search and four printable role-focused resume variants. Home separates engineering, hiring and consulting paths, highlights founder work and explains the engineering delivery process. The full twenty-project case library and eleven service details remain available.
+
+`docs/FINAL_TRANSFORMATION_REPORT.md` records phase acceptance and release status; `docs/QA_REPORT.md` records current checks and their limits. Current source has 49 browser checks and 35 mocked document/contact security checks. Local Lighthouse HTML/JSON reports are included; lab scores do not establish production field performance or live Google delivery.
+
+Regenerate compressed illustration/logo derivatives with `node scripts/optimize-artwork.mjs`. Original PNGs, provenance and licenses remain preserved. The frontend keeps email/booking fallbacks while contact activation and private document import are unverified.

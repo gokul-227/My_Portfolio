@@ -110,7 +110,7 @@ test("enhanced German skills and services remain accessible and fit a narrow scr
       ),
     ).toBe(true);
     const result = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(
       result.violations.map((item) => ({

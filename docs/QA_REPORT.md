@@ -1,3 +1,41 @@
+# Enterprise design integration verification — 5 December 2026
+
+The richer architecture-focused presentation passes all 49 Playwright checks, all 35 mocked backend security tests, build, 126-output validation, ESLint and Astro diagnostics. Coverage includes all content routes at desktop/tablet/mobile widths, bilingual copy/navigation, founder and inquiry paths, and WCAG 2.2 AA automated checks. Architecture/product/insight detail destinations were added to the accessibility route set.
+
+The first integration run found two light-theme accessibility failures on the architecture index: 10px teal eyebrow text on the pale card surface. The shared light accent changed to `#176f6b` (5.59:1 on `#f5f8fa`); a full rerun passes. Tests were not weakened.
+
+Chrome DevTools MCP provided direct review of Home, German mobile About and dark architecture detail. Exact responsive dimensions used DevTools device emulation; the browser's window-resize request had retained a larger real window. The static source is being published through the existing modern-only CI pipeline; live results belong in the release addendum.
+
+
+Latest local Lighthouse 13.7 measurements (5 December 2026, 10:01 Europe/Berlin): both mobile and desktop score 100 for performance, accessibility, best practices and SEO. Mobile LCP 1.1s, desktop LCP 0.2s; both show TBT 0ms and CLS 0. These single-run local lab results do not establish production field performance. HTML/JSON evidence is retained in `lighthouse-completion-{mobile,desktop}.report.*`.
+
+---
+
+# Current QA — 5 December 2026
+
+Current local working tree based on `8849879`. Historical release results below are retained for context and do not describe a new deployment.
+
+| Check | Current result |
+| --- | --- |
+| Build / strict German coverage | Pass, 126 HTML outputs |
+| Generated-output validation | Pass, local assets/fragments, 35 redirects, metadata, public allowlist, original resume |
+| ESLint / Astro diagnostics | Pass, zero errors/warnings/hints |
+| Document/contact source tests | 35 passed; mocked external dependencies |
+| Playwright suite | 49 passed; every content route at 320/768/1440 pixels in both languages |
+| Automated accessibility | Existing primary-page/light/dark/mobile checks expanded with `wcag22aa`; pass |
+| Lighthouse mobile | Performance 100; accessibility 100; best practices 100; SEO 100; LCP 0.9s, TBT 0ms, CLS 0 |
+| Lighthouse desktop | Performance 100; accessibility 100; best practices 100; SEO 100; LCP 0.2s, TBT 0ms, CLS 0 |
+| Current production homepage | HTTP 200; current local changes not deployed |
+| Live contact/document runtime | Not verified; public status request lacks expected `contact-v1` contract; activation flags remain disabled |
+
+Lighthouse JSON/HTML evidence is in `lighthouse-completion-{mobile,desktop}.report.*`. These are local single-run lab measurements. Original image sources remain; WebP derivatives reduce the affected asset bytes by 85%, and can be regenerated with `node scripts/optimize-artwork.mjs`. Full-page screenshots force lazy images to decode before capture. Manual review caught narrow German heading compression and clipped hero actions; responsive CSS and dedicated width/bounds assertions fix these cases.
+
+Current detailed phase acceptance, release boundary and remaining service setup are in `FINAL_TRANSFORMATION_REPORT.md`. Manual screen-reader review, external booking-provider completion and live mail/Drive lifecycles are not established by these checks. No email was sent.
+
+---
+
+## Historical QA record
+
 # Portfolio transformation QA report
 
 **Date:** 5 December 2026 (Europe/Berlin)  

@@ -1,7 +1,77 @@
+# Enterprise architecture presentation — 5 December 2026
+
+The latest user direction asks for a substantially richer enterprise visual presence and stronger senior software architect positioning. Three agents implemented distinct parts of this pass: executive Home/hero, shared visual system, and architectural content; parent integration added career evidence and navigation/search improvements. No unsupported top-percentile ranking, invented employment title, years, customer metric or leadership scope is published.
+
+## Integrated implementation
+
+- Compact identity-first hero with portrait, architecture thesis, distinct engineering/consulting actions and an explicitly conceptual delivery blueprint. The decorative cover no longer delays the professional proposition.
+- Homepage architectural-judgment section explains acceptance gates, permission boundaries and workload-driven runtime choices, with links to real dossiers/cases. Selected cases expose recorded engineering contribution and value. Founder maturity details remain accessible in disclosures.
+- Shared enterprise visual layer establishes navy architectural headers, consistent paper/grid surfaces, teal accents, framed evidence, coherent diagrams and improved About/product/skills presentation in both themes.
+- About ties system architecture to concrete archival, integration and platform evidence. Architecture frames reviews around boundaries, quality attributes and operation. Services lead with buyer context; expertise explains applied capability rather than a logo inventory.
+- Career evidence links data lifecycle, backend contracts, platform delivery and product ownership to the relevant work. Official roles, employer/client arrangements and dates remain intact.
+- Architecture is primary navigation; Creative remains available in the secondary menu. Sidebar links expose architecture/products directly. Header search targets site-wide search. Resume download naming is consistent.
+- Natural German dictionaries cover all new visible text and metadata; generated output remains 126 HTML pages. All twenty project cases, eleven service details, eight roles and original credentials/resume remain.
+
+## Current validation
+
+Build, output validation, lint, Astro diagnostics, 35 document/contact source tests and all 49 browser checks pass. Automated accessibility now also covers architecture, product and insight detail destinations. Review found a new light-theme accent contrast failure; the accent was darkened to provide 5.59:1 on the affected surface, and the complete suite passes after correction.
+
+Chrome DevTools MCP connected successfully. Desktop and German mobile Home/About and a dark architecture dossier were inspected directly; the browser demonstrated readable hierarchy and matching viewport/document widths. Chrome window resizing did not produce the requested exact viewport, so device emulation was used for precise 390px/1440px checks. Automated checks cover every content route at 320px, 768px and 1440px in both languages.
+
+Publication and live Google-service state will be recorded in the release addendum. The earlier records below document previous checkpoints; they must not be used as proof of the new release.
+
+
+Latest local Lighthouse 13.7 measurements (5 December 2026, 10:01 Europe/Berlin): both mobile and desktop score 100 for performance, accessibility, best practices and SEO. Mobile LCP 1.1s, desktop LCP 0.2s; both show TBT 0ms and CLS 0. These single-run local lab results do not establish production field performance. HTML/JSON evidence is retained in `lighthouse-completion-{mobile,desktop}.report.*`.
+
+---
+
+# Current phase verification — 5 December 2026
+
+This section supersedes earlier completion and deployment claims below. Governing brief: `../My_Portfolio.md`. Starting HEAD: `8849879`; branch: `feat/portfolio-transformation-2026-12-04`. Current changes are local and uncommitted; no deployment was performed in this execution.
+
+## Phase acceptance
+
+| Phase | Current source and verification |
+| --- | --- |
+| 1 — Repository intelligence | Compared modern Astro source with separate legacy repository; read source routes, shared components/data, localization, integrations, tests and existing audit evidence. Modern target remains `gokul-raja-com`; unrelated legacy log modification preserved. |
+| 2 — Brand and architecture | Existing IA/content/design documents retained. Hero and homepage metadata now share Senior Cloud & Software Engineer / AWS Solution Architect positioning. Official employment titles remain intact. |
+| 3 — Design system | Preserved shared responsive cards, navigation, themes, diagrams and existing rich visual system. Added a responsive product grid using shared tokens. Screenshot review caught compressed German section headings and clipped hero actions at 320px; stacked section links/actions now preserve readable headings and complete controls. Regression assertions check heading width and action bounds. |
+| 4 — Home and About | Existing About retained. Added distinct engineering/consulting hero actions, moved dedicated founder evidence ahead of capabilities, and added the nine-step engineering approach and four conversion paths. |
+| 5 — Experience and Architecture | Eight roles and five substantive architecture dossiers retained, with chronology, employer/client distinctions, diagrams, decisions and implementation boundaries. |
+| 6 — Projects and Products | Preserved all twenty cases and two product dossiers. Homepage curates three enterprise projects (archival, integration, current platform) plus two independent products. Replaced duplicate featured-work feed with founder evidence; legacy project links remain. |
+| 7 — Services and Consulting | Eleven detailed service routes retained; hiring, consulting and founder journeys are distinct. Architecture/migration/product entry points resolve to substantive destinations. |
+| 8 — Expertise and supporting | Skills, education, seven original certificates, original resume and four printable variants retained. Contact/document source passes 35 security tests. **Live Google service activation and private import remain incomplete.** |
+| 9 — German localization | Added reviewed translations for new homepage content and metadata; strict bilingual build and matching-route tests cover every generated page. |
+| 10 — SEO, accessibility, performance | Metadata, canonical/hreflang, bilingual search/sitemap and generated security policy validated. Expanded axe rules to include WCAG 2.2 AA. Added reproducible WebP derivatives: 510,429 original bytes → 74,442 derivative bytes (85% reduction). Originals and licenses retained. |
+| 11 — Testing and refinement | Build, validation, lint, Astro diagnostics, backend security suite and browser suite rerun. Every non-error content page checked at 320, 768 and 1440 pixels in both languages; error pages covered by generated-output validation. |
+| 12 — Final engineering review | Recruiter identity, engineering evidence, architecture reasoning, founder ownership and consulting paths reviewed. Current source evidence is separated from historical release records and unresolved external integration. |
+
+## Current quality evidence
+
+- Production build and strict translations pass: 63 English plus 63 German HTML files.
+- Build validation passes for all 126 HTML outputs, local assets/fragments, 35 legacy redirects, metadata, credential/public-file rules and original resume.
+- ESLint and Astro diagnostics pass; no errors, warnings or hints.
+- 35/35 document/contact security tests pass with synthetic service dependencies.
+- 49/49 Playwright checks pass, including all content routes at desktop/tablet/mobile widths, bilingual navigation/search/filtering, founder detail/return navigation, contact deep links, credentials, themes, reduced motion and automated axe checks.
+- Lighthouse 13.7 local production-preview results: mobile **100 performance / 100 accessibility / 100 best practices / 100 SEO**; desktop **100 / 100 / 100 / 100**. Mobile LCP 0.9s, desktop LCP 0.2s; both report zero blocking time and zero layout shift. These are single local lab runs, not production field Core Web Vitals or full WCAG certification. Reports: `lighthouse-completion-mobile.report.html` and `lighthouse-completion-desktop.report.html` (JSON counterparts included).
+- Responsive homepage screenshots captured after decoding lazy images; original screenshots remain under `/tmp/portfolio-completion-{en,de}-{320,768,1440}.png` for local review.
+
+## External dependencies and release boundary
+
+A read-only check of `https://gokul-raja.com/` returned HTTP 200 on 5 December. That establishes availability only; it does not deploy or verify these local changes.
+
+A read-only `action=status` request to the configured Apps Script URL returned HTTP 200 with the existing private-document application shell, without the expected `contact-v1` runtime-status contract. HTTP 200 does not establish contact readiness. `contactFormsEnabled=false` and `recordsReady=false` remain unchanged. No form submission, email, private-file import, account configuration or deployment was performed.
+
+The outstanding operational steps are the existing Google account authorization/runtime update, private owner configuration, private document import and explicitly authorized self-request verification through email confirmation, owner approval, selected-file download, exact expiry and revocation. See `CONTACT_SERVICE_SETUP.md`. Until these succeed, email and booking remain the usable conversion paths. This report does **not** claim that the entire live-service Definition of Done is met.
+
+Manual screen-reader review and production field performance remain unverified. Earlier deployment SHAs and CI links below are historical evidence, not proof of this working tree.
+
+---
+
 # Portfolio transformation report
 
-**Completed locally:** 5 December 2026 (Europe/Berlin)  
-**Governing brief:** `../My_Portfolio.md`  
+**Earlier implementation record (superseded by current verification above):** 5 December 2026 (Europe/Berlin)
+**Governing brief:** `../My_Portfolio.md`
 **Source branch:** `feat/portfolio-transformation-2026-12-04`
 
 ## 1. Original architecture assessment

@@ -19,3 +19,17 @@ Visible keyboard focus, touch targets, accessible expanded state, explicit empty
 ## Accessibility and performance
 
 Target WCAG2.2AA; semantic headings, descriptive links, consistent contrast and dialogs. Locally served fonts, static HTML, optimized responsive images, minimal route JS, local search index and appropriate CSP. Measure actual build/browser results; report lab/field limits clearly.
+
+
+## Performance and localization refinements — 5 December 2026
+
+Licensed original PNG artwork remains intact. Components serve generated WebP derivatives for Fluent illustrations and PNG technology logos; `node scripts/optimize-artwork.mjs` regenerates these using the existing Sharp dependency. Source SHA-256/byte provenance continues to refer to original files. The affected asset set drops from 510,429 to 74,442 bytes without replacing its visual identity.
+
+Homepage section links stack below headings and hero actions use one column through 900px, preserving long German headings and complete button text. Tests assert usable widths for long headings and control bounds; document overflow checks alone do not catch clipping inside cards. Founder cards use a two-column grid that becomes one column at 600px.
+
+
+## Enterprise architecture presentation
+
+`enterprise.css` is the final shared layer, imported after the existing system. It gives supporting headers an architectural grid and navy identity, uses coherent evidence cards and frames technical diagrams for legibility in both themes. The light accent is #176f6b, chosen after accessibility testing; the dark accent remains #8bd1c7.
+
+Home uses an identity-first executive hero with an explicitly conceptual blueprint after the actions. Architectural judgments and source-backed contribution summaries supply visual/content richness. Employment titles, ranking claims and unverified outcomes do not serve as decoration. Architecture is a primary navigation destination, while all original destinations remain accessible.

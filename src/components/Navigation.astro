@@ -9,9 +9,10 @@ const links = [
   ["/experience/", "Experience", "briefcase"],
   ["/projects/", "Projects", "layers"],
   ["/services/", "Services", "cloud"],
-  ["/creative/", "Creative", "palette"],
+  ["/architecture/", "Architecture", "layers"],
 ];
 const moreLinks = [
+  ["/creative/", "Creative", "palette"],
   ["/architecture/", "Architecture & Engineering", "cloud"],
   ["/projects/", "Projects", "layers"],
   ["/products/", "Products & ventures", "layers"],
@@ -39,9 +40,9 @@ const moreLinks = [
         Gokul Raja<span class="brand-sub">CLOUD & SOFTWARE ENGINEERING</span>
       </span>
     </a>
-    <form class="network-search" action="/projects/" role="search">
+    <form class="network-search" action="/search/" role="search">
       <label for="network-search-input" class="sr-only">
-        Search projects and technologies
+        Search portfolio
       </label>
       <Icon name="search" size={18} />
       <input
@@ -130,7 +131,7 @@ const moreLinks = [
         class="button primary nav-resume"
         aria-label="Resume download"
         href={profile.resume}
-      download="Resume_Gokul.pdf"
+        download="Resume_Gokul.pdf"
       >
         <Icon name="download" size={17} />
         <span>Resume</span>

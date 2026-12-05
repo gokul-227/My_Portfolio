@@ -21,7 +21,7 @@ import { companies } from "../data/companies";
     <div class="timeline">
       <section class="card card-pad prose">
         <p class="eyebrow">CAREER THROUGHLINE</p>
-        <h2>From moving data to engineering the platform around it.</h2>
+        <h2>Engineering decisions carried into implementation.</h2>
         <p>
           My work has expanded from backend development and high-volume ETL into
           cloud architecture, enterprise integration and platform delivery. Now
@@ -32,6 +32,54 @@ import { companies } from "../data/companies";
           engagement below connects that technical scope with the client
           context, applied skills and related case studies.
         </p>
+      </section>
+      <section
+        class="card card-pad career-evidence"
+        aria-labelledby="ownership-evidence-title"
+      >
+        <p class="eyebrow">A TECHNICAL OWNERSHIP REVIEW</p>
+        <h2 id="ownership-evidence-title">
+          Review the decisions behind the delivery.
+        </h2>
+        <p>
+          Evaluate my experience through the boundaries I worked on, the
+          implementation I contributed and the controls that made the result
+          maintainable.
+        </p>
+        <div class="career-evidence-grid">
+          <a href="/architecture/enterprise-archival-platform/">
+            <span>01 · System architecture</span>
+            <strong>Data lifecycle and acceptance boundaries</strong>
+            <p>
+              Archival, reconciliation, controlled retention and retrieval
+              responsibilities.
+            </p>
+          </a>
+          <a href="/projects/api-system-integration/">
+            <span>02 · Backend engineering</span>
+            <strong>Contracts between enterprise systems</strong>
+            <p>
+              Endpoint controls, configuration, validation and traceable API
+              operations.
+            </p>
+          </a>
+          <a href="/projects/neobim-cloud-platform/">
+            <span>03 · Platform delivery</span>
+            <strong>Infrastructure connected to application needs</strong>
+            <p>
+              Runtime boundaries, service integration and controlled release
+              workflows.
+            </p>
+          </a>
+          <a href="/products/">
+            <span>04 · Independent products</span>
+            <strong>Product intent translated into working systems</strong>
+            <p>
+              Frontend, APIs, identity, persistence and deployment, with
+              maturity stated explicitly.
+            </p>
+          </a>
+        </div>
       </section>
       <div class="career-controls" hidden>
         <button class="button secondary" data-career-expand>
@@ -467,6 +515,47 @@ import { companies } from "../data/companies";
     }
     .role-summary {
       font-size: 15px;
+    }
+  }
+</style>
+
+<style>
+  .career-evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .career-evidence-grid > a {
+    display: block;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    color: var(--text);
+    background: var(--surface);
+  }
+  .career-evidence-grid span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .career-evidence-grid strong {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .career-evidence-grid p {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  @media (max-width: 600px) {
+    .career-evidence-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

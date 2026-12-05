@@ -52,9 +52,39 @@ const engagementModels = [
 >
   <PageHeading
     eyebrow="ENGINEERING SERVICES · BERLIN, GERMANY"
-    title="Technical ownership, from the first decision to handover."
-    description="Architecture, data engineering and software delivery for teams that need a clear plan, a defined implementation or an independent technical review."
+    title="Architecture clarity. Engineering execution. A system your team can own."
+    description="For teams facing a difficult platform decision, a complex integration or a delivery workstream that crosses disciplines. I connect requirements, architecture and implementation with explicit acceptance and operating responsibilities."
   />
+  <section
+    class="card card-pad service-introduction visual-intro"
+    style="margin-top:24px"
+  >
+    <VisualCapability
+      technologies={["aws", "python", "terraform", "postgresql", "react"]}
+    />
+    <h2>A useful engagement starts with a specific problem</h2>
+    <p>
+      A platform decision, unreliable pipeline, integration gap or cross-stack
+      feature needs more than a list of technologies. I help turn that need into
+      an implementable work package, with decisions, dependencies and acceptance
+      criteria made explicit.
+    </p>
+    <p class="muted">
+      My strongest professional foundation is AWS solution architecture, data
+      engineering and enterprise integration. Backend, full-stack product and
+      applied-AI work broaden the connected systems I can contribute to. I’m
+      based in Berlin and can support technical discovery, documentation and
+      handover in English.
+    </p>
+    <div class="button-row">
+      <a class="button primary" href={profile.booking}>
+        Discuss your engineering need
+      </a>
+      <a class="button secondary" href="/projects/">
+        Review the work behind the services
+      </a>
+    </div>
+  </section>
   <div class="skills-grid service-catalog">
     {services.map((s, index) => (
       <article
@@ -86,36 +116,6 @@ const engagementModels = [
       </article>
     ))}
   </div>
-  <section
-    class="card card-pad service-introduction visual-intro"
-    style="margin-top:24px"
-  >
-    <VisualCapability
-      technologies={["aws", "python", "terraform", "postgresql", "react"]}
-    />
-    <h2>A useful engagement starts with a specific problem</h2>
-    <p>
-      A platform decision, unreliable pipeline, integration gap or cross-stack
-      feature needs more than a list of technologies. I help turn that need into
-      an implementable work package, with decisions, dependencies and acceptance
-      criteria made explicit.
-    </p>
-    <p class="muted">
-      My strongest professional foundation is AWS solution architecture, data
-      engineering and enterprise integration. Backend, full-stack product and
-      applied-AI work broaden the connected systems I can contribute to. I’m
-      based in Berlin and can support technical discovery, documentation and
-      handover in English.
-    </p>
-    <div class="button-row">
-      <a class="button primary" href={profile.booking}>
-        Discuss your engineering need
-      </a>
-      <a class="button secondary" href="/projects/">
-        Review the work behind the services
-      </a>
-    </div>
-  </section>
   <section
     class="service-transition-section"
     aria-labelledby="migration-support-heading"
@@ -380,8 +380,15 @@ const engagementModels = [
     font-size: 14px;
     margin-bottom: 12px;
   }
-  .service-package .service-deliverables { margin-top: 12px; width: 100%; }
-  .service-package .text-link { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .service-package .service-deliverables {
+    margin-top: 12px;
+    width: 100%;
+  }
+  .service-package .text-link {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
   .service-package ul {
     padding-left: 20px;
     margin-top: 2px;

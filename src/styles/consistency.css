@@ -204,3 +204,28 @@
     font-size: 32px;
   }
 }
+
+/* Keep long localized homepage headings readable beside section links. */
+@media (max-width: 900px) {
+  .social-main .section-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .social-main .section-bar > div,
+  .social-main .section-bar > .chapter-heading {
+    width: 100%;
+  }
+  .social-main .section-bar .chapter-heading h2 {
+    flex: 1;
+  }
+  .social-profile .profile-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .social-profile .profile-actions .button {
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+  }
+}

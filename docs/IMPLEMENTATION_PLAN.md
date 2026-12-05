@@ -28,3 +28,10 @@ Commit logically grouped phases locally. Push the completed reviewed branch/head
 ## Known dependencies
 
 Original PDF archive preference requested. Apps Script runtime must be authorized and identity reconciled before claiming secure contact email delivery/private import complete. If an external account permission blocks runtime validation, finish source/frontend and document exact operational dependency without inventing success. Complete every independent phase while waiting.
+
+
+## Current execution checkpoint — 5 December 2026
+
+The existing twelve-phase implementation was inspected against `../My_Portfolio.md` from HEAD `8849879`. Remaining homepage positioning/founder/process gaps and performance-image overhead were implemented locally. Current phase-by-phase acceptance and quality evidence supersede earlier release assertions in `FINAL_TRANSFORMATION_REPORT.md` and `QA_REPORT.md`.
+
+Current source checks pass; live contact/private-document setup remains an external dependency, so end-to-end live-service completion is not claimed. Current changes have not been committed, pushed or deployed in this execution. Existing modern and legacy deployment targets remain unchanged.

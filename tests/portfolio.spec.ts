@@ -229,6 +229,9 @@ for (const theme of ["light", "dark"] as const) {
       "/certifications/",
       "/documents/",
       "/architecture/",
+      "/architecture/enterprise-archival-platform/",
+      "/products/remote-ai-platform/",
+      "/insights/metadata-driven-pipelines/",
       "/products/",
       "/insights/",
       "/search/",
@@ -239,7 +242,7 @@ for (const theme of ["light", "dark"] as const) {
     ]) {
       await page.goto(route);
       const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
       expect(
         results.violations.map((v) => ({
@@ -345,7 +348,7 @@ for (const theme of ["light", "dark"] as const) {
     ]) {
       await page.goto(route);
       const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
       expect(
         results.violations.map((v) => ({
@@ -357,7 +360,7 @@ for (const theme of ["light", "dark"] as const) {
     }
     await page.locator("#menu-toggle").click();
     const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(results.violations.map((v) => v.id)).toEqual([]);
   });
