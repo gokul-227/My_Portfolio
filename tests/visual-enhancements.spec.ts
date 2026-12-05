@@ -39,7 +39,9 @@ test("all eleven service cards preserve expandable work packages and detail navi
     const packages = page.locator("[data-service-package]");
     await expect(packages).toHaveCount(11);
     for (const card of await packages.all()) {
-      await expect(card.locator(".service-visual-top svg")).toBeVisible();
+      await expect(
+        card.locator(".service-visual-top .illustrated-icon"),
+      ).toBeVisible();
       const disclosure = card.locator("details");
       await expect(disclosure.locator("li").first()).toBeHidden();
       await disclosure.locator("summary").click();
@@ -68,7 +70,9 @@ test("service illustrations render and reduced motion disables decorative motion
     if (route.endsWith("/skills/") || route === "/de/skills/")
       expect(await page.locator(".skill-heading svg").count()).toBeGreaterThan(0);
     if (route === "/services/")
-      expect(await page.locator(".service-visual-top svg").count()).toBe(11);
+      expect(
+        await page.locator(".service-visual-top .illustrated-icon").count(),
+      ).toBe(11);
     const motion = await page
       .locator(".technology-medallion, .visual-service, .visual-skill")
       .evaluateAll((nodes) =>

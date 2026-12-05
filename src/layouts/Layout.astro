@@ -4,6 +4,11 @@ import Icon from "../components/Icon.astro";
 import { profile } from "../data/profile";
 import "../styles/global.css";
 import "../styles/design-system.css";
+import "../styles/enhancements.css";
+import "../styles/portfolio-visuals.css";
+import "../styles/premium.css";
+import "../styles/editorial.css";
+import "../styles/consistency.css";
 interface Props {
   title: string;
   description?: string;
@@ -174,6 +179,9 @@ const canonical = new URL(
       Skip to content
     </a>
     <Navigation />
+    <div class="reading-progress" aria-hidden="true">
+      <span class="reading-progress-fill"></span>
+    </div>
     <main
       id="main"
       class:list={["page-shell", { "wide-shell": wide }]}
@@ -225,5 +233,8 @@ const canonical = new URL(
       </nav>
       <p>© {new Date().getFullYear()} Gokul Raja</p>
     </footer>
+    <script>
+      import "../scripts/presentation";
+    </script>
   </body>
 </html>

@@ -191,7 +191,7 @@ const topicFilters = [
     ...document.querySelectorAll<HTMLButtonElement>("[data-filter]"),
   ];
   const topics = [
-    ...document.querySelectorAll<HTMLButtonElement>("[data-topic]"),
+    ...document.querySelectorAll<HTMLButtonElement>("button[data-topic][aria-pressed]"),
   ];
   const params = new URLSearchParams(location.search);
   let focus = topics.some(

@@ -1,9 +1,23 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import PageHeading from "../../components/PageHeading.astro";
+import VisualCapability from "../../components/VisualCapability.astro";
 import Icon from "../../components/Icon.astro";
 import { services, profile } from "../../data/profile";
 import { serviceInsights } from "../../data/serviceInsights";
+const serviceMarks = [
+  ["aws", "terraform"],
+  ["aws", "postgresql"],
+  ["aws", "azure"],
+  ["terraform", "github", "docker"],
+  ["spark", "postgresql"],
+  ["spark", "airflow"],
+  ["react", "typescript"],
+  ["python", "postgresql"],
+  ["python", "react"],
+  ["aws", "gcp", "azure"],
+  ["github", "typescript"],
+];
 const engagementModels = [
   {
     title: "Architecture assessment",
@@ -47,9 +61,13 @@ const engagementModels = [
         class={`card card-pad service-package visual-service accent-${index % 4}`}
         data-service-package
       >
-        <div class="service-visual-top" aria-hidden="true">
-          <Icon name={s.icon} size={32} />
+        <div class="service-visual-top">
+          <Icon name={s.icon} size={96} />
+          <VisualCapability technologies={serviceMarks[index]} compact />
         </div>
+        <span class="icon-tile">
+          <Icon name={s.icon} />
+        </span>
         <h2>{s.title}</h2>
         <p>{serviceInsights[s.slug]?.lead || s.paragraphs[0]}</p>
         <h3>A useful starting point</h3>
@@ -72,6 +90,9 @@ const engagementModels = [
     class="card card-pad service-introduction visual-intro"
     style="margin-top:24px"
   >
+    <VisualCapability
+      technologies={["aws", "python", "terraform", "postgresql", "react"]}
+    />
     <h2>A useful engagement starts with a specific problem</h2>
     <p>
       A platform decision, unreliable pipeline, integration gap or cross-stack
@@ -259,6 +280,22 @@ const engagementModels = [
   .proposal-basis {
     margin-top: 32px;
   }
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .evidence-card {
+    min-width: 0;
+    padding: 28px;
+  }
+  .evidence-card h3 {
+    margin: 0 0 14px;
+  }
+  .evidence-card .text-link {
+    display: inline-flex;
+    margin: 12px 16px 0 0;
+  }
   .service-transition-section ul {
     padding-left: 20px;
     font-size: 14px;
@@ -297,6 +334,9 @@ const engagementModels = [
     font-size: 18px;
   }
   @media (max-width: 760px) {
+    .evidence-grid {
+      grid-template-columns: 1fr;
+    }
     .engagement-options .capability-grid {
       grid-template-columns: 1fr;
     }
@@ -319,6 +359,11 @@ const engagementModels = [
     line-height: 1.35;
     min-height: 2.7em;
     margin: 0 0 16px;
+  }
+  @media (min-width: 761px) and (max-width: 900px) {
+    .service-package h2 {
+      min-height: 5.4em;
+    }
   }
   .service-package > p,
   .service-package li {

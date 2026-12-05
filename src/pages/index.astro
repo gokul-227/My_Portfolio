@@ -1,269 +1,268 @@
 ---
+import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
+import ProfileCard from "../components/ProfileCard.astro";
+import ExpertiseRail from "../components/ExpertiseRail.astro";
+import SocialProfileHeader from "../components/SocialProfileHeader.astro";
+import SocialProjectPost from "../components/SocialProjectPost.astro";
+import Icon from "../components/Icon.astro";
 import CapabilityPanel from "../components/CapabilityPanel.astro";
-import { profile, projects, capabilityAreas } from "../data/profile";
-const selected = [
-  "inhouse-cloud-archival-solution",
-  "ciam-data-ingestion",
-  "api-system-integration",
-  "neobim-cloud-platform",
-];
-const work = selected
-  .map((slug) => projects.find((p) => p.slug === slug))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+import {
+  featuredProjects,
+  experience,
+  profile,
+  capabilityAreas,
+  clientContext,
+  careerHighlights,
+} from "../data/profile";
 ---
 
-<Layout
-  title="Senior Cloud & Software Engineer"
-  description="Gokul Raja, a Berlin-based senior cloud and software engineer connecting AWS architecture, enterprise data platforms, backend systems and hands-on delivery."
->
-  <section class="executive-hero">
-    <div>
-      <p class="eyebrow">GOKUL RAJA · BERLIN, GERMANY</p>
-      <p class="hero-role">Senior Cloud & Software Engineer</p>
-      <h1>Engineering cloud platforms. Building reliable software.</h1>
-      <p class="hero-summary">
-        I connect AWS architecture, enterprise data engineering and backend
-        systems with hands-on implementation, deployment and operational
-        ownership.
-      </p>
-      <div class="hero-meta">
-        <span>Engineering experience since 2018</span>
-        <span>EU Blue Card holder; details on request</span>
-      </div>
-      <div class="button-row">
-        <a class="button primary" href="/projects/">
-          Explore engineering work
-        </a>
-        <a class="button secondary" href="/contact/#consulting-inquiry">
-          Discuss a consulting project
-        </a>
-      </div>
-      <div class="button-row">
-        <a class="text-link" href={profile.resume} download="Resume_Gokul.pdf">
-          Download resume
-        </a>
-        <a class="text-link" href={profile.booking}>
-          Book a meeting
-        </a>
-      </div>
-    </div>
-    <aside>
-      <div class="hero-portrait">
-        <img
-          src="/images/gokul-raja.webp"
-          width="84"
-          height="84"
-          alt="Gokul Raja"
-        />
-        <div>
-          <strong>Gokul Raja</strong>
-          <p>Berlin, Germany</p>
-          <p>English · Fluent</p>
-          <p>German · B1, actively learning</p>
-        </div>
-      </div>
-      <div class="lifecycle-panel">
-        <h2>Architecture through operation</h2>
-        <ol>
-          <li>Understand the requirements</li>
-          <li>Define boundaries and tradeoffs</li>
-          <li>Implement connected systems</li>
-          <li>Validate behavior and data</li>
-          <li>Prepare deployment and handover</li>
-        </ol>
-      </div>
-    </aside>
-  </section>
-  <nav class="credibility-strip" aria-label="Professional evidence">
-    <a href="/experience/">
-      <strong>Enterprise engineering</strong>Experience across eight
-      professional roles
-    </a>
-    <a href="/certifications/">
-      <strong>AWS credentials</strong>View original certification records
-    </a>
-    <a href="/products/">
-      <strong>Independent products</strong>Product thinking with implementation
-      evidence
-    </a>
-    <a href="/architecture/">
-      <strong>Architecture & Engineering</strong>Decisions, constraints and
-      system design
-    </a>
-  </nav>
-  <section class="home-section">
-    <div class="section-intro">
-      <div>
-        <p class="eyebrow">ENGINEERING CAPABILITIES</p>
-        <h2>Connecting the decisions between teams.</h2>
-        <p>
-          Architecture is useful when it carries through to software, data,
-          delivery and the people operating the result.
-        </p>
-      </div>
-      <a class="text-link" href="/skills/">
-        Technical Expertise
-      </a>
-    </div>
-    <CapabilityPanel areas={capabilityAreas} />
-  </section>
-  <section class="home-section">
-    <div class="section-intro">
-      <div>
-        <p class="eyebrow">SELECTED ENGINEERING WORK</p>
-        <h2>Evidence behind the architecture.</h2>
-        <p>
-          A focused selection from the complete project library, spanning data
-          lifecycle, enterprise integration and cloud-platform delivery.
-        </p>
-      </div>
-      <a class="text-link" href="/projects/">
-        Explore all 20 projects
-      </a>
-    </div>
-    <div class="evidence-grid">
-      {work.map((p) => (
-        <article class="card evidence-card">
-          <span class="evidence-meta">
-            {p.organization} · {p.category}
-          </span>
-          <h3>
-            <a href={`/projects/${p.slug}/`}>{p.title}</a>
-          </h3>
-          <p>{p.summary}</p>
-          <div class="evidence-stack">
-            {p.technologies.slice(0, 4).map((t) => (
-              <span>{t}</span>
-            ))}
-          </div>
-          <a class="text-link" href={`/projects/${p.slug}/`}>
-            Read the engineering case study
+<Layout title="Senior Data Platform Engineer & Cloud Solution Architect" wide>
+  <div class="social-layout">
+    <ProfileCard />
+    <div class="social-main">
+      <SocialProfileHeader />
+      <section class="card social-about" id="overview">
+        <div class="section-bar">
+          <ChapterHeading
+            title="AWS architecture. Senior data-platform engineering."
+            index={0}
+          />
+          <a class="text-link" href="/about/">
+            View full profile
           </a>
-        </article>
-      ))}
-    </div>
-  </section>
-  <section class="home-section">
-    <div class="section-intro">
-      <div>
-        <p class="eyebrow">ENGINEERING PHILOSOPHY</p>
-        <h2>Clear decisions. Verifiable delivery.</h2>
-      </div>
-      <a class="text-link" href="/architecture/">
-        Explore architecture & system design
-      </a>
-    </div>
-    <div class="career-evolution">
-      <article>
-        <h3>Start with the system.</h3>
+        </div>
+        <p>{profile.summary}</p>
         <p>
-          Understand users, data flows, integration boundaries and operational
-          constraints before choosing services.
+          Currently at <strong>neoBIM</strong>, connecting cloud architecture
+          and data-platform engineering with application and modeling workflows.
+          Based in Berlin, I bring enterprise experience across banking,
+          insurance, healthcare, retail and engineering software to
+          conversations with hiring teams and clients across Germany and Europe.
         </p>
-      </article>
-      <article>
-        <h3>Make tradeoffs explicit.</h3>
         <p>
-          Document alternatives, assumptions and failure behavior so the team
-          can challenge and maintain the design.
+          My strongest contribution is connecting the decisions that often sit
+          between teams: how data moves, how services integrate, who can access
+          them and how changes are validated and released. I carry those
+          decisions into pipelines, APIs, infrastructure and operational
+          handover.
         </p>
-      </article>
-      <article>
-        <h3>Leave an operating path.</h3>
-        <p>
-          Connect implementation with tests, monitoring, recovery considerations
-          and a handover the receiving team can use.
-        </p>
-      </article>
-    </div>
-  </section>
-  <section class="home-section">
-    <div class="section-intro">
-      <div>
-        <p class="eyebrow">INDEPENDENT PRODUCTS</p>
-        <h2>Product thinking, grounded in building.</h2>
-        <p>
-          Independent ventures extend my engineering practice across product
-          definition, application workflows and the realities of delivery.
-        </p>
-      </div>
-      <a class="text-link" href="/products/">
-        Products & Ventures
-      </a>
-    </div>
-    <div class="evidence-grid">
-      <article class="card evidence-card">
-        <span class="evidence-meta">Independent product</span>
-        <h3>Remote AI Platform</h3>
-        <p>
-          A connected workspace for remote professionals, with opportunity,
-          collaboration and project workflows. Explore its architecture,
-          implemented scope and current maturity.
-        </p>
-        <a class="text-link" href="/products/remote-ai-platform/">
-          Explore Remote AI Platform
-        </a>
-      </article>
-      <article class="card evidence-card">
-        <span class="evidence-meta">Independent product</span>
-        <h3>Meet-Date-Party</h3>
-        <p>
-          A social-product venture presented through its repository evidence,
-          product scope and technical decisions. Implementation and future plans
-          are distinguished in the product dossier.
-        </p>
-        <a class="text-link" href="/products/meet-date-party/">
-          Explore Meet-Date-Party
-        </a>
-      </article>
-    </div>
-  </section>
-  <section class="home-section">
-    <div class="section-intro">
-      <div>
-        <p class="eyebrow">CONSULTING & COLLABORATION</p>
-        <h2>A clear scope before the first implementation.</h2>
-        <p>
-          Architecture reviews, cloud modernization, data engineering and
-          backend delivery can start with one well-defined technical problem.
-        </p>
-      </div>
-      <a class="text-link" href="/services/">
-        Explore consulting services
-      </a>
-    </div>
-    <div class="journey-grid">
-      <article class="journey-card">
-        <h3>Hiring a senior engineer?</h3>
-        <p>
-          Review my experience, technical contribution and supporting
-          credentials, then discuss the role, team and system challenges.
-        </p>
+        <div class="about-specialties">
+          <Icon name="spark" size={19} />
+          <span>
+            <strong>Core strengths</strong>
+            <br />
+            Cloud architecture · Data engineering · Backend systems ·
+            Infrastructure as code
+          </span>
+        </div>
+      </section>
+      <nav class="card card-pad" aria-label="Review my professional background">
+        <p class="eyebrow">FIND WHAT YOU NEED</p>
         <div class="button-row">
-          <a class="button primary" href="/contact/#hiring-inquiry">
-            Discuss a role
+          <a class="button secondary" href="/resume/">
+            Recruiters · Resume & credentials
           </a>
           <a class="button secondary" href="/experience/">
-            Professional experience
+            Hiring managers · Roles & outcomes
+          </a>
+          <a class="button secondary" href="/projects/">
+            Technical teams · Architecture & code
           </a>
         </div>
-      </article>
-      <article class="journey-card">
-        <h3>Planning a technical engagement?</h3>
+      </nav>
+      <section class="card home-capabilities" id="capabilities">
+        <div class="section-bar">
+          <div>
+            <ChapterHeading title="Technical capabilities" index={1} />
+            <p>From architecture to implementation and operations</p>
+          </div>
+          <a class="text-link" href="/skills/">
+            Full toolkit
+          </a>
+        </div>
+        <CapabilityPanel areas={capabilityAreas} />
+      </section>
+      <section class="card home-client-context">
+        <div class="section-bar">
+          <ChapterHeading title="Industries & engagement context" index={2} />
+          <a class="text-link" href="/experience/">
+            Career journey
+          </a>
+        </div>
         <p>
-          Share the current system, desired outcome and constraints. We can
-          define a work package with deliverables, acceptance and handover.
+          Professional work across banking and insurance, healthcare, retail,
+          enterprise systems and engineering software.
+        </p>
+        <div class="client-context-list">
+          {clientContext.map((name) => (
+            <span>{name}</span>
+          ))}
+        </div>
+        <p class="context-note">
+          Explore each engagement’s employer, delivery arrangement and technical
+          responsibilities in the career timeline.
+        </p>
+      </section>
+      <section class="card home-highlights">
+        <div class="section-bar">
+          <ChapterHeading title="Career & engineering highlights" index={3} />
+        </div>
+        <div class="highlight-list">
+          {careerHighlights.map((h) => (
+            <article>
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
+              <a class="text-link" href={h.href}>
+                Explore the work
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section class="card social-featured" id="featured">
+        <div class="section-bar">
+          <div>
+            <ChapterHeading title="Featured" index={4} />
+            <p>Current platforms & independent products</p>
+          </div>
+          <a class="text-link" href="/projects/">
+            See all
+          </a>
+        </div>
+        <div class="featured-carousel">
+          {featuredProjects.map((p) => (
+            <article class="featured-work">
+              <a href={`/projects/${p.slug}/`} class="featured-image">
+                {p.image && (
+                  <img
+                    src={p.image}
+                    alt=""
+                    width="600"
+                    height="315"
+                    loading="lazy"
+                  />
+                )}
+                <span>
+                  {p.category === "Enterprise"
+                    ? "Enterprise case study"
+                    : "Independent product"}
+                </span>
+              </a>
+              <div>
+                <h3>
+                  <a href={`/projects/${p.slug}/`}>{p.title}</a>
+                </h3>
+                <p>{p.technologies.slice(0, 3).join(" · ")}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section class="card social-career" id="career">
+        <div class="section-bar">
+          <ChapterHeading title="Experience" index={5} />
+          <a class="text-link" href="/experience/">
+            View all roles
+          </a>
+        </div>
+        {experience.slice(0, 3).map((e, i) => (
+          <article class="network-career-row">
+            <span class:list={["company-mark", { neobim: i === 0 }]}>
+              {["nB", "NW", "eC"][i]}
+            </span>
+            <div>
+              <h3>{e.role}</h3>
+              <p>{e.organization.split(",")[0]}</p>
+              <time>{e.dates}</time>
+              {i === 0 && (
+                <p class="career-description">
+                  Cloud architecture, data-platform engineering and reliable
+                  application infrastructure.
+                </p>
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+      <section class="card home-services">
+        <div class="section-bar">
+          <ChapterHeading title="How I can help" index={6} />
+          <a class="text-link" href="/services/">
+            All services
+          </a>
+        </div>
+        <p>
+          For hiring teams: senior engineering across AWS, data platforms and
+          backend integration. For consulting clients: a focused architecture
+          review, an implementation workstream or ongoing platform development,
+          with clear deliverables and acceptance criteria.
+        </p>
+        <div class="home-service-links">
+          <a href="/services/software-product-engineering/">
+            <Icon name="code" />
+            Software products
+          </a>
+          <a href="/services/cloud-architecture-design/">
+            <Icon name="cloud" />
+            Cloud architecture
+          </a>
+          <a href="/services/data-engineering-warehousing/">
+            <Icon name="database" />
+            Data engineering
+          </a>
+          <a href="/services/backend-api-engineering/">
+            <Icon name="layers" />
+            Backend & APIs
+          </a>
+          <a href="/services/applied-ai-data-applications/">
+            <Icon name="spark" />
+            Applied AI
+          </a>
+          <a href="/creative/">
+            <Icon name="spark" />
+            Creative & digital
+          </a>
+        </div>
+        <div class="button-row">
+          <a class="button primary" href={profile.booking}>
+            Discuss a role or project
+          </a>
+          <a class="button secondary" href="/certifications/">
+            Certifications
+          </a>
+          <a class="button secondary" href="/documents/">
+            Professional documents
+          </a>
+        </div>
+      </section>
+      <div class="feed-heading" id="work-feed">
+        <ChapterHeading title="Projects & engineering work" index={7} />
+        <span>Selected case studies</span>
+      </div>
+      <div class="work-feed">
+        {featuredProjects.map((p) => (
+          <SocialProjectPost project={p} />
+        ))}
+      </div>
+      <section class="card feed-end">
+        <Icon name="layers" size={25} />
+        <ChapterHeading title="There’s more behind the profile." index={8} />
+        <p>
+          See how requirements become architecture, processing workflows,
+          validation and operating controls across enterprise platforms and
+          independent products.
         </p>
         <div class="button-row">
-          <a class="button primary" href="/contact/#consulting-inquiry">
-            Discuss your project
+          <a class="button outline" href="/projects/">
+            Explore all case studies
           </a>
-          <a class="button secondary" href={profile.booking}>
-            Book a 30-minute call
+          <a class="button secondary" href="/services/">
+            Consulting & services
           </a>
         </div>
-      </article>
+      </section>
     </div>
-  </section>
+    <ExpertiseRail />
+  </div>
 </Layout>

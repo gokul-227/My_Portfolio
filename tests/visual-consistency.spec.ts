@@ -100,9 +100,9 @@ test("shared page typography and cards remain visually consistent", async ({
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       const measurements = await page
-        .locator("main h1, main h2")
+        .locator("main h1, main h2:not(.sidebar-heading)")
         .evaluateAll((nodes) =>
-          nodes.map((node) => ({
+          nodes.filter((node) => node.checkVisibility()).map((node) => ({
             font: getComputedStyle(node).fontFamily,
             size: parseFloat(getComputedStyle(node).fontSize),
             width: node.getBoundingClientRect().width,

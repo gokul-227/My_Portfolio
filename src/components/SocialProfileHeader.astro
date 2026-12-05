@@ -6,7 +6,7 @@ import { profile } from "../data/profile";
 ---
 
 <section
-  class="card social-profile"
+  class="card social-profile executive-hero"
   aria-label="Gokul Raja professional profile"
 >
   <div class="social-cover">
@@ -39,7 +39,9 @@ import { profile } from "../data/profile";
       </div>
     </div>
     <div class="profile-identity">
-      <h1>{profile.name}</h1>
+      <h1>Engineering cloud platforms. Building reliable software.</h1>
+      <p class="profile-name">{profile.name}</p>
+      <p class="executive-role">Senior Cloud &amp; Software Engineer</p>
       <p class="identity-headline">
         Senior Data Platform Engineer &amp; Senior Cloud Solution Architect
       </p>
@@ -70,10 +72,10 @@ import { profile } from "../data/profile";
       <a
         class="button secondary"
         href={profile.resume}
-        download="Gokul-Raja-Resume.pdf"
+        download="Resume_Gokul.pdf"
       >
         <Icon name="download" size={16} />
-        Resume
+        Download resume
       </a>
     </div>
     <div class="opportunity-panel">
@@ -115,6 +117,14 @@ import { profile } from "../data/profile";
 </section>
 
 <style>
+  .social-profile.executive-hero {
+    display: block;
+    grid-template-columns: none;
+    gap: 0;
+    align-items: initial;
+    padding: 0;
+    border-bottom: 0;
+  }
   .social-profile .social-cover {
     position: relative;
     display: grid;
@@ -126,6 +136,23 @@ import { profile } from "../data/profile";
     padding: 24px 30px 30px;
     background: linear-gradient(115deg, #102638, #123a4b);
     overflow: hidden;
+  }
+  .social-profile .profile-name {
+    margin: 0 0 4px;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .social-profile .executive-role {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-weight: 650;
+  }
+  .social-profile.executive-hero h1 {
+    max-width: 22ch;
+    margin: 0 0 14px;
+    font-size: clamp(24px, 2.4vw, 34px);
+    line-height: 1.15;
   }
   .social-cover .cover-copy {
     position: relative;
