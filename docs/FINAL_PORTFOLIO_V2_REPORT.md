@@ -48,7 +48,7 @@ This proves submission, verification and notification handoff, not a guarantee o
 
 Local Lighthouse mobile: 98 performance, 100 accessibility, 100 best practices, 100 SEO. LCP 2.4 s; CLS 0; TBT 0 ms.
 
-Desktop: 100 performance, 100 accessibility, 100 best practices, 100 SEO; LCP 0.8 s.
+Desktop: 100 performance, 100 accessibility, 100 best practices, 100 SEO; LCP 0.6 s.
 
 The local Inter font was subset for Latin/German from 352,240 to 134,316 bytes while retaining the original and its license. A duplicate @font-face was removed; the final mobile trace loads only InterLatin.woff2. These are lab measurements, not field Core Web Vitals or observed INP for real visitors.
 
@@ -62,4 +62,17 @@ Legacy Portfolio/firebase-debug.log remains untouched. No product checkout, bill
 
 ## Release proof
 
-Source ready and locally verified. Publication is authorized and targets only gokul-raja-com in Firebase project gokul-portfolio-227. Final source SHA, CI run, modern-domain artifact verification and preserved legacy hash will be appended after deployment; they are not claimed prematurely here.
+Publication is complete. Exact source, CI and live proof follow.
+
+
+## Verified publication — 5 December 2026
+
+- Deployed implementation: `9642a9692086dea070e5b5a7b5d309ca9f552433`.
+- [CI run 47565279511](https://github.com/gokul-227/My_Portfolio/actions/runs/47565279511) completed successfully: lint, types, strict bilingual build, validation, all **57 browser tests** (4.2 minutes on the hosted runner), all **36 backend tests**, artifact upload, isolated modern Hosting deployment and post-deploy verification.
+- `https://gokul-raja.com` and `https://gokul-raja-com.web.app` each pass the 24-artifact byte/security-header verification. The independent all-route audit matches **126 of 126 HTML outputs** to the local release build.
+- The complete 131-endpoint read-only audit returned HTTP 200 for the portfolio pages, legacy root and public product/readiness surfaces. Deployed EN/DE inquiry context, enabled form controls, mobile menu, header search, CV download and no browser console errors are separately verified in `audit-v2/live-browser-verification.json`.
+- Legacy Hosting SHA-256 remains `340152c8291636436967864889fd1066954445b88e1e7450e1cec025f4c23457`; it was not overwritten.
+- Final Lighthouse: mobile **98** performance, **100** accessibility/best practices/SEO, **2.4s** LCP, **0** CLS and **0ms** TBT. Desktop **100** performance/accessibility/best practices/SEO and **0.6s** LCP. These are local lab measurements; field INP is not claimed.
+- Deployment target: only `gokul-raja-com` in Firebase project `gokul-portfolio-227`. The evidence-only follow-up commit changes repository documentation and captures; it does not change the deployed application.
+
+**Delivery status: COMPLETE for the portfolio redesign and authorized modern publication.** The source/evidence boundaries described above remain explicit: original CV chronology is preserved, missing raw metrics are not invented, private-document import was not performed, and notification handoff is not an inbox-routing guarantee.

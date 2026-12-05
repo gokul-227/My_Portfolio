@@ -1,0 +1,11 @@
+{
+  "origin": "https://gokul-raja.com",
+  "home": true,
+  "headerSearch": true,
+  "contactEnabled": true,
+  "selectedInquiry": true,
+  "germanContact": true,
+  "mobileMenu": true,
+  "resumeHttp": 200,
+  "consoleErrors": []
+}

@@ -15,7 +15,7 @@ Governing plan: PORTFOLIO_TRANSFORMATION_MASTER_PLAN.md. User authorized autonom
 | 8 | Products and ventures | COMPLETE | products.ts, products/[slug].astro, ExpertiseRail and PRODUCT_SOURCE_EVIDENCE.md. |
 | 9 | Engineering insights | COMPLETE | InsightCard, CodeSnippet, insightExamples.ts and insight pages. |
 | 10 | Contact, search, SEO and functionality | COMPLETE | ContactForm, contactBriefs.ts, contact.astro, Code.gs, search.astro, Layout. |
-| 11 | Full QA, performance and production readiness | Release verification in progress | audit-v2 evidence, QA_TRACKER and final release report. |
+| 11 | Full QA, performance and production readiness | COMPLETE | audit-v2 evidence, QA_TRACKER and final release report. |
 
 ## Release gates
 
@@ -27,3 +27,7 @@ Governing plan: PORTFOLIO_TRANSFORMATION_MASTER_PLAN.md. User authorized autonom
 - Starting revision 62c28be; original in-turn stash remains available for recovery.
 
 Detailed fourteen-point reports: PHASE_COMPLETION_REPORTS.md. Final evidence and remaining limits: FINAL_PORTFOLIO_V2_REPORT.md.
+
+## Publication complete
+
+Implementation commit 9642a96, CI run 47565279511 and modern deployment succeeded. All 126 deployed HTML pages match the release, both modern origins pass artifact/security verification, and the legacy hash is unchanged. See FINAL_PORTFOLIO_V2_REPORT.md and audit-v2/ci-release.json.

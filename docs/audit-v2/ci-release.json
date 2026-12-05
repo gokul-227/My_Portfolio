@@ -1,0 +1,245 @@
+{
+  "conclusion": "success",
+  "jobs": [
+    {
+      "completedAt": "2026-12-05T20:30:07Z",
+      "conclusion": "success",
+      "databaseId": 145815513439,
+      "name": "verify",
+      "startedAt": "2026-12-05T20:25:05Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-05T20:25:07Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-05T20:25:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:25:10Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-12-05T20:25:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:25:12Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "number": 3,
+          "startedAt": "2026-12-05T20:25:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:25:16Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 4,
+          "startedAt": "2026-12-05T20:25:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:25:19Z",
+          "conclusion": "success",
+          "name": "Run npm run lint",
+          "number": 5,
+          "startedAt": "2026-12-05T20:25:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:25:24Z",
+          "conclusion": "success",
+          "name": "Run npm run typecheck",
+          "number": 6,
+          "startedAt": "2026-12-05T20:25:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:25:28Z",
+          "conclusion": "success",
+          "name": "Run npm run build",
+          "number": 7,
+          "startedAt": "2026-12-05T20:25:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:25:30Z",
+          "conclusion": "success",
+          "name": "Run npm run validate",
+          "number": 8,
+          "startedAt": "2026-12-05T20:25:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:25:49Z",
+          "conclusion": "success",
+          "name": "Run npx playwright install --with-deps chromium",
+          "number": 9,
+          "startedAt": "2026-12-05T20:25:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:01Z",
+          "conclusion": "success",
+          "name": "Run npm test",
+          "number": 10,
+          "startedAt": "2026-12-05T20:25:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:02Z",
+          "conclusion": "success",
+          "name": "Run npm run test:documents",
+          "number": 11,
+          "startedAt": "2026-12-05T20:30:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:04Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 12,
+          "startedAt": "2026-12-05T20:30:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:04Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "number": 23,
+          "startedAt": "2026-12-05T20:30:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:04Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 24,
+          "startedAt": "2026-12-05T20:30:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:04Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 25,
+          "startedAt": "2026-12-05T20:30:04Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/gokul-227/My_Portfolio/actions/runs/47565279511/job/145815513439"
+    },
+    {
+      "completedAt": "2026-12-05T20:30:43Z",
+      "conclusion": "success",
+      "databaseId": 145817022516,
+      "name": "deploy",
+      "startedAt": "2026-12-05T20:30:09Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-05T20:30:12Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-05T20:30:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:14Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-12-05T20:30:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:15Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "number": 3,
+          "startedAt": "2026-12-05T20:30:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:16Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 4,
+          "startedAt": "2026-12-05T20:30:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:16Z",
+          "conclusion": "success",
+          "name": "Verify isolated Hosting destination",
+          "number": 5,
+          "startedAt": "2026-12-05T20:30:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:16Z",
+          "conclusion": "success",
+          "name": "Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093",
+          "number": 6,
+          "startedAt": "2026-12-05T20:30:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:37Z",
+          "conclusion": "success",
+          "name": "Deploy modern portfolio only",
+          "number": 7,
+          "startedAt": "2026-12-05T20:30:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:41Z",
+          "conclusion": "success",
+          "name": "Verify published modern build",
+          "number": 8,
+          "startedAt": "2026-12-05T20:30:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:41Z",
+          "conclusion": "success",
+          "name": "Post Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093",
+          "number": 14,
+          "startedAt": "2026-12-05T20:30:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:41Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "number": 15,
+          "startedAt": "2026-12-05T20:30:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:41Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 16,
+          "startedAt": "2026-12-05T20:30:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-05T20:30:41Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-12-05T20:30:41Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/gokul-227/My_Portfolio/actions/runs/47565279511/job/145817022516"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/gokul-227/My_Portfolio/actions/runs/47565279511"
+}
