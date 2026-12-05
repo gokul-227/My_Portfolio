@@ -101,15 +101,15 @@ test("local site search indexes every content route with matching German destina
     const input = page.locator('main input[type="search"]');
     await expect(input).toHaveValue("Iceberg");
     await expect(
-      page.locator(`main a[href^="${prefix}/projects/"]`).first(),
+      page.locator(`#search-results a[href^="${prefix}/projects/"]`).first(),
     ).toBeVisible();
     await input.fill("__no_possible_portfolio_match_7861__");
     await expect(
-      page.locator(`main a[href^="${prefix}/projects/"]`),
+      page.locator(`#search-results a[href^="${prefix}/projects/"]`),
     ).toHaveCount(0);
     await input.fill("metadata");
     await expect(
-      page.locator(`main a[href^="${prefix}/insights/"]`).first(),
+      page.locator(`#search-results a[href^="${prefix}/insights/"]`).first(),
     ).toBeVisible();
   }
 });

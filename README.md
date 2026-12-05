@@ -1,3 +1,11 @@
+# Portfolio 2.0 — professional engineering network
+
+The complete portfolio redesign is tracked in [the master plan](docs/PORTFOLIO_TRANSFORMATION_MASTER_PLAN.md), [phase reports](docs/PHASE_COMPLETION_REPORTS.md), [route inventory](docs/PORTFOLIO_ROUTE_INVENTORY.md), [content inventory](docs/PORTFOLIO_CONTENT_INVENTORY.md), [design specification](docs/DESIGN_SYSTEM_SPECIFICATION.md) and [QA tracker](docs/QA_TRACKER.md). Current delivery evidence belongs in [the final report](docs/FINAL_PORTFOLIO_V2_REPORT.md); earlier release checkpoints below are historical.
+
+The shared professional-network shell covers all EN/DE pages. Original project routes, eight career roles, eleven service details, original credentials and the approved CV are retained. The separately versioned Apps Script contact runtime is live-ready; document approval remains isolated and no private files are public. Both product dossiers retain source/runtime maturity boundaries.
+
+---
+
 # Gokul Raja — Professional Profile & Engineering Portfolio
 
 Production domain: **https://gokul-raja.com**. Firebase origin: https://gokul-raja-com.web.app.

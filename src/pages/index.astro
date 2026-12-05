@@ -1,9 +1,15 @@
 ---
+import { consultingOffers } from "../data/consultingOffers";
+import FeedCard from "../components/FeedCard.astro";
+import ArchitectureFigure from "../components/ArchitectureFigure.astro";
+import { awsCredentials } from "../data/certifications";
+import architectureCases from "../data/architecture.json";
 import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
 import ProfileCard from "../components/ProfileCard.astro";
-import ExpertiseRail from "../components/ExpertiseRail.astro";
+import NetworkContext from "../components/NetworkContext.astro";
 import SocialProfileHeader from "../components/SocialProfileHeader.astro";
+import { insights } from "../data/insights";
 import { products } from "../data/products";
 import Icon from "../components/Icon.astro";
 import CapabilityPanel from "../components/CapabilityPanel.astro";
@@ -17,12 +23,16 @@ import {
 } from "../data/profile";
 const homeProjects = [
   "inhouse-cloud-archival-solution",
-  "api-system-integration",
   "neobim-cloud-platform",
+  "pliera-platform",
+  "healthcare-application-modernization-on-aws",
 ].map((slug) => projects.find((project) => project.slug === slug)!);
 ---
 
-<Layout title="Senior Cloud & Software Engineer | Software & AWS Architecture" wide>
+<Layout
+  title="Senior Cloud & Software Engineer | Software & AWS Architecture"
+  wide
+>
   <div class="social-layout">
     <ProfileCard />
     <div class="social-main">
@@ -30,13 +40,19 @@ const homeProjects = [
       <section class="card social-about" id="overview">
         <div class="section-bar">
           <ChapterHeading
-            title="Architecture designed to be built. Software engineered to run."
+            title="Engineering enterprise systems from architecture to production."
             index={0}
           />
           <a class="text-link" href="/about/">
             View full profile
           </a>
         </div>
+        <p>
+          I architect, build and modernize enterprise cloud platforms,
+          distributed systems, data platforms and backend applications —
+          combining architectural judgment with hands-on engineering and
+          production delivery.
+        </p>
         <p>
           I am a Berlin-based Senior Cloud &amp; Software Engineer and AWS
           Solution Architect, with professional experience since 2018. My work
@@ -66,117 +82,6 @@ const homeProjects = [
           </span>
         </div>
       </section>
-      <section class="card card-pad architecture-proof" id="architecture-proof">
-        <header class="enterprise-section-head">
-          <p class="eyebrow">ARCHITECTURAL JUDGMENT</p>
-          <h2>Make the difficult decisions explicit.</h2>
-          <p>
-            Reliable systems start with clear boundaries, measurable acceptance
-            and an operating model the team can own.
-          </p>
-        </header>
-        <div class="decision-matrix">
-          <article>
-            <span class="decision-index">01</span>
-            <div>
-              <h3>Separate movement from acceptance.</h3>
-              <p>
-                An archival job finishing is not proof that the data is
-                complete. Reconciliation, access and retrieval need their own
-                acceptance gates.
-              </p>
-              <a href="/architecture/enterprise-archival-platform/">
-                Inspect the archival architecture
-              </a>
-            </div>
-          </article>
-          <article>
-            <span class="decision-index">02</span>
-            <div>
-              <h3>Design the permission boundary.</h3>
-              <p>
-                APIs need more than connectivity. Scope requests, control
-                credentials and make endpoint-level authorization visible in the
-                service design.
-              </p>
-              <a href="/architecture/enterprise-api-integration/">
-                Inspect the integration boundary
-              </a>
-            </div>
-          </article>
-          <article>
-            <span class="decision-index">03</span>
-            <div>
-              <h3>Choose runtimes around the workload.</h3>
-              <p>
-                Native dependencies, persistent state and operational recovery
-                constrain platform choices. The deployment model must respect
-                those constraints.
-              </p>
-              <a href="/projects/neobim-cloud-platform/">
-                Inspect the platform case study
-              </a>
-            </div>
-          </article>
-        </div>
-        <p class="architecture-evidence-note">
-          These are engineering principles connected to documented work. Public
-          architecture representations are sanitized; implementation boundaries
-          are identified in each dossier.
-        </p>
-        <a class="text-link" href="/architecture/">
-          Review the complete architecture portfolio
-        </a>
-      </section>
-      <nav class="card card-pad" aria-label="Review my professional background">
-        <p class="eyebrow">FIND WHAT YOU NEED</p>
-        <div class="button-row">
-          <a class="button secondary" href="/resume/">
-            Recruiters · Resume & credentials
-          </a>
-          <a class="button secondary" href="/experience/">
-            Hiring managers · Roles & outcomes
-          </a>
-          <a class="button secondary" href="/projects/">
-            Technical teams · Architecture & code
-          </a>
-        </div>
-      </nav>
-      <section class="card card-pad" id="work-feed">
-        <ChapterHeading
-          title="I build products, from idea to implementation."
-          index={7}
-        />
-        <p>
-          Alongside enterprise delivery, I independently develop products across
-          requirements, system design, frontend, backend, infrastructure and
-          release workflows.
-        </p>
-        <div class="founder-grid">
-          {products.map((product) => (
-            <article>
-              <a href={`/products/${product.slug}/`}>
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  width="960"
-                  height="600"
-                  loading="lazy"
-                />
-                <h3>{product.name}</h3>
-              </a>
-              <p>{product.pitch}</p>
-              <details class="product-maturity">
-                <summary>Implementation & maturity boundaries</summary>
-                <p>{product.boundary}</p>
-              </details>
-              <a class="text-link" href={`/products/${product.slug}/`}>
-                Explore product architecture
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
       <section class="card home-capabilities" id="capabilities">
         <div class="section-bar">
           <div>
@@ -188,6 +93,32 @@ const homeProjects = [
           </a>
         </div>
         <CapabilityPanel areas={capabilityAreas} />
+      </section>
+      <section class="card social-career" id="career">
+        <div class="section-bar">
+          <ChapterHeading title="Experience" index={5} />
+          <a class="text-link" href="/experience/">
+            View all roles
+          </a>
+        </div>
+        {experience.slice(0, 3).map((e, i) => (
+          <article class="network-career-row">
+            <span class:list={["company-mark", { neobim: i === 0 }]}>
+              {["nB", "NW", "eC"][i]}
+            </span>
+            <div>
+              <h3>{e.role}</h3>
+              <p>{e.organization.split(",")[0]}</p>
+              <time>{e.dates}</time>
+              {i === 0 && (
+                <p class="career-description">
+                  Cloud architecture, data-platform engineering and reliable
+                  application infrastructure.
+                </p>
+              )}
+            </div>
+          </article>
+        ))}
       </section>
       <section class="card home-client-context">
         <div class="section-bar">
@@ -210,6 +141,20 @@ const homeProjects = [
           responsibilities in the career timeline.
         </p>
       </section>
+      <nav class="card card-pad" aria-label="Review my professional background">
+        <p class="eyebrow">FIND WHAT YOU NEED</p>
+        <div class="button-row">
+          <a class="button secondary" href="/resume/">
+            Recruiters · Resume & credentials
+          </a>
+          <a class="button secondary" href="/experience/">
+            Hiring managers · Roles & outcomes
+          </a>
+          <a class="button secondary" href="/projects/">
+            Technical teams · Architecture & code
+          </a>
+        </div>
+      </nav>
       <section class="card home-highlights">
         <div class="section-bar">
           <ChapterHeading title="Career & engineering highlights" index={3} />
@@ -230,7 +175,7 @@ const homeProjects = [
         <div class="section-bar">
           <div>
             <ChapterHeading
-            title="Complex engineering work. Clear ownership. Measurable outcomes."
+              title="Complex engineering work. Clear ownership. Measurable outcomes."
               index={4}
             />
             <p>
@@ -300,83 +245,83 @@ const homeProjects = [
           ))}
         </div>
       </section>
-      <section class="card social-career" id="career">
-        <div class="section-bar">
-          <ChapterHeading title="Experience" index={5} />
-          <a class="text-link" href="/experience/">
-            View all roles
-          </a>
-        </div>
-        {experience.slice(0, 3).map((e, i) => (
-          <article class="network-career-row">
-            <span class:list={["company-mark", { neobim: i === 0 }]}>
-              {["nB", "NW", "eC"][i]}
-            </span>
+      <FeedCard
+        title="Architecture that connects business requirements with production engineering."
+        category="Architecture & System Design"
+        href="/architecture/"
+        id="architecture-preview"
+      >
+        <ArchitectureFigure
+          title={architectureCases[0].title}
+          nodes={architectureCases[0].nodes}
+          boundary={architectureCases[0].status}
+        />
+        <p>
+          Cloud infrastructure, backend services, data processing, storage and
+          integration need security and observability across every boundary.
+        </p>
+      </FeedCard>
+      <section class="card card-pad architecture-proof" id="architecture-proof">
+        <header class="enterprise-section-head">
+          <p class="eyebrow">ARCHITECTURAL JUDGMENT</p>
+          <h2>Make the difficult decisions explicit.</h2>
+          <p>
+            Reliable systems start with clear boundaries, measurable acceptance
+            and an operating model the team can own.
+          </p>
+        </header>
+        <div class="decision-matrix">
+          <article>
+            <span class="decision-index">01</span>
             <div>
-              <h3>{e.role}</h3>
-              <p>{e.organization.split(",")[0]}</p>
-              <time>{e.dates}</time>
-              {i === 0 && (
-                <p class="career-description">
-                  Cloud architecture, data-platform engineering and reliable
-                  application infrastructure.
-                </p>
-              )}
+              <h3>Separate movement from acceptance.</h3>
+              <p>
+                An archival job finishing is not proof that the data is
+                complete. Reconciliation, access and retrieval need their own
+                acceptance gates.
+              </p>
+              <a href="/architecture/enterprise-archival-platform/">
+                Inspect the archival architecture
+              </a>
             </div>
           </article>
-        ))}
-      </section>
-      <section class="card home-services">
-        <div class="section-bar">
-          <ChapterHeading title="Architecture clarity. Engineering execution." index={6} />
-          <a class="text-link" href="/services/">
-            All services
-          </a>
+          <article>
+            <span class="decision-index">02</span>
+            <div>
+              <h3>Design the permission boundary.</h3>
+              <p>
+                APIs need more than connectivity. Scope requests, control
+                credentials and make endpoint-level authorization visible in the
+                service design.
+              </p>
+              <a href="/architecture/enterprise-api-integration/">
+                Inspect the integration boundary
+              </a>
+            </div>
+          </article>
+          <article>
+            <span class="decision-index">03</span>
+            <div>
+              <h3>Choose runtimes around the workload.</h3>
+              <p>
+                Native dependencies, persistent state and operational recovery
+                constrain platform choices. The deployment model must respect
+                those constraints.
+              </p>
+              <a href="/projects/neobim-cloud-platform/">
+                Inspect the platform case study
+              </a>
+            </div>
+          </article>
         </div>
-        <p>
-          For engineering teams, I deliver senior-level hands-on engineering
-          across AWS, data platforms and backend integration. For consulting
-          clients, I can scope an architecture review, a focused implementation
-          or a wider platform workstream with explicit deliverables and acceptance
-          criteria.
+        <p class="architecture-evidence-note">
+          These are engineering principles connected to documented work. Public
+          architecture representations are sanitized; implementation boundaries
+          are identified in each dossier.
         </p>
-        <div class="home-service-links">
-          <a href="/services/software-product-engineering/">
-            <Icon name="code" />
-            Software products
-          </a>
-          <a href="/services/cloud-architecture-design/">
-            <Icon name="cloud" />
-            Cloud architecture
-          </a>
-          <a href="/services/data-engineering-warehousing/">
-            <Icon name="database" />
-            Data engineering
-          </a>
-          <a href="/services/backend-api-engineering/">
-            <Icon name="layers" />
-            Backend & APIs
-          </a>
-          <a href="/services/applied-ai-data-applications/">
-            <Icon name="spark" />
-            Applied AI
-          </a>
-          <a href="/creative/">
-            <Icon name="spark" />
-            Creative & digital
-          </a>
-        </div>
-        <div class="button-row">
-          <a class="button primary" href={profile.booking}>
-            Discuss a role or project
-          </a>
-          <a class="button secondary" href="/certifications/">
-            Certifications
-          </a>
-          <a class="button secondary" href="/documents/">
-            Professional documents
-          </a>
-        </div>
+        <a class="text-link" href="/architecture/">
+          Review the complete architecture portfolio
+        </a>
       </section>
       <section class="card card-pad" id="engineering-approach">
         <ChapterHeading
@@ -398,9 +343,220 @@ const homeProjects = [
           Review architecture decisions
         </a>
       </section>
+      <FeedCard
+        title="Backend and software engineering"
+        category="Software & Backend"
+        href="/projects/api-system-integration/"
+        id="backend-engineering"
+      >
+        <p>
+          Python and API engineering connect business workflows with service
+          contracts, databases and dependable integration. My enterprise
+          integration work and independent FastAPI products show the
+          implementation context.
+        </p>
+        <div class="tags">
+          {[
+            "Python",
+            "FastAPI",
+            "REST APIs",
+            "SQL",
+            "Distributed systems",
+            "Enterprise integration",
+          ].map((item) => (
+            <span class="badge">{item}</span>
+          ))}
+        </div>
+      </FeedCard>
+      <FeedCard
+        title="Data engineering and governed platforms"
+        category="Data Engineering"
+        href="/projects/inhouse-cloud-archival-solution/"
+        id="data-engineering"
+      >
+        <p>
+          AWS Glue and PySpark workflows connect extraction, reconciliation,
+          queryable storage and controlled retention. Explore the original
+          archival case for the recorded scale and outcome context.
+        </p>
+        <div class="tags">
+          {[
+            "AWS Glue",
+            "PySpark",
+            "S3",
+            "Athena",
+            "Redshift",
+            "Apache Iceberg",
+            "Data archival",
+            "Lakehouse",
+          ].map((item) => (
+            <span class="badge">{item}</span>
+          ))}
+        </div>
+      </FeedCard>
+      <FeedCard
+        title="DevOps and platform engineering"
+        category="Platform Engineering"
+        href="/projects/neobim-cloud-platform/"
+        id="platform-engineering"
+      >
+        <p>
+          Infrastructure and application delivery belong together: versioned
+          environments, automated releases, validation and operating guidance.
+          Current platform cases and product repositories make that work
+          inspectable.
+        </p>
+        <div class="tags">
+          {[
+            "Terraform",
+            "Docker",
+            "CI/CD",
+            "GitHub Actions",
+            "CloudFormation",
+            "Monitoring",
+          ].map((item) => (
+            <span class="badge">{item}</span>
+          ))}
+        </div>
+      </FeedCard>
+      <section class="card card-pad" id="work-feed">
+        <ChapterHeading
+          title="I build products, from idea to implementation."
+          index={7}
+        />
+        <p>
+          Alongside enterprise delivery, I independently develop products across
+          requirements, system design, frontend, backend, infrastructure and
+          release workflows.
+        </p>
+        <div class="founder-grid">
+          {products.map((product) => (
+            <article>
+              <a href={`/products/${product.slug}/`}>
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  width="960"
+                  height="600"
+                  loading="lazy"
+                />
+                <h3>{product.name}</h3>
+              </a>
+              <p>{product.pitch}</p>
+              <details class="product-maturity">
+                <summary>Implementation & maturity boundaries</summary>
+                <p>{product.boundary}</p>
+              </details>
+              <a class="text-link" href={`/products/${product.slug}/`}>
+                Explore product architecture
+              </a>
+              <a class="text-link product-live-link" href={product.website}>
+                Visit live product
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section class="card home-services">
+        <div class="section-bar">
+          <ChapterHeading
+            title="Architecture clarity. Engineering execution."
+            index={6}
+          />
+          <a class="text-link" href="/services/">
+            All services
+          </a>
+        </div>
+        <p>
+          For engineering teams, I deliver senior-level hands-on engineering
+          across AWS, data platforms and backend integration. For consulting
+          clients, I can scope an architecture review, a focused implementation
+          or a wider platform workstream with explicit deliverables and
+          acceptance criteria.
+        </p>
+        <div class="home-service-links">
+          {consultingOffers
+            .filter((offer) =>
+              [
+                "aws-architecture",
+                "cloud-migration",
+                "backend",
+                "data-engineering",
+                "devops",
+                "saas",
+              ].includes(offer.topic),
+            )
+            .map((offer) => (
+              <a href={`/services/#offer-${offer.topic}`}>
+                <Icon name="cloud" />
+                {offer.title}
+              </a>
+            ))}
+        </div>
+        <div class="button-row">
+          <a class="button primary" href={profile.booking}>
+            Discuss a role or project
+          </a>
+          <a class="button secondary" href="/certifications/">
+            Certifications
+          </a>
+          <a class="button secondary" href="/documents/">
+            Professional documents
+          </a>
+        </div>
+      </section>
+      <section class="card card-pad" id="engineering-insights">
+        <div class="section-bar">
+          <ChapterHeading title="Engineering insights" index={9} />
+          <a class="text-link" href="/insights/">
+            Read the engineering notes
+          </a>
+        </div>
+        <p>
+          Practical analysis of architecture decisions, connected to the work.
+        </p>
+        <div class="home-insight-list">
+          {insights.slice(0, 3).map((article) => (
+            <article>
+              <p class="eyebrow">{article.kind}</p>
+              <h3>
+                <a href={`/insights/${article.slug}/`}>{article.title}</a>
+              </h3>
+              <p>{article.summary}</p>
+              <time datetime={article.published}>
+                Published 4 December 2026
+              </time>
+            </article>
+          ))}
+        </div>
+      </section>
+      <FeedCard
+        title="Verified AWS credentials"
+        category="Professional certifications"
+        href="/certifications/"
+        id="home-certifications"
+      >
+        <div class="home-credentials">
+          {awsCredentials.map((credential) => (
+            <a href="/certifications/">
+              <img
+                src={`/certifications/${credential.file}`}
+                width="100"
+                height="76"
+                alt=""
+                loading="lazy"
+              />
+              <span>{credential.title}</span>
+            </a>
+          ))}
+        </div>
+      </FeedCard>
       <section class="card feed-end">
         <Icon name="layers" size={25} />
-        <ChapterHeading title="Start with the engineering problem." index={9} />
+        <ChapterHeading
+          title="Have an engineering challenge to solve?"
+          index={10}
+        />
         <p>
           See how requirements become architecture, processing workflows,
           validation and operating controls across enterprise platforms and
@@ -418,7 +574,7 @@ const homeProjects = [
           </a>
           <a
             class="button secondary"
-            href="/services/cloud-architecture-design/"
+            href="/contact/?service=cloud-migration#consulting-inquiry"
           >
             Plan a cloud migration
           </a>
@@ -428,7 +584,7 @@ const homeProjects = [
         </div>
       </section>
     </div>
-    <ExpertiseRail />
+    <NetworkContext />
   </div>
 </Layout>
 
@@ -587,5 +743,25 @@ const homeProjects = [
     .founder-grid {
       grid-template-columns: 1fr;
     }
+  }
+</style>
+
+<style>
+  .home-insight-list {
+    display: grid;
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .home-insight-list article {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .home-insight-list h3 {
+    font-size: 18px;
+    margin: 8px 0;
+  }
+  .home-insight-list time {
+    font-size: 12px;
+    color: var(--muted);
   }
 </style>

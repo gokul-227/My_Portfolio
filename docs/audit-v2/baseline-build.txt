@@ -1,0 +1,89 @@
+
+> gokul-professional-portfolio@1.0.0 build
+> astro build && node scripts/build-locales.mjs && node scripts/build-search-index.mjs && node scripts/build-security-policy.mjs
+
+20:45:19 [types] Generated 30ms
+20:45:19 [build] output: "static"
+20:45:19 [build] mode: "static"
+20:45:19 [build] directory: /Users/gokulr/Developer/GitHub/My_Portfolio/dist/
+20:45:19 [build] Collecting build info...
+20:45:19 [build] ✓ Completed in 41ms.
+20:45:19 [build] Building static entrypoints...
+20:45:19 [vite] ✓ built in 137ms
+20:45:19 [vite] ✓ built in 49ms
+20:45:19 [build] Rearranging server assets...
+
+ generating static routes 
+20:45:19   ├─ /404.html (+5ms) 
+20:45:19   ├─ /about/index.html (+3ms) 
+20:45:19   ├─ /architecture/enterprise-archival-platform/index.html (+1ms) 
+20:45:19   ├─ /architecture/enterprise-api-integration/index.html (+1ms) 
+20:45:19   ├─ /architecture/remote-ai-workspace/index.html (+1ms) 
+20:45:19   ├─ /architecture/resilient-serverless-ingestion/index.html (+3ms) 
+20:45:19   ├─ /architecture/multi-account-landing-zone/index.html (+1ms) 
+20:45:19   ├─ /architecture/index.html (+1ms) 
+20:45:19   ├─ /certifications/index.html (+1ms) 
+20:45:19   ├─ /contact/index.html (+2ms) 
+20:45:19   ├─ /creative/index.html (+1ms) 
+20:45:19   ├─ /documents/index.html (+1ms) 
+20:45:19   ├─ /education/index.html (+1ms) 
+20:45:19   ├─ /experience/index.html (+2ms) 
+20:45:19   ├─ /insights/metadata-driven-pipelines/index.html (+1ms) 
+20:45:19   ├─ /insights/serverless-or-containers/index.html (+0ms) 
+20:45:19   ├─ /insights/tenant-boundaries/index.html (+0ms) 
+20:45:19   ├─ /insights/migration-cutover/index.html (+0ms) 
+20:45:19   ├─ /insights/index.html (+1ms) 
+20:45:19   ├─ /products/remote-ai-platform/index.html (+1ms) 
+20:45:19   ├─ /products/meet-date-party/index.html (+0ms) 
+20:45:19   ├─ /products/index.html (+1ms) 
+20:45:19   ├─ /projects/neobim-cloud-platform/index.html (+1ms) 
+20:45:19   ├─ /projects/pliera-platform/index.html (+1ms) 
+20:45:19   ├─ /projects/remote-ai-platform/index.html (+1ms) 
+20:45:19   ├─ /projects/followers-only/index.html (+1ms) 
+20:45:19   ├─ /projects/inhouse-cloud-archival-solution/index.html (+1ms) 
+20:45:19   ├─ /projects/api-system-integration/index.html (+1ms) 
+20:45:19   ├─ /projects/data-extract-report-migration/index.html (+1ms) 
+20:45:19   ├─ /projects/csv-to-api-migration/index.html (+1ms) 
+20:45:19   ├─ /projects/ciam-data-ingestion/index.html (+1ms) 
+20:45:19   ├─ /projects/healthscore-card/index.html (+1ms) 
+20:45:19   ├─ /projects/healthcare-application-modernization-on-aws/index.html (+1ms) 
+20:45:19   ├─ /projects/lrl-data-ingestion/index.html (+1ms) 
+20:45:19   ├─ /projects/database-archival-solution/index.html (+1ms) 
+20:45:19   ├─ /projects/history-data-migration/index.html (+1ms) 
+20:45:19   ├─ /projects/aws-rdbms-archival-governance-lakehouse/index.html (+1ms) 
+20:45:19   ├─ /projects/aws-flat-file-archival-lakehouse/index.html (+1ms) 
+20:45:19   ├─ /projects/aws-multidb-archival-governance-lakehouse/index.html (+1ms) 
+20:45:19   ├─ /projects/aws-lakehouse-conversational-analytics/index.html (+1ms) 
+20:45:19   ├─ /projects/aws-engineering-knowledge-chatbot/index.html (+2ms) 
+20:45:19   ├─ /projects/aws-data-anamoly-intelligence-platform/index.html (+1ms) 
+20:45:19   ├─ /projects/index.html (+1ms) 
+20:45:19   ├─ /resume/ats/index.html (+1ms) 
+20:45:19   ├─ /resume/architecture/index.html (+0ms) 
+20:45:19   ├─ /resume/software/index.html (+0ms) 
+20:45:19   ├─ /resume/data/index.html (+0ms) 
+20:45:19   ├─ /resume/index.html (+1ms) 
+20:45:19   ├─ /search/index.html (+1ms) 
+20:45:19   ├─ /services/cloud-architecture-design/index.html (+1ms) 
+20:45:19   ├─ /services/cloud-cost-optimization/index.html (+0ms) 
+20:45:19   ├─ /services/cloud-data-security-and-governance/index.html (+0ms) 
+20:45:19   ├─ /services/cloud-infrastructure-automation/index.html (+1ms) 
+20:45:19   ├─ /services/data-engineering-warehousing/index.html (+0ms) 
+20:45:19   ├─ /services/real-time-data-processing/index.html (+0ms) 
+20:45:19   ├─ /services/software-product-engineering/index.html (+0ms) 
+20:45:19   ├─ /services/backend-api-engineering/index.html (+0ms) 
+20:45:19   ├─ /services/applied-ai-data-applications/index.html (+0ms) 
+20:45:19   ├─ /services/multi-cloud-platform-advisory/index.html (+0ms) 
+20:45:19   ├─ /services/architecture-delivery-review/index.html (+0ms) 
+20:45:19   ├─ /services/index.html (+1ms) 
+20:45:19   ├─ /skills/index.html (+1ms) 
+20:45:19   ├─ /index.html (+1ms) 
+20:45:19 ✓ Completed in 68ms.
+
+20:45:19 [build] ✓ Completed in 291ms.
+20:45:19 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+20:45:19 [build] 63 page(s) built in 363ms
+20:45:19 [build] Complete!
+Generated 63 complete German pages from 3758 reviewed translations; canonical, hreflang, navigation and sitemap localized.
+Indexed 61 en pages for local site-wide search
+Indexed 61 de pages for local site-wide search
+Generated CSP with 10 exact inline-script hashes; no inline-script wildcard

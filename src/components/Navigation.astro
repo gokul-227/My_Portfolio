@@ -49,7 +49,7 @@ const moreLinks = [
         id="network-search-input"
         name="q"
         type="search"
-        placeholder="Search projects, skills…"
+        placeholder="Search projects, technologies, architecture..."
       />
       <button type="submit" aria-label="Search portfolio">
         <Icon name="search" size={18} />
@@ -91,6 +91,20 @@ const moreLinks = [
       </details>
     </nav>
     <div class="nav-actions">
+      <a class="header-social" href={profile.linkedin} aria-label="LinkedIn">
+        <Icon name="linkedin" size={19} />
+      </a>
+      <a class="header-social" href={profile.github} aria-label="GitHub">
+        <Icon name="github" size={19} />
+      </a>
+      <a
+        class="header-avatar"
+        href="/about/"
+        aria-label="View professional profile"
+      >
+        <img src="/images/gokul-raja.webp" width="34" height="34" alt="" />
+      </a>
+
       <a class="search-shortcut" href="/search/" aria-label="Search portfolio">
         <Icon name="search" size={18} />
       </a>

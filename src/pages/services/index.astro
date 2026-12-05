@@ -1,4 +1,5 @@
 ---
+import { consultingOffers } from "../../data/consultingOffers";
 import Layout from "../../layouts/Layout.astro";
 import PageHeading from "../../components/PageHeading.astro";
 import VisualCapability from "../../components/VisualCapability.astro";
@@ -83,6 +84,25 @@ const engagementModels = [
       <a class="button secondary" href="/projects/">
         Review the work behind the services
       </a>
+    </div>
+  </section>
+  <section class="card card-pad consulting-offers">
+    <h2>Choose the engineering problem</h2>
+    <div class="offer-list">
+      {consultingOffers.map((offer, index) => (
+        <article id={`offer-${offer.topic}`}>
+          <p class="eyebrow">{String(index + 1).padStart(2, "0")}</p>
+          <h3>{offer.title}</h3>
+          <p>{offer.problem}</p>
+          <div class="button-row">
+            <a href={`/services/${offer.slug}/`}>Scope & deliverables</a>
+            <a href={`/projects/${offer.evidence}/`}>Project evidence</a>
+            <a href={`/contact/?service=${offer.topic}#consulting-inquiry`}>
+              Discuss your project
+            </a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
   <div class="skills-grid service-catalog">

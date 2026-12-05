@@ -62,7 +62,8 @@ h3 {
 .page-shell h1 {
   font-weight: 680;
 }
-.page-shell > .page-heading.enterprise-heading.premium-heading {
+:is(.page-shell, .network-page-content)
+  > .page-heading.enterprise-heading.premium-heading {
   position: relative;
   border: 1px solid #244c63;
   border-radius: 20px;
@@ -80,7 +81,8 @@ h3 {
   box-shadow: 0 16px 38px #12334c14;
   margin-bottom: 32px;
 }
-.page-shell > .page-heading.enterprise-heading.premium-heading::before {
+:is(.page-shell, .network-page-content)
+  > .page-heading.enterprise-heading.premium-heading::before {
   content: "";
   position: absolute;
   inset: 20px auto 20px 0;
@@ -326,7 +328,8 @@ h3 {
   }
 }
 @media (max-width: 900px) {
-  .page-shell > .page-heading.enterprise-heading.premium-heading {
+  :is(.page-shell, .network-page-content)
+    > .page-heading.enterprise-heading.premium-heading {
     padding: 28px;
   }
   .about-layout .about-hero {
@@ -341,7 +344,8 @@ h3 {
   .page-shell.wide-shell {
     padding-top: 24px;
   }
-  .page-shell > .page-heading.enterprise-heading.premium-heading {
+  :is(.page-shell, .network-page-content)
+    > .page-heading.enterprise-heading.premium-heading {
     padding: 26px 22px;
     margin-bottom: 24px;
     border-radius: 16px;

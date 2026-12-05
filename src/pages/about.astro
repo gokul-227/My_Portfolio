@@ -1,4 +1,5 @@
 ---
+import FeedCard from "../components/FeedCard.astro";
 import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
 import CapabilityPanel from "../components/CapabilityPanel.astro";
@@ -20,7 +21,10 @@ import {
       <section class="about-hero">
         <div>
           <p class="eyebrow">ABOUT GOKUL RAJA</p>
-          <h1>Architecture that holds up in implementation.</h1>
+          <h1>
+            An engineer focused on architecture, implementation and production
+            ownership.
+          </h1>
           <p>
             I’m a Berlin-based engineer whose work connects architecture with
             hands-on software, data and platform delivery. My career has grown
@@ -61,6 +65,62 @@ import {
           <p>{p}</p>
         ))}
       </section>
+      <FeedCard
+        title="My engineering philosophy"
+        category="Engineering approach"
+      >
+        <ol class="philosophy-list">
+          <li>
+            <strong>Understand the business problem.</strong>
+            <p>
+              Clarify users, constraints and the result the organization needs
+              before choosing services.
+            </p>
+          </li>
+          <li>
+            <strong>Design the correct architecture.</strong>
+            <p>
+              Make responsibilities, data flows and trade-offs explicit and
+              reviewable.
+            </p>
+          </li>
+          <li>
+            <strong>Build maintainable software.</strong>
+            <p>
+              Keep contracts clear, validate behavior and document the decisions
+              behind implementation.
+            </p>
+          </li>
+          <li>
+            <strong>Automate infrastructure and delivery.</strong>
+            <p>
+              Connect repeatable environments with release gates and operating
+              guidance.
+            </p>
+          </li>
+          <li>
+            <strong>Operate, monitor and improve production systems.</strong>
+            <p>
+              Use observable behavior and feedback to prioritize reliability and
+              performance work.
+            </p>
+          </li>
+        </ol>
+        <ol class="lifecycle-flow" aria-label="Engineering lifecycle">
+          {[
+            "Discovery",
+            "Requirements",
+            "Architecture",
+            "Development",
+            "Testing",
+            "Deployment",
+            "Monitoring",
+            "Optimization",
+          ].map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </FeedCard>
       <section class="card card-pad architecture-evidence-section">
         <p class="eyebrow">Architecture in practice</p>
         <ChapterHeading title="The architecture lens I bring" index={1} />

@@ -4,6 +4,7 @@ export interface ProductDossier {
   name: string;
   website: string;
   repository: string;
+  repositoryVisibility: "public" | "private";
   image: string;
   pitch: string;
   summary: string;
@@ -19,6 +20,7 @@ export const products: ProductDossier[] = [
     name: "Remote AI Platform",
     website: "https://remoteaiplatform.com",
     repository: "https://github.com/gokul-227/remote-ai-platform",
+    repositoryVisibility: "public",
     image: "/images/products/remote-ai-platform.webp",
     pitch:
       "A connected workspace for finding remote work and getting work done.",
@@ -132,6 +134,7 @@ export const products: ProductDossier[] = [
     name: "Meet-Date-Party",
     website: "https://meet-date-party.com",
     repository: "https://github.com/gokul-227/Meet-Date-Party",
+    repositoryVisibility: "private",
     image: "/images/products/meet-date-party.webp",
     pitch: "Social discovery built around places, events and shared plans.",
     summary:

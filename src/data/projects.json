@@ -2905,7 +2905,7 @@
     ],
     "architectureWidth": 761,
     "architectureHeight": 381,
-    "sourceVisibility": "public"
+    "sourceVisibility": "private"
   },
   {
     "slug": "aws-engineering-knowledge-chatbot",

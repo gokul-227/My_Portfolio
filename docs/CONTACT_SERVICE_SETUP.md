@@ -1,3 +1,15 @@
+# Live contact activation — 5 December 2026
+
+The existing Apps Script deployment was updated to Version 5 at its original URL. The private ownerAccountEmail property was configured in the signed-in owner project without publishing its value. activateContacts completed and the daily cleanup trigger was established. GET status reports contact-v1 and contactEnabled=true. Existing script properties and document configuration were retained; no private document import or sharing was performed.
+
+A clearly labelled synthetic consulting inquiry sent a verification email to the owned Google mailbox. The request subsequently reached delivered state, the owner notification was found in the sender mailbox addressed to the configured public contact mailbox, and replay was rejected. This establishes submission, verification and notification handoff; it is not a guarantee of external inbox routing or a response time. No client or unrelated recipient was contacted. No bearer URL, token or personal mailbox is stored in this report.
+
+The frontend contactFormsEnabled flag is now enabled. Public documents remain separately gated by recordsReady=false. Backend unit checks cover all three journeys, invalid inputs, spam/rates, one-use links and expiry. The live test did not approve, read or share employment documents.
+
+---
+
+Historical setup procedure and security contract follow. The old not-established status below is superseded by this checkpoint.
+
 # Contact service setup and release gate
 
 Status: source implemented and mocked tests run; live delivery, updated Apps Script deployment and owner configuration are not established by this document. Static forms deliberately remain disabled in `src/data/contactBriefs.ts` until the release gate succeeds.

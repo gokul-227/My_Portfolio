@@ -1,0 +1,38 @@
+---
+interface Props {
+  code: string;
+  language?: string;
+}
+const { code, language = "text" } = Astro.props;
+---
+
+<div class="code-snippet">
+  <div>
+    <span>{language}</span>
+    <button type="button" data-copy-code>
+      Copy code
+    </button>
+  </div>
+  <pre><code>{code}</code></pre>
+  <p class="sr-only" role="status" data-copy-status></p>
+</div>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    "[data-copy-code]",
+  ))
+    button.addEventListener("click", async () => {
+      const container = button.closest(".code-snippet");
+      const text = container?.querySelector("code")?.textContent || "";
+      const status = container?.querySelector("[data-copy-status]");
+      const de = document.documentElement.lang === "de";
+      try {
+        await navigator.clipboard.writeText(text);
+        if (status) status.textContent = de ? "Code kopiert." : "Code copied.";
+      } catch {
+        if (status)
+          status.textContent = de
+            ? "Kopieren nicht möglich. Markieren Sie den Code manuell."
+            : "Copy unavailable. Select the code manually.";
+      }
+    });
+</script>

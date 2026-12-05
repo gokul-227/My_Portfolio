@@ -1,0 +1,1967 @@
+[
+  {
+    "url": "https://gokul-raja.com/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/",
+    "bytes": 71859,
+    "sha256": "cd31e9670aaa4ad24d7a9ad79292f1d826c16462322079989f5a1b5e187b5fb6",
+    "title": "Senior Cloud &amp; Software Engineer | Software &amp; AWS Architecture | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/404.html",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/404/",
+    "bytes": 20457,
+    "sha256": "50d448681662f358c4edaf0a82d0f3823768f09db3ca97ee1575ee5d7ab73d0f",
+    "title": "Page Not Found | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/about/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/about/",
+    "bytes": 46113,
+    "sha256": "f57e282e22addd532cfcc004edc9fb311e9e91ffef758fc6ae9296dab4bdd52a",
+    "title": "About &amp; Professional Profile | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/architecture/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/architecture/",
+    "bytes": 28749,
+    "sha256": "a77590e217ef858ed9c5533460305a6f573c6e5a92d23eb4619a1e19588de532",
+    "title": "Architecture &amp; Engineering | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/architecture/enterprise-api-integration/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/architecture/enterprise-api-integration/",
+    "bytes": 29454,
+    "sha256": "234d65859a5c66d67a09e833c35fcca0aed65f781ce6088f98c39792e510e6cf",
+    "title": "Enterprise API integration with accountable handovers | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/architecture/enterprise-archival-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/architecture/enterprise-archival-platform/",
+    "bytes": 29977,
+    "sha256": "8c52cab1a49e47cc989a1be8959cd9d7bd92dfa785891db2baaa35490c1d76c2",
+    "title": "A governed archival platform for enterprise data | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/architecture/multi-account-landing-zone/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/architecture/multi-account-landing-zone/",
+    "bytes": 29635,
+    "sha256": "77b297c85a8fc4f102552950641389ed2f89e1f79e74a0c60168c50bb5a09769",
+    "title": "A controlled AWS foundation for growing teams | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/architecture/remote-ai-workspace/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/architecture/remote-ai-workspace/",
+    "bytes": 29854,
+    "sha256": "07da5da9b5495ab143a73fd722b99e843ef0dd310f31d4f72e5534e6811967c3",
+    "title": "A multi-domain workspace with explicit write boundaries | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/architecture/resilient-serverless-ingestion/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/architecture/resilient-serverless-ingestion/",
+    "bytes": 29594,
+    "sha256": "1269d911949fa1cc3f8a9ee74a86ae5c7f06534952fabe025b64f025019e2e72",
+    "title": "A replay-safe serverless ingestion design | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/certifications/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/certifications/",
+    "bytes": 39395,
+    "sha256": "3b77455a724a66f83c7b76cbba201768ddaa4c2e25b9b7f6f4de837368ac7213",
+    "title": "Certifications | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/contact/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/contact/",
+    "bytes": 48513,
+    "sha256": "3313ea07f569fe63d555006ddcf8f9c63f26876a7a6eabae4f20513a12127573",
+    "title": "Contact &amp; Book a Call | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/creative/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/creative/",
+    "bytes": 38872,
+    "sha256": "2995f106ceded1db4436d3366fe9e0df142166d4c76eed54b8c39a0d3b3c9726",
+    "title": "Creative, Video Editing &amp; Digital Design Services | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/",
+    "bytes": 75545,
+    "sha256": "5ae9ac45881c881b2cce7aecbd6ab07cec758ec43afd0b5164a41ef3eea62c50",
+    "title": "Senior Cloud &amp; Software Engineer | Software- und AWS-Architektur | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/404.html",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/404/",
+    "bytes": 21257,
+    "sha256": "40974c17d0d6882684ab273f63cfe5beadca9cd7df55d91818dcb4a49cc42192",
+    "title": "Seite nicht gefunden | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/about/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/about/",
+    "bytes": 48179,
+    "sha256": "172f9dfbfcd214bbd9d01aa7eab844d2fa5496fac1c13460d4b584b1f9e7c167",
+    "title": "\u00dcber mich &amp; berufliches Profil | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/architecture/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/architecture/",
+    "bytes": 29976,
+    "sha256": "454c4f533d1d354a51068890e2fda1526a4e8540a4525175a152c16350a216f5",
+    "title": "Architektur &amp; Engineering | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/architecture/enterprise-api-integration/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/architecture/enterprise-api-integration/",
+    "bytes": 30911,
+    "sha256": "d3ddf6475e759ad5c3a316822bc5a322e0f2ca2445ad85cfe9d09b6f889aea3f",
+    "title": "Unternehmensweite API-Integration mit nachvollziehbaren \u00dcbergaben | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/architecture/enterprise-archival-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/architecture/enterprise-archival-platform/",
+    "bytes": 31239,
+    "sha256": "397b71c7206115420b4c8d64cfc41472d1a52041b92e23eb1b6e91fcdaa073b0",
+    "title": "Kontrollierte Archivierungsplattform f\u00fcr Unternehmensdaten | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/architecture/multi-account-landing-zone/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/architecture/multi-account-landing-zone/",
+    "bytes": 30937,
+    "sha256": "6f5bdaa5ba626eb135dad55f48e14db58bb283d467f2b61fe987f5c52a75a222",
+    "title": "Eine kontrollierte AWS-Grundlage f\u00fcr wachsende Teams | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/architecture/remote-ai-workspace/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/architecture/remote-ai-workspace/",
+    "bytes": 31229,
+    "sha256": "5504f2d89af1f88f3f143b22589a5f13fb9fe3329815a3208eea17b0c7751ea9",
+    "title": "Ein Workspace mit klaren Schreibgrenzen \u00fcber mehrere Dom\u00e4nen | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/architecture/resilient-serverless-ingestion/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/architecture/resilient-serverless-ingestion/",
+    "bytes": 31183,
+    "sha256": "605000df4df6351558f28592511e224b2d231da12b2039e29b753b61f464f0e7",
+    "title": "Ein wiederholbarer serverloser Datenaufnahmeentwurf | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/certifications/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/certifications/",
+    "bytes": 40641,
+    "sha256": "e42df636e1e22eb5b9444f73f3c5492c9efef33636f7cc505bf348473e60a0e2",
+    "title": "Zertifizierungen | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/contact/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/contact/",
+    "bytes": 51171,
+    "sha256": "61ea6df06e01796a3d94fee9a19f6510958828d5766f779c81c698bd7ca58de3",
+    "title": "Kontakt &amp; Terminvereinbarung | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/creative/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/creative/",
+    "bytes": 41022,
+    "sha256": "91635faacc5e88fc6b4cd1b4a3c12aeb345081a048b9c1d8173e8ae4e4d500e8",
+    "title": "Kreativleistungen, Videoschnitt &amp; digitales Design | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/documents/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/documents/",
+    "bytes": 30286,
+    "sha256": "28be50d9405906ba33a934978aeb71f4ef594d5e22ad43071c8fe8028ef414c3",
+    "title": "Berufliche Nachweise anfragen | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/education/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/education/",
+    "bytes": 37009,
+    "sha256": "55ae201eb451d8d4c1cb3ea80e343cfa51cdbcd8e5a9339bb16c2b7f8c79a6cd",
+    "title": "Ausbildung &amp; akademische Projekte | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/experience/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/experience/",
+    "bytes": 108892,
+    "sha256": "be9d7e3ae2f788ee22c8e25712eb89ec8be0dada5897e2552902b4aa4bbbeed5",
+    "title": "Berufserfahrung | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/insights/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/insights/",
+    "bytes": 23571,
+    "sha256": "7f2e33d4af20ed5c031353e8da515c07eaa380d3347f8841d4a5d1516ad53f7f",
+    "title": "Einblicke | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/insights/metadata-driven-pipelines/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/insights/metadata-driven-pipelines/",
+    "bytes": 30073,
+    "sha256": "0b0d74dde19124e52bd92f65d1815d6574ea7c77bab517a7fca190a1a980949d",
+    "title": "Metadatengesteuerte Pipelines brauchen eine Steuerungsebene | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/insights/migration-cutover/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/insights/migration-cutover/",
+    "bytes": 29983,
+    "sha256": "c05a728b367fc5b27f4cd899f115b5290e784dfbf88c0d3798ea3a813ea3a0fe",
+    "title": "Eine Migration braucht Abnahmekriterien vor dem Umschalttermin | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/insights/serverless-or-containers/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/insights/serverless-or-containers/",
+    "bytes": 29974,
+    "sha256": "d67a22e829176c4b69c412603e250cd8c652285b314ce1b42426e174691cb616",
+    "title": "Die Laufzeit aus den Workload-Grenzen ableiten | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/insights/tenant-boundaries/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/insights/tenant-boundaries/",
+    "bytes": 30324,
+    "sha256": "ab53e9730d16912364e8e7718de5ea0302e9b178b3b4b87ea170e4fbc9ab2ff6",
+    "title": "Mandantentrennung muss jede Grenze \u00fcberstehen | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/products/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/products/",
+    "bytes": 24191,
+    "sha256": "b8f98d9f03fec1bb4dff3595ed0143a032d2b96cb09820b06d43feb11842cff3",
+    "title": "Produkte | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/products/meet-date-party/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/products/meet-date-party/",
+    "bytes": 36468,
+    "sha256": "b1f0edf5f5a2f33f49e1423545afde28456d55e7db7654021fb319229f15f858",
+    "title": "Meet-Date-Party | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/products/remote-ai-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/products/remote-ai-platform/",
+    "bytes": 36782,
+    "sha256": "f9d1548e5390859ca099a3fadb493195ec30c74fb05cda6a18f707a082c9518a",
+    "title": "Remote AI Platform | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/",
+    "bytes": 86112,
+    "sha256": "28ee846709f1e57332a74c1cc2f385de98a2ee86dcf3a0eeb796b9d4a9d5fad8",
+    "title": "Projekte &amp; Fallstudien | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/api-system-integration/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/api-system-integration/",
+    "bytes": 50085,
+    "sha256": "6eb726d0d26ccb43b2067112b7819d39896a10be8475071c178c01a39ec10556",
+    "title": "Eightfold \u2013 HCM- und Taleo-Integration | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/aws-data-anamoly-intelligence-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/aws-data-anamoly-intelligence-platform/",
+    "bytes": 49703,
+    "sha256": "05da8135dd64642e44a5511a9896657b819f8b79fa7e60988afa07028e27b294",
+    "title": "SignalWatch AI \u2013 Anomalieanalyse f\u00fcr Zeitreihen | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/aws-engineering-knowledge-chatbot/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/aws-engineering-knowledge-chatbot/",
+    "bytes": 49293,
+    "sha256": "72e97da6c825211475cdb9962c34cd52de1332b0f45104ed7048005452e46f93",
+    "title": "EngineerGPT \u2013 Wissensassistent f\u00fcr technische Teams | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/aws-flat-file-archival-lakehouse/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/aws-flat-file-archival-lakehouse/",
+    "bytes": 49788,
+    "sha256": "dd367faf14c38d000cdaf82592ee2c8ecda687a31b0e9bf2d2d51625732179aa",
+    "title": "Lakehouse zur Archivierung dateibasierter Daten | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/aws-lakehouse-conversational-analytics/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/aws-lakehouse-conversational-analytics/",
+    "bytes": 50293,
+    "sha256": "6538f9a2f6351510389da6e0767849c6b3f5fbafc62a96f42bf64785a1b7cb98",
+    "title": "LakeChat AI \u2013 Lakehouse-Analysen in nat\u00fcrlicher Sprache | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/aws-multidb-archival-governance-lakehouse/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/aws-multidb-archival-governance-lakehouse/",
+    "bytes": 49978,
+    "sha256": "42f7b2748cfaa4cac4db6dbf97cd89173262de05c3c2f2f6ab9d4a92140987fb",
+    "title": "ArchiveLake \u2013 Governance-Lakehouse f\u00fcr mehrere Datenbanken | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/aws-rdbms-archival-governance-lakehouse/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/aws-rdbms-archival-governance-lakehouse/",
+    "bytes": 49288,
+    "sha256": "5b91c6175d217890101af106480bd35fdab034cb172042cc9d55dfffb3de694e",
+    "title": "Archive-IO \u2013 Kontrollierte Archivierung relationaler Datenbanken | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/ciam-data-ingestion/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/ciam-data-ingestion/",
+    "bytes": 52177,
+    "sha256": "9bc98aa37b07c8639e79e67d414f989d7a7ef04d8ad3614057b0aa3f6634c908",
+    "title": "Datenplattform f\u00fcr Kundenidentit\u00e4ts- und Zugriffsanalysen | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/csv-to-api-migration/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/csv-to-api-migration/",
+    "bytes": 51575,
+    "sha256": "a1261d77fdcc0acf75db418a8cd1317d8034599c46a97d8bb665381e7045831f",
+    "title": "Taleo \u2013 \u00dcbernahme neuer Mitarbeitender in HCM | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/data-extract-report-migration/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/data-extract-report-migration/",
+    "bytes": 50600,
+    "sha256": "e769c8641097a88b61c8f040bcd38552723cf1eb83ba780235deacb1f7970788",
+    "title": "HCM-Datenextraktion und -Bericht \u2013 Taleo-Migration | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/database-archival-solution/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/database-archival-solution/",
+    "bytes": 52874,
+    "sha256": "1241310c0684dc1d4d47718003f6c80bc7b86d727b714ea8cfcd987185932a3b",
+    "title": "Archivierung und Wiederherstellung von Unternehmensdatenbanken | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/followers-only/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/followers-only/",
+    "bytes": 48474,
+    "sha256": "15064618716bd749155e23cc0e5ad1e9d4fdedc59af030ca77f5243a89ed0757",
+    "title": "FollowersOnly \u2013 Mitgliedschaftsplattform f\u00fcr Creator | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/healthcare-application-modernization-on-aws/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/healthcare-application-modernization-on-aws/",
+    "bytes": 52063,
+    "sha256": "fd2aaf33a35bed95f9dd234e45b32649ce80de9e71f4b019f1c5668d404bba31",
+    "title": "GT Connect \u2013 Modernisierung von Gesundheitsanwendungen | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/healthscore-card/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/healthscore-card/",
+    "bytes": 51545,
+    "sha256": "7aa5ce31acfb9b553db346dc60fc3cf9772f9bb7af501cb365ecfd9db9c59d88",
+    "title": "HealthScore \u2013 Automatisierte Berichtsdatenplattform | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/history-data-migration/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/history-data-migration/",
+    "bytes": 48919,
+    "sha256": "fa37d0d3dc44c831a688ef0012b11828d6b41d87ee0af7bafa9ed15503643055",
+    "title": "Migration historischer Daten vom Mainframe zu AWS | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/inhouse-cloud-archival-solution/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/inhouse-cloud-archival-solution/",
+    "bytes": 52112,
+    "sha256": "b99a9b338dde1143aaa4cb85c860c0899a18610a5d5ea383acad382d70bfd598",
+    "title": "Cloud-Datenarchivierungsplattform f\u00fcr Unternehmen | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/lrl-data-ingestion/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/lrl-data-ingestion/",
+    "bytes": 51740,
+    "sha256": "0a686b53be4a180fe936e21f54cab6d377095a00aead0f5e0c2ab6d2a030b6b4",
+    "title": "LRL \u2013 \u00dcbernahme und Integration von Lerndaten | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/neobim-cloud-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/neobim-cloud-platform/",
+    "bytes": 48912,
+    "sha256": "609e748d9e73fba4be002bea5cac8c5895bb21e5553034378fdf2561688d8612",
+    "title": "neoBIM \u2013 Cloud-Plattform und Engineering-Infrastruktur | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/pliera-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/pliera-platform/",
+    "bytes": 49035,
+    "sha256": "af64f6bcb70a64d18f043b501dc221d17ddd6ddbc61c90b21b55e4e7193b646d",
+    "title": "PLIERA \u2013 Integrierte Anwendungs- und Datenplattform | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/projects/remote-ai-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/projects/remote-ai-platform/",
+    "bytes": 49039,
+    "sha256": "6396f7268de2b242fa05d704d943d2fd1be80fc4daf7a9bb6af1dafe4d681eda",
+    "title": "Remote AI Platform \u2013 Arbeit, Zusammenarbeit und berufliche Chancen | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/resume/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/resume/",
+    "bytes": 29026,
+    "sha256": "6434b62c841f8f4de7330d4247f92aedf75539b8200325ca41483d675af821d2",
+    "title": "Beruflicher Lebenslauf | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/resume/architecture/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/resume/architecture/",
+    "bytes": 30807,
+    "sha256": "a68d6eaf772cbf9dcb04c154424ea5a05f2a0f34c3afc327c94966f3cfc088e9",
+    "title": "Cloud-Architekturprofil | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/resume/ats/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/resume/ats/",
+    "bytes": 29656,
+    "sha256": "69444f4b58b2b9cd60d1f8600ced704fb601762a6d4f22cd94f60de778103765",
+    "title": "ATS-freundliches Engineering-Profil | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/resume/data/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/resume/data/",
+    "bytes": 30675,
+    "sha256": "e42bf4251ae536987a6c7cdc8aa73d6d3190477dc0a52e257f2f25e15d7fc2ab",
+    "title": "Data-Engineering-Profil | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/resume/software/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/resume/software/",
+    "bytes": 30743,
+    "sha256": "f50fa5f71379fc8fa23011af8b710d59fa71b5217553642e71b1b8d02910612a",
+    "title": "Software-Engineering-Profil | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/search/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/search/",
+    "bytes": 24941,
+    "sha256": "3f7e0b30b7949f10037f6143dbfeaf812f53eb4a4f4a9790d10bd1a297a46026",
+    "title": "Suche | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/",
+    "bytes": 62459,
+    "sha256": "f59e7c995513d92e6a3d51ce7c291d9a042ad61c8a33605d528d23e5fd8cf0d9",
+    "title": "Software-, Cloud-, Daten- &amp; KI-Beratung | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/applied-ai-data-applications/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/applied-ai-data-applications/",
+    "bytes": 41034,
+    "sha256": "9d59e5b4c8937d971e039d3add60435ac6d92fee5d59752b8f0d05eafcebb55a",
+    "title": "Angewandte KI &amp; datenbasierte Anwendungen | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/architecture-delivery-review/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/architecture-delivery-review/",
+    "bytes": 40571,
+    "sha256": "8dab99c3f72f4c4501abff0637451a1d82dee345790bdf9eec66221157e83f49",
+    "title": "Architekturpr\u00fcfung &amp; technische Umsetzungsbegleitung | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/backend-api-engineering/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/backend-api-engineering/",
+    "bytes": 40442,
+    "sha256": "5f188550e46aa60954b35bdb62d95de377e710c0ef8aea1ed13a8a9d8d44f93d",
+    "title": "Backend-Systeme, APIs &amp; Unternehmensintegration | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/cloud-architecture-design/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/cloud-architecture-design/",
+    "bytes": 40796,
+    "sha256": "da5a5facbb2d1bd74b383b3a0b5addd37b9e70c5ddc0272daecb8acff2560c7e",
+    "title": "AWS-L\u00f6sungsarchitektur &amp; Cloud-Modernisierung | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/cloud-cost-optimization/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/cloud-cost-optimization/",
+    "bytes": 40435,
+    "sha256": "b7615f68399b8beffb9f5d7ab60406909be8ff990f85efcb683638d10024cbf6",
+    "title": "Cloud-Kosten- &amp; Leistungsoptimierung | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/cloud-data-security-and-governance/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/cloud-data-security-and-governance/",
+    "bytes": 40621,
+    "sha256": "a12236a3ba9f4cda10ed77fbfe168ef8ac90f3d489ed4477aef217bce24aa7b7",
+    "title": "Datensicherheit, Zugriff &amp; Governance | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/cloud-infrastructure-automation/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/cloud-infrastructure-automation/",
+    "bytes": 41128,
+    "sha256": "d59cb677504f146a0727d29995fbed734ab42c4631a10e515444e3eb9525c8cc",
+    "title": "Platform Engineering, DevOps &amp; Infrastrukturautomatisierung | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/data-engineering-warehousing/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/data-engineering-warehousing/",
+    "bytes": 40837,
+    "sha256": "48fb8a15eaf390c45373cfa2c2ae08b7dcf054f34e2620983122e8da9475cd8a",
+    "title": "Data Engineering, Lakehouses &amp; Analyseplattformen | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/multi-cloud-platform-advisory/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/multi-cloud-platform-advisory/",
+    "bytes": 40499,
+    "sha256": "bd0fb4117281b35ba7ffa297fdaef90bc9a4149de40fe834e84b18d44f7faa0d",
+    "title": "Multi-Cloud-Plattform- &amp; Migrationsberatung | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/real-time-data-processing/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/real-time-data-processing/",
+    "bytes": 40875,
+    "sha256": "b17311a4816957a6309eb48238335cb831a6b42fbc8308f5fcb2c4e00c992645",
+    "title": "Ereignisgesteuerte Integration &amp; Datenverarbeitung | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/services/software-product-engineering/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/services/software-product-engineering/",
+    "bytes": 40668,
+    "sha256": "e6670d09b4e28de96e220161f70dd7f7275c14f61ec660c827c30cf668069fc8",
+    "title": "Softwareprodukt- &amp; Full-Stack-Engineering | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/de/skills/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/de/skills/",
+    "bytes": 75301,
+    "sha256": "8cb6c03ffdced35cd1257d6e54b69d7ebe362e78397f3650c1ae574f67a776aa",
+    "title": "Kompetenzen &amp; technische Expertise | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/documents/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/documents/",
+    "bytes": 29223,
+    "sha256": "3b76a8227b3786cd0a24a153881d3b9bc3dac720bc2f73db3a552cc4ccd0b3db",
+    "title": "Request Employment Documents | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/education/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/education/",
+    "bytes": 35896,
+    "sha256": "1e754d2a09b90713d297704330ad184af7edf70e5b1bb0f57221a892169b573a",
+    "title": "Education &amp; Academic Projects | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/experience/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/experience/",
+    "bytes": 103240,
+    "sha256": "0c40f043701e77ec02bb4a98413284e2a579284a3634079c51a3ff00a603797a",
+    "title": "Professional Experience | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/insights/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/insights/",
+    "bytes": 22673,
+    "sha256": "d07bb3b3aedcb424d2ead103f18632580be8385d8dfbd89cb23fb4690bddd32c",
+    "title": "Insights | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/insights/metadata-driven-pipelines/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/insights/metadata-driven-pipelines/",
+    "bytes": 28455,
+    "sha256": "9687752a34001adc82bbd49d7be6c029649ef6486cc6a9f01d179471e216f534",
+    "title": "Metadata-driven pipelines need a control plane | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/insights/migration-cutover/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/insights/migration-cutover/",
+    "bytes": 28657,
+    "sha256": "df95992171c92d556f727859b0f7a93d5af2e5a8287b69ee287dc929b64893d5",
+    "title": "A migration needs an acceptance boundary before a cutover date | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/insights/serverless-or-containers/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/insights/serverless-or-containers/",
+    "bytes": 28701,
+    "sha256": "206a9dd1fd2d7aada9df5d9e08907fa8027b588aa9c3d87c83e1a32f11a61d81",
+    "title": "Choose a runtime from the workload boundary | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/insights/tenant-boundaries/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/insights/tenant-boundaries/",
+    "bytes": 28984,
+    "sha256": "66c3e541736eded2265634f46c5cc0ae53fa09ce1e381daa7a0413f28d4105e9",
+    "title": "Tenant isolation must survive every boundary | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/products/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/products/",
+    "bytes": 23210,
+    "sha256": "799363660c0590bec7f40fd8d9e07f615a87df05a26a5155a94ec538ca4e6ed0",
+    "title": "Products | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/products/meet-date-party/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/products/meet-date-party/",
+    "bytes": 34580,
+    "sha256": "2032ea0b6c0df5f48cf23f97df26dc5147528ab49d47fbd9fc3628c7c32545d2",
+    "title": "Meet-Date-Party | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/products/remote-ai-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/products/remote-ai-platform/",
+    "bytes": 35033,
+    "sha256": "14de816fedd3d4308e2d4faec630cef6882595bd3b89ecfd168c37e4103af4e2",
+    "title": "Remote AI Platform | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/",
+    "bytes": 77265,
+    "sha256": "ca7f260e9a7aa38af88a11326ab78307270046d841d8505bc067705533875c02",
+    "title": "Projects &amp; Case Studies | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/api-system-integration/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/api-system-integration/",
+    "bytes": 47153,
+    "sha256": "3dc43aa19ac032f2276bc3bbbba7f6a9967d7811b7d30360b7b2adf58885ed40",
+    "title": "Eightfold \u2013 HCM &amp; Taleo Integration | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/aws-data-anamoly-intelligence-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/aws-data-anamoly-intelligence-platform/",
+    "bytes": 46596,
+    "sha256": "1cdeab217ef1cf564cebc116bbc7868dc8e483774395140455f212e198c6b3be",
+    "title": "SignalWatch AI \u2014 Time-Series Anomaly Intelligence | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/aws-engineering-knowledge-chatbot/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/aws-engineering-knowledge-chatbot/",
+    "bytes": 46673,
+    "sha256": "7e3d09625fd6753641c8b02eea76e28b1912482c063cb88ec2ba0215b6c7b148",
+    "title": "EngineerGPT \u2014 Engineering Knowledge Copilot | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/aws-flat-file-archival-lakehouse/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/aws-flat-file-archival-lakehouse/",
+    "bytes": 46810,
+    "sha256": "fa63ff11f5c31574aa6758896140f808ffff1f8f254e414a9ec6a1e55673824f",
+    "title": "Flat File Archival Lakehouse | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/aws-lakehouse-conversational-analytics/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/aws-lakehouse-conversational-analytics/",
+    "bytes": 47112,
+    "sha256": "329d3949b88e29274fca9af47aad65512f1f8a856fce9256201369296be84853",
+    "title": "LakeChat AI \u2014 Conversational Lakehouse Analytics | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/aws-multidb-archival-governance-lakehouse/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/aws-multidb-archival-governance-lakehouse/",
+    "bytes": 46875,
+    "sha256": "b114066249dd78d771ff5e19cdd5dcfe13ea72c5246553a739f3ce42b377c401",
+    "title": "ArchiveLake \u2014 Multi-Database Governance Lakehouse | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/aws-rdbms-archival-governance-lakehouse/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/aws-rdbms-archival-governance-lakehouse/",
+    "bytes": 46191,
+    "sha256": "665797c5f918b296c33b8a0fb242225232267bcbc60e8b43b622b9bb295329bd",
+    "title": "Archive-IO \u2014 Governed RDBMS Archival | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/ciam-data-ingestion/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/ciam-data-ingestion/",
+    "bytes": 48627,
+    "sha256": "efac24fed6d424dc172cc3e8a3473143205fbd919ecfae783e115bba9b988ccf",
+    "title": "Customer Identity &amp; Access Analytics Data Platform | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/csv-to-api-migration/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/csv-to-api-migration/",
+    "bytes": 48259,
+    "sha256": "27192650a664d4e60d89a7b664b322739957a78b2e2883edaec3d4db80b490ee",
+    "title": "Taleo New Hire \u2013 HCM Migration | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/data-extract-report-migration/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/data-extract-report-migration/",
+    "bytes": 47397,
+    "sha256": "543e19af98a03ac9022016a9e7bc22c43d5abb973d3d63522e2a649e593a9d1d",
+    "title": "HCM Data Extract &amp; Report \u2013 Taleo Migration | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/database-archival-solution/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/database-archival-solution/",
+    "bytes": 49038,
+    "sha256": "4b6bf45ea1a4204928d70fd61c000614f66cceac4de10cb2082d38f5d95c61e6",
+    "title": "Enterprise Database Archival &amp; Restoration | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/followers-only/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/followers-only/",
+    "bytes": 45268,
+    "sha256": "a3e8dadd099cee6d4393a4ebe39a188dcc27a2f97fe89cebbc23ac2c6878f551",
+    "title": "FollowersOnly \u2014 Creator Membership Platform | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/healthcare-application-modernization-on-aws/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/healthcare-application-modernization-on-aws/",
+    "bytes": 49049,
+    "sha256": "42682cc3a547500007880d55ccbdcb8c6863ca2b981a1e2d555eb3a93004e2af",
+    "title": "GT Connect \u2014 Healthcare Application Modernization | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/healthscore-card/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/healthscore-card/",
+    "bytes": 48207,
+    "sha256": "a4c9ef3681508d017903b4def4badd86b3e2a948c65a84a7c91c1885aaaf5d35",
+    "title": "HealthScore \u2014 Automated Reporting Data Platform | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/history-data-migration/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/history-data-migration/",
+    "bytes": 45824,
+    "sha256": "9db06fd92723d7fce2348661b71e354fdd6f54460ba65ff7a2fd771afdac1e82",
+    "title": "Mainframe-to-AWS Historical Data Migration | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/inhouse-cloud-archival-solution/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/inhouse-cloud-archival-solution/",
+    "bytes": 48818,
+    "sha256": "358239f95ea8df4dd931a832965d1ccaca2a59766f80f13664e1942aa5942793",
+    "title": "Enterprise Cloud Data Archival Platform | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/lrl-data-ingestion/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/lrl-data-ingestion/",
+    "bytes": 48522,
+    "sha256": "cb014803ba17bf02b17a2f32983fc42153d4bc3bd4e05e9ef4beb13a6255c40d",
+    "title": "LRL \u2014 Learning Data Ingestion &amp; Integration | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/neobim-cloud-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/neobim-cloud-platform/",
+    "bytes": 46098,
+    "sha256": "ff5403bb27d0b4fe7d640dc944ddf9951346ea98d6e2f8e2f89bea407e981441",
+    "title": "neoBIM \u2014 Cloud Platform &amp; Engineering Infrastructure | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/pliera-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/pliera-platform/",
+    "bytes": 46161,
+    "sha256": "7fbce75d7e8754c814362989d28d942433860fa7986c666cb966eb909f314181",
+    "title": "PLIERA \u2014 Integrated Application &amp; Data Platform | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/projects/remote-ai-platform/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/projects/remote-ai-platform/",
+    "bytes": 46253,
+    "sha256": "dd93657d5b8600de8c3addeefb997056a6d36e432109925ab981e3d29d1b01e0",
+    "title": "Remote AI Platform \u2014 Work, Collaboration &amp; Opportunity | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/resume/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/resume/",
+    "bytes": 27900,
+    "sha256": "bc5508d52927b23ad3b2b9ddeba1a85f8eaab6f4ca8cb8662aad70eadb3f7eea",
+    "title": "Professional Resume | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/resume/architecture/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/resume/architecture/",
+    "bytes": 29319,
+    "sha256": "22360814ea44c3afdb93136e7087914e75c8602e689053dc432d487dd9c232d6",
+    "title": "Cloud architecture profile | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/resume/ats/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/resume/ats/",
+    "bytes": 28210,
+    "sha256": "90f7edc27cf0f5d11549061af3ccd61370b16882349f9b9ec36246144985aa7d",
+    "title": "ATS-friendly engineering profile | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/resume/data/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/resume/data/",
+    "bytes": 29137,
+    "sha256": "b4aeaa84ac997e92a9665d15a74f80750f597841b3e9ee2481a2bfe4dbd3b086",
+    "title": "Data engineering profile | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/resume/software/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/resume/software/",
+    "bytes": 29233,
+    "sha256": "33e97693a5286b0bd9f01433a53539a4f0f183b7aeb251f4852759414a95a307",
+    "title": "Software engineering profile | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/search/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/search/",
+    "bytes": 24307,
+    "sha256": "8711b473b30f7ef3cf6c2e98a956509de2790299b47c3723f846d60350dd0955",
+    "title": "Search | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/",
+    "bytes": 59584,
+    "sha256": "f330325538a7ffe421dd7dc14a1d1f55bb8e94987f024e7455c1f40e07818586",
+    "title": "Software, Cloud, Data &amp; AI Consulting Services | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/applied-ai-data-applications/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/applied-ai-data-applications/",
+    "bytes": 39406,
+    "sha256": "b7e37f0113081cb0031c6883d380efcc886b7d3159e3bcb6097db56c65cfcd0a",
+    "title": "Applied AI &amp; Data-Driven Applications | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/architecture-delivery-review/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/architecture-delivery-review/",
+    "bytes": 39002,
+    "sha256": "d1b8399f6426f433853dab5445b161148952c1ffe018377cad3c1c95742c74b3",
+    "title": "Architecture Review &amp; Technical Delivery Support | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/backend-api-engineering/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/backend-api-engineering/",
+    "bytes": 38976,
+    "sha256": "29e6a8a1b2e66a90197d5ca9d1e79d8c85c0a38f70e4a0e7c0118b4e42026d70",
+    "title": "Backend Systems, APIs &amp; Enterprise Integration | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/cloud-architecture-design/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/cloud-architecture-design/",
+    "bytes": 39330,
+    "sha256": "3bcd8a2418e8973ac8c79cc26fc8b7cd9ce782e6dc10d017b6160d3d72c9240a",
+    "title": "AWS Solution Architecture &amp; Cloud Modernization | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/cloud-cost-optimization/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/cloud-cost-optimization/",
+    "bytes": 38964,
+    "sha256": "3c0c21e7fdc538cc8969be7d7e2a96b0a5936c774acba324c84e3dbf0735e8c8",
+    "title": "Cloud Cost &amp; Performance Optimization | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/cloud-data-security-and-governance/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/cloud-data-security-and-governance/",
+    "bytes": 38976,
+    "sha256": "5364812a757ae1d3551eae9a6dc0fe51dd16bc44f71bb4a4a7da6b2fd4ecedde",
+    "title": "Data Security, Access &amp; Governance | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/cloud-infrastructure-automation/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/cloud-infrastructure-automation/",
+    "bytes": 39392,
+    "sha256": "85b9a2669ef276ddb7a7bdbe8c9b2f137b9410afb98dcad0459140768db3e7a3",
+    "title": "Platform Engineering, DevOps &amp; Infrastructure Automation | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/data-engineering-warehousing/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/data-engineering-warehousing/",
+    "bytes": 39281,
+    "sha256": "e7a5cd9e4aa8f51ebfa810e5f5d696bdb69ab1966e7f16f2fcc4f2e4f821b053",
+    "title": "Data Engineering, Lakehouses &amp; Analytics Platforms | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/multi-cloud-platform-advisory/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/multi-cloud-platform-advisory/",
+    "bytes": 39051,
+    "sha256": "dcd854aab06c728f08f26d1b92b1f73004a669d3b7f74418b2face149a21acda",
+    "title": "Multi-Cloud Platform &amp; Migration Advisory | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/real-time-data-processing/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/real-time-data-processing/",
+    "bytes": 39034,
+    "sha256": "540041a6beb8b1d078bd3bb4d67d87509c4664aa37c654677818cc4e776985bc",
+    "title": "Event-Driven Integration &amp; Data Processing | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/services/software-product-engineering/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/services/software-product-engineering/",
+    "bytes": 39076,
+    "sha256": "91992f738c01384c7b824d6e8378786738f22fccf8ffb4a86d6fd680309178e0",
+    "title": "Software Product &amp; Full-Stack Engineering | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-raja.com/skills/",
+    "status": 200,
+    "finalUrl": "https://gokul-raja.com/skills/",
+    "bytes": 71437,
+    "sha256": "8501e5447f2709c465e901fbd72b972a4719252e2798eec0bc63fa0150da78f7",
+    "title": "Skills &amp; Technical Expertise | Gokul Raja",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-3b62eZnDLHzT871+kv66dhcIWw7PXg686HV27Un4ysI=' 'sha256-4V8utEWqG9X7kWLlw+K1XUdes/NDkX+k9mkibbJ3e8s=' 'sha256-60oyTtTLlRgaf7uAClPQl9ARUFI5B6qh9FFbV0Gd2ok=' 'sha256-U8r863k6iJPpBaQMhICwpQ0q6LZtcPSD9doO673Okr0=' 'sha256-hbQViNQg7icbx22F7U8SHUpGRlryy82YIZcX5caTlA0=' 'sha256-j5niyFVTK6FcMrTQ0pIl4+IasQsnO1DuCt0cF7ss/Lo=' 'sha256-oraZO8lAbBOYeeHEKDm1l1tzZGHLWX8WdEJyYC4+f70=' 'sha256-pSqcbNbeoKoC6+KPf2P5kvvIAsqYjbGfmoiIzkj9mfk=' 'sha256-yJc1Me0wv+qRmi9hbRPBzGleMqECFE+E0xcc4V5qvwg=' 'sha256-z1tViAFWht5quQ1FuqYJlc2+Oup3NZTtj0NSxZpWH1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://gokul-portfolio-227.web.app",
+    "status": 200,
+    "finalUrl": "https://gokul-portfolio-227.web.app",
+    "bytes": 7472,
+    "sha256": "340152c8291636436967864889fd1066954445b88e1e7450e1cec025f4c23457",
+    "title": "Index - Personal Bootstrap Template",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": null,
+      "Cache-Control": "max-age=3600",
+      "X-Content-Type-Options": null,
+      "Referrer-Policy": null
+    }
+  },
+  {
+    "url": "https://remoteaiplatform.com",
+    "status": 200,
+    "finalUrl": "https://remoteaiplatform.com",
+    "bytes": 65887,
+    "sha256": "b853b9011cb8c6e8e65b7f6fad922ab9cae40bf9c867eb496d0c509a4cd97ad2",
+    "title": "Remote Jobs: 10,000 work from home jobs and remote work | Remote AI Platform",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; connect-src 'self' https://api.remoteaiplatform.com https://placeholder.supabase.co https://errors.remoteaiplatform.com; worker-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
+      "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://api.remoteaiplatform.com/health/ready",
+    "status": 200,
+    "finalUrl": "https://api.remoteaiplatform.com/health/ready",
+    "bytes": 843,
+    "sha256": "87fcf0ce705b2c3af717643ad8393c1b79cfdd3e33aa01fb134c9cc6a85f49e7",
+    "title": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "Content-Security-Policy": null,
+      "Cache-Control": null,
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  {
+    "url": "https://meet-date-party.com",
+    "status": 200,
+    "finalUrl": "https://meet-date-party.com",
+    "bytes": 50702,
+    "sha256": "363849a3a00710981ddaaa70edd862f80f09fd7227de9dc284a3f56b0547e0b1",
+    "title": "Meet-Date-Party: events, nightlife and people to go out with",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+      "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "same-origin"
+    }
+  },
+  {
+    "url": "https://meet-date-party.com/api/health/ready",
+    "status": 200,
+    "finalUrl": "https://meet-date-party.com/api/health/ready",
+    "bytes": 36,
+    "sha256": "00f8cd208de7c9f0f0f70ea2501d9e5a70afcb018eb9932bdeb0fb0e5653d977",
+    "title": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "same-origin"
+    }
+  }
+]

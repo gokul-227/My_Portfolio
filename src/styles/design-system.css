@@ -1,7 +1,7 @@
 /* Shared enterprise foundation. global.css remains the compatibility base for existing routes. */
 @font-face {
   font-family: Inter;
-  src: url("/fonts/InterVariable.woff2") format("woff2");
+  src: url("/fonts/InterLatin.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;

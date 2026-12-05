@@ -1,6 +1,11 @@
 ---
 import Icon from "./Icon.astro";
 import { profile, projects, experience } from "../data/profile";
+import { portfolioNavigation } from "../data/navigation";
+const isCurrent = (href: string) =>
+  href === "/"
+    ? Astro.url.pathname === href
+    : Astro.url.pathname.startsWith(href);
 ---
 
 <aside class="profile-rail social-shortcuts" aria-label="Profile navigation">
@@ -11,61 +16,27 @@ import { profile, projects, experience } from "../data/profile";
       <small>View professional profile</small>
     </span>
   </a>
+  <p class="sidebar-profile-detail">Senior Cloud &amp; Software Engineer</p>
+  <p class="sidebar-profile-detail">Berlin, Germany</p>
+  <a class="sidebar-availability" href="/contact/">
+    Discuss a role or project
+  </a>
   <nav class="sidebar-links" aria-label="Explore portfolio">
-    <a href="/" class="active">
-      <span class="sidebar-icon">
-        <Icon name="home" />
-      </span>
-      My professional space
-    </a>
-    <a href="/architecture/">
-      <span class="sidebar-icon">
-        <Icon name="layers" />
-      </span>
-      Architecture & Engineering
-    </a>
-    <a href="/products/">
-      <span class="sidebar-icon">
-        <Icon name="code" />
-      </span>
-      Products & ventures
-    </a>
-    <a href="/experience/">
-      <span class="sidebar-icon">
-        <Icon name="briefcase" />
-      </span>
-      Experience
-    </a>
-    <a href="/projects/">
-      <span class="sidebar-icon">
-        <Icon name="layers" />
-      </span>
-      Projects & case studies<span class="nav-count">{projects.length}</span>
-    </a>
-    <a href="/skills/">
-      <span class="sidebar-icon">
-        <Icon name="code" />
-      </span>
-      Skills & expertise
-    </a>
-    <a href="/services/">
-      <span class="sidebar-icon">
-        <Icon name="cloud" />
-      </span>
-      Consulting services
-    </a>
-    <a href="/education/">
-      <span class="sidebar-icon">
-        <Icon name="education" />
-      </span>
-      Education & learning
-    </a>
-    <a href="/creative/">
-      <span class="sidebar-icon">
-        <Icon name="palette" />
-      </span>
-      Creative practice
-    </a>
+    {portfolioNavigation.map(([href, label, icon]) => (
+      <a
+        href={href}
+        class:list={{ active: isCurrent(href) }}
+        aria-current={isCurrent(href) ? "page" : undefined}
+      >
+        <span class="sidebar-icon">
+          <Icon name={icon} />
+        </span>
+        {label}
+        {href === "/projects/" && (
+          <span class="nav-count">{projects.length}</span>
+        )}
+      </a>
+    ))}
   </nav>
   <div class="sidebar-divider"></div>
   <h2 class="sidebar-heading">Professional links</h2>
@@ -97,3 +68,18 @@ import { profile, projects, experience } from "../data/profile";
     Based in Berlin, Germany
   </p>
 </aside>
+
+<style>
+  .sidebar-profile-detail {
+    margin: 0 8px 8px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .sidebar-availability {
+    display: block;
+    margin: 0 8px 18px;
+    font-size: 12px;
+    font-weight: 650;
+  }
+</style>

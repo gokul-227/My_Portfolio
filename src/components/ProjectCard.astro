@@ -5,15 +5,16 @@ import type { Project } from "../types/content";
 interface Props {
   project: Project;
   compact?: boolean;
+  indexable?: boolean;
 }
-const { project: p, compact = false } = Astro.props;
+const { project: p, compact = false, indexable = true } = Astro.props;
 ---
 
 <article
   class:list={["card project-card", { compact }]}
-  data-project
+  data-project={indexable || undefined}
   data-category={p.category.toLowerCase()}
-  data-search={`${p.title} ${p.summary} ${p.technologies.join(" ")} ${p.organization}`.toLowerCase()}
+  data-search={`${p.category} ${p.category === "Personal" ? "Independent" : "Enterprise"} ${p.title} ${p.summary} ${p.technologies.join(" ")} ${p.organization}`.toLowerCase()}
 >
   <a
     class="project-image"

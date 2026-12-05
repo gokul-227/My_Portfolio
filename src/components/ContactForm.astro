@@ -1,0 +1,80 @@
+---
+import { contactFormsEnabled, contactBriefs } from "../data/contactBriefs";
+import documentAccess from "../data/document-access.json";
+interface Props {
+  brief: (typeof contactBriefs)[number];
+}
+const { brief } = Astro.props;
+---
+
+<form
+  action={documentAccess.endpoint}
+  method="post"
+  data-contact-form
+  data-contact-enabled={String(contactFormsEnabled)}
+>
+  <input type="hidden" name="journey" value={brief.journey} />
+  <input type="hidden" name="language" value="en" data-contact-language />
+  <input type="hidden" name="started" value="0" data-contact-started />
+  <fieldset disabled={!contactFormsEnabled}>
+    <legend>{brief.title}</legend>
+    <label>
+      Your full name
+      <input name="name" required maxlength="120" autocomplete="name" />
+    </label>
+    <label>
+      Email address
+      <input
+        name="email"
+        type="email"
+        required
+        maxlength="254"
+        autocomplete="email"
+      />
+    </label>
+    {brief.fields.map((field) => (
+      <label>
+        {field.label}
+        {"options" in field ? (
+          <select name={field.name} required>
+            <option value="">Select an option</option>
+            {field.options.map(([value, label]) => (
+              <option value={value}>{label}</option>
+            ))}
+          </select>
+        ) : "multiline" in field ? (
+          <textarea
+            name={field.name}
+            required
+            maxlength={field.max}
+            rows="4"
+          ></textarea>
+        ) : (
+          <input
+            name={field.name}
+            required={!("optional" in field)}
+            maxlength={field.max}
+          />
+        )}
+      </label>
+    ))}
+    <div class="contact-honeypot" aria-hidden="true">
+      <label>
+        Leave blank
+        <input name="website" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+    <label class="contact-consent">
+      <input name="consent" type="checkbox" value="yes" required />
+      <span>
+        I consent to my inquiry being verified by email, delivered to Gokul and
+        retained as described above. I understand this does not request
+        employment documents.
+      </span>
+    </label>
+    <button type="submit" class="button primary">
+      Send verification email
+    </button>
+  </fieldset>
+  <p data-contact-status role="status" aria-live="polite"></p>
+</form>

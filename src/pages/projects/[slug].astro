@@ -27,9 +27,34 @@ const value = p.sections.find(
 const overview = p.sections.find(
   (section) => section.title === "Project Overview",
 );
-const sections = p.sections.filter(
-  (section) => section.title !== "Project Overview",
-);
+const sectionOrder = [
+  "Context & problem",
+  "Architecture & system boundaries",
+  "Implemented capabilities",
+  "Data flow",
+  "Design decisions & trade-offs",
+  "Engineering decision review",
+  "Role & contribution",
+  "Security & governance",
+  "Testing & validation",
+  "Operations & delivery",
+  "Outcomes & engineering value",
+  "Delivery scope",
+  "Future directions",
+];
+const sections = p.sections
+  .filter((section) => section.title !== "Project Overview")
+  .sort(
+    (a, b) => sectionOrder.indexOf(a.title) - sectionOrder.indexOf(b.title),
+  );
+const displayTitles: Record<string, string> = {
+  "Context & problem": "Business context",
+  "Architecture & system boundaries": "Architecture overview",
+  "Implemented capabilities": "Technical implementation",
+  "Design decisions & trade-offs": "Architecture decisions",
+  "Role & contribution": "Personal contribution",
+  "Outcomes & engineering value": "Results",
+};
 const sectionId = (title: string) =>
   title
     .toLowerCase()
@@ -118,7 +143,18 @@ const sourceLabel = hasPublicSource
       : "Implementation not publicly linked";
 ---
 
-<Layout title={p.title} description={p.summary}>
+<Layout
+  title={p.title}
+  description={p.summary}
+  structuredData={{
+    "@type": "CreativeWork",
+    name: p.title,
+    description: p.summary,
+    url: `https://gokul-raja.com/projects/${p.slug}/`,
+    author: { "@type": "Person", name: "Gokul Raja" },
+    keywords: p.technologies.join(", "),
+  }}
+>
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a>
     <span aria-hidden="true">/</span>
@@ -276,6 +312,8 @@ const sourceLabel = hasPublicSource
     <summary>In this case study</summary>
     <nav class="section-nav" aria-label="Mobile case study sections">
       <a href="#overview">Project overview</a>
+      <a href="#engineering-requirements">Engineering requirements</a>
+      <a href="#challenges-and-lessons">Challenges and lessons learned</a>
       {sections.map((section) => (
         <a href={`#${sectionId(section.title)}`}>{section.title}</a>
       ))}
@@ -334,13 +372,32 @@ const sourceLabel = hasPublicSource
             )}
           </section>
         )}
+        <section
+          class="card case-study-section"
+          id="engineering-requirements"
+          data-case-study-section
+        >
+          <h2>Engineering requirements</h2>
+          <p>
+            {p.sections.find((section) => section.title === "Context & problem")
+              ?.paragraphs[0] || p.summary}
+          </p>
+          <p class="small muted">
+            Public requirements are limited to the documented case. Project
+            dates, customer acceptance thresholds and separate team
+            responsibilities are not independently recorded here.
+          </p>
+        </section>
         {sections.map((section, index) => (
           <section
             class="card case-study-section"
             id={sectionId(section.title)}
             data-case-study-section
           >
-            <ChapterHeading title={section.title} index={index} />
+            <ChapterHeading
+              title={displayTitles[section.title] || section.title}
+              index={index}
+            />
             {section.paragraphs.map((paragraph) => (
               <p>{paragraph}</p>
             ))}
@@ -362,6 +419,16 @@ const sourceLabel = hasPublicSource
         ))}
       </div>
 
+      <section class="card case-study-section" id="challenges-and-lessons">
+        <h2>Challenges and lessons learned</h2>
+        <p>{insight?.decision}</p>
+        <p>{insight?.review}</p>
+        <p class="small muted">
+          These review questions connect the recorded design decisions to
+          further technical discussion. They are not additional claims of
+          historical incidents or independently measured outcomes.
+        </p>
+      </section>
       {p.category === "Enterprise" && (
         <p class="note">
           This case study summarizes professional engineering work. Enterprise
@@ -449,6 +516,8 @@ const sourceLabel = hasPublicSource
         <h2>In this case study</h2>
         <nav class="section-nav" aria-label="Case study sections">
           <a href="#overview">Project overview</a>
+          <a href="#engineering-requirements">Engineering requirements</a>
+          <a href="#challenges-and-lessons">Challenges and lessons learned</a>
           {sections.map((section) => (
             <a href={`#${sectionId(section.title)}`}>{section.title}</a>
           ))}

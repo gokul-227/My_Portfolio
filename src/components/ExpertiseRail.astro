@@ -1,6 +1,41 @@
 ---
 import Icon from "./Icon.astro";
-import { profile } from "../data/profile";
+import { profile, projects } from "../data/profile";
+import cases from "../data/architecture.json";
+import { products } from "../data/products";
+const segments = Astro.url.pathname.split("/").filter(Boolean);
+const section = segments[0] || "home";
+const current = projects.find((project) => project.slug === segments[1]);
+const related =
+  section === "products"
+    ? products.map((product) => ({
+        title: product.name,
+        href: `/products/${product.slug}/`,
+      }))
+    : section === "architecture" || section === "insights"
+      ? cases
+          .slice(0, 3)
+          .map((item) => ({
+            title: item.title,
+            href: `/architecture/${item.slug}/`,
+          }))
+      : (current
+          ? projects
+              .filter(
+                (project) =>
+                  project.slug !== current.slug &&
+                  project.technologies.some((technology) =>
+                    current.technologies.includes(technology),
+                  ),
+              )
+              .slice(0, 3)
+          : projects
+              .filter((project) => project.category === "Enterprise")
+              .slice(0, 3)
+        ).map((project) => ({
+          title: project.title,
+          href: `/projects/${project.slug}/`,
+        }));
 ---
 
 <aside
@@ -31,6 +66,23 @@ import { profile } from "../data/profile";
       <br />
       Europe/Berlin · Google Meet
     </p>
+  </section>
+  <section class="card rail-section contextual-evidence">
+    <h2>
+      {current
+        ? "Related engineering case studies"
+        : section === "products"
+          ? "Products & ventures"
+          : section === "architecture" || section === "insights"
+            ? "Architecture highlights"
+            : "Featured enterprise projects"}
+    </h2>
+    <nav class="section-nav" aria-label="Related engineering evidence">
+      {related.map((item) => (
+        <a href={item.href}>{item.title}</a>
+      ))}
+    </nav>
+    {current && <p class="small muted">{current.organization}</p>}
   </section>
   <section class="card rail-section">
     <h2>How I can contribute</h2>
@@ -106,6 +158,17 @@ import { profile } from "../data/profile";
       </span>
       <Icon name="external" size={15} />
     </a>
+  </section>
+  <section class="card rail-section">
+    <h2>Recruiter quick view</h2>
+    <p>Berlin, Germany · Experience since 2018</p>
+    <div class="section-nav">
+      <a href={profile.resume} download="Gokul-Raja-Resume.pdf">
+        Download resume
+      </a>
+      <a href="/experience/">Career journey</a>
+      <a href="/contact/#hiring-inquiry">Discuss an engineering opportunity</a>
+    </div>
   </section>
   <section class="card rail-section rail-education">
     <h2>Education</h2>

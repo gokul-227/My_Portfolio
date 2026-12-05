@@ -203,7 +203,7 @@ function contactField_(input,key,max,required,language) {
 function submitContact(input) {
  const language=language_(input&&input.language);
  return withLock_(()=>{
-  if(!props_().getProperty('contactsReady'))throw Error(contactText_('Contact forms are not available yet. Please email '+OWNER_EMAIL+'.','Kontaktformulare sind noch nicht verfügbar. Bitte schreiben Sie an '+OWNER_EMAIL+'.',language));
+  if(props_().getProperty('contactsReady')!=='true')throw Error(contactText_('Contact forms are not available yet. Please email '+OWNER_EMAIL+'.','Kontaktformulare sind noch nicht verfügbar. Bitte schreiben Sie an '+OWNER_EMAIL+'.',language));
   if(!input || input.website || !Number.isFinite(Number(input.started)) || Date.now()-Number(input.started)<3000 || Date.now()-Number(input.started)>DAY)throw Error(contactText_('Please reload the form and try again.','Bitte laden Sie das Formular neu und versuchen Sie es erneut.',language));
   const journey=contactField_(input,'journey',20,true,language), fields=CONTACT_FIELDS[journey];if(!Array.isArray(fields))throw Error(contactError_(language));
   const name=contactField_(input,'name',120,true,language),email=contactField_(input,'email',254,true,language).toLowerCase();

@@ -280,3 +280,12 @@ test('owner alias is not an authentication identity; private owner property and 
  const status=s.context.doGet({parameter:{action:'status'}}).html;assert.match(status,/contact-v1/);assert.doesNotMatch(status,/owner@example|file:|Hash|token/);
  assert.match(s.context.doPost({parameter:{journey:'hiring',language:'de'}}).html,/Kontaktformulare sind noch nicht verfügbar/);
 });
+
+test('contact activation fails closed for persisted false and malformed readiness values',()=>{
+ for(const value of ['false','0','TRUE','enabled','']) {
+  const s=service();s.records.set('contactsReady',value);
+  assert.throws(()=>s.context.submitContact(contactInput(s)),/not available/);
+  assert.equal(s.mail.length,0);
+  assert.equal([...s.records.keys()].some(key=>key.startsWith('contact:')),false);
+ }
+});

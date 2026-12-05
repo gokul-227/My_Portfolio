@@ -1,3 +1,9 @@
+# Source visibility refresh — 5 December 2026
+
+Authenticated GitHub repository metadata confirms Meet-Date-Party and AWS-Lakehouse-Conversational-Analytics are private. Their anonymous links return 404. Public source buttons are removed for these destinations while the repository pointers remain in private source data and the technical case studies remain intact. Historical public-visibility statements below are superseded by this check. Remote AI Platform remains anonymously accessible.
+
+---
+
 # Product dossiers: source and runtime evidence
 
 Checked 4 December 2026. Research was read-only; no product repository, account, deployment or provider configuration was changed. Public visibility and health are narrower evidence than authenticated end-to-end acceptance. The portfolio contact remains `contact@gokul-raja.com`.

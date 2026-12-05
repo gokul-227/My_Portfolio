@@ -1,4 +1,6 @@
 ---
+import ProfileCard from "../components/ProfileCard.astro";
+import NetworkContext from "../components/NetworkContext.astro";
 import Navigation from "../components/Navigation.astro";
 import Icon from "../components/Icon.astro";
 import { profile } from "../data/profile";
@@ -10,6 +12,7 @@ import "../styles/premium.css";
 import "../styles/editorial.css";
 import "../styles/consistency.css";
 import "../styles/enterprise.css";
+import "../styles/network.css";
 interface Props {
   title: string;
   description?: string;
@@ -24,6 +27,7 @@ const {
   noindex = false,
   structuredData,
 } = Astro.props;
+const isArticle = structuredData?.["@type"] === "TechArticle";
 const segments = Astro.url.pathname.split("/").filter(Boolean);
 const sectionNames: Record<string, string> = {
   architecture: "Architecture & Engineering",
@@ -70,7 +74,7 @@ const canonical = new URL(
     <meta charset="UTF-8" />
     <link
       rel="preload"
-      href="/fonts/InterVariable.woff2"
+      href="/fonts/InterLatin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -94,7 +98,7 @@ const canonical = new URL(
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={`${title} | Gokul Raja`} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={isArticle ? "article" : "website"} />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:locale:alternate" content="de_DE" />
     <meta property="og:url" content={canonical} />
@@ -185,10 +189,23 @@ const canonical = new URL(
     </div>
     <main
       id="main"
-      class:list={["page-shell", { "wide-shell": wide }]}
+      class:list={[
+        "page-shell",
+        { "wide-shell": wide, "network-shell": !wide },
+      ]}
       tabindex="-1"
     >
-      <slot />
+      {wide ? (
+        <slot />
+      ) : (
+        <div class="network-page-layout">
+          <ProfileCard />
+          <div class="network-page-content">
+            <slot />
+          </div>
+          <NetworkContext />
+        </div>
+      )}
     </main>
     <footer class="site-footer">
       <div>

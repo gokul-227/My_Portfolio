@@ -94,6 +94,8 @@ test("all project filters, search, empty state and reset work together", async (
     (project) => project.slug === "aws-engineering-knowledge-chatbot",
   )!.title;
   await page.goto("/projects/");
+  await expect(page.locator("[data-project]:visible")).toHaveCount(12);
+  await page.locator("#more-projects").click();
   await expect(page.locator("[data-project]:visible")).toHaveCount(
     projects.length,
   );
@@ -141,10 +143,7 @@ test("theme follows system, persists manual choice and responds to system change
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page
-    .getByRole("navigation", { name: "Main navigation" })
-    .getByRole("link", { name: "About", exact: true })
-    .click();
+  await page.locator('.sidebar-links a[href="/about/"]').click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByLabel("Color theme").selectOption("system");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -313,12 +312,8 @@ test("private project repositories are identified without sending visitors to in
     0,
   );
   await page.goto("/projects/aws-lakehouse-conversational-analytics/");
-  await expect(
-    page.getByRole("link", { name: "View on GitHub" }),
-  ).toHaveAttribute(
-    "href",
-    "https://github.com/gokul-227/AWS-Lakehouse-Conversational-Analytics",
-  );
+  await expect(page.getByText("Source code is held in a private repository.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "View on GitHub" })).toHaveCount(0);
 });
 
 for (const theme of ["light", "dark"] as const) {
@@ -395,15 +390,15 @@ test("current role and new engineering projects are represented with complete ca
       expect((await section.innerText()).trim().length).toBeGreaterThan(60);
     }
     for (const heading of [
-      "Context & problem",
-      "Role & contribution",
-      "Architecture & system boundaries",
+      "Business context",
+      "Personal contribution",
+      "Architecture overview",
       "Data flow",
-      "Design decisions & trade-offs",
+      "Architecture decisions",
       "Security & governance",
       "Testing & validation",
       "Operations & delivery",
-      "Outcomes & engineering value",
+      "Results",
     ]) {
       await expect(
         sections.getByRole("heading", { name: heading, exact: true }),
@@ -451,7 +446,7 @@ test("profile identity and current professional summary remain visible on the ho
 }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Engineering cloud platforms. Architecting reliable software.",
+    "Gokul Raja",
   );
   const hero = page.locator(".executive-hero");
   await expect(
@@ -471,7 +466,12 @@ test("profile identity and current professional summary remain visible on the ho
     "src",
     "/images/gokul-raja.webp",
   );
-  await expect(page.getByText(/neoBIM/).first()).toBeVisible();
+  await expect(
+    page
+      .locator(".social-career")
+      .getByText(/neoBIM/)
+      .first(),
+  ).toBeVisible();
 });
 
 test("all seven original certification records are linked and unchanged", async ({

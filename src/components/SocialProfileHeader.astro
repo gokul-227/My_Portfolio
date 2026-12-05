@@ -8,88 +8,6 @@ import { profile } from "../data/profile";
   class="card social-profile executive-hero"
   aria-label="Gokul Raja professional profile"
 >
-  <div class="social-profile-content">
-    <div class="executive-person">
-      <img
-        class="social-avatar"
-        src="/images/gokul-raja.webp"
-        alt="Gokul Raja"
-        width="144"
-        height="144"
-        fetchpriority="high"
-      />
-      <div>
-        <p class="profile-name">{profile.name}</p>
-        <p class="executive-role">Senior Cloud &amp; Software Engineer</p>
-      </div>
-      <div class="current-employer">
-        <span class="company-mark">nB</span>
-        <div>
-          <strong>neoBIM</strong>
-          <span>Platform & cloud engineering</span>
-        </div>
-      </div>
-    </div>
-    <div class="profile-identity">
-      <p class="executive-kicker">SOFTWARE ARCHITECTURE · ENGINEERING DELIVERY</p>
-      <h1>Engineering cloud platforms. Architecting reliable software.</h1>
-      <p class="identity-headline">
-        Senior Cloud &amp; Software Engineer · AWS Solution Architect
-      </p>
-      <p class="executive-thesis">
-        I turn complex business and technical constraints into architecture
-        teams can implement—then build the software, data platforms and cloud
-        foundations that carry it into production.
-      </p>
-      <p class="identity-specialisms">
-        Cloud platforms · Enterprise data · Backend systems · Product engineering
-      </p>
-      <div class="identity-location">
-        <Icon name="pin" size={15} />
-        <span>{profile.location}</span>
-        <span aria-hidden="true">·</span>
-        <span>Experience since 2018</span>
-        <span aria-hidden="true">·</span>
-        <a href="/contact/">Contact info</a>
-      </div>
-      <p class="identity-specialisms eligibility-note">
-        EU Blue Card holder; details on request
-      </p>
-    </div>
-    <div class="profile-actions">
-      <a class="button primary" href="/projects/">
-        Explore engineering work
-      </a>
-      <a class="button outline" href="/contact/#consulting-inquiry">
-        Discuss a consulting project
-      </a>
-      <a class="button secondary" href={profile.booking}>
-        Book a 30-minute call
-      </a>
-      <a
-        class="button secondary"
-        href={profile.resume}
-        download="Resume_Gokul.pdf"
-      >
-        <Icon name="download" size={16} />
-        Download resume
-      </a>
-    </div>
-    <div class="executive-evidence">
-      <a href="/experience/">
-        <span>Professional delivery</span>
-        <strong>Cloud platforms & enterprise engineering delivery</strong>
-      </a>
-      <a href="/architecture/">
-        <span>Architectural reasoning</span>
-        <strong>System boundaries, trade-offs & production readiness</strong>
-      </a>
-      <a href="/products/">
-        <span>Independent ownership</span>
-        <strong>Product intent carried through implementation</strong>
-      </a>
-    </div>
-  </div>
   <div class="social-cover hero-blueprint">
     <div class="blueprint-heading">
       <div>
@@ -128,6 +46,96 @@ import { profile } from "../data/profile";
     <a class="blueprint-link" href="/architecture/">
       Explore the architecture portfolio <span aria-hidden="true">↗</span>
     </a>
+  </div>
+  <div class="social-profile-content">
+    <div class="executive-person">
+      <img
+        class="social-avatar"
+        src="/images/gokul-raja.webp"
+        alt="Gokul Raja"
+        width="144"
+        height="144"
+        fetchpriority="high"
+      />
+      <div>
+        <h1 class="profile-name">{profile.name}</h1>
+        <p class="executive-role">Senior Cloud &amp; Software Engineer</p>
+      </div>
+      <div class="current-employer">
+        <span class="company-mark">nB</span>
+        <div>
+          <strong>neoBIM</strong>
+          <span>Platform & cloud engineering</span>
+        </div>
+      </div>
+    </div>
+    <div class="profile-identity">
+      <p class="executive-kicker">
+        SOFTWARE ARCHITECTURE · ENGINEERING DELIVERY
+      </p>
+      <h2 class="profile-tagline">
+        Engineering cloud platforms. Architecting reliable software.
+      </h2>
+      <p class="identity-headline">
+        Senior Cloud &amp; Software Engineer · AWS Solution Architect
+      </p>
+      <p class="executive-thesis">
+        I turn complex business and technical constraints into architecture
+        teams can implement—then build the software, data platforms and cloud
+        foundations that carry it into production.
+      </p>
+      <p class="identity-specialisms">
+        AWS Solution Architecture · System Design · Backend · Data · DevOps
+      </p>
+      <div class="identity-location">
+        <Icon name="pin" size={15} />
+        <span>{profile.location}</span>
+        <span aria-hidden="true">·</span>
+        <span>Experience since 2018</span>
+        <span aria-hidden="true">·</span>
+        <a href="/contact/">Contact info</a>
+      </div>
+      <p class="identity-specialisms">
+        Independent Founder &amp; SaaS Product Engineer
+      </p>
+      <p class="identity-specialisms">Open to remote European opportunities</p>
+      <p class="identity-specialisms eligibility-note">
+        EU Blue Card holder; details on request
+      </p>
+    </div>
+    <div class="profile-actions">
+      <a class="button primary" href="/projects/">
+        Explore engineering work
+      </a>
+      <a class="button outline" href="/contact/#consulting-inquiry">
+        Discuss a consulting project
+      </a>
+      <a class="button secondary" href={profile.booking}>
+        Book a 30-minute call
+      </a>
+      <a
+        class="button secondary"
+        href={profile.resume}
+        download="Resume_Gokul.pdf"
+      >
+        <Icon name="download" size={16} />
+        Download resume
+      </a>
+    </div>
+    <div class="executive-evidence">
+      <a href="/experience/">
+        <span>Professional delivery</span>
+        <strong>Cloud platforms & enterprise engineering delivery</strong>
+      </a>
+      <a href="/architecture/">
+        <span>Architectural reasoning</span>
+        <strong>System boundaries, trade-offs & production readiness</strong>
+      </a>
+      <a href="/products/">
+        <span>Independent ownership</span>
+        <strong>Product intent carried through implementation</strong>
+      </a>
+    </div>
   </div>
   <div class="profile-technology-strip">
     {[

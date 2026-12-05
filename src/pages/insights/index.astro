@@ -1,7 +1,24 @@
 ---
+import InsightCard from "../../components/InsightCard.astro";
 import Layout from "../../layouts/Layout.astro";
 import PageHeading from "../../components/PageHeading.astro";
 import { insights } from "../../data/insights";
+const articleTopics: Record<string, string> = {
+  "metadata-driven-pipelines": "aws architecture data",
+  "serverless-or-containers": "aws architecture devops system-design",
+  "tenant-boundaries": "backend saas ai",
+  "migration-cutover": "aws data system-design",
+};
+const categories = [
+  ["aws", "AWS"],
+  ["architecture", "Architecture"],
+  ["backend", "Backend"],
+  ["data", "Data Engineering"],
+  ["devops", "DevOps"],
+  ["system-design", "System Design"],
+  ["saas", "SaaS"],
+  ["ai", "AI"],
+];
 ---
 
 <Layout
@@ -13,21 +30,27 @@ import { insights } from "../../data/insights";
     title="Notes on the decisions behind reliable systems."
     description="Practical analysis of data pipelines, runtime choices, tenant boundaries and migration acceptance. These are design notes, not additional client-delivery claims."
   />
-  <div class="insight-collection">
+  <nav class="tag-list insight-filters" aria-label="Article categories">
+    <a
+      class="tag"
+      href="#articles"
+      data-insight-filter="all"
+      aria-current="true"
+    >
+      All articles
+    </a>
+    {categories.map(([key, label]) => (
+      <a class="tag" href="#articles" data-insight-filter={key}>
+        {label}
+      </a>
+    ))}
+  </nav>
+  <p id="article-status" role="status" aria-live="polite"></p>
+  <div class="insight-collection" id="articles">
     {insights.map((article) => (
-      <article class="card card-pad">
-        <p class="eyebrow">{article.kind}</p>
-        <h2>
-          <a href={`/insights/${article.slug}/`}>{article.title}</a>
-        </h2>
-        <p>{article.summary}</p>
-        <p class="small muted">
-          <time datetime={article.published}>Published 4 December 2026</time>
-        </p>
-        <a class="text-link" href={`/insights/${article.slug}/`}>
-          Read the engineering note
-        </a>
-      </article>
+      <div data-article-topics={articleTopics[article.slug]}>
+        <InsightCard article={article} />
+      </div>
     ))}
   </div>
 </Layout>
@@ -55,3 +78,30 @@ import { insights } from "../../data/insights";
     }
   }
 </style>
+
+<script>
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>("[data-insight-filter]"),
+  ];
+  const cards = [
+    ...document.querySelectorAll<HTMLElement>("[data-article-topics]"),
+  ];
+  for (const link of links)
+    link.addEventListener("click", () => {
+      const topic = link.dataset.insightFilter;
+      for (const card of cards)
+        card.hidden =
+          topic !== "all" &&
+          !card.dataset.articleTopics?.split(" ").includes(topic || "");
+      for (const other of links) {
+        if (other === link) other.setAttribute("aria-current", "true");
+        else other.removeAttribute("aria-current");
+      }
+      const status = document.querySelector("#article-status");
+      if (status)
+        status.textContent =
+          document.documentElement.lang === "de"
+            ? `${cards.filter((card) => !card.hidden).length} Beiträge`
+            : `${cards.filter((card) => !card.hidden).length} articles`;
+    });
+</script>

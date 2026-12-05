@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import ArchitectureFigure from "../../components/ArchitectureFigure.astro";
 import PageHeading from "../../components/PageHeading.astro";
 import cases from "../../data/architecture.json";
 const categories = [
@@ -24,7 +25,7 @@ const categories = [
 >
   <PageHeading
     eyebrow="Architecture & Engineering"
-    title="The decisions behind a dependable system."
+    title="Architecture, System Design & Engineering Decisions"
     description="Architecture decisions, system boundaries and operational trade-offs: professional case representations, repository-backed products and clearly labelled reference designs."
   />
   <section
@@ -68,20 +69,44 @@ const categories = [
       architectures refer to inspected repositories. Reference designs explain
       an approach and are explicitly not claims of customer delivery.
     </p>
-    <div class="tag-list">
+    <nav class="tag-list" aria-label="Architecture categories">
+      <a
+        class="tag"
+        href="#architecture-gallery"
+        data-architecture-filter="all"
+        aria-current="true"
+      >
+        All architecture
+      </a>
       {categories.map((c) => (
-        <span class="tag">{c}</span>
+        <a
+          class="tag"
+          href="#architecture-gallery"
+          data-architecture-filter={c}
+        >
+          {c}
+        </a>
       ))}
-    </div>
+    </nav>
   </section>
-  <div class="dossier-grid">
+  <p id="architecture-count" role="status" aria-live="polite"></p>
+  <div class="dossier-grid" id="architecture-gallery">
     {cases.map((c) => (
-      <article class="card card-pad">
+      <article
+        class="card card-pad"
+        data-architecture-tags={c.tags.join(" ").toLowerCase()}
+        data-architecture-slug={c.slug}
+      >
         <p class="eyebrow">{c.status}</p>
         <h2>
           <a href={`/architecture/${c.slug}/`}>{c.title}</a>
         </h2>
         <p>{c.summary}</p>
+        <ArchitectureFigure
+          title={c.title}
+          nodes={c.nodes}
+          boundary={c.status}
+        />
         <div class="tag-list">
           {c.tags.map((tag) => (
             <span class="tag">{tag}</span>
@@ -139,3 +164,65 @@ const categories = [
     }
   }
 </style>
+
+<script>
+  const cards = [
+    ...document.querySelectorAll<HTMLElement>("[data-architecture-tags]"),
+  ];
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>(
+      "[data-architecture-filter]",
+    ),
+  ];
+  const mappings: Record<string, string[]> = {
+    "AWS architecture": [
+      "enterprise-archival-platform",
+      "resilient-serverless-ingestion",
+      "multi-account-landing-zone",
+    ],
+    "Enterprise applications": ["enterprise-api-integration"],
+    "Distributed systems": [
+      "remote-ai-workspace",
+      "resilient-serverless-ingestion",
+    ],
+    "Backend architecture": [
+      "enterprise-api-integration",
+      "remote-ai-workspace",
+    ],
+    "Data platforms": ["enterprise-archival-platform"],
+    "Lakehouse architecture": ["enterprise-archival-platform"],
+    "Migration & modernization": [
+      "enterprise-archival-platform",
+      "multi-account-landing-zone",
+    ],
+    "Event-driven systems": ["resilient-serverless-ingestion"],
+    "Serverless architecture": ["resilient-serverless-ingestion"],
+    "Multi-tenant SaaS": ["remote-ai-workspace"],
+    "Security architecture": [
+      "multi-account-landing-zone",
+      "remote-ai-workspace",
+    ],
+    "DevOps & platform engineering": [
+      "multi-account-landing-zone",
+      "remote-ai-workspace",
+    ],
+  };
+  for (const link of links)
+    link.addEventListener("click", () => {
+      const filter = link.dataset.architectureFilter || "all";
+      for (const card of cards)
+        card.hidden =
+          filter !== "all" &&
+          !mappings[filter]?.includes(card.dataset.architectureSlug || "");
+      for (const item of links) {
+        if (item === link) item.setAttribute("aria-current", "true");
+        else item.removeAttribute("aria-current");
+      }
+      const count = document.querySelector("#architecture-count");
+      if (count)
+        count.textContent =
+          document.documentElement.lang === "de"
+            ? `${cards.filter((card) => !card.hidden).length} Architekturbeispiele`
+            : `${cards.filter((card) => !card.hidden).length} architecture entries`;
+    });
+</script>

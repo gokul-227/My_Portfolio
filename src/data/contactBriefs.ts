@@ -1,5 +1,5 @@
 /** Enable only after the deployed runtime reports contact-v1 and an authorized self-test succeeds. */
-export const contactFormsEnabled = false;
+export const contactFormsEnabled = true;
 export const contactBriefs = [
   {
     journey: "hiring",
@@ -53,7 +53,21 @@ export const contactBriefs = [
         multiline: true,
       },
       { name: "stack", label: "Existing technology stack", max: 300 },
-      { name: "service", label: "Required service", max: 300 },
+      {
+        name: "service",
+        label: "Required service",
+        options: [
+          ["aws-architecture", "AWS solution architecture"],
+          ["cloud-migration", "Cloud migration & modernization"],
+          ["backend", "Backend engineering"],
+          ["data-engineering", "Data engineering"],
+          ["devops", "DevOps & platform engineering"],
+          ["system-design", "System design consulting"],
+          ["saas", "SaaS product development"],
+          ["maintenance", "Cloud Maintenance & Optimization"],
+          ["ai", "AI Integration"],
+        ],
+      },
       { name: "scope", label: "Project scope", max: 1800, multiline: true },
       { name: "timeline", label: "Timeline", max: 300 },
       {

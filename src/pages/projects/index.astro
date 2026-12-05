@@ -29,6 +29,25 @@ const projectTopics = (project: (typeof projects)[number]) => {
     )
   )
     topics.push("saas");
+  if (
+    [
+      "data-extract-report-migration",
+      "csv-to-api-migration",
+      "healthcare-application-modernization-on-aws",
+      "history-data-migration",
+      "inhouse-cloud-archival-solution",
+    ].includes(project.slug)
+  )
+    topics.push("migration");
+  if (
+    [
+      "healthcare-application-modernization-on-aws",
+      "inhouse-cloud-archival-solution",
+      "api-system-integration",
+      "csv-to-api-migration",
+    ].includes(project.slug)
+  )
+    topics.push("modernization");
   return topics.join(" ");
 };
 const topicFilters = [
@@ -40,6 +59,8 @@ const topicFilters = [
   { key: "design", label: "System Design" },
   { key: "ai", label: "AI" },
   { key: "saas", label: "SaaS" },
+  { key: "migration", label: "Migration" },
+  { key: "modernization", label: "Modernization" },
 ];
 ---
 
@@ -49,9 +70,100 @@ const topicFilters = [
 >
   <PageHeading
     eyebrow="SELECTED WORK & EXPLORATIONS"
-    title="Engineering decisions. Production systems. Evidence."
-    description="Review 20 engineering case studies through the problem, system boundaries, implementation decisions, operational controls and documented outcomes. Enterprise delivery and independent product work are clearly distinguished."
+    title="Engineering Portfolio"
+    description="Enterprise platforms, cloud architectures, data systems, backend applications and independent products."
   />
+  <div class="card filter-bar" id="project-controls" hidden>
+    <div class="filter-buttons" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">
+        All projects
+      </button>
+      <button type="button" data-filter="enterprise" aria-pressed="false">
+        Enterprise
+      </button>
+      <button type="button" data-filter="personal" aria-pressed="false">
+        Independent
+      </button>
+    </div>
+    <div
+      class="filter-buttons topic-filters"
+      role="group"
+      aria-label="Filter by technical focus"
+    >
+      <button type="button" data-topic="all" aria-pressed="true">
+        Every technical focus
+      </button>
+      {topicFilters.map((topic) => (
+        <button type="button" data-topic={topic.key} aria-pressed="false">
+          {topic.label}
+        </button>
+      ))}
+    </div>
+    <label class="search-field">
+      <Icon name="search" size={18} />
+      <span class="sr-only">Search projects</span>
+      <input
+        type="search"
+        id="project-search"
+        placeholder="Search projects or technology"
+        aria-label="Search projects"
+      />
+    </label>
+  </div>
+  <p class="small muted">
+    Technical filters reflect the recorded stack. System Design includes cases
+    with a technical diagram; SaaS identifies application-platform and
+    membership-product work.
+  </p>
+  <p class="results-count" id="results-count" role="status" aria-live="polite">
+    {projects.length} projects
+  </p>
+  <section class="catalogue-featured" id="catalogue-featured">
+    <h2>Featured enterprise projects</h2>
+    <div class="project-grid">
+      {projects
+        .filter((project) =>
+          [
+            "inhouse-cloud-archival-solution",
+            "neobim-cloud-platform",
+            "pliera-platform",
+            "api-system-integration",
+            "healthcare-application-modernization-on-aws",
+          ].includes(project.slug),
+        )
+        .map((project) => (
+          <ProjectCard project={project} compact indexable={false} />
+        ))}
+    </div>
+  </section>
+  <h2>Complete project collection</h2>
+  <div class="button-row catalogue-view-controls" hidden>
+    <button
+      class="button secondary"
+      id="compact-catalogue"
+      type="button"
+      aria-pressed="false"
+    >
+      Compact project view
+    </button>
+  </div>
+  <div class="project-grid">
+    {projects.map((p) => (
+      <div class="project-topic-wrap" data-topics={projectTopics(p)}>
+        <ProjectCard project={p} />
+      </div>
+    ))}
+  </div>
+  <button class="button secondary" id="more-projects" hidden>
+    Show more projects
+  </button>
+  <div class="card empty-state" id="empty-projects" hidden>
+    <h2>No matching projects</h2>
+    <p class="muted">Try another keyword or reset the filters.</p>
+    <button class="button secondary" id="reset-projects">
+      Reset filters
+    </button>
+  </div>
   <section
     class="discovery-grid"
     aria-label="Explore work by engineering challenge"
@@ -116,65 +228,38 @@ const topicFilters = [
       future directions are separated from documented capabilities.
     </p>
   </section>
-  <div class="card filter-bar" id="project-controls" hidden>
-    <div class="filter-buttons" role="group" aria-label="Filter projects">
-      <button type="button" data-filter="all" aria-pressed="true">
-        All projects
-      </button>
-      <button type="button" data-filter="enterprise" aria-pressed="false">
-        Enterprise
-      </button>
-      <button type="button" data-filter="personal" aria-pressed="false">
-        Independent
-      </button>
-    </div>
-    <div
-      class="filter-buttons topic-filters"
-      role="group"
-      aria-label="Filter by technical focus"
-    >
-      <button type="button" data-topic="all" aria-pressed="true">
-        Every technical focus
-      </button>
-      {topicFilters.map((topic) => (
-        <button type="button" data-topic={topic.key} aria-pressed="false">
-          {topic.label}
-        </button>
-      ))}
-    </div>
-    <label class="search-field">
-      <Icon name="search" size={18} />
-      <span class="sr-only">Search projects</span>
-      <input
-        type="search"
-        id="project-search"
-        placeholder="Search projects or technology"
-        aria-label="Search projects"
-      />
-    </label>
-  </div>
-  <p class="small muted">
-    Technical filters reflect the recorded stack. System Design includes cases
-    with a technical diagram; SaaS identifies application-platform and
-    membership-product work.
-  </p>
-  <p class="results-count" id="results-count" role="status" aria-live="polite">
-    {projects.length} projects
-  </p>
-  <div class="project-grid">
-    {projects.map((p) => (
-      <div class="project-topic-wrap" data-topics={projectTopics(p)}>
-        <ProjectCard project={p} />
-      </div>
-    ))}
-  </div>
-  <div class="card empty-state" id="empty-projects" hidden>
-    <h2>No matching projects</h2>
-    <p class="muted">Try another keyword or reset the filters.</p>
-    <button class="button secondary" id="reset-projects">
-      Reset filters
-    </button>
-  </div>
+  <details class="card card-pad catalogue-groups">
+    <summary>Browse by professional context</summary>
+    <h2>Featured enterprise projects</h2>
+    <ul>
+      {projects
+        .filter((project) =>
+          [
+            "inhouse-cloud-archival-solution",
+            "neobim-cloud-platform",
+            "pliera-platform",
+            "api-system-integration",
+            "healthcare-application-modernization-on-aws",
+          ].includes(project.slug),
+        )
+        .map((project) => (
+          <li>
+            <a href={`/projects/${project.slug}/`}>{project.title}</a>
+          </li>
+        ))}
+    </ul>
+    <h2>Independent products and engineering projects</h2>
+    <ul>
+      {projects
+        .filter((project) => project.category === "Personal")
+        .map((project) => (
+          <li>
+            <a href={`/projects/${project.slug}/`}>{project.title}</a>
+          </li>
+        ))}
+    </ul>
+    <a href="/products/meet-date-party/">Meet-Date-Party product dossier</a>
+  </details>
   <div class="note">
     Enterprise case studies describe professional work. Source code and internal
     datasets for those projects are confidential. Publicly available source code
@@ -191,7 +276,9 @@ const topicFilters = [
     ...document.querySelectorAll<HTMLButtonElement>("[data-filter]"),
   ];
   const topics = [
-    ...document.querySelectorAll<HTMLButtonElement>("button[data-topic][aria-pressed]"),
+    ...document.querySelectorAll<HTMLButtonElement>(
+      "button[data-topic][aria-pressed]",
+    ),
   ];
   const params = new URLSearchParams(location.search);
   let focus = topics.some(
@@ -204,6 +291,7 @@ const topicFilters = [
   )
     ? params.get("category")!
     : "all";
+  let expanded = false;
   function update() {
     const query = input?.value.trim().toLowerCase() || "";
     let count = 0;
@@ -213,10 +301,27 @@ const topicFilters = [
         (focus === "all" ||
           card.parentElement?.dataset.topics?.split(" ").includes(focus)) &&
         query.split(/\s+/).every((word) => card.dataset.search?.includes(word));
-      card.hidden = !show;
-      if (card.parentElement) card.parentElement.hidden = !show;
       if (show) count++;
+      const withinPage =
+        expanded ||
+        query !== "" ||
+        focus !== "all" ||
+        category !== "all" ||
+        count <= 12;
+      card.hidden = !show || !withinPage;
+      if (card.parentElement) card.parentElement.hidden = card.hidden;
     }
+    const featured = document.querySelector<HTMLElement>("#catalogue-featured");
+    if (featured)
+      featured.hidden = query !== "" || focus !== "all" || category !== "all";
+    const more = document.querySelector<HTMLButtonElement>("#more-projects");
+    if (more)
+      more.hidden =
+        expanded ||
+        query !== "" ||
+        focus !== "all" ||
+        category !== "all" ||
+        count <= 12;
     const status = document.querySelector("#results-count");
     if (status)
       status.textContent =
@@ -245,8 +350,13 @@ const topicFilters = [
       b.setAttribute("aria-pressed", String(b.dataset.filter === category)),
     );
   }
+  document.querySelector("#more-projects")?.addEventListener("click", () => {
+    expanded = true;
+    update();
+  });
   buttons.forEach((b) =>
     b.addEventListener("click", () => {
+      expanded = true;
       category = b.dataset.filter || "all";
       update();
     }),
@@ -259,9 +369,24 @@ const topicFilters = [
   );
   if (input)
     input.value = new URLSearchParams(window.location.search).get("q") || "";
+  const viewControls = document.querySelector<HTMLElement>(
+    ".catalogue-view-controls",
+  );
+  if (viewControls) viewControls.hidden = false;
+  document
+    .querySelector<HTMLButtonElement>("#compact-catalogue")
+    ?.addEventListener("click", (event) => {
+      const button = event.currentTarget as HTMLButtonElement;
+      const compact = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(compact));
+      document
+        .querySelector(".project-grid")
+        ?.classList.toggle("compact-catalogue", compact);
+    });
   update();
   input?.addEventListener("input", update);
   document.querySelector("#reset-projects")?.addEventListener("click", () => {
+    expanded = true;
     category = "all";
     focus = "all";
     if (input) input.value = "";

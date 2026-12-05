@@ -190,6 +190,8 @@ test("German project filtering supports translated text, technology search, coun
 }) => {
   await page.goto("/de/projects/");
   const cards = page.locator("[data-project]:visible");
+  await expect(cards).toHaveCount(12);
+  await page.locator("#more-projects").click();
   await expect(cards).toHaveCount(projects.length);
   await page.locator('[data-filter="enterprise"]').click();
   await expect(cards).toHaveCount(

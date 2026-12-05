@@ -590,43 +590,48 @@ export const clientContext = [
 ];
 export const capabilityAreas = [
   {
-    title: "Cloud solution architecture",
+    title: "Cloud and Solution Architecture",
     icon: "cloud",
     description:
       "Choose service boundaries, runtimes and data flows around security, reliability, cost and the team’s operating requirements.",
   },
   {
-    title: "Data platforms & engineering",
+    title: "Data Engineering and Data Platforms",
     icon: "database",
     description:
       "Build the path from source ingestion to validated datasets: PySpark processing, lakehouse tables, orchestration and controlled archival.",
   },
   {
-    title: "Backend & enterprise integration",
+    title: "Backend and Application Engineering",
     icon: "layers",
     description:
       "Connect products and enterprise systems through Python services, clear API contracts, validation and observable failure handling.",
   },
   {
-    title: "Software products & applied AI",
+    title: "Independent SaaS and Product Engineering",
     icon: "code",
     description:
       "Connected web applications, knowledge retrieval, analytical interfaces and use-case-driven AI integration.",
   },
   {
-    title: "Infrastructure & delivery",
+    title: "DevOps and Platform Engineering",
     icon: "terminal",
     description:
       "Make infrastructure and releases repeatable with Terraform, CloudFormation, CI/CD, monitoring and documented recovery paths.",
   },
   {
-    title: "Technical ownership",
+    title: "Software Architecture and System Design",
     icon: "briefcase",
     description:
       "Translate stakeholder requirements into implementation plans, reviewable changes, validation evidence and a usable operational handover.",
   },
 ];
 export const careerHighlights = [
+  {
+    title: "Enterprise data modernization",
+    text: "Enterprise work connects legacy data movement with validation, access controls and recoverable cloud processing. The healthcare modernization case explains its documented delivery scope.",
+    href: "/projects/healthcare-application-modernization-on-aws/",
+  },
   {
     title: "Enterprise AWS architecture & data delivery",
     text: "Designed and built governed data workflows for banking and healthcare. NatWest archival pipelines process 2–3 TB daily, with reported engagement outcomes of ~35% lower annual license cost, ~40% faster queries and ~60% fewer manual operations.",

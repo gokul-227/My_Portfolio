@@ -30,12 +30,19 @@ const sectionId = (value: string) =>
           <a class="button primary" href={p.website}>
             Visit live product
           </a>
-          <a class="button secondary" href={p.repository}>
-            Public source repository
-          </a>
+          {p.repositoryVisibility === "public" ? (
+            <a class="button secondary" href={p.repository}>
+              Public source repository
+            </a>
+          ) : (
+            <span class="badge">
+              Private repository · implementation described below
+            </span>
+          )}
         </div>
         <p class="small muted">
-          Source visibility verified anonymously on GitHub on 4 December 2026.
+          Source visibility rechecked on 5 December 2026. Private implementation
+          is described without sending visitors to an inaccessible source link.
         </p>
       </section>
       <figure class="card product-screen">

@@ -162,10 +162,40 @@ import PageHeading from "../components/PageHeading.astro";
             a.e.title.localeCompare(b.e.title, german ? "de" : "en"),
         );
       status.textContent = found.length ? copy.count(found.length) : copy.empty;
+      const groups = new Map<string, HTMLElement>();
+      const labels: Record<string, string> = german
+        ? {
+            projects: "Projekte",
+            architecture: "Architektur",
+            products: "Produkte",
+            services: "Leistungen",
+            insights: "Engineering-Beiträge",
+            experience: "Berufserfahrung",
+            skills: "Fachkompetenzen",
+          }
+        : {
+            projects: "Projects",
+            architecture: "Architecture",
+            products: "Products",
+            services: "Services",
+            insights: "Engineering insights",
+            experience: "Experience",
+            skills: "Technical expertise",
+          };
       for (const { e } of found) {
+        let group = groups.get(e.category);
+        if (!group) {
+          group = document.createElement("section");
+          group.className = "search-result-group";
+          const heading = document.createElement("h2");
+          heading.textContent = labels[e.category] || e.category;
+          group.append(heading);
+          results.append(group);
+          groups.set(e.category, group);
+        }
         const article = document.createElement("article");
         article.className = "search-result";
-        const h = document.createElement("h2");
+        const h = document.createElement("h3");
         const a = document.createElement("a");
         a.href = e.url;
         a.textContent = e.title;
@@ -173,7 +203,7 @@ import PageHeading from "../components/PageHeading.astro";
         const p = document.createElement("p");
         p.textContent = e.description;
         article.append(h, p);
-        results.append(article);
+        group.append(article);
       }
     } catch {
       data = undefined;

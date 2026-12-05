@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-05",
+  "deploymentVersion": 5,
+  "runtimeVersion": "contact-v1",
+  "contactEnabled": true,
+  "documentRequestEnabled": true,
+  "verificationEmailObservedInOwnedMailbox": true,
+  "syntheticRequestState": "delivered",
+  "ownerNotificationObservedAsSent": true,
+  "verificationReplayRejected": true,
+  "privateDocumentsImportedOrShared": false,
+  "boundary": "Mail handoff and owned verification mailbox observed; external destination inbox routing and response time are not guaranteed. No bearer links, tokens, private identities or inquiry contents are retained here.",
+  "localizedInvalidSubmissionRejected": true
+}

@@ -1,6 +1,6 @@
 ---
 import { contactBriefs, contactFormsEnabled } from "../data/contactBriefs";
-import documentAccess from "../data/document-access.json";
+import ContactForm from "../components/ContactForm.astro";
 import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
@@ -88,96 +88,22 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
       within seven days; email copies remain in the relevant mailboxes. For
       deletion questions, contact the address below.
     </p>
+    <nav class="inquiry-topics" aria-label="Choose an inquiry topic">
+      <a href="#hiring-inquiry">Full-time employment</a>
+      {contactBriefs
+        .find((brief) => brief.journey === "consulting")
+        ?.fields.filter((field) => field.name === "service")
+        .flatMap((field) => ("options" in field ? field.options : []))
+        .map(([value, label]) => (
+          <a href={`/contact/?service=${value}#consulting-inquiry`}>{label}</a>
+        ))}
+      <a href="#founder-inquiry">Product collaboration</a>
+    </nav>
     <div class="contact-forms">
       {contactBriefs.map((brief) => (
         <details class="contact-journey" id={`${brief.journey}-inquiry`}>
           <summary>{brief.title}</summary>
-          <form
-            action={documentAccess.endpoint}
-            method="post"
-            data-contact-form
-            data-contact-enabled={String(contactFormsEnabled)}
-          >
-            <input type="hidden" name="journey" value={brief.journey} />
-            <input
-              type="hidden"
-              name="language"
-              value="en"
-              data-contact-language
-            />
-            <input
-              type="hidden"
-              name="started"
-              value="0"
-              data-contact-started
-            />
-            <fieldset disabled={!contactFormsEnabled}>
-              <legend>{brief.title}</legend>
-              <label>
-                Your full name
-                <input
-                  name="name"
-                  required
-                  maxlength="120"
-                  autocomplete="name"
-                />
-              </label>
-              <label>
-                Email address
-                <input
-                  name="email"
-                  type="email"
-                  required
-                  maxlength="254"
-                  autocomplete="email"
-                />
-              </label>
-              {brief.fields.map((field) => (
-                <label>
-                  {field.label}
-                  {"options" in field ? (
-                    <select name={field.name} required>
-                      <option value="">Select an option</option>
-                      {field.options.map(([value, label]) => (
-                        <option value={value}>{label}</option>
-                      ))}
-                    </select>
-                  ) : "multiline" in field ? (
-                    <textarea
-                      name={field.name}
-                      required
-                      maxlength={field.max}
-                      rows="4"
-                    ></textarea>
-                  ) : (
-                    <input
-                      name={field.name}
-                      required={!("optional" in field)}
-                      maxlength={field.max}
-                    />
-                  )}
-                </label>
-              ))}
-              <div class="contact-honeypot" aria-hidden="true">
-                <label>
-                  Leave blank
-                  <input name="website" tabindex="-1" autocomplete="off" />
-                </label>
-              </div>
-              <label class="contact-consent">
-                <input name="consent" type="checkbox" value="yes" required />
-                <span>
-                  I consent to my inquiry being verified by email, delivered to
-                  Gokul and retained as described above. I understand this does
-                  not request employment documents.
-                </span>
-              </label>
-              <button type="submit" class="button primary">
-                Send verification email
-              </button>
-            </fieldset>
-            <p data-contact-status role="status" aria-live="polite"></p>
-          </form>
+          <ContactForm brief={brief} />
         </details>
       ))}
     </div>
@@ -427,6 +353,20 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
     const journey = document.getElementById(id);
     if (journey instanceof HTMLDetailsElement) journey.open = true;
   };
+  const selectedService = new URLSearchParams(location.search).get("service");
+  const service = document.querySelector<HTMLSelectElement>(
+    '#consulting-inquiry [name="service"]',
+  );
+  if (
+    service &&
+    [...service.options].some((option) => option.value === selectedService)
+  ) {
+    service.value = selectedService!;
+    const consulting = document.querySelector<HTMLDetailsElement>(
+      "#consulting-inquiry",
+    );
+    if (consulting) consulting.open = true;
+  }
   revealJourney();
   window.addEventListener("hashchange", revealJourney);
   for (const form of document.querySelectorAll<HTMLFormElement>(
@@ -460,7 +400,7 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
     });
   }
 </script>
-<style>
+<style is:global>
   .contact-request-center {
     margin-bottom: 26px;
   }
@@ -558,5 +498,21 @@ const meetingRequest = `mailto:${profile.email}?subject=30-minute%20engineering%
     .contact-journey {
       padding: 0 15px;
     }
+  }
+</style>
+
+<style>
+  .inquiry-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+  }
+  .inquiry-topics a {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-alt);
+    font-size: 13px;
   }
 </style>
