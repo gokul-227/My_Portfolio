@@ -451,7 +451,7 @@ test("profile identity and current professional summary remain visible on the ho
 }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Engineering cloud platforms. Building reliable software.",
+    "Engineering cloud platforms. Architecting reliable software.",
   );
   const hero = page.locator(".executive-hero");
   await expect(

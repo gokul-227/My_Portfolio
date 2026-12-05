@@ -253,9 +253,9 @@ export const profile = {
     "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0pIiHOGC-vTIy67QTeH71-SnaigieUkq32RI7SM2dOy5DcLRhO_m0Mq0ezhh77dtovt8HN7K2X",
   resume: "/resume/Gokul-Raja-Resume.pdf",
   summary:
-    "I design cloud platforms and the software, data flows and delivery systems around them. Berlin-based Senior Cloud & Software Engineer with experience since 2018, connecting AWS solution architecture with Python services, enterprise integration, governed data platforms and hands-on implementation.",
+    "Berlin-based Senior Cloud & Software Engineer and AWS Solution Architect with experience since 2018. I take engineering from business constraints and system design through implementation, cloud infrastructure, validation and production operations across data platforms, backend integration and software products.",
   about: [
-    "I connect system architecture with the engineering work that makes it real: service contracts, data models, secure access, deployment and operational controls. My experience since 2018 spans enterprise data platforms, backend integration and cloud delivery across banking, insurance, healthcare, retail and engineering software.",
+    "I connect architectural intent to systems teams can build, secure and operate. That means making service boundaries, data ownership, access models and failure behavior explicit, then carrying those decisions through implementation, validation, release and operational handover. My experience since 2018 spans banking, insurance, healthcare, retail and engineering software.",
     "I work across the delivery lifecycle, from understanding the business workflow to designing service boundaries, building pipelines and APIs, validating data and automating infrastructure. I connect Python, PySpark and SQL implementation with access controls, orchestration and operating documentation so a solution remains understandable after the first release.",
     "AWS is the primary foundation of my cloud experience, including serverless systems, governed data lakes, archival platforms and ETL/ELT workflows. My broader platform work includes Google Cloud and additional Azure technologies, with choices guided by workload requirements rather than a one-size-fits-all stack.",
     "Since 1 July 2026, I’ve worked at neoBIM as a Senior Data Platform Engineer & Senior Cloud Solution Architect. The role connects cloud and data-platform concerns with the application, modeling and integration needs of neoBIM and PLIERA.",
@@ -628,18 +628,18 @@ export const capabilityAreas = [
 ];
 export const careerHighlights = [
   {
-    title: "Enterprise AWS delivery",
-    text: "From high-volume healthcare migration to governed archival and identity analytics: pipelines, access controls and validation built into the same delivery.",
-    href: "/experience/",
+    title: "Enterprise AWS architecture & data delivery",
+    text: "Designed and built governed data workflows for banking and healthcare. NatWest archival pipelines process 2–3 TB daily, with reported engagement outcomes of ~35% lower annual license cost, ~40% faster queries and ~60% fewer manual operations.",
+    href: "/experience/#natwest",
   },
   {
-    title: "Current platform focus",
-    text: "Data-platform engineering and cloud architecture at neoBIM since 1 July 2026, with neoBIM and PLIERA platform context.",
+    title: "Architecture across a software platform",
+    text: "At neoBIM, I connect cloud architecture, data-platform engineering and application delivery across modeling services, APIs, identity, persistence and controlled releases.",
     href: "/projects/neobim-cloud-platform/",
   },
   {
     title: "Independent product engineering",
-    text: "Remote AI Platform and Meet-Date-Party connect product interfaces with accounts, backend workflows, data and delivery automation.",
+    text: "I carry product concepts into working applications: user journeys, account boundaries, backend workflows, data models and deployment. The product dossiers distinguish implemented behavior from planned work.",
     href: "/projects/",
   },
 ];

@@ -4,7 +4,7 @@
     "title": "neoBIM — Cloud Platform & Engineering Infrastructure",
     "category": "Enterprise",
     "organization": "neoBIM",
-    "summary": "Cloud architecture and platform engineering for a building-information-modeling product, connecting web applications, modeling services, data storage and controlled delivery.",
+    "summary": "Architecture and platform engineering across a BIM product’s web applications, modeling services and project data, with runtime fit, identity, persistence and controlled delivery treated as one system.",
     "image": "/images/neobim-cloud-platform.webp",
     "architectureImage": "/images/neobim-cloud-platform.svg",
     "architectureWidth": 1200,
@@ -564,7 +564,7 @@
     "title": "Enterprise Cloud Data Archival Platform",
     "category": "Enterprise",
     "organization": "NatWest Group",
-    "summary": "Built a secure cloud solution to archive and manage enterprise data efficiently.",
+    "summary": "Built an AWS-native archival platform for governed enterprise data lifecycle workflows, processing 2–3 TB daily across on-premises databases with validation, queryable Iceberg storage and controlled purge operations.",
     "image": "/images/inhousecloudarchival-architecture.webp",
     "architectureImage": "/images/inhousecloudarchival.webp",
     "technologies": [
