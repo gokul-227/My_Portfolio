@@ -4,22 +4,54 @@ import PageHead from "../../components/PageHead.astro";
 import Icon from "../../components/Icon.astro";
 import Cta from "../../components/Cta.astro";
 import { serviceCatalog, serviceCategories } from "../../data/serviceCatalog";
-import { profile } from "../../data/profile";
+import {
+  serviceDetails,
+  servicePhases,
+  serviceTones,
+} from "../../data/serviceDetails";
+import { consultingEngagements } from "../../data/consultingServices";
+import { profile, projects } from "../../data/profile";
 export function getStaticPaths() {
-  return serviceCatalog.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+  return serviceCatalog.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
 }
 const { service: s } = Astro.props;
+const d = serviceDetails[s.slug];
+if (!d) throw new Error(`Missing service detail: ${s.slug}`);
 const category = serviceCategories.find((c) => c.key === s.category)!;
-const related = serviceCatalog.filter((o) => o.category === s.category && o.slug !== s.slug);
+const tone = d.tone ?? serviceTones[s.category];
+const phases = servicePhases[s.category];
+const related = serviceCatalog.filter(
+  (o) => o.category === s.category && o.slug !== s.slug,
+);
+const evidence = d.portfolio
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p) => p !== undefined);
+const engagements =
+  s.category === "creative"
+    ? consultingEngagements.filter((e) =>
+        ["Fixed-scope engineering project", "Monthly retainer"].includes(e.title),
+      )
+    : consultingEngagements;
 const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + " — enquiry")}&body=${encodeURIComponent("Hello Gokul,\n\nI would like to discuss " + s.title + ".\n\nGoal:\n\nCurrent situation:\n\nTimeline:\n")}`;
+const half = Math.ceil(s.scope.length / 2);
 const sections = [
   ["overview", "Overview"],
+  ["problems", "Problems it solves"],
+  ["audience", "Who it is for"],
   ["when", "When this helps"],
   ["scope", "What is included"],
-  ["approach", "How the work runs"],
   ["deliverables", "Deliverables"],
-  ["acceptance", "Acceptance & handover"],
-  ["evidence", "Related work"],
+  ["approach", "How the work runs"],
+  ["phases", "Typical phases"],
+  ["technologies", "Technologies & tools"],
+  ["acceptance", "Quality & handover"],
+  ["risks", "Risks I help you avoid"],
+  ...(evidence.length || s.evidence.length ? [["evidence", "Related work"]] : []),
+  ["engagement", "Engagement models"],
+  ["faq", "FAQ"],
 ];
 ---
 
@@ -31,17 +63,26 @@ const sections = [
     name: s.title,
     description: s.summary,
     url: `https://gokul-raja.com/services/${s.slug}/`,
-    provider: { "@type": "Person", name: "Gokul Raja", url: "https://gokul-raja.com/" },
+    provider: {
+      "@type": "Person",
+      name: "Gokul Raja",
+      url: "https://gokul-raja.com/",
+    },
   }}
 >
   <PageHead
     eyebrow={category.title}
     title={s.title}
     lead={s.summary}
-    crumbs={[{ href: "/services/", label: "Services" }, { href: "", label: s.title }]}
+    crumbs={[
+      { href: "/services/", label: "Services" },
+      { href: "", label: s.title },
+    ]}
   >
     <div class="btn-row">
-      <a class="btn btn-primary" href={profile.booking}>Book a Google Meet</a>
+      <a class="btn btn-primary" href={profile.booking}>
+        <Icon name="calendar" size={18} illustrated={false} /> Book a Google Meet
+      </a>
       <a class="btn btn-secondary" href={inquiry}>Send an enquiry</a>
     </div>
   </PageHead>
@@ -49,51 +90,180 @@ const sections = [
   <div class="container section">
     <div class="detail-layout">
       <div>
-        <section class="detail-section" id="overview">
-          <h2>Overview</h2>
-          {s.overview.map((p) => <p>{p}</p>)}
-          {s.tools && <p><strong>Tools:</strong> {s.tools}</p>}
+        <section class={`detail-section svc-intro tone-${tone}`} id="overview">
+          <span class="icon-tile svc-icon"><Icon name={s.icon} size={28} illustrated={false} /></span>
+          <div>
+            <h2>Overview</h2>
+            {s.overview.map((p) => <p>{p}</p>)}
+            {s.tools && <p><strong>Tools:</strong> {s.tools}</p>}
+          </div>
         </section>
+
+        <section class="detail-section" id="problems">
+          <h2>Problems it solves</h2>
+          <div class="grid grid-3 mini">
+            {d.problems.map((p, i) => (
+              <article class={`card tone-${tone}`}>
+                <span class="badge">Problem {i + 1}</span>
+                <p>{p}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="detail-section" id="audience">
+          <h2>Who it is for</h2>
+          <ul class="check-list">{d.audience.map((a) => <li>{a}</li>)}</ul>
+        </section>
+
         <section class="detail-section" id="when">
           <h2>When this helps</h2>
           <ul class="check-list">{s.usefulWhen.map((i) => <li>{i}</li>)}</ul>
         </section>
+
         <section class="detail-section" id="scope">
           <h2>What is included</h2>
-          <ul class="check-list">{s.scope.map((i) => <li>{i}</li>)}</ul>
-        </section>
-        <section class="detail-section" id="approach">
-          <h2>How the work runs</h2>
-          <ol class="steps">{s.approach.map((a) => <li><h3>{a.title}</h3><p>{a.description}</p></li>)}</ol>
-        </section>
-        <section class="detail-section" id="deliverables">
-          <h2>Deliverables</h2>
-          <ul class="check-list">{s.deliverables.map((i) => <li>{i}</li>)}</ul>
-        </section>
-        <section class="detail-section" id="acceptance">
-          <h2>Acceptance &amp; handover</h2>
           <div class="grid grid-2">
-            <div><h3>Accepted when</h3><ul>{s.acceptance.map((i) => <li>{i}</li>)}</ul></div>
-            <div><h3>You receive</h3><ul>{s.handover.map((i) => <li>{i}</li>)}</ul></div>
+            <div>
+              <h3>Core scope</h3>
+              <ul class="check-list">{s.scope.slice(0, half).map((i) => <li>{i}</li>)}</ul>
+            </div>
+            {s.scope.length > 1 && (
+              <div>
+                <h3>Extended scope</h3>
+                <ul class="check-list">{s.scope.slice(half).map((i) => <li>{i}</li>)}</ul>
+              </div>
+            )}
           </div>
         </section>
-        <section class="detail-section" id="evidence">
-          <h2>Related work</h2>
-          <ul class="check-list">
-            {s.evidence.map((e) => <li><a href={e.href}>{e.title}</a>{e.relevance && <span class="muted"> — {e.relevance}</span>}</li>)}
+
+        <section class="detail-section" id="deliverables">
+          <h2>Deliverables</h2>
+          <ul class="deliverables">
+            {s.deliverables.map((i) => (
+              <li class={`tone-${tone}`}>
+                <span class="icon-tile"><Icon name="document" size={18} illustrated={false} /></span>
+                <span>{i}</span>
+              </li>
+            ))}
           </ul>
         </section>
+
+        <section class="detail-section" id="approach">
+          <h2>How the work runs</h2>
+          <ol class="steps">
+            {s.approach.map((a) => (
+              <li><h3>{a.title}</h3><p>{a.description}</p></li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="detail-section" id="phases">
+          <h2>Typical phases</h2>
+          <ol class="phases">
+            {phases.map((p, i) => (
+              <li class={`tone-${tone}`}>
+                <span class="phase-no">{i + 1}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="small muted">Duration depends on scope and is agreed before work starts.</p>
+        </section>
+
+        <section class="detail-section" id="technologies">
+          <h2>Technologies &amp; tools</h2>
+          <ul class="tags">{d.technologies.map((t) => <li class="tag">{t}</li>)}</ul>
+        </section>
+
+        <section class="detail-section" id="acceptance">
+          <h2>Quality &amp; handover</h2>
+          <div class="grid grid-2">
+            <div>
+              <h3>Accepted when</h3>
+              <ul class="check-list">{s.acceptance.map((i) => <li>{i}</li>)}</ul>
+            </div>
+            <div>
+              <h3>You receive</h3>
+              <ul class="check-list">{s.handover.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section" id="risks">
+          <h2>Risks I help you avoid</h2>
+          <ul class="risks">
+            {d.risks.map((r) => (
+              <li><Icon name="shield" size={18} illustrated={false} /> {r}</li>
+            ))}
+          </ul>
+        </section>
+
+        {(evidence.length > 0 || s.evidence.length > 0) && (
+          <section class="detail-section" id="evidence">
+            <h2>Related work</h2>
+            {evidence.length > 0 && (
+              <div class="grid grid-3 mini">
+                {evidence.map((p) => (
+                  <article class="card card-link">
+                    <span class="badge">{p.category} project</span>
+                    <h3><a href={`/portfolio/${p.slug}/`}>{p.title}</a></h3>
+                    <p class="small">{p.summary.slice(0, 140)}{p.summary.length > 140 ? "…" : ""}</p>
+                  </article>
+                ))}
+              </div>
+            )}
+            {s.evidence.length > 0 && (
+              <ul class="check-list" style="margin-top:var(--space-5)">
+                {s.evidence.map((e) => (
+                  <li>
+                    <a href={e.href}>{e.title}</a>
+                    {e.relevance && <span class="muted"> — {e.relevance}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        <section class="detail-section" id="engagement">
+          <h2>Engagement models</h2>
+          <div class="grid grid-2 mini">
+            {engagements.map((e) => (
+              <article class="card">
+                <h3>{e.title}</h3>
+                <p class="small">{e.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="detail-section" id="faq">
+          <h2>Frequently asked questions</h2>
+          <div class="faq">
+            {d.faq.map((f) => (
+              <details><summary>{f.q}</summary><p>{f.a}</p></details>
+            ))}
+          </div>
+        </section>
       </div>
+
       <aside class="detail-aside">
         <nav class="toc" aria-label="On this page">
           <h2>On this page</h2>
-          <ol>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+          <ol>
+            {sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+          </ol>
         </nav>
-        <div class="panel">
+        <div class={`panel tone-${tone}`}>
           <h3>Start a conversation</h3>
           <div class="btn-row">
-            <a class="btn btn-primary btn-sm" href={`tel:${profile.phone.replace(/\s/g, "")}`}><Icon name="phone" size={16} illustrated={false} /> Call</a>
+            <a class="btn btn-primary btn-sm" href={`tel:${profile.phone.replace(/\s/g, "")}`}>
+              <Icon name="phone" size={16} illustrated={false} /> Call
+            </a>
             <a class="btn btn-secondary btn-sm" href={profile.booking}>Google Meet</a>
+            <a class="btn btn-secondary btn-sm" href={inquiry}>Email</a>
           </div>
         </div>
       </aside>
@@ -105,7 +275,8 @@ const sections = [
       <h2>More in {category.title}</h2>
       <div class="grid grid-3">
         {related.map((o) => (
-          <article class="card card-link">
+          <article class={`card card-link tone-${serviceDetails[o.slug]?.tone ?? tone}`}>
+            <span class="icon-tile"><Icon name={o.icon} illustrated={false} /></span>
             <h3><a href={`/services/${o.slug}/`}>{o.title}</a></h3>
             <p class="small">{o.summary.slice(0, 160)}{o.summary.length > 160 ? "…" : ""}</p>
           </article>
@@ -115,3 +286,118 @@ const sections = [
   )}
   <Cta />
 </Layout>
+
+<style>
+  .svc-intro {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .svc-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    margin: 0;
+  }
+  @media (max-width: 639px) {
+    .svc-intro {
+      grid-template-columns: 1fr;
+    }
+  }
+  .mini .card {
+    padding: var(--space-4);
+  }
+  .mini .card p {
+    margin: var(--space-2) 0 0;
+  }
+  .deliverables,
+  .risks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .deliverables li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+  .deliverables .icon-tile {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .risks li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--ink-2);
+  }
+  .risks li :global(img),
+  .risks li :global(svg) {
+    color: var(--rose);
+    flex-shrink: 0;
+  }
+  .phases {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--space-3);
+  }
+  .phases li {
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--tone);
+    background: var(--surface-2);
+  }
+  .phase-no {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-bottom: var(--space-2);
+    border-radius: 50%;
+    background: var(--tone);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .phases h3 {
+    margin-bottom: var(--space-1);
+    font-size: 1rem;
+  }
+  .phases p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+  .faq {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .faq details {
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+  }
+  .faq summary {
+    min-height: 28px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .faq p {
+    margin: var(--space-3) 0 0;
+  }
+</style>

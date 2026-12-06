@@ -5,7 +5,29 @@ import SectionHead from "../../components/SectionHead.astro";
 import Icon from "../../components/Icon.astro";
 import Cta from "../../components/Cta.astro";
 import { serviceCatalog, serviceCategories } from "../../data/serviceCatalog";
-import { consultingEngagements, consultingProcess, consultingClients } from "../../data/consultingServices";
+import { serviceDetails, serviceTones } from "../../data/serviceDetails";
+import {
+  consultingEngagements,
+  consultingProcess,
+  consultingClients,
+} from "../../data/consultingServices";
+import { profile } from "../../data/profile";
+
+const reasons = [
+  { icon: "layers", tone: "blue", title: "Architect and engineer in one", text: "I design the system and build it: infrastructure, pipelines, APIs and deployment. No hand-off gap between diagram and code." },
+  { icon: "shield", tone: "rose", title: "Enterprise discipline", text: "Experience in banking, insurance, healthcare and engineering software, where security, auditability and recovery are not optional." },
+  { icon: "rocket", tone: "orange", title: "Founder mindset", text: "I build my own products, so I weigh every technical decision against time, cost and what users actually need." },
+  { icon: "award", tone: "green", title: "Certified on AWS", text: "AWS Solutions Architect, Data Engineer, Developer and Cloud Practitioner certifications, all active." },
+];
+const industries = ["Banking & financial services", "Insurance", "Healthcare", "HR & talent systems", "Engineering & construction software", "SaaS & marketplaces"];
+const faq = [
+  { q: "Do you work with companies outside Germany?", a: "Yes. I am based in Berlin and work remotely with teams across Europe, in English." },
+  { q: "How does an engagement start?", a: "With a 30-minute call to understand the problem. I then propose a scope, deliverables and acceptance criteria in writing." },
+  { q: "Can you work alongside our engineers?", a: "Yes. I can own a defined piece end to end or embed in your team, your repositories and your review process." },
+  { q: "Who owns the result?", a: "You do. All code, infrastructure definitions and documentation are delivered into your systems." },
+];
+const inclusionsFor = (slug: string) =>
+  serviceCatalog.find((s) => s.slug === slug)?.scope.slice(0, 3) ?? [];
 ---
 
 <Layout
@@ -14,25 +36,47 @@ import { consultingEngagements, consultingProcess, consultingClients } from "../
 >
   <PageHead
     eyebrow="Services"
-    title="Services for teams that need it built and running."
-    lead={`${serviceCatalog.length} services in ${serviceCategories.length} areas. Choose a service to see what is included, how the work runs and what you receive at the end.`}
+    title="From architecture to production, delivered by one accountable engineer."
+    lead={`${serviceCatalog.length} services in ${serviceCategories.length} areas. Each page explains the problems it solves, what is included, how the work runs and what you receive at the end.`}
     crumbs={[{ href: "", label: "Services" }]}
   >
     <div class="btn-row">
-      <a class="btn btn-primary" href="/contact/">Discuss a project</a>
+      <a class="btn btn-primary" href={profile.booking}><Icon name="calendar" size={18} illustrated={false} /> Book a 30-minute call</a>
+      <a class="btn btn-secondary" href="/contact/">Send an enquiry</a>
     </div>
   </PageHead>
 
+  <section class="container section svc-overview">
+    <h2 class="sr-only">Overview</h2>
+    <div class="grid grid-4">
+      <div class="stat tone-blue"><strong>{serviceCatalog.length}</strong><span>Defined services</span></div>
+      <div class="stat tone-violet"><strong>{serviceCategories.length}</strong><span>Service areas</span></div>
+      <div class="stat tone-teal"><strong>Since 2018</strong><span>Delivering software and cloud systems</span></div>
+      <div class="stat tone-orange"><strong>4 AWS</strong><span>Active certifications</span></div>
+    </div>
+    <nav class="chips" aria-label="Service areas">
+      {serviceCategories.map((cat) => (
+        <a class={`chip tone-${serviceTones[cat.key]}`} href={`#${cat.key}`}>
+          {cat.title}
+          <span class="count">{serviceCatalog.filter((s) => s.category === cat.key).length}</span>
+        </a>
+      ))}
+    </nav>
+  </section>
+
   {serviceCategories.map((cat, i) => (
-    <section class:list={["section", { band: i % 2 === 1 }]}>
+    <section class:list={["section", { band: i % 2 === 0 }]}>
       <div class="container">
         <SectionHead number={i + 1} id={cat.key} title={cat.title} lead={cat.description} />
         <div class="grid grid-3">
           {serviceCatalog.filter((s) => s.category === cat.key).map((s) => (
-            <article class="card card-link">
-              <span class:list={["icon-tile", { accent: cat.key === "creative" }]}><Icon name={s.icon} illustrated={false} /></span>
+            <article class={`card card-link tone-${serviceDetails[s.slug]?.tone ?? serviceTones[cat.key]}`} data-service={s.slug}>
+              <span class="icon-tile"><Icon name={s.icon} illustrated={false} /></span>
               <h3><a href={`/services/${s.slug}/`}>{s.title}</a></h3>
               <p class="small">{s.summary}</p>
+              <ul class="check-list small">
+                {inclusionsFor(s.slug).map((item) => <li>{item}</li>)}
+              </ul>
               <div class="card-foot"><span class="text-link">Service details <Icon name="arrow" size={16} illustrated={false} /></span></div>
             </article>
           ))}
@@ -42,25 +86,133 @@ import { consultingEngagements, consultingProcess, consultingClients } from "../
   ))}
 
   <section class="container section">
-    <SectionHead number={serviceCategories.length + 1} title="How engagements work" />
-    <div class="split">
-      <ol class="steps">
-        {consultingProcess.map((step) => (
-          <li><h3>{step.title}</h3><p>{step.text}</p></li>
-        ))}
-      </ol>
-      <aside class="panel">
-        <h3>Who I work with</h3>
-        <ul class="check-list">{consultingClients.map((c) => <li>{c}</li>)}</ul>
-      </aside>
+    <SectionHead number={serviceCategories.length + 1} title="Why work with me" lead="What you get from one person who can design, build and run the system." />
+    <div class="grid grid-4">
+      {reasons.map((r) => (
+        <article class={`card tone-${r.tone}`}>
+          <span class="icon-tile"><Icon name={r.icon} illustrated={false} /></span>
+          <h3>{r.title}</h3>
+          <p class="small">{r.text}</p>
+        </article>
+      ))}
     </div>
-    <h3 class="subhead">Engagement models</h3>
-    <div class="grid grid-3">
-      {consultingEngagements.map((e) => (
-        <article class="card"><h3>{e.title}</h3><p class="small">{e.text}</p></article>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={serviceCategories.length + 2} title="Industries and clients" lead="Sectors I have delivered in, and the organisations I work with." />
+      <div class="split">
+        <div>
+          <h3 class="subhead">Industries</h3>
+          <ul class="tags">{industries.map((x) => <li class="tag">{x}</li>)}</ul>
+        </div>
+        <aside class="panel">
+          <h3>Who I work with</h3>
+          <ul class="check-list">{consultingClients.map((c) => <li>{c}</li>)}</ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <SectionHead number={serviceCategories.length + 3} title="How engagements work" />
+    <ol class="steps steps-grid">
+      {consultingProcess.map((step) => (
+        <li><h3>{step.title}</h3><p>{step.text}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={serviceCategories.length + 4} title="Engagement models" lead="Pick the format that fits your budget and timeline." />
+      <div class="grid grid-3">
+        {consultingEngagements.map((e, i) => (
+          <article class={`card tone-${["blue", "violet", "teal", "orange", "pink", "green"][i % 6]}`}>
+            <h3>{e.title}</h3>
+            <p class="small">{e.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <SectionHead number={serviceCategories.length + 5} title="Frequently asked questions" />
+    <div class="faq">
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
       ))}
     </div>
   </section>
 
   <Cta title="Not sure which service fits?" text="Describe the problem in a 30-minute call and I will suggest a scope." />
 </Layout>
+
+<style>
+  .svc-overview .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: 0 var(--space-4);
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--tone) 40%, var(--line));
+    background: color-mix(in srgb, var(--tone) 10%, var(--surface));
+    color: color-mix(in srgb, var(--tone) 75%, var(--ink));
+    font-weight: 650;
+    text-decoration: none;
+  }
+  :global([data-theme="dark"]) .chip {
+    color: color-mix(in srgb, var(--tone) 45%, #ffffff);
+  }
+  .chip:hover {
+    border-color: var(--tone);
+  }
+  .chip .count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--tone);
+    color: #fff;
+    font-size: 0.75rem;
+  }
+  .card .check-list {
+    margin-top: var(--space-2);
+    gap: var(--space-2);
+  }
+  .steps-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .faq {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .faq details {
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .faq summary {
+    min-height: 28px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .faq p {
+    margin: var(--space-3) 0 0;
+    color: var(--ink-2);
+  }
+</style>

@@ -2,68 +2,207 @@
 import Layout from "../layouts/Layout.astro";
 import PageHead from "../components/PageHead.astro";
 import SectionHead from "../components/SectionHead.astro";
+import Icon from "../components/Icon.astro";
 import Cta from "../components/Cta.astro";
 import { awsCredentials, azureCredentials } from "../data/certifications";
 const preview = (file: string) =>
   file.endsWith(".pdf")
     ? `/certifications/previews/${file.replace(/\.pdf$/, ".webp")}`
     : `/certifications/${file}`;
+const awsTones = ["orange", "amber", "rose", "pink"];
+const msTones = ["blue", "cyan", "indigo"];
 ---
 
 <Layout
   title="Certifications"
-  description={`Gokul Raja’s certifications: ${awsCredentials.length} active AWS certifications (Solutions Architect, Data Engineer, Developer, Cloud Practitioner) and ${azureCredentials.length} Microsoft Azure certifications.`}
+  description={`Gokul Raja’s certifications: ${awsCredentials.length} active AWS certifications (Solutions Architect, Data Engineer, Developer, Cloud Practitioner) and ${azureCredentials.length} Microsoft Azure certifications. View each original certificate.`}
 >
   <PageHead
     eyebrow="Certifications"
     title="Certifications"
-    lead={`${awsCredentials.length} active AWS certifications and ${azureCredentials.length} Microsoft Azure certifications. Open any certificate to view the original document.`}
+    lead={`${awsCredentials.length} active AWS certifications and ${azureCredentials.length} Microsoft Azure certifications. Select any certificate to view the original.`}
     crumbs={[{ href: "", label: "Certifications" }]}
   />
 
   <section class="container section">
-    <SectionHead number={1} title="Amazon Web Services" lead="Active associate- and foundational-level certifications." />
-    <div class="grid grid-2">
-      {awsCredentials.map((c) => (
-        <article class="card">
-          <a class="card-media" href={`/certifications/${c.file}`} style="aspect-ratio:4/3;display:block">
-            <img src={preview(c.file)} alt={`${c.title} certificate`} loading="lazy" width="800" height="600" style="object-fit:contain;background:#fff" />
-          </a>
-          <span class="badge accent" style="width:fit-content">Active</span>
-          <h3 style="margin-top:10px">{c.title}</h3>
-          <dl class="facts" style="margin:6px 0 14px">
-            <div><dt>Issuer</dt><dd>Amazon Web Services</dd></div>
-            <div><dt>Issued</dt><dd>{c.issued}</dd></div>
-            <div><dt>Valid until</dt><dd>{c.expires}</dd></div>
-          </dl>
-          <p class="small">{c.scope}</p>
-          <div class="card-foot btn-row">
-            <a class="btn btn-secondary btn-sm" href={`/certifications/${c.file}`}>View certificate</a>
-            <a class="text-link small" href={c.project}>Related work →</a>
-          </div>
-        </article>
-      ))}
+    <div class="grid grid-3">
+      <div class="stat tone-orange"><strong>{awsCredentials.length}</strong><span>Active AWS certifications</span></div>
+      <div class="stat tone-blue"><strong>{azureCredentials.length}</strong><span>Microsoft Azure certifications</span></div>
+      <div class="stat tone-green"><strong>2027</strong><span>AWS certifications valid until</span></div>
     </div>
   </section>
 
   <section class="section band">
     <div class="container">
-      <SectionHead number={2} title="Microsoft Azure" lead="Earlier certifications, kept with their current status." />
-      <div class="grid grid-3">
-        {azureCredentials.map((c) => (
-          <article class="card">
-            <a class="card-media" href={`/certifications/${c.file}`} style="aspect-ratio:4/3;display:block">
-              <img src={preview(c.file)} alt={`${c.title} certificate`} loading="lazy" width="800" height="600" style="object-fit:contain;background:#fff" />
-            </a>
-            <span class:list={["badge", c.status.includes("expired") ? "warn" : ""]} style="width:fit-content">{c.status}</span>
-            <h3 style="margin-top:10px">{c.title}</h3>
-            <p class="small muted">Microsoft · issued {c.issued}</p>
-            <div class="card-foot"><a class="btn btn-secondary btn-sm" href={`/certifications/${c.file}`}>View certificate (PDF)</a></div>
+      <SectionHead number={1} title="Amazon Web Services" lead="Associate- and foundational-level certifications, all currently active." />
+      <div class="grid grid-2">
+        {awsCredentials.map((c, i) => (
+          <article class:list={["card", "cert", `tone-${awsTones[i % awsTones.length]}`]}>
+            <button type="button" class="cert-thumb" data-view={`/certifications/${c.file}`} data-title={c.title} data-kind="image" aria-label={`View certificate: ${c.title}`}>
+              <img src={preview(c.file)} alt="" loading="lazy" width="800" height="600" />
+            </button>
+            <div class="cert-head">
+              <span class="icon-tile"><Icon name="award" size={20} illustrated={false} /></span>
+              <div>
+                <span class="badge">Active</span>
+                <h3>{c.title}</h3>
+              </div>
+            </div>
+            <dl class="cert-facts">
+              <div><dt>Issuer</dt><dd>Amazon Web Services</dd></div>
+              <div><dt>Issued</dt><dd>{c.issued}</dd></div>
+              <div><dt>Valid until</dt><dd>{c.expires}</dd></div>
+            </dl>
+            <p class="small">{c.scope}</p>
+            <div class="card-foot btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-view={`/certifications/${c.file}`} data-title={c.title} data-kind="image">
+                <Icon name="search" size={16} illustrated={false} /> View certificate
+              </button>
+              <a class="btn btn-secondary btn-sm" href={`/certifications/${c.file}`} download>
+                <Icon name="download" size={16} illustrated={false} /> Download
+              </a>
+              <a class="text-link small" href={c.project}>Related work →</a>
+            </div>
           </article>
         ))}
       </div>
     </div>
   </section>
 
+  <section class="container section">
+    <SectionHead number={2} title="Microsoft Azure" lead="Earlier Azure certifications, shown with their current status." />
+    <div class="grid grid-3">
+      {azureCredentials.map((c, i) => (
+        <article class:list={["card", "cert", `tone-${msTones[i % msTones.length]}`]}>
+          <button type="button" class="cert-thumb" data-view={`/certifications/${c.file}`} data-preview={preview(c.file)} data-title={c.title} data-kind="pdf" aria-label={`View certificate: ${c.title}`}>
+            <img src={preview(c.file)} alt="" loading="lazy" width="800" height="600" />
+          </button>
+          <div class="cert-head">
+            <span class="icon-tile"><Icon name="award" size={20} illustrated={false} /></span>
+            <div>
+              <span class="badge">{c.status}</span>
+              <h3>{c.title}</h3>
+            </div>
+          </div>
+          <dl class="cert-facts">
+            <div><dt>Issuer</dt><dd>Microsoft</dd></div>
+            <div><dt>Issued</dt><dd>{c.issued}</dd></div>
+          </dl>
+          <div class="card-foot btn-row">
+            <button type="button" class="btn btn-primary btn-sm" data-view={`/certifications/${c.file}`} data-preview={preview(c.file)} data-title={c.title} data-kind="pdf">
+              <Icon name="search" size={16} illustrated={false} /> View certificate
+            </button>
+            <a class="btn btn-secondary btn-sm" href={`/certifications/${c.file}`} download>
+              <Icon name="download" size={16} illustrated={false} /> Download PDF
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <dialog class="viewer" id="certificate-viewer" aria-labelledby="certificate-viewer-title">
+    <header>
+      <h2 id="certificate-viewer-title" class="small" style="margin:0;font-size:1rem"></h2>
+      <div class="btn-row">
+        <a class="btn btn-secondary btn-sm" id="certificate-viewer-open" href="#" target="_blank" rel="noopener">Open original</a>
+        <button type="button" class="btn btn-primary btn-sm" id="certificate-viewer-close">Close</button>
+      </div>
+    </header>
+    <div id="certificate-viewer-body"></div>
+  </dialog>
+
   <Cta />
 </Layout>
+
+<style>
+  .cert-thumb {
+    display: block;
+    width: calc(100% + 48px);
+    margin: -24px -24px 20px;
+    padding: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: #fff;
+    cursor: zoom-in;
+  }
+  .cert-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s;
+  }
+  .cert-thumb:hover img {
+    transform: scale(1.03);
+  }
+  .cert-head {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+  .cert-head .icon-tile {
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .cert-head h3 {
+    margin: var(--space-2) 0 0;
+  }
+  .cert-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: var(--space-4) 0;
+  }
+  .cert-facts dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cert-facts dd {
+    margin: 2px 0 0;
+    font-weight: 650;
+  }
+  .card-foot.btn-row {
+    align-items: center;
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#certificate-viewer");
+  const body = document.querySelector<HTMLElement>("#certificate-viewer-body");
+  const heading = document.querySelector<HTMLElement>("#certificate-viewer-title");
+  const openLink = document.querySelector<HTMLAnchorElement>("#certificate-viewer-open");
+  let opener: HTMLElement | null = null;
+  function show(trigger: HTMLElement) {
+    if (!dialog || !body || typeof dialog.showModal !== "function") {
+      location.href = trigger.dataset.view ?? "#";
+      return;
+    }
+    opener = trigger;
+    const src = trigger.dataset.view ?? "";
+    const title = trigger.dataset.title ?? "";
+    body.replaceChildren();
+    const img = document.createElement("img");
+    img.src = trigger.dataset.kind === "pdf" ? (trigger.dataset.preview ?? src) : src;
+    img.alt = title;
+    body.append(img);
+    if (heading) heading.textContent = title;
+    if (openLink) openLink.href = src;
+    dialog.showModal();
+  }
+  for (const trigger of document.querySelectorAll<HTMLElement>("[data-view]"))
+    trigger.addEventListener("click", () => show(trigger));
+  document.querySelector("#certificate-viewer-close")?.addEventListener("click", () => dialog?.close());
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener("close", () => {
+    body?.replaceChildren();
+    opener?.focus();
+  });
+</script>

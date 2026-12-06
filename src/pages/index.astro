@@ -8,20 +8,50 @@ import { products } from "../data/products";
 import { serviceCatalog, serviceCategories } from "../data/serviceCatalog";
 import { awsCredentials, azureCredentials } from "../data/certifications";
 import { companies } from "../data/companies";
+import cases from "../data/architecture.json";
 
 const current = experience[0];
-const enterprise = projects
-  .filter((p) => p.category === "Enterprise")
-  .slice(0, 3);
-const personal = projects.filter((p) => p.category === "Personal").slice(0, 3);
 const companyName = (org: string) => org.split(",")[0].split(" (")[0];
+const enterprise = projects.filter((p) => p.category === "Enterprise").slice(0, 3);
+const personal = projects.filter((p) => p.category === "Personal").slice(0, 3);
+const highlights = [...enterprise, ...personal];
+const years = new Date().getFullYear() - 2018;
+const certCount = awsCredentials.length + azureCredentials.length;
+const tones = ["blue", "violet", "teal", "orange", "pink", "cyan", "amber", "indigo"];
+const categoryTone: Record<string, string> = {
+  architecture: "blue",
+  engineering: "violet",
+  operations: "teal",
+  creative: "pink",
+};
+const categoryIcon: Record<string, string> = {
+  architecture: "cloud",
+  engineering: "code",
+  operations: "terminal",
+  creative: "palette",
+};
+const stats = [
+  { value: `${years}+`, label: "Years in software delivery", tone: "blue" },
+  { value: String(experience.length), label: "Professional roles since 2018", tone: "violet" },
+  { value: String(projects.length), label: "Documented projects", tone: "teal" },
+  { value: String(cases.length), label: "Architecture case studies", tone: "orange" },
+  { value: "2–3 TB", label: "Daily data processed at NatWest", tone: "pink" },
+  { value: String(certCount), label: "AWS & Microsoft certifications", tone: "amber" },
+  { value: String(products.length), label: "Products founded", tone: "cyan" },
+  { value: String(serviceCatalog.length), label: "Services offered", tone: "indigo" },
+];
+const audiences = [
+  { tone: "blue", icon: "users", title: "Recruiters & hiring managers", text: "Eight roles since 2018, with dates, responsibilities, achievements and technologies for every employer.", href: "/experience/", cta: "Career history" },
+  { tone: "violet", icon: "layers", title: "Technical architects", text: "Enterprise and personal systems documented with diagrams, decisions, trade-offs and outcomes.", href: "/portfolio/", cta: "Portfolio" },
+  { tone: "orange", icon: "rocket", title: "Founders & investors", text: "Three products I founded and build end to end: Remote AI Platform, Meet-Date-Party and Agentic Cloud Factory.", href: "/ventures/", cta: "Ventures" },
+  { tone: "teal", icon: "briefcase", title: "Businesses & startups", text: "Architecture, migration, engineering and operations services with a defined scope and a clean handover.", href: "/services/", cta: "Services" },
+];
 ---
 
 <Layout
   title="Senior Cloud & Software Architect in Berlin"
   description="Gokul Raja — Berlin-based Senior Cloud & Software Architect. AWS architecture, backend and data engineering, platform automation, and founder of three software products."
 >
-  <!-- 01 Hero -->
   <section class="hero">
     <div class="container hero-grid">
       <img
@@ -33,19 +63,19 @@ const companyName = (org: string) => org.split(",")[0].split(" (")[0];
         fetchpriority="high"
       />
       <div>
-        <p class="eyebrow">Cloud · Software · Data · Platform</p>
+        <p class="eyebrow">Architecture · Engineering · Delivery</p>
         <h1>{profile.name}</h1>
         <p class="role">{profile.positioning}</p>
         <p class="lead">
-          I design, build and modernize scalable software systems, from
-          requirements and architecture through backend and data engineering to
-          deployment and operations.
+          I take systems from business problem to production: architecture,
+          backend and data engineering, cloud infrastructure and the operating
+          model that keeps them reliable.
         </p>
-        <ul class="hero-meta">
-          <li><Icon name="pin" size={16} illustrated={false} /> {profile.location}</li>
-          <li><Icon name="briefcase" size={16} illustrated={false} /> Experience since 2018</li>
-          <li><Icon name="globe" size={16} illustrated={false} /> EU Blue Card holder</li>
-          <li><Icon name="check" size={16} illustrated={false} /> Open to senior roles across Europe</li>
+        <ul class="hero-chips">
+          <li class="chip tone-blue"><Icon name="pin" size={16} illustrated={false} /> {profile.location}</li>
+          <li class="chip tone-teal"><Icon name="globe" size={16} illustrated={false} /> EU Blue Card holder</li>
+          <li class="chip tone-violet"><Icon name="briefcase" size={16} illustrated={false} /> Experience since 2018</li>
+          <li class="chip tone-orange"><Icon name="check" size={16} illustrated={false} /> Open to senior roles across Europe</li>
         </ul>
         <div class="btn-row">
           <a class="btn btn-primary" href={profile.booking}>
@@ -60,42 +90,34 @@ const companyName = (org: string) => org.split(",")[0].split(" (")[0];
     </div>
   </section>
 
-  <!-- 02 Start here -->
-  <section class="container section">
-    <SectionHead
-      number={1}
-      title="Start here"
-      lead="Pick the path that matches why you are visiting."
-    />
-    <div class="audience">
-      <article class="card card-link">
-        <span class="icon-tile"><Icon name="users" illustrated={false} /></span>
-        <h3><a href="/experience/">Recruiters &amp; hiring managers</a></h3>
-        <p>Eight roles since 2018, with dates, responsibilities and technologies for each employer.</p>
-        <div class="card-foot"><span class="text-link">Career history <Icon name="arrow" size={16} illustrated={false} /></span></div>
-      </article>
-      <article class="card card-link">
-        <span class="icon-tile"><Icon name="layers" illustrated={false} /></span>
-        <h3><a href="/portfolio/">Technical architects</a></h3>
-        <p>Enterprise and personal projects with architecture diagrams, decisions and trade-offs.</p>
-        <div class="card-foot"><span class="text-link">Portfolio <Icon name="arrow" size={16} illustrated={false} /></span></div>
-      </article>
-      <article class="card card-link">
-        <span class="icon-tile accent"><Icon name="rocket" illustrated={false} /></span>
-        <h3><a href="/ventures/">Founders &amp; investors</a></h3>
-        <p>Three products I founded and build: Remote AI Platform, Meet-Date-Party and Agentic Cloud Factory.</p>
-        <div class="card-foot"><span class="text-link">Ventures <Icon name="arrow" size={16} illustrated={false} /></span></div>
-      </article>
-      <article class="card card-link">
-        <span class="icon-tile accent"><Icon name="briefcase" illustrated={false} /></span>
-        <h3><a href="/services/">Businesses &amp; startups</a></h3>
-        <p>Cloud, engineering, operations and creative services with a clear scope and handover.</p>
-        <div class="card-foot"><span class="text-link">Services <Icon name="arrow" size={16} illustrated={false} /></span></div>
-      </article>
+  <section class="container section" aria-labelledby="stats-heading">
+    <h2 id="stats-heading" class="sr-only">Key figures</h2>
+    <div class="stats-grid">
+      {stats.map((s) => (
+        <div class={`stat tone-${s.tone}`}>
+          <strong>{s.value}</strong>
+          <span>{s.label}</span>
+        </div>
+      ))}
     </div>
   </section>
 
-  <!-- 03 At a glance -->
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={1} title="Start here" lead="Choose the path that matches why you are here." />
+      <div class="grid grid-4">
+        {audiences.map((a) => (
+          <article class={`card card-link tone-${a.tone}`}>
+            <span class="icon-tile"><Icon name={a.icon} illustrated={false} /></span>
+            <h3><a href={a.href}>{a.title}</a></h3>
+            <p class="small clamp-3">{a.text}</p>
+            <div class="card-foot"><span class="text-link">{a.cta} <Icon name="arrow" size={16} illustrated={false} /></span></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="container section">
     <SectionHead number={2} title="Profile at a glance" />
     <dl class="facts">
@@ -108,52 +130,53 @@ const companyName = (org: string) => org.split(",")[0].split(" (")[0];
     </dl>
   </section>
 
-  <!-- 04 What I do -->
   <section class="section band">
     <div class="container">
       <SectionHead
         number={3}
         title="What I do"
-        lead={`${serviceCatalog.length} services in four areas. Each one has its own page with scope, deliverables and evidence.`}
+        lead={`${serviceCatalog.length} services in four areas, each with its own page covering scope, deliverables and evidence.`}
       >
         <a class="btn btn-secondary btn-sm" href="/services/">All services</a>
       </SectionHead>
       <div class="grid grid-4">
-        {serviceCategories.map((cat) => (
-          <article class="card card-link">
-            <h3><a href={`/services/#${cat.key}`}>{cat.title}</a></h3>
-            <p class="small">{cat.description}</p>
-            <ul class="tags">
-              {serviceCatalog
-                .filter((s) => s.category === cat.key)
-                .slice(0, 4)
-                .map((s) => <li class="tag">{s.title.split(/ & |, /)[0]}</li>)}
-            </ul>
-          </article>
-        ))}
+        {serviceCategories.map((cat) => {
+          const list = serviceCatalog.filter((s) => s.category === cat.key);
+          return (
+            <article class={`card tone-${categoryTone[cat.key]}`}>
+              <span class="icon-tile"><Icon name={categoryIcon[cat.key]} illustrated={false} /></span>
+              <h3><a class="plain" href={`/services/#${cat.key}`}>{cat.title}</a></h3>
+              <p class="small clamp-3">{cat.description}</p>
+              <ul class="service-list">
+                {list.slice(0, 5).map((s) => (
+                  <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>
+                ))}
+              </ul>
+              <div class="card-foot"><span class="badge">{list.length} services</span></div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>
 
-  <!-- 05 Career -->
   <section class="container section">
+    <SectionHead
+      number={4}
+      title="Career snapshot"
+      lead="From software engineering to cloud and data architecture."
+    >
+      <a class="btn btn-secondary btn-sm" href="/experience/">Full career history</a>
+    </SectionHead>
     <div class="split">
-      <div>
-        <SectionHead
-          number={4}
-          title="Career snapshot"
-          lead="From software engineering to cloud and data architecture."
-        />
-        <ol class="timeline-mini">
-          {experience.map((role) => (
-            <li>
-              <strong>{role.role}</strong>
-              <span>{companyName(role.organization)} · {role.dates}</span>
-            </li>
-          ))}
-        </ol>
-        <a class="btn btn-secondary btn-sm" href="/experience/">Full career history</a>
-      </div>
+      <ol class="timeline-mini">
+        {experience.map((role) => (
+          <li>
+            <strong>{role.role}</strong>
+            <span>{companyName(role.organization)} · {role.dates}</span>
+          </li>
+        ))}
+      </ol>
       <aside class="panel">
         <h3>Industries</h3>
         <p class="small muted">Banking, insurance, healthcare, retail and engineering software.</p>
@@ -167,42 +190,28 @@ const companyName = (org: string) => org.split(",")[0].split(" (")[0];
     </div>
   </section>
 
-  <!-- 06 Portfolio -->
   <section class="section band">
     <div class="container">
       <SectionHead
         number={5}
         title="Portfolio highlights"
-        lead={`${projects.length} documented projects, split into enterprise delivery and personal engineering.`}
+        lead={`${projects.length} documented projects across enterprise delivery and independent engineering.`}
       >
         <a class="btn btn-secondary btn-sm" href="/portfolio/">Full portfolio</a>
       </SectionHead>
-      <h3 class="subhead">Enterprise projects</h3>
       <div class="grid grid-3">
-        {enterprise.map((p) => (
-          <article class="card card-link">
+        {highlights.map((p) => (
+          <article class={`card card-link tone-${p.category === "Enterprise" ? "blue" : "violet"}`}>
             <div class="card-media"><img src={p.image || p.architectureImage} alt="" loading="lazy" width="640" height="360" /></div>
-            <span class="badge">Enterprise</span>
-            <h3 style="margin-top:10px"><a href={`/portfolio/${p.slug}/`}>{p.title}</a></h3>
-            <p class="small">{p.summary}</p>
-          </article>
-        ))}
-      </div>
-      <h3 class="subhead">Personal projects</h3>
-      <div class="grid grid-3">
-        {personal.map((p) => (
-          <article class="card card-link">
-            <div class="card-media"><img src={p.image || p.architectureImage} alt="" loading="lazy" width="640" height="360" /></div>
-            <span class="badge accent">Personal</span>
-            <h3 style="margin-top:10px"><a href={`/portfolio/${p.slug}/`}>{p.title}</a></h3>
-            <p class="small">{p.summary}</p>
+            <span class="badge fit">{p.category}</span>
+            <h3 class="card-title"><a href={`/portfolio/${p.slug}/`}>{p.title}</a></h3>
+            <p class="small clamp-3">{p.summary}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 07 Ventures -->
   <section class="container section">
     <SectionHead
       number={6}
@@ -212,30 +221,30 @@ const companyName = (org: string) => org.split(",")[0].split(" (")[0];
       <a class="btn btn-secondary btn-sm" href="/ventures/">All ventures</a>
     </SectionHead>
     <div class="grid grid-3">
-      {products.map((p) => (
-        <article class="card card-link">
+      {products.map((p, i) => (
+        <article class={`card card-link tone-${["orange", "pink", "cyan"][i % 3]}`}>
           <div class="card-media"><img src={p.image} alt="" loading="lazy" width="640" height="360" /></div>
-          <span class="badge accent">Founder</span>
-          <h3 style="margin-top:10px"><a href={`/ventures/${p.slug}/`}>{p.name}</a></h3>
-          <p class="small">{p.pitch}</p>
+          <span class="badge fit">Founder</span>
+          <h3 class="card-title"><a href={`/ventures/${p.slug}/`}>{p.name}</a></h3>
+          <p class="small clamp-3">{p.pitch}</p>
         </article>
       ))}
     </div>
   </section>
 
-  <!-- 08 Skills -->
   <section class="section band">
     <div class="container">
       <SectionHead
         number={7}
         title="Skills by area"
-        lead="Grouped by discipline. Each group links to the projects where it was used."
+        lead="Grouped by discipline, each linked to the projects where it was used."
       >
         <a class="btn btn-secondary btn-sm" href="/skills/">Skills in detail</a>
       </SectionHead>
       <div class="grid grid-3">
-        {skills.slice(0, 6).map((group) => (
-          <article class="card">
+        {skills.slice(0, 6).map((group, i) => (
+          <article class={`card tone-${tones[i % tones.length]}`}>
+            <span class="icon-tile"><Icon name={group.icon} illustrated={false} /></span>
             <h3>{group.name}</h3>
             <ul class="tags">
               {group.items.slice(0, 8).map((item) => <li class="tag">{item}</li>)}
@@ -246,14 +255,13 @@ const companyName = (org: string) => org.split(",")[0].split(" (")[0];
     </div>
   </section>
 
-  <!-- 09 Certifications -->
   <section class="container section">
     <SectionHead number={8} title="Certifications">
       <a class="btn btn-secondary btn-sm" href="/certifications/">View certificates</a>
     </SectionHead>
     <div class="grid grid-4">
-      {awsCredentials.map((c) => (
-        <article class="card">
+      {awsCredentials.map((c, i) => (
+        <article class={`card tone-${["amber", "orange", "blue", "teal"][i % 4]}`}>
           <span class="icon-tile"><Icon name="award" illustrated={false} /></span>
           <h3>{c.title}</h3>
           <p class="small muted">Issued {c.issued} · valid until {c.expires}</p>
@@ -264,3 +272,87 @@ const companyName = (org: string) => org.split(",")[0].split(" (")[0];
 
   <Cta />
 </Layout>
+
+<style>
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--tone) 10%, var(--surface));
+    color: color-mix(in srgb, var(--tone) 75%, var(--ink));
+    border: 1px solid color-mix(in srgb, var(--tone) 25%, transparent);
+  }
+  :global([data-theme="dark"]) .chip {
+    color: color-mix(in srgb, var(--tone) 45%, #ffffff);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  @media (max-width: 899px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .stat strong {
+    color: color-mix(in srgb, var(--tone) 85%, var(--ink));
+  }
+  :global([data-theme="dark"]) .stat strong {
+    color: color-mix(in srgb, var(--tone) 50%, #ffffff);
+  }
+  .clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .fit {
+    width: fit-content;
+  }
+  .card-title {
+    margin-top: var(--space-3);
+  }
+  .plain {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .plain:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  .service-list {
+    list-style: none;
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+    font-size: 0.875rem;
+  }
+  .service-list a {
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .service-list a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  .timeline-mini {
+    margin-bottom: 0;
+  }
+</style>

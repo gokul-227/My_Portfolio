@@ -4,36 +4,29 @@ import PageHead from "../components/PageHead.astro";
 import SectionHead from "../components/SectionHead.astro";
 import Icon from "../components/Icon.astro";
 import Cta from "../components/Cta.astro";
+import { profile, capabilityAreas, careerHighlights, experience, creative } from "../data/profile";
+import { products } from "../data/products";
+import { awsCredentials, azureCredentials } from "../data/certifications";
 import {
-  profile,
-  capabilityAreas,
-  careerHighlights,
-} from "../data/profile";
-const [intro, lifecycle, cloud, current, ventures, contribution] =
-  profile.about;
-const principles = [
-  {
-    title: "Decide before you build",
-    text: "Service boundaries, data ownership, access models and failure behaviour are made explicit before they become expensive dependencies.",
-  },
-  {
-    title: "Build what you design",
-    text: "I implement the pipelines, APIs and infrastructure myself, so architecture decisions are tested against real code.",
-  },
-  {
-    title: "Leave it operable",
-    text: "Every delivery ends with tests, documentation and operating guidance the team can own without me.",
-  },
-  {
-    title: "Be honest about maturity",
-    text: "I separate what is implemented, what is observed in production and what is still planned.",
-  },
-];
+  careerPhases,
+  valuePillars,
+  philosophy,
+  architecturePrinciples,
+  lifecycle,
+  industries,
+  leadership,
+} from "../data/aboutContent";
+const [intro, deliveryLifecycle, cloud, current, , contribution] = profile.about;
+const tones = ["tone-blue", "tone-violet", "tone-teal", "tone-orange", "tone-pink", "tone-indigo"];
+const roleName = (slug: string) => {
+  const r = experience.find((e) => e.slug === slug);
+  return r ? `${r.role}, ${r.organization.split(",")[0].split(" (")[0]}` : "";
+};
 ---
 
 <Layout
   title="About Gokul Raja"
-  description="Who Gokul Raja is, how he works across architecture and implementation, and what he is looking for next: senior cloud and software roles in Europe and selected consulting work."
+  description="About Gokul Raja: Berlin-based Senior Cloud & Software Architect with experience since 2018 across AWS architecture, data platforms, backend engineering and platform automation, and founder of three software products."
 >
   <PageHead
     eyebrow="About"
@@ -44,69 +37,188 @@ const principles = [
     <div class="btn-row">
       <a class="btn btn-primary" href="/experience/">Career history</a>
       <a class="btn btn-secondary" href={profile.resume} download="Gokul-Raja-Resume.pdf">Download resume</a>
+      <a class="btn btn-secondary" href={profile.booking}>Book a Google Meet</a>
     </div>
   </PageHead>
 
-  <section class="container section">
-    <div class="split">
-      <div>
-        <SectionHead number={1} title="Who I am" />
+  <!-- 01 Summary + facts -->
+  <section class="section">
+    <div class="container">
+      <SectionHead number={1} title="Professional summary" />
+      <div class="about-split">
         <div class="prose">
           <p>{intro}</p>
           <p>{current}</p>
         </div>
+        <div class="about-stats">
+          <div class="stat tone-blue"><strong>2018</strong><span>Professional experience since</span></div>
+          <div class="stat tone-violet"><strong>{experience.length}</strong><span>Roles across enterprise and product teams</span></div>
+          <div class="stat tone-orange"><strong>2–3 TB</strong><span>Data processed daily on the NatWest archival platform</span></div>
+          <div class="stat tone-teal"><strong>{awsCredentials.length} AWS</strong><span>Active AWS certifications</span></div>
+          <div class="stat tone-pink"><strong>{products.length}</strong><span>Products founded and built</span></div>
+          <div class="stat tone-green"><strong>6</strong><span>Industries served</span></div>
+        </div>
       </div>
-      <aside class="panel">
-        <h3>Quick facts</h3>
-        <dl class="facts" style="border:0;background:none">
-          <div><dt>Based in</dt><dd>{profile.location}</dd></div>
-          <div><dt>Work authorisation</dt><dd>EU Blue Card holder</dd></div>
-          <div><dt>Languages</dt><dd>{profile.languages.join(" · ")}</dd></div>
-          <div><dt>Education</dt><dd><a href="/education/">{profile.education.degree}, {profile.education.field}</a></dd></div>
-        </dl>
-      </aside>
     </div>
   </section>
 
+  <!-- 02 At a glance -->
   <section class="section band">
     <div class="container">
-      <SectionHead number={2} title="How I work" lead="Four principles that shape every engagement." />
+      <SectionHead number={2} title="At a glance" />
+      <dl class="facts">
+        <div><dt>Current role</dt><dd>{roleName(experience[0].slug)}</dd></div>
+        <div><dt>Based in</dt><dd>{profile.location}</dd></div>
+        <div><dt>Work authorisation</dt><dd>EU Blue Card holder</dd></div>
+        <div><dt>Primary cloud</dt><dd>AWS · plus Google Cloud and Azure</dd></div>
+        <div><dt>Languages</dt><dd>{profile.languages.join(" · ")}</dd></div>
+        <div><dt>Education</dt><dd>{profile.education.degree}, {profile.education.field}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 03 Career journey -->
+  <section class="section">
+    <div class="container">
+      <SectionHead number={3} title="My story" lead="From writing my first production code in 2018 to architecting cloud and data platforms in Berlin." />
+      <ol class="journey">
+        {careerPhases.map((phase) => (
+          <li class:list={["card", phase.tone]}>
+            <span class="icon-tile"><Icon name={phase.icon} illustrated={false} /></span>
+            <span class="badge">{phase.period}</span>
+            <h3>{phase.title}</h3>
+            <p class="small">{phase.text}</p>
+            <ul class="tags">
+              {phase.roles.map((slug) => <li><a class="tag" href={`/experience/#${slug}`}>{roleName(slug)}</a></li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04 What I bring -->
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={4} title="What I bring" lead="Four things teams rely on me for." />
       <div class="grid grid-4">
-        {principles.map((p, i) => (
-          <article class="card">
-            <span class="badge">Principle {i + 1}</span>
-            <h3 style="margin-top:10px">{p.title}</h3>
+        {valuePillars.map((v) => (
+          <article class:list={["card", v.tone]}>
+            <span class="icon-tile"><Icon name={v.icon} illustrated={false} /></span>
+            <h3>{v.title}</h3>
+            <p class="small">{v.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Engineering philosophy -->
+  <section class="section">
+    <div class="container">
+      <SectionHead number={5} title="Engineering philosophy" />
+      <div class="grid grid-3">
+        {philosophy.map((p, i) => (
+          <article class:list={["card", tones[i % tones.length]]}>
+            <span class="badge">0{i + 1}</span>
+            <h3 class="mt">{p.title}</h3>
             <p class="small">{p.text}</p>
           </article>
         ))}
       </div>
-      <div class="prose" style="margin-top:28px">
-        <p>{lifecycle}</p>
-        <p>{contribution}</p>
+    </div>
+  </section>
+
+  <!-- 06 Architecture principles -->
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={6} title="Architecture principles" lead="The rules I apply when reviewing or designing a system." />
+      <div class="grid grid-3">
+        {architecturePrinciples.map((p) => (
+          <article class:list={["card", p.tone]}>
+            <span class="icon-tile"><Icon name="shield" illustrated={false} /></span>
+            <h3>{p.title}</h3>
+            <p class="small">{p.text}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="container section">
-    <SectionHead number={3} title="Core capabilities" lead="Six disciplines I work across, hands-on." />
-    <div class="grid grid-3">
-      {capabilityAreas.map((c) => (
-        <article class="card">
-          <span class="icon-tile"><Icon name={c.icon} illustrated={false} /></span>
-          <h3>{c.title}</h3>
-          <p class="small">{c.description}</p>
-        </article>
-      ))}
+  <!-- 07 Lifecycle -->
+  <section class="section">
+    <div class="container">
+      <SectionHead number={7} title="How I work across the lifecycle" lead="One owner from the first requirement to the running system." />
+      <ol class="lifecycle">
+        {lifecycle.map((step, i) => (
+          <li class:list={["card", step.tone]}>
+            <span class="icon-tile"><Icon name={step.icon} illustrated={false} /></span>
+            <span class="badge">Step {i + 1}</span>
+            <h3 class="mt">{step.title}</h3>
+            <p class="small">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="prose mt-lg">{deliveryLifecycle}</p>
     </div>
-    <p class="prose" style="margin-top:24px">{cloud}</p>
   </section>
 
+  <!-- 08 Industries -->
   <section class="section band">
     <div class="container">
-      <SectionHead number={4} title="Career highlights" />
+      <SectionHead number={8} title="Industries and domains" />
+      <div class="grid grid-3">
+        {industries.map((d) => (
+          <article class:list={["card", d.tone]}>
+            <span class="icon-tile"><Icon name={d.icon} illustrated={false} /></span>
+            <h3>{d.title}</h3>
+            <p class="small">{d.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 Leadership -->
+  <section class="section">
+    <div class="container">
+      <SectionHead number={9} title="Technical leadership and collaboration" />
+      <div class="about-split">
+        <div class="prose"><p>{contribution}</p></div>
+        <div class="card tone-indigo">
+          <span class="icon-tile"><Icon name="users" illustrated={false} /></span>
+          <h3>In practice</h3>
+          <ul class="check-list">{leadership.map((l) => <li>{l}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Capabilities -->
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={10} title="Core capabilities" lead="Six disciplines I work across, hands-on." />
+      <div class="grid grid-3">
+        {capabilityAreas.map((c, i) => (
+          <article class:list={["card", tones[i % tones.length]]}>
+            <span class="icon-tile"><Icon name={c.icon} illustrated={false} /></span>
+            <h3>{c.title}</h3>
+            <p class="small">{c.description}</p>
+          </article>
+        ))}
+      </div>
+      <p class="prose mt-lg">{cloud}</p>
+      <a class="btn btn-secondary btn-sm mt" href="/skills/">All skills</a>
+    </div>
+  </section>
+
+  <!-- 11 Highlights -->
+  <section class="section">
+    <div class="container">
+      <SectionHead number={11} title="Career highlights" />
       <div class="grid grid-2">
-        {careerHighlights.map((h) => (
-          <article class="card card-link">
+        {careerHighlights.map((h, i) => (
+          <article class:list={["card card-link", tones[(i + 2) % tones.length]]}>
             <h3><a href={h.href}>{h.title}</a></h3>
             <p class="small">{h.text}</p>
           </article>
@@ -115,31 +227,173 @@ const principles = [
     </div>
   </section>
 
-  <section class="container section">
-    <SectionHead number={5} title="Founder" />
-    <div class="prose">
-      <p>{ventures}</p>
-      <a class="text-link" href="/ventures/">See the three ventures <Icon name="arrow" size={16} illustrated={false} /></a>
+  <!-- 12 Founder -->
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={12} title="Founder journey" lead="Alongside client and employer work, I found and build my own products, end to end.">
+        <a class="btn btn-secondary btn-sm" href="/ventures/">All ventures</a>
+      </SectionHead>
+      <div class="grid grid-3">
+        {products.map((p, i) => (
+          <article class:list={["card card-link", ["tone-violet", "tone-pink", "tone-teal"][i % 3]]}>
+            <span class="icon-tile"><Icon name="rocket" illustrated={false} /></span>
+            <h3><a href={`/ventures/${p.slug}/`}>{p.name}</a></h3>
+            <p class="small">{p.pitch}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="container section">
-    <SectionHead number={6} title="What I am looking for" />
-    <div class="grid grid-2">
-      <article class="card">
-        <span class="icon-tile"><Icon name="users" illustrated={false} /></span>
-        <h3>Employment</h3>
-        <p class="small">Senior cloud, software, data or platform architecture roles in Germany or remote across Europe.</p>
-        <div class="card-foot"><a class="text-link" href="/experience/">Career history <Icon name="arrow" size={16} illustrated={false} /></a></div>
-      </article>
-      <article class="card">
-        <span class="icon-tile accent"><Icon name="briefcase" illustrated={false} /></span>
-        <h3>Consulting</h3>
-        <p class="small">Defined engagements for startups and growing businesses: architecture, migration, engineering and operations.</p>
-        <div class="card-foot"><a class="text-link" href="/services/">Services <Icon name="arrow" size={16} illustrated={false} /></a></div>
-      </article>
+  <!-- 13 Certifications & education -->
+  <section class="section">
+    <div class="container">
+      <SectionHead number={13} title="Certifications and education" />
+      <div class="grid grid-2">
+        <article class="card tone-amber">
+          <span class="icon-tile"><Icon name="award" illustrated={false} /></span>
+          <h3>Certifications</h3>
+          <ul class="check-list">
+            {awsCredentials.map((c) => <li>{c.title}</li>)}
+            {azureCredentials.map((c) => <li>{c.title}</li>)}
+          </ul>
+          <div class="card-foot"><a class="text-link" href="/certifications/">View certificates <Icon name="arrow" size={16} illustrated={false} /></a></div>
+        </article>
+        <article class="card tone-cyan">
+          <span class="icon-tile"><Icon name="education" illustrated={false} /></span>
+          <h3>Education</h3>
+          <p><strong>{profile.education.degree}, {profile.education.field}</strong></p>
+          <p class="small">{profile.education.institution} · {profile.education.university}</p>
+          <p class="small muted">{profile.education.dates}</p>
+          <div class="card-foot"><a class="text-link" href="/education/">Education details <Icon name="arrow" size={16} illustrated={false} /></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 Languages & authorisation -->
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={14} title="Languages and work authorisation" />
+      <div class="grid grid-3">
+        <article class="card tone-blue">
+          <span class="icon-tile"><Icon name="pin" illustrated={false} /></span>
+          <h3>Based in Berlin</h3>
+          <p class="small">Available on-site or hybrid in Germany and remote across Europe.</p>
+        </article>
+        <article class="card tone-green">
+          <span class="icon-tile"><Icon name="check" illustrated={false} /></span>
+          <h3>EU Blue Card</h3>
+          <p class="small">EU Blue Card holder in Germany; details on request.</p>
+        </article>
+        <article class="card tone-violet">
+          <span class="icon-tile"><Icon name="globe" illustrated={false} /></span>
+          <h3>Languages</h3>
+          <ul class="check-list">{profile.languages.map((l) => <li>{l}</li>)}</ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 Looking for -->
+  <section class="section">
+    <div class="container">
+      <SectionHead number={15} title="What I am looking for" />
+      <div class="grid grid-2">
+        <article class="card tone-blue">
+          <span class="icon-tile"><Icon name="users" illustrated={false} /></span>
+          <h3>Senior roles</h3>
+          <p class="small">Senior Cloud Solution Architect, Senior AWS or Data Engineer, Cloud Developer and Platform Engineering roles. Permanent, full-time or contract, in Germany or remote across Europe.</p>
+          <div class="card-foot"><a class="text-link" href="/experience/">Career history <Icon name="arrow" size={16} illustrated={false} /></a></div>
+        </article>
+        <article class="card tone-orange">
+          <span class="icon-tile"><Icon name="briefcase" illustrated={false} /></span>
+          <h3>Consulting</h3>
+          <p class="small">Defined engagements for startups and growing businesses: architecture, cloud migration, data and backend engineering, and cloud operations.</p>
+          <div class="card-foot"><a class="text-link" href="/services/">Services <Icon name="arrow" size={16} illustrated={false} /></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 Beyond engineering -->
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={16} title="Beyond engineering" lead={creative.summary}>
+        <a class="btn btn-secondary btn-sm" href="/services/#creative">Creative services</a>
+      </SectionHead>
+      <div class="grid grid-3">
+        {creative.services.map((s, i) => (
+          <article class:list={["card", ["tone-pink", "tone-amber", "tone-rose", "tone-violet", "tone-orange", "tone-cyan"][i % 6]]}>
+            <span class="icon-tile"><Icon name="palette" illustrated={false} /></span>
+            <h3>{s.title}</h3>
+            <p class="small">{s.description}</p>
+          </article>
+        ))}
+      </div>
+      <ul class="tags mt-lg">{creative.tools.map((t) => <li class="tag">{t}</li>)}</ul>
     </div>
   </section>
 
   <Cta />
 </Layout>
+
+<style>
+  .about-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .journey,
+  .lifecycle {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .journey {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .lifecycle {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .journey h3 {
+    margin-top: var(--space-3);
+  }
+  .journey .tags {
+    margin-top: auto;
+    padding-top: var(--space-3);
+  }
+  .mt {
+    margin-top: var(--space-3);
+  }
+  .mt-lg {
+    margin-top: var(--space-5);
+  }
+  @media (max-width: 1180px) {
+    .journey {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .lifecycle {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 899px) {
+    .about-split {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 639px) {
+    .journey,
+    .lifecycle {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

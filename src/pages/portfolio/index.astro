@@ -1,105 +1,280 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import PageHead from "../../components/PageHead.astro";
-import SectionHead from "../../components/SectionHead.astro";
+import Icon from "../../components/Icon.astro";
 import Cta from "../../components/Cta.astro";
 import { projects } from "../../data/profile";
 import { projectInsights } from "../../data/projectInsights";
 import cases from "../../data/architecture.json";
-const groups = [
-  {
-    key: "enterprise",
-    title: "Enterprise projects",
-    lead: "Delivered for employers and their clients in banking, insurance, healthcare, HR and engineering software. Client names and internals are shared only where permitted.",
-    items: projects.filter((p) => p.category === "Enterprise"),
-    badge: "Enterprise",
-  },
-  {
-    key: "personal",
-    title: "Personal projects",
-    lead: "Products and reference builds I designed and implemented independently to explore architectures end to end.",
-    items: projects.filter((p) => p.category === "Personal"),
-    badge: "Personal",
-  },
+
+type Kind = "enterprise" | "personal" | "architecture";
+interface Entry {
+  kind: Kind;
+  href: string;
+  title: string;
+  summary: string;
+  image?: string;
+  discipline?: string;
+  tags: string[];
+  search: string;
+  focus: string[];
+}
+
+/** Discipline buckets for the secondary filter, derived from real tags. */
+const focusRules: Array<[key: string, label: string, test: RegExp]> = [
+  ["aws", "AWS", /\b(aws|glue|athena|lambda|s3|dynamodb|api gateway|step functions|eventbridge|lake formation|serverless|iceberg)\b/i],
+  ["data", "Data engineering", /\b(data|pyspark|glue|athena|airflow|iceberg|lakehouse|sql|pandas|etl|archival|ingestion)\b/i],
+  ["backend", "Backend & APIs", /\b(api|fastapi|backend|integration|postgresql|prisma|identity|access)\b/i],
+  ["ai", "AI & analytics", /\b(ai|rag|faiss|scikit-learn|sentence-transformers|analytics|tableau|anomaly)\b/i],
+  ["devops", "DevOps & platform", /\b(terraform|jenkins|cloudformation|containers|cloud run|platform|devops)\b/i],
+  ["fullstack", "Full stack", /\b(react|next\.js|typescript|product)\b/i],
 ];
+const focusFor = (text: string) =>
+  focusRules.filter(([, , re]) => re.test(text)).map(([key]) => key);
+
+const entries: Entry[] = [
+  ...projects.map((p) => {
+    const discipline = projectInsights[p.slug]?.discipline;
+    const text = `${p.title} ${p.technologies.join(" ")} ${discipline ?? ""}`;
+    return {
+      kind: (p.category === "Enterprise" ? "enterprise" : "personal") as Kind,
+      href: `/portfolio/${p.slug}/`,
+      title: p.title,
+      summary: p.summary,
+      image: p.image || p.architectureImage,
+      discipline,
+      tags: p.technologies.slice(0, 4),
+      search: `${text} ${p.organization}`.toLowerCase(),
+      focus: focusFor(text),
+    };
+  }),
+  ...cases.map((c) => {
+    const text = `${c.title} ${c.tags.join(" ")}`;
+    return {
+      kind: "architecture" as Kind,
+      href: `/architecture/${c.slug}/`,
+      title: c.title,
+      summary: c.summary,
+      discipline: c.status,
+      tags: c.tags.slice(0, 4),
+      search: text.toLowerCase(),
+      focus: focusFor(text),
+    };
+  }),
+];
+const kinds: Array<{ key: Kind | "all"; label: string; tone: string }> = [
+  { key: "all", label: "All work", tone: "blue" },
+  { key: "enterprise", label: "Enterprise", tone: "blue" },
+  { key: "personal", label: "Personal", tone: "violet" },
+  { key: "architecture", label: "Architecture case studies", tone: "teal" },
+];
+const kindLabel: Record<Kind, string> = {
+  enterprise: "Enterprise",
+  personal: "Personal",
+  architecture: "Architecture case study",
+};
+const kindTone: Record<Kind, string> = {
+  enterprise: "tone-blue",
+  personal: "tone-violet",
+  architecture: "tone-teal",
+};
+const count = (key: string) =>
+  key === "all" ? entries.length : entries.filter((e) => e.kind === key).length;
+const usedFocus = focusRules.filter(([key]) => entries.some((e) => e.focus.includes(key)));
 ---
 
 <Layout
   title="Portfolio"
-  description={`Gokul Raja’s engineering portfolio: ${projects.length} enterprise and personal projects plus ${cases.length} architecture case studies across AWS, data platforms, backend systems and platform engineering.`}
+  description={`Gokul Raja’s engineering portfolio: ${projects.length} enterprise and personal projects plus ${cases.length} architecture case studies across AWS, data platforms, backend systems, AI and platform engineering.`}
 >
   <PageHead
     eyebrow="Portfolio"
-    title="Engineering portfolio"
-    lead={`${projects.length} documented projects and ${cases.length} architecture case studies. Every project page covers the problem, my role, the architecture, decisions, security, testing and outcomes.`}
+    title="All engineering work in one place"
+    lead={`${projects.length} delivered projects and ${cases.length} architecture case studies. Filter by type or discipline, or search by technology. Every project page covers the problem, my role, the architecture, decisions, security, testing and outcomes.`}
     crumbs={[{ href: "", label: "Portfolio" }]}
-  />
-
-  <div class="container" style="padding-top:28px">
-    <label class="sr-only" for="portfolio-search">Filter projects</label>
-    <div class="field" style="max-width:420px;margin:0">
-      <input id="portfolio-search" type="search" placeholder="Filter by name or technology, e.g. Glue, API, Terraform" autocomplete="off" />
+  >
+    <div class="pf-stats">
+      <div class="stat tone-blue"><strong>{count("enterprise")}</strong><span>Enterprise projects</span></div>
+      <div class="stat tone-violet"><strong>{count("personal")}</strong><span>Personal projects</span></div>
+      <div class="stat tone-teal"><strong>{count("architecture")}</strong><span>Architecture case studies</span></div>
+      <div class="stat tone-orange"><strong>{usedFocus.length}</strong><span>Engineering disciplines</span></div>
     </div>
-    <p id="portfolio-count" class="small muted" role="status" aria-live="polite"></p>
-  </div>
+  </PageHead>
 
-  {groups.map((g, i) => (
-    <section class:list={["section", { band: i === 1 }]}>
-      <div class="container">
-        <SectionHead number={i + 1} id={g.key} title={`${g.title} (${g.items.length})`} lead={g.lead} />
-        <div class="grid grid-3">
-          {g.items.map((p) => (
-            <article class="card card-link" data-project data-search={`${p.title} ${p.organization} ${p.technologies.join(" ")} ${projectInsights[p.slug]?.discipline ?? ""}`.toLowerCase()}>
-              <div class="card-media"><img src={p.image || p.architectureImage} alt="" loading="lazy" width="640" height="360" /></div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <span class:list={["badge", { accent: g.key === "personal" }]}>{g.badge}</span>
-                {projectInsights[p.slug] && <span class="tag">{projectInsights[p.slug].discipline}</span>}
-              </div>
-              <h3 style="margin-top:10px"><a href={`/portfolio/${p.slug}/`}>{p.title}</a></h3>
-              <p class="small">{p.summary}</p>
-              <ul class="tags">{p.technologies.slice(0, 5).map((t) => <li class="tag">{t}</li>)}</ul>
-            </article>
+  <section class="container section">
+    <div class="pf-controls">
+      <div class="tabs" role="group" aria-label="Project type" data-type-tabs>
+        {kinds.map((k) => (
+          <button type="button" data-type={k.key} aria-pressed={k.key === "all" ? "true" : "false"}>
+            {k.label}<span class="count">{count(k.key)}</span>
+          </button>
+        ))}
+      </div>
+      <div class="pf-row">
+        <div class="filter-bar pf-focus" role="group" aria-label="Discipline">
+          <button type="button" data-focus="all" aria-pressed="true">All disciplines</button>
+          {usedFocus.map(([key, label]) => (
+            <button type="button" data-focus={key} aria-pressed="false">{label}</button>
           ))}
         </div>
+        <div class="field pf-search">
+          <label class="sr-only" for="portfolio-search">Search projects</label>
+          <input id="portfolio-search" type="search" placeholder="Search by name or technology, e.g. Glue, FastAPI, Terraform" autocomplete="off" />
+        </div>
       </div>
-    </section>
-  ))}
+      <p id="portfolio-count" class="small muted" role="status" aria-live="polite"></p>
+    </div>
 
-  <section class="container section" style="padding-top:var(--section)">
-    <SectionHead number={3} id="architecture" title={`Architecture case studies (${cases.length})`} lead="System-level designs with diagrams, decisions and trade-offs. Each one is labelled as implemented work, a product architecture or a reference design." />
-    <div class="grid grid-3">
-      {cases.map((c) => (
-        <article class="card card-link" data-project data-search={`${c.title} ${c.tags.join(" ")}`.toLowerCase()}>
-          <span class="badge warn" style="width:fit-content">{c.status}</span>
-          <h3 style="margin-top:10px"><a href={`/architecture/${c.slug}/`}>{c.title}</a></h3>
-          <p class="small">{c.summary}</p>
-          <ul class="tags">{c.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+    <div class="grid grid-3 pf-grid" id="portfolio-grid">
+      {entries.map((e) => (
+        <article
+          class:list={["card", "card-link", "pf-card", kindTone[e.kind]]}
+          data-project
+          data-type={e.kind}
+          data-focus={e.focus.join(" ")}
+          data-search={e.search}
+        >
+          <div class="card-media pf-media">
+            {e.image ? (
+              <img src={e.image} alt="" loading="lazy" width="640" height="360" />
+            ) : (
+              <span class="pf-placeholder" aria-hidden="true"><Icon name="layers" size={40} illustrated={false} /></span>
+            )}
+          </div>
+          <div class="pf-meta">
+            <span class="badge">{kindLabel[e.kind]}</span>
+            {e.discipline && <span class="tag">{e.discipline}</span>}
+          </div>
+          <h3><a href={e.href}>{e.title}</a></h3>
+          <p class="small pf-summary">{e.summary}</p>
+          <ul class="tags card-foot">{e.tags.map((t) => <li class="tag">{t}</li>)}</ul>
         </article>
       ))}
     </div>
+    <p id="portfolio-empty" class="panel" hidden>No work matches these filters. Clear the search or choose another discipline.</p>
   </section>
 
-  <Cta />
+  <Cta title="Want a system like these built for you?" text="Book a call to discuss your architecture, data platform or product." />
 </Layout>
+
+<style>
+  .pf-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+  @media (max-width: 767px) {
+    .pf-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .pf-controls {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+  .pf-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .pf-focus {
+    margin: 0;
+  }
+  .pf-search {
+    margin: 0;
+    width: min(380px, 100%);
+  }
+  .pf-card h3 {
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: 1.05rem;
+  }
+  .pf-media {
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--tone) 10%, var(--surface-2));
+  }
+  .pf-placeholder {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 55%, #fff));
+  }
+  .pf-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .pf-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tabs .count {
+    margin-left: 6px;
+  }
+</style>
+
 <script>
-  const input = document.querySelector<HTMLInputElement>("#portfolio-search");
-  const cards = [...document.querySelectorAll<HTMLElement>("[data-project]")];
-  const count = document.querySelector("#portfolio-count");
   const german = document.documentElement.lang === "de";
-  const apply = () => {
-    const q = (input?.value ?? "").trim().toLowerCase();
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-project]")];
+  const typeButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-type-tabs] button")];
+  const focusButtons = [...document.querySelectorAll<HTMLButtonElement>(".pf-focus button")];
+  const input = document.querySelector<HTMLInputElement>("#portfolio-search");
+  const status = document.querySelector("#portfolio-count");
+  const empty = document.querySelector<HTMLElement>("#portfolio-empty");
+  const params = new URLSearchParams(location.search);
+  const state = {
+    type: params.get("type") || "all",
+    focus: params.get("focus") || "all",
+    q: params.get("q") || "",
+  };
+  if (!typeButtons.some((b) => b.dataset.type === state.type)) state.type = "all";
+  if (!focusButtons.some((b) => b.dataset.focus === state.focus)) state.focus = "all";
+  if (input) input.value = state.q;
+
+  function apply() {
+    const q = state.q.trim().toLowerCase();
     let shown = 0;
     for (const card of cards) {
-      const match = !q || (card.dataset.search ?? "").includes(q);
+      const match =
+        (state.type === "all" || card.dataset.type === state.type) &&
+        (state.focus === "all" || (card.dataset.focus ?? "").split(" ").includes(state.focus)) &&
+        (!q || (card.dataset.search ?? "").includes(q));
       card.hidden = !match;
       if (match) shown++;
     }
-    if (count) count.textContent = q ? (german ? `${shown} Treffer` : `${shown} matching`) : "";
-  };
-  input?.addEventListener("input", apply);
-  const initial = new URLSearchParams(location.search).get("q");
-  if (initial && input) {
-    input.value = initial;
-    apply();
+    for (const b of typeButtons) b.setAttribute("aria-pressed", String(b.dataset.type === state.type));
+    for (const b of focusButtons) b.setAttribute("aria-pressed", String(b.dataset.focus === state.focus));
+    if (status) status.textContent = german ? `${shown} von ${cards.length} Einträgen` : `${shown} of ${cards.length} items`;
+    if (empty) empty.hidden = shown > 0;
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries(state)) {
+      if (value && value !== "all") url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(null, "", url);
   }
+  for (const b of typeButtons)
+    b.addEventListener("click", () => {
+      state.type = b.dataset.type || "all";
+      apply();
+    });
+  for (const b of focusButtons)
+    b.addEventListener("click", () => {
+      state.focus = b.dataset.focus || "all";
+      apply();
+    });
+  input?.addEventListener("input", () => {
+    state.q = input.value;
+    apply();
+  });
+  apply();
 </script>

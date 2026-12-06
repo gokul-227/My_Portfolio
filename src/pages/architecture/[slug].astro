@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import PageHead from "../../components/PageHead.astro";
+import Icon from "../../components/Icon.astro";
 import Cta from "../../components/Cta.astro";
 import cases from "../../data/architecture.json";
 import { projects } from "../../data/profile";
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 }
 const { item } = Astro.props;
 const others = cases.filter((c) => c.slug !== item.slug);
+const tones = ["tone-blue", "tone-violet", "tone-teal", "tone-orange", "tone-pink", "tone-cyan", "tone-indigo", "tone-green"];
 ---
 
 <Layout title={item.title} description={item.summary}>
@@ -19,29 +21,37 @@ const others = cases.filter((c) => c.slug !== item.slug);
     eyebrow={`Architecture case study · ${item.status}`}
     title={item.title}
     lead={item.summary}
-    crumbs={[{ href: "/portfolio/", label: "Portfolio" }, { href: "/portfolio/#architecture", label: "Architecture" }, { href: "", label: item.title }]}
+    crumbs={[{ href: "/portfolio/", label: "Portfolio" }, { href: "/portfolio/?type=architecture", label: "Architecture" }, { href: "", label: item.title }]}
   >
-    <ul class="tags" style="margin-top:16px">{item.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+    <ul class="tags" style="margin-top:var(--space-4)">{item.tags.map((t) => <li class="tag">{t}</li>)}</ul>
   </PageHead>
 
   <div class="container section">
     <section class="detail-section">
       <h2>System flow</h2>
-      <ol class="steps">
-        {item.nodes.map((n) => <li><h3>{n.label}</h3><p>{n.detail}</p></li>)}
+      <ol class="ar-flow">
+        {item.nodes.map((n, i) => (
+          <li class={tones[i % tones.length]}>
+            <span class="ar-num" aria-hidden="true">{i + 1}</span>
+            <div><h3>{n.label}</h3><p class="small">{n.detail}</p></div>
+          </li>
+        ))}
       </ol>
     </section>
-    {item.sections.map((s) => (
-      <section class="detail-section">
+
+    {item.sections.map((s, i) => (
+      <section class:list={["detail-section", "ar-section", tones[i % tones.length]]}>
         <h2>{s.title}</h2>
         <p>{s.body}</p>
       </section>
     ))}
+
     <section class="detail-section">
       <h2>Architecture decisions</h2>
       <div class="grid grid-2">
-        {item.decisions.map((d) => (
-          <article class="card">
+        {item.decisions.map((d, i) => (
+          <article class:list={["card", tones[(i + 2) % tones.length]]}>
+            <span class="icon-tile"><Icon name="check" illustrated={false} /></span>
             <h3>{d.title}</h3>
             <p class="small"><strong>Context:</strong> {d.context}</p>
             <p class="small"><strong>Decision:</strong> {d.decision}</p>
@@ -51,6 +61,7 @@ const others = cases.filter((c) => c.slug !== item.slug);
         ))}
       </div>
     </section>
+
     {item.related?.length > 0 && (
       <section class="detail-section">
         <h2>Related work</h2>
@@ -62,10 +73,57 @@ const others = cases.filter((c) => c.slug !== item.slug);
   <section class="container section">
     <h2>Other case studies</h2>
     <div class="grid grid-2">
-      {others.map((c) => (
-        <article class="card card-link"><h3><a href={`/architecture/${c.slug}/`}>{c.title}</a></h3><p class="small">{c.summary}</p></article>
+      {others.map((c, i) => (
+        <article class:list={["card", "card-link", tones[i % tones.length]]}>
+          <span class="badge" style="width:fit-content">{c.status}</span>
+          <h3 style="margin-top:var(--space-3)"><a href={`/architecture/${c.slug}/`}>{c.title}</a></h3>
+          <p class="small">{c.summary}</p>
+        </article>
       ))}
     </div>
   </section>
   <Cta />
 </Layout>
+
+<style>
+  .ar-flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-4);
+  }
+  .ar-flow li {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--tone) 7%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--tone) 25%, var(--line));
+    border-top: 4px solid var(--tone);
+  }
+  .ar-flow h3 {
+    margin-bottom: var(--space-1);
+    font-size: 1rem;
+  }
+  .ar-flow p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .ar-num {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--tone) 78%, #0f1b2d);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .ar-section {
+    border-left: 4px solid var(--tone);
+  }
+</style>

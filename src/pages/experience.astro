@@ -1,35 +1,71 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHead from "../components/PageHead.astro";
+import SectionHead from "../components/SectionHead.astro";
 import Icon from "../components/Icon.astro";
 import Cta from "../components/Cta.astro";
 import { experience, projects, profile } from "../data/profile";
 import { companies } from "../data/companies";
+import {
+  parsePeriod,
+  formatDuration,
+  groupTechnologies,
+  industries,
+  tones,
+} from "../data/experienceDetails";
 
-/** One distinct accent per employer so each role reads as its own block. */
-const accents = [
-  "#1556b8",
-  "#5b2a86",
-  "#0e7c66",
-  "#b3401b",
-  "#0b6e99",
-  "#8a5a00",
-  "#2e5aac",
-  "#7a2e4d",
-];
-const projectTitle = (slug: string) =>
-  projects.find((p) => p.slug === slug)?.title;
+/** Hex values matching the site.css tone palette, used for the --job accent. */
+const toneHex: Record<string, string> = {
+  blue: "#2563eb",
+  violet: "#7c3aed",
+  teal: "#0d9488",
+  orange: "#ea580c",
+  indigo: "#4f46e5",
+  pink: "#db2777",
+  cyan: "#0891b2",
+  amber: "#d97706",
+};
 const companyName = (org: string) => org.split(",")[0].split(" (")[0];
+const projectFor = (slug: string) => projects.find((p) => p.slug === slug);
+
+const roles = experience.map((role, i) => {
+  const period = parsePeriod(role.dates);
+  const tone = tones[i % tones.length];
+  return {
+    role,
+    i,
+    period,
+    tone,
+    accent: toneHex[tone],
+    company: companies[role.companyKey],
+    name: companyName(role.organization),
+    industry: industries[role.slug],
+    payroll: role.deliveryPartners?.find((d) => /payroll/i.test(d)),
+    partner: role.deliveryPartners?.find((d) => !/payroll/i.test(d)),
+    techGroups: groupTechnologies(role.technologies),
+    related: (role.projectSlugs ?? []).map(projectFor).filter(Boolean),
+  };
+});
+
+const first = roles.at(-1)!.period.start!;
+const totalMonths = roles.reduce((n, r) => n + r.period.months, 0);
+const years = Math.floor(
+  (Date.now() - first.getTime()) / (365.25 * 24 * 3600 * 1000),
+);
+const industryCount = new Set(Object.values(industries)).size;
+const clientCount = new Set(experience.flatMap((r) => r.clients ?? [])).size;
+const timelineStart = first.getTime();
+const timelineSpan = Date.now() - timelineStart;
 ---
 
 <Layout
   title="Experience & Career History"
-  description="Gokul Raja’s career since 2018: eight roles across cloud architecture, data engineering, backend development and business analysis, with dates, responsibilities and technologies."
+  description="Gokul Raja’s career since 2018: eight roles across cloud architecture, data engineering, backend development and enterprise delivery, with dates, achievements, responsibilities and technologies for each employer."
 >
   <PageHead
     eyebrow="Experience"
     title="Career history since 2018"
-    lead={`${experience.length} roles, newest first. Each block shows the employer, dates, context, key achievements, responsibilities and the technologies used.`}
+    lead={`${experience.length} roles, newest first. Every tenure is broken into the same sections, so you can compare scope, ownership and technology across employers at a glance.`}
     crumbs={[{ href: "", label: "Experience" }]}
   >
     <div class="btn-row">
@@ -38,73 +74,146 @@ const companyName = (org: string) => org.split(",")[0].split(" (")[0];
     </div>
   </PageHead>
 
+  <!-- Career overview -->
   <section class="container section">
-    {experience.map((role, i) => {
-      const company = companies[role.companyKey];
-      const responsibilities = role.story.flatMap((s) => s.items);
-      return (
-        <article class="job" id={role.slug} style={`--job:${accents[i % accents.length]}`}>
-          <div class="job-side">
-            {company?.logo && (
-              <span class="job-logo"><img src={company.logo} alt={`${company.name} logo`} width="48" height="48" loading="lazy" /></span>
-            )}
-            <span class="job-period">{role.dates}</span>
-            <span class="job-location">{role.location}</span>
-            {i === 0 && <span class="badge accent" style="margin-top:8px;width:fit-content">Current role</span>}
-          </div>
-          <div class="job-main">
-            <span class="job-index">Role {experience.length - i} of {experience.length}</span>
-            <h2>{role.role}</h2>
-            <p class="job-org">
-              {company?.website ? <a href={company.website}>{companyName(role.organization)}</a> : companyName(role.organization)}
-              {role.deliveryPartners?.length ? <span class="muted"> · {role.deliveryPartners.join(" · ")}</span> : null}
-            </p>
-            <p>{role.summary}</p>
-            <div class="job-blocks">
-              <section class="job-block">
-                <h3><Icon name="chart" size={16} illustrated={false} /> Key achievements</h3>
-                <ul>{role.highlights.map((h) => <li>{h}</li>)}</ul>
-              </section>
-              <section class="job-block">
-                <h3><Icon name="check" size={16} illustrated={false} /> Responsibilities</h3>
-                <ul>{responsibilities.slice(0, 6).map((h) => <li>{h}</li>)}</ul>
-              </section>
-              {role.clientContext && (
-                <section class="job-block">
-                  <h3><Icon name="briefcase" size={16} illustrated={false} /> Client context</h3>
-                  <p style="margin:0">{role.clientContext}</p>
-                </section>
+    <SectionHead number={1} title="Career overview" lead="The shape of the career before the detail." />
+    <div class="grid grid-4 stats">
+      <div class="stat tone-blue"><strong>{years}+ years</strong><span>Professional experience since {first.getFullYear()}</span></div>
+      <div class="stat tone-violet"><strong>{experience.length} roles</strong><span>Across {new Set(roles.map((r) => r.name)).size} employers</span></div>
+      <div class="stat tone-teal"><strong>{clientCount} enterprise clients</strong><span>Including banking, healthcare and retail</span></div>
+      <div class="stat tone-orange"><strong>{industryCount} industries</strong><span>{[...new Set(Object.values(industries))].slice(0, 3).join(" · ")} and more</span></div>
+    </div>
+
+    <h3 class="subhead">Timeline</h3>
+    <ol class="career-timeline" aria-label="Career timeline">
+      {[...roles].reverse().map((r) => {
+        const left = ((r.period.start!.getTime() - timelineStart) / timelineSpan) * 100;
+        const width = Math.max(4, ((r.period.end!.getTime() - r.period.start!.getTime()) / timelineSpan) * 100);
+        return (
+          <li style={`--left:${left}%;--width:${width}%;--tone:${r.accent}`}>
+            <a href={`#${r.role.slug}`}>
+              <span class="bar" aria-hidden="true"></span>
+              <span class="label"><strong>{r.name}</strong><span>{r.period.start!.getFullYear()} · {formatDuration(r.period.months)}</span></span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+    <p class="small muted">Combined tenure across all roles: {formatDuration(totalMonths)}. Select a bar to jump to that role.</p>
+  </section>
+
+  <!-- Tenures -->
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={2} title="Roles in detail" lead="Each tenure: role at a glance, context, achievements, responsibilities, the engagements delivered, technologies and related work." />
+      {roles.map(({ role, i, period, tone, accent, company, name, industry, payroll, partner, techGroups, related }) => {
+        const responsibilities = role.story.flatMap((s) => s.items);
+        const [first, second, reflection] = role.story;
+        return (
+          <article class:list={["job", `tone-${tone}`]} id={role.slug} style={`--job:${accent}`}>
+            <div class="job-side">
+              {company?.logo && (
+                <span class="job-logo"><img src={company.logo} alt={`${company.name} logo`} width="48" height="48" loading="lazy" /></span>
               )}
-              <section class="job-block">
-                <h3><Icon name="code" size={16} illustrated={false} /> Technologies</h3>
-                <ul class="tags">{role.technologies.map((t) => <li class="tag">{t}</li>)}</ul>
-              </section>
-              {role.projectSlugs?.length ? (
-                <section class="job-block full">
-                  <h3><Icon name="layers" size={16} illustrated={false} /> Related portfolio projects</h3>
-                  <ul class="tags">
-                    {role.projectSlugs.filter(projectTitle).map((slug) => (
-                      <li><a class="tag" href={`/portfolio/${slug}/`}>{projectTitle(slug)}</a></li>
-                    ))}
-                  </ul>
-                </section>
-              ) : null}
+              <span class="job-period">{role.dates}</span>
+              <span class="job-duration">{formatDuration(period.months)}</span>
+              <span class="job-location">{role.location}</span>
+              {i === 0 && <span class="badge accent current">Current role</span>}
             </div>
-            {role.story.length > 0 && (
-              <details>
-                <summary>Read the full role story</summary>
-                {role.story.map((s) => (
-                  <div style="margin-top:14px">
-                    <h4>{s.title}</h4>
-                    {s.paragraphs.map((p) => <p class="muted">{p}</p>)}
-                  </div>
+            <div class="job-main">
+              <span class="job-index">Role {experience.length - i} of {experience.length}</span>
+              <h2>{role.role}</h2>
+              <p class="job-org">
+                {company?.website ? <a href={company.website}>{name}</a> : name}
+                {industry && <span class="muted"> · {industry}</span>}
+              </p>
+
+              <!-- 1. Role at a glance -->
+              <dl class="glance">
+                <div><dt>Period</dt><dd>{role.dates}</dd></div>
+                <div><dt>Duration</dt><dd>{formatDuration(period.months)}{period.current ? " (ongoing)" : ""}</dd></div>
+                <div><dt>Location</dt><dd>{role.location}</dd></div>
+                {role.clients?.length ? <div><dt>Client{role.clients.length > 1 ? "s" : ""}</dt><dd>{role.clients.join(", ")}</dd></div> : null}
+                {payroll && <div><dt>Payroll employer</dt><dd>{payroll.split(" — ")[0]}</dd></div>}
+                {partner && <div><dt>Delivery partner</dt><dd>{partner.split(" — ")[0]}</dd></div>}
+              </dl>
+
+              <!-- 2. Mission -->
+              <section class="job-block full mission">
+                <h3><Icon name="spark" size={16} illustrated={false} /> Mission</h3>
+                <p>{role.summary}</p>
+                {role.clientContext && <p class="muted small">{role.clientContext}</p>}
+              </section>
+
+              <div class="job-blocks">
+                <!-- 3. Achievements -->
+                <section class="job-block">
+                  <h3><Icon name="chart" size={16} illustrated={false} /> Key achievements</h3>
+                  <ul>{role.highlights.map((h) => <li>{h}</li>)}</ul>
+                </section>
+                <!-- 4. Responsibilities -->
+                <section class="job-block">
+                  <h3><Icon name="check" size={16} illustrated={false} /> Responsibilities</h3>
+                  <ul>{responsibilities.map((h) => <li>{h}</li>)}</ul>
+                </section>
+
+                <!-- 5-6. Engagements delivered (from the documented story) -->
+                {[first, second].filter(Boolean).map((s, n) => (
+                  <section class="job-block">
+                    <h3><Icon name={n === 0 ? "layers" : "terminal"} size={16} illustrated={false} /> {n === 0 ? "Engagement" : "Delivery"}: {s.title}</h3>
+                    {s.paragraphs.map((p) => <p class="small">{p}</p>)}
+                  </section>
                 ))}
-              </details>
-            )}
-          </div>
-        </article>
-      );
-    })}
+
+                <!-- 7. Architecture perspective -->
+                {reflection && (
+                  <section class="job-block full">
+                    <h3><Icon name="briefcase" size={16} illustrated={false} /> Architecture perspective: {reflection.title}</h3>
+                    {reflection.paragraphs.map((p) => <p class="small">{p}</p>)}
+                  </section>
+                )}
+
+                <!-- 8. Technologies grouped -->
+                <section class="job-block full">
+                  <h3><Icon name="code" size={16} illustrated={false} /> Tools &amp; technologies</h3>
+                  <div class="tech-groups">
+                    {techGroups.map((g) => (
+                      <div>
+                        <span class="tech-label">{g.label}</span>
+                        <ul class="tags">{g.items.map((t) => <li class="tag">{t}</li>)}</ul>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <!-- 9. Related projects -->
+                {related.length > 0 && (
+                  <section class="job-block full">
+                    <h3><Icon name="layers" size={16} illustrated={false} /> Related portfolio projects</h3>
+                    <div class="related-grid">
+                      {related.map((p) => (
+                        <a class="related-card" href={`/portfolio/${p!.slug}/`}>
+                          <strong>{p!.title}</strong>
+                          <span>{p!.summary}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </div>
+
+              <!-- 10. Documents -->
+              <div class="job-footer">
+                <span class="small muted">Need an experience letter or reference for this role?</span>
+                <a class="btn btn-secondary btn-sm" href={`/documents/?company=${role.slug}`}>
+                  <Icon name="document" size={16} illustrated={false} /> Request {name} documents
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
   </section>
 
   <Cta
@@ -112,3 +221,151 @@ const companyName = (org: string) => org.split(",")[0].split(" (")[0];
     text="Book a call, or request references and employment documents for any role above."
   />
 </Layout>
+
+<style>
+  .stats {
+    margin-bottom: var(--space-6);
+  }
+  .career-timeline {
+    list-style: none;
+    margin: 0 0 var(--space-3);
+    padding: var(--space-4);
+    display: grid;
+    gap: var(--space-2);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .career-timeline li {
+    position: relative;
+  }
+  .career-timeline a {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+    min-height: 36px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .career-timeline .bar {
+    display: block;
+    height: 10px;
+    margin-left: var(--left);
+    width: var(--width);
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      var(--tone),
+      color-mix(in srgb, var(--tone) 55%, #ffffff)
+    );
+  }
+  .career-timeline .label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-left: min(var(--left), 70%);
+    font-size: 0.82rem;
+  }
+  .career-timeline .label span {
+    color: var(--muted);
+  }
+  .career-timeline a:hover strong {
+    color: var(--tone);
+  }
+  .job-duration {
+    font-weight: 650;
+  }
+  .current {
+    margin-top: var(--space-2);
+    width: fit-content;
+  }
+  .glance {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-3);
+    margin: 0 0 var(--space-4);
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--job) 6%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--job) 25%, var(--line));
+  }
+  .glance dt {
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .glance dd {
+    margin: 2px 0 0;
+    font-weight: 650;
+    font-size: 0.92rem;
+  }
+  .mission p {
+    margin-bottom: var(--space-2);
+  }
+  .job-block p.small {
+    color: var(--ink-2);
+  }
+  .job-block p:last-child {
+    margin-bottom: 0;
+  }
+  .tech-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-4);
+  }
+  .tech-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-3);
+  }
+  .related-card {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--job);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .related-card:hover {
+    border-color: var(--job);
+  }
+  .related-card span {
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .job-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px dashed var(--line-strong);
+  }
+  .job.tone-blue,
+  .job[class*="tone-"] {
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 639px) {
+    .career-timeline .label {
+      margin-left: 0;
+    }
+  }
+</style>

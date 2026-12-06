@@ -15,18 +15,81 @@ const index = projects.findIndex((o) => o.slug === p.slug);
 const previous = projects[(index - 1 + projects.length) % projects.length];
 const next = projects[(index + 1) % projects.length];
 const related = projects
-  .filter((o) => o.slug !== p.slug && o.category === p.category)
-  .map((o) => ({ o, score: o.technologies.filter((t) => p.technologies.includes(t)).length }))
+  .filter((o) => o.slug !== p.slug)
+  .map((o) => ({
+    o,
+    score:
+      o.technologies.filter((t) => p.technologies.includes(t)).length +
+      (o.category === p.category ? 1 : 0),
+  }))
   .sort((a, b) => b.score - a.score)
   .slice(0, 3)
   .map((r) => r.o);
 const anchor = (title: string) =>
   title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const section = (title: string) => p.sections.find((s) => s.title === title);
+const firstText = (title: string) => {
+  const s = section(title);
+  return s?.paragraphs[0] ?? s?.items[0];
+};
+
+const overview = section("Project Overview");
+const roleSection = section("Role & contribution");
+const highlights = section("Implemented capabilities")?.items ?? [];
+const trio = [
+  { key: "problem", label: "Problem", icon: "search", tone: "tone-rose", text: firstText("Context & problem") },
+  { key: "solution", label: "Solution", icon: "layers", tone: "tone-blue", text: firstText("Architecture & system boundaries") },
+  { key: "impact", label: "Impact", icon: "chart", tone: "tone-green", text: firstText("Outcomes & engineering value") },
+].filter((t) => t.text);
+/** Sections already shown above in a dedicated layout are not repeated. */
+const shownAbove = new Set(["Project Overview", "Role & contribution", "Implemented capabilities"]);
+const detailSections = p.sections.filter((s) => !shownAbove.has(s.title));
+const sectionTone: Record<string, string> = {
+  "Context & problem": "tone-rose",
+  "Architecture & system boundaries": "tone-blue",
+  "Data flow": "tone-cyan",
+  "Design decisions & trade-offs": "tone-violet",
+  "Security & governance": "tone-indigo",
+  "Testing & validation": "tone-teal",
+  "Operations & delivery": "tone-orange",
+  "Outcomes & engineering value": "tone-green",
+  "Engineering decision review": "tone-amber",
+  "Delivery scope": "tone-blue",
+  "Future directions": "tone-pink",
+};
+
+/** Group technologies so the stack reads by layer. */
+const groupsDef: Array<[label: string, tone: string, re: RegExp]> = [
+  ["Cloud & infrastructure", "tone-blue", /aws|s3|lambda|glue catalog|api gateway|dynamodb|step functions|eventbridge|lake formation|cloud|terraform|cloudformation|containers|cloudflare/i],
+  ["Data & analytics", "tone-teal", /glue|pyspark|athena|iceberg|airflow|sql|pandas|tableau|postgresql|data/i],
+  ["Application & AI", "tone-violet", /python|fastapi|react|next\.js|typescript|prisma|rag|faiss|scikit|sentence|identity|access|media|testing/i],
+  ["Delivery & tooling", "tone-orange", /jenkins|ci|git/i],
+];
+const grouped: Array<{ label: string; tone: string; items: string[] }> = [];
+const placed = new Set<string>();
+for (const [label, tone, re] of groupsDef) {
+  const items = p.technologies.filter((t) => !placed.has(t) && re.test(t));
+  items.forEach((t) => placed.add(t));
+  if (items.length) grouped.push({ label, tone, items });
+}
+const rest = p.technologies.filter((t) => !placed.has(t));
+if (rest.length) grouped.push({ label: "Other", tone: "tone-pink", items: rest });
+
 const visibility = {
   public: "Public source",
   private: "Private repository",
   confidential: "Confidential client work",
 }[p.sourceVisibility];
+const kindTone = p.category === "Enterprise" ? "tone-blue" : "tone-violet";
+const toc = [
+  ...(trio.length ? [["problem-solution-impact", "Problem, solution, impact"]] : []),
+  ...(highlights.length ? [["key-highlights", "Key highlights"]] : []),
+  ...(roleSection ? [["my-role", "My role"]] : []),
+  ...(p.architectureImage ? [["architecture-diagram", "Architecture diagram"]] : []),
+  ...(insight ? [["request-flow", "Request flow"]] : []),
+  ...detailSections.map((s) => [anchor(s.title), s.title]),
+  ["technology-stack", "Technology stack"],
+] as Array<[string, string]>;
 ---
 
 <Layout
@@ -56,33 +119,65 @@ const visibility = {
   </PageHead>
 
   <div class="container section">
-    <dl class="facts" style="margin-bottom:24px">
-      <div><dt>Type</dt><dd>{p.category} project</dd></div>
-      <div><dt>Organisation</dt><dd>{p.organization || "Independent"}</dd></div>
-      {role && <div><dt>Role</dt><dd><a href={`/experience/#${role.slug}`}>{role.role}</a></dd></div>}
-      <div><dt>Source</dt><dd>{visibility}</dd></div>
-    </dl>
+    <div class="pd-facts">
+      <div class:list={["stat", kindTone]}><span>Type</span><strong>{p.category}</strong></div>
+      <div class="stat tone-teal"><span>Discipline</span><strong>{insight?.discipline ?? p.technologies[0]}</strong></div>
+      <div class="stat tone-orange">
+        <span>Role</span>
+        <strong>{role ? <a href={`/experience/#${role.slug}`}>{role.role}</a> : "Independent build"}</strong>
+      </div>
+      <div class="stat tone-pink"><span>Source</span><strong>{visibility}</strong></div>
+    </div>
 
     <div class="detail-layout">
       <div>
-        <figure class="figure" style="margin-bottom:20px">
+        <figure class="figure pd-cover">
           <img src={p.image || p.architectureImage} alt={`${p.title} overview`} width="1200" height="675" />
           {p.imageCaption && <figcaption>{p.imageCaption}</figcaption>}
         </figure>
 
-        {insight && (
-          <section class="detail-section" id="at-a-glance">
-            <h2>At a glance</h2>
-            <h3 class="small muted" style="text-transform:uppercase;letter-spacing:.06em">Request flow</h3>
-            <ol class="tags" style="list-style:none;padding:0;margin-bottom:16px">
-              {insight.flow.map((step, i) => (
-                <li class="tag">{i + 1}. {step}</li>
+        {overview && (
+          <section class="detail-section" id="overview">
+            <h2>Overview</h2>
+            {overview.paragraphs.map((para) => <p>{para}</p>)}
+          </section>
+        )}
+
+        {trio.length > 0 && (
+          <section class="detail-section" id="problem-solution-impact">
+            <h2>Problem, solution, impact</h2>
+            <div class="pd-trio">
+              {trio.map((t) => (
+                <article class:list={["card", t.tone]}>
+                  <span class="icon-tile"><Icon name={t.icon} illustrated={false} /></span>
+                  <h3>{t.label}</h3>
+                  <p class="small">{t.text}</p>
+                </article>
               ))}
-            </ol>
-            <h3>Key decision</h3>
-            <p>{insight.decision}</p>
-            <h3>What to review</h3>
-            <p>{insight.review}</p>
+            </div>
+          </section>
+        )}
+
+        {highlights.length > 0 && (
+          <section class="detail-section" id="key-highlights">
+            <h2>Key highlights</h2>
+            <ul class="pd-highlights">
+              {highlights.map((h, i) => (
+                <li class={["tone-blue", "tone-violet", "tone-teal", "tone-orange", "tone-pink", "tone-cyan"][i % 6]}>
+                  <span class="pd-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {roleSection && (
+          <section class="detail-section" id="my-role">
+            <h2>My role</h2>
+            {role && <p class="pd-role-line"><span class="badge tone-orange">{role.role}</span> <span class="muted">{role.dates}</span></p>}
+            {roleSection.paragraphs.map((para) => <p>{para}</p>)}
+            {roleSection.items.length > 0 && <ul class="check-list">{roleSection.items.map((i) => <li>{i}</li>)}</ul>}
           </section>
         )}
 
@@ -95,8 +190,25 @@ const visibility = {
           </section>
         )}
 
-        {p.sections.map((s) => (
-          <section class="detail-section" id={anchor(s.title)}>
+        {insight && (
+          <section class="detail-section" id="request-flow">
+            <h2>Request flow</h2>
+            <ol class="pd-flow">
+              {insight.flow.map((step, i) => (
+                <li class={["tone-blue", "tone-violet", "tone-teal", "tone-orange", "tone-pink"][i % 5]}>
+                  <span class="pd-num" aria-hidden="true">{i + 1}</span>{step}
+                </li>
+              ))}
+            </ol>
+            <div class="grid grid-2" style="margin-top:var(--space-5)">
+              <div class="panel"><h3>Key decision</h3><p class="small" style="margin:0">{insight.decision}</p></div>
+              <div class="panel"><h3>What a reviewer should check</h3><p class="small" style="margin:0">{insight.review}</p></div>
+            </div>
+          </section>
+        )}
+
+        {detailSections.map((s) => (
+          <section class:list={["detail-section", "pd-section", sectionTone[s.title] ?? "tone-blue"]} id={anchor(s.title)}>
             <h2>{s.title}</h2>
             {s.paragraphs.map((para) => <p>{para}</p>)}
             {s.items.length > 0 && <ul class="check-list">{s.items.map((i) => <li>{i}</li>)}</ul>}
@@ -105,7 +217,14 @@ const visibility = {
 
         <section class="detail-section" id="technology-stack">
           <h2>Technology stack</h2>
-          <ul class="tags">{p.technologies.map((t) => <li class="tag">{t}</li>)}</ul>
+          <div class="grid grid-2">
+            {grouped.map((g) => (
+              <div class:list={["pd-stack", g.tone]}>
+                <h3>{g.label}</h3>
+                <ul class="tags">{g.items.map((t) => <li class="tag">{t}</li>)}</ul>
+              </div>
+            ))}
+          </div>
         </section>
       </div>
 
@@ -113,12 +232,15 @@ const visibility = {
         <nav class="toc" aria-label="On this page">
           <h2>On this page</h2>
           <ol>
-            {insight && <li><a href="#at-a-glance">At a glance</a></li>}
-            {p.architectureImage && <li><a href="#architecture-diagram">Architecture diagram</a></li>}
-            {p.sections.map((s) => <li><a href={`#${anchor(s.title)}`}>{s.title}</a></li>)}
-            <li><a href="#technology-stack">Technology stack</a></li>
+            {overview && <li><a href="#overview">Overview</a></li>}
+            {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
           </ol>
         </nav>
+        <div class="panel">
+          <h3>Need something similar?</h3>
+          <p class="small muted">Book a 30-minute call to discuss your system.</p>
+          <a class="btn btn-primary btn-sm" href="/contact/">Contact</a>
+        </div>
       </aside>
     </div>
   </div>
@@ -127,16 +249,127 @@ const visibility = {
     <h2>Related projects</h2>
     <div class="grid grid-3">
       {related.map((o) => (
-        <article class="card card-link">
-          <h3><a href={`/portfolio/${o.slug}/`}>{o.title}</a></h3>
+        <article class:list={["card", "card-link", o.category === "Enterprise" ? "tone-blue" : "tone-violet"]}>
+          <span class="badge" style="width:fit-content">{o.category}</span>
+          <h3 style="margin-top:var(--space-3)"><a href={`/portfolio/${o.slug}/`}>{o.title}</a></h3>
           <p class="small">{o.summary}</p>
         </article>
       ))}
     </div>
-    <nav class="btn-row" style="justify-content:space-between;margin-top:24px" aria-label="Project navigation">
+    <nav class="pd-pager" aria-label="Project navigation">
       <a class="btn btn-secondary btn-sm" href={`/portfolio/${previous.slug}/`}>← {previous.title}</a>
       <a class="btn btn-secondary btn-sm" href={`/portfolio/${next.slug}/`}>{next.title} →</a>
     </nav>
   </section>
   <Cta />
 </Layout>
+
+<style>
+  .pd-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+  .pd-facts .stat strong {
+    font-size: 1.05rem;
+  }
+  @media (max-width: 899px) {
+    .pd-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 479px) {
+    .pd-facts {
+      grid-template-columns: 1fr;
+    }
+  }
+  .pd-cover {
+    margin-bottom: var(--space-5);
+  }
+  .pd-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  @media (max-width: 899px) {
+    .pd-trio {
+      grid-template-columns: 1fr;
+    }
+  }
+  .pd-highlights,
+  .pd-flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .pd-highlights li,
+  .pd-flow li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--tone) 7%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--tone) 25%, var(--line));
+    color: var(--ink-2);
+  }
+  .pd-flow {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+  .pd-flow li {
+    align-items: center;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .pd-num {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--tone) 78%, #0f1b2d);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .pd-section {
+    border-left: 4px solid var(--tone);
+  }
+  .pd-section h2 {
+    color: var(--ink);
+  }
+  .pd-role-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .pd-stack {
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--tone);
+    background: var(--surface-2);
+  }
+  .pd-stack h3 {
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--tone) 70%, var(--ink));
+  }
+  [data-theme="dark"] .pd-stack h3 {
+    color: color-mix(in srgb, var(--tone) 45%, #fff);
+  }
+  .pd-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+</style>

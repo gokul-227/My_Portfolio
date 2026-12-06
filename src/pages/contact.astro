@@ -5,45 +5,49 @@ import SectionHead from "../components/SectionHead.astro";
 import Icon from "../components/Icon.astro";
 import ContactForm from "../components/ContactForm.astro";
 import { profile } from "../data/profile";
-import { contactBriefs } from "../data/contactBriefs";
+import { contactBriefs, productEnquiries } from "../data/contactBriefs";
+import { experience } from "../data/profile";
+import { companies } from "../data/companies";
 import { contactChannels } from "../data/contactChannels";
 const tel = `tel:${profile.phone.replace(/\s/g, "")}`;
+const companyName = (org: string) => org.split(",")[0].split(" (")[0];
+const docTones = ["tone-blue", "tone-violet", "tone-teal", "tone-orange", "tone-pink", "tone-amber", "tone-cyan", "tone-indigo"];
 ---
 
 <Layout
   title="Contact"
-  description="Contact Gokul Raja in Berlin: call, book a 30-minute Google Meet, email, request career documents or send a hiring, consulting or founder enquiry."
+  description="Contact Gokul Raja in Berlin: call, email, book a Google Meet, request a demo of Agentic Cloud Factory, discuss investment or partnerships, or request career documents for each employer."
 >
   <PageHead
     eyebrow="Contact"
     title="Call, meet or write."
-    lead="Choose the quickest way for you: a phone call, a 30-minute Google Meet, an email or the enquiry form below. Recruiters can also request employment documents."
+    lead="Call, email or book a Google Meet. Request a product demo, discuss investment or partnerships, or request employment documents for any employer."
     crumbs={[{ href: "", label: "Contact" }]}
   />
 
   <section class="container section">
     <SectionHead number={1} title="Talk to me" />
     <div class="grid grid-4">
-      <article class="card">
+      <article class="card tone-green">
         <span class="icon-tile"><Icon name="phone" illustrated={false} /></span>
         <h3>Call</h3>
         <p class="small">Call or message me directly.</p>
         <div class="card-foot"><a class="btn btn-primary btn-sm" href={tel}>{profile.phone}</a></div>
       </article>
-      <article class="card">
+      <article class="card tone-blue">
         <span class="icon-tile"><Icon name="calendar" illustrated={false} /></span>
         <h3>Book a Google Meet</h3>
         <p class="small">{contactChannels.googleMeet.description}</p>
         <p class="small muted">{contactChannels.googleMeet.availability}</p>
         <div class="card-foot"><a class="btn btn-primary btn-sm" href={profile.booking}>{contactChannels.googleMeet.action}</a></div>
       </article>
-      <article class="card">
+      <article class="card tone-orange">
         <span class="icon-tile"><Icon name="mail" illustrated={false} /></span>
         <h3>Email</h3>
         <p class="small">For detailed questions, attachments or job descriptions.</p>
         <div class="card-foot"><a class="btn btn-secondary btn-sm" href={`mailto:${profile.email}`}>{profile.email}</a></div>
       </article>
-      <article class="card">
+      <article class="card tone-indigo">
         <span class="icon-tile"><Icon name="linkedin" illustrated={false} /></span>
         <h3>LinkedIn</h3>
         <p class="small">Connect or send a message on LinkedIn.</p>
@@ -52,43 +56,72 @@ const tel = `tel:${profile.phone.replace(/\s/g, "")}`;
     </div>
   </section>
 
-  <section class="section band">
+  <section class="section band" id="product-enquiry">
     <div class="container">
-      <SectionHead number={2} id="career-documents" title="Request career documents" />
-      <div class="split">
-        <div class="prose">
-          <p>
-            Recruiters, hiring managers and background-check partners can request
-            employment records for a specific employer: experience letters,
-            relieving letters, offer or joining letters and references.
-          </p>
-          <p>
-            Choose the employer, verify your email and describe the purpose. I
-            review each request personally and approved files are shared through
-            a private link.
-          </p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="/documents/">Request career documents</a>
-            <a class="btn btn-secondary" href={profile.resume} download="Gokul-Raja-Resume.pdf">Download resume</a>
-          </div>
-        </div>
-        <aside class="panel">
-          <h3>Availability</h3>
-          <ul class="check-list">
-            <li>Based in {profile.location}</li>
-            <li>EU Blue Card holder</li>
-            <li>{profile.languages.join(" · ")}</li>
-            <li>Open to senior roles in Germany and remote across Europe</li>
-            <li>Available for defined consulting engagements</li>
-          </ul>
-        </aside>
+      <SectionHead
+        number={2}
+        title="Product enquiries"
+        lead="Request a demo of Agentic Cloud Factory, or talk about investing in, partnering on or improving my products."
+      />
+      <div class="grid grid-3 product-grid">
+        {productEnquiries.map((p) => (
+          <details class={`card product-enquiry ${p.tone}`} id={`product-${p.slug}`} data-product={p.slug}>
+            <summary>
+              <span class="icon-tile"><Icon name={p.icon} illustrated={false} /></span>
+              <span class="badge">{p.slug === "agentic-cloud-factory" ? "B2B · Demo available" : "Invest · Partner · Feedback"}</span>
+              <h3>{p.title}</h3>
+              <p class="small">{p.pitch}</p>
+              <span class="btn btn-primary btn-sm summary-cta">{p.slug === "agentic-cloud-factory" ? "Request a demo" : "Get in touch"}</span>
+            </summary>
+            <div class="product-form"><ContactForm brief={p} /></div>
+          </details>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="container section" style="padding-top:var(--section)">
+  <section class="container section" id="career-documents">
     <SectionHead
       number={3}
+      title="Request career documents"
+      lead="Recruiters, hiring managers and background-check partners can request experience letters, relieving letters, offer or joining letters and references for each employer. Your email is verified and I approve each request personally; approved files are shared through a private link that expires."
+    />
+    <div class="grid grid-4">
+      {experience.map((role, i) => {
+        const company = companies[role.companyKey];
+        return (
+          <a class={`card card-link doc-card ${docTones[i % docTones.length]}`} href={`/documents/?company=${role.slug}`}>
+            <span class="doc-logo">{company?.logo ? <img src={company.logo} alt="" width="40" height="40" loading="lazy" /> : <Icon name="briefcase" illustrated={false} />}</span>
+            <strong>{company?.name ?? companyName(role.organization)}</strong>
+            <span class="small muted">{role.role}</span>
+            <span class="small muted">{role.dates}</span>
+            <span class="text-link small">Request documents <Icon name="arrow" size={14} illustrated={false} /></span>
+          </a>
+        );
+      })}
+    </div>
+    <div class="split" style="margin-top:var(--space-6)">
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/documents/">Open document request form</a>
+        <a class="btn btn-secondary" href={profile.resume} download="Gokul-Raja-Resume.pdf">Download resume</a>
+      </div>
+      <aside class="panel">
+        <h3>Availability</h3>
+        <ul class="check-list">
+          <li>Based in {profile.location}</li>
+          <li>EU Blue Card holder</li>
+          <li>{profile.languages.join(" · ")}</li>
+          <li>Open to senior roles in Germany and remote across Europe</li>
+          <li>Available for defined consulting engagements</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+    <SectionHead
+      number={4}
       id="enquiry"
       title="Send an enquiry"
       lead="Pick the form that matches your request. You will receive a verification email before the enquiry reaches me."
@@ -107,18 +140,19 @@ const tel = `tel:${profile.phone.replace(/\s/g, "")}`;
         email or booking instead.
       </p>
     </noscript>
+    </div>
   </section>
 
   <section class="container section">
-    <SectionHead number={4} title="Other channels" />
+    <SectionHead number={5} title="Other channels" />
     <div class="grid grid-2">
-      <article class="card">
+      <article class="card tone-violet">
         <h3>{contactChannels.teams.title}</h3>
         <p class="small">{contactChannels.teams.description}</p>
         <p class="small muted">{contactChannels.teams.accessNote}</p>
         <div class="card-foot"><a class="btn btn-secondary btn-sm" href={contactChannels.teams.url}>{contactChannels.teams.action}</a></div>
       </article>
-      <article class="card">
+      <article class="card tone-teal">
         <h3>{contactChannels.slack.title}</h3>
         <p class="small">{contactChannels.slack.description}</p>
         <p class="small muted">{contactChannels.slack.accessNote}</p>
@@ -150,6 +184,26 @@ const tel = `tel:${profile.phone.replace(/\s/g, "")}`;
       "#consulting-inquiry",
     );
     if (consulting) consulting.open = true;
+  }
+  const params = new URLSearchParams(location.search);
+  const product = params.get("product");
+  const request = params.get("request");
+  const productPanel = product
+    ? document.querySelector<HTMLDetailsElement>(`#product-${CSS.escape(product)}`)
+    : null;
+  if (productPanel) {
+    productPanel.open = true;
+    const type = productPanel.querySelector<HTMLSelectElement>('[name="productIdea"]');
+    const suffix: Record<string, string> = {
+      demo: "demo request",
+      invest: "investment enquiry",
+      partner: "partnership enquiry",
+      feedback: "feedback",
+    };
+    const wanted = request ? suffix[request] : undefined;
+    const match = wanted && type ? [...type.options].find((o) => o.value.endsWith(wanted)) : undefined;
+    if (type && match) type.value = match.value;
+    productPanel.scrollIntoView({ block: "start" });
   }
   revealJourney();
   window.addEventListener("hashchange", revealJourney);
@@ -184,3 +238,61 @@ const tel = `tel:${profile.phone.replace(/\s/g, "")}`;
     });
   }
 </script>
+<style>
+  .product-grid {
+    align-items: start;
+  }
+  .product-grid > .card {
+    height: auto;
+  }
+  .product-enquiry > summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    list-style: none;
+    cursor: pointer;
+    height: 100%;
+  }
+  .product-enquiry > summary::-webkit-details-marker {
+    display: none;
+  }
+  .product-enquiry h3 {
+    margin: var(--space-2) 0 0;
+  }
+  .product-enquiry .summary-cta {
+    margin-top: auto;
+  }
+  .product-enquiry[open] .summary-cta {
+    display: none;
+  }
+  .product-form {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .doc-card {
+    gap: var(--space-1);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .doc-card .text-link {
+    margin-top: auto;
+    padding-top: var(--space-3);
+  }
+  .doc-logo {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: var(--space-3);
+    padding: 6px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .doc-logo img {
+    max-height: 100%;
+    object-fit: contain;
+  }
+</style>

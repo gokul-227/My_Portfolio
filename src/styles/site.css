@@ -38,7 +38,27 @@
 
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 32px);
-  --section: clamp(48px, 7vw, 88px);
+  --section: clamp(40px, 5.5vw, 72px);
+  /* Spacing scale: use these, never ad-hoc pixel values. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  /* Tone palette: colourful accents for icons, categories and highlights. */
+  --blue: #2563eb;
+  --violet: #7c3aed;
+  --teal: #0d9488;
+  --orange: #ea580c;
+  --pink: #db2777;
+  --amber: #d97706;
+  --cyan: #0891b2;
+  --green: #16a34a;
+  --indigo: #4f46e5;
+  --rose: #e11d48;
   --header: 64px;
 
   color-scheme: light;
@@ -190,20 +210,17 @@ main:focus {
 .section {
   padding-block: var(--section);
 }
-.section + .section {
-  padding-top: 0;
-}
 .section.band {
   background: var(--surface);
   border-block: 1px solid var(--line);
-  padding-top: var(--section);
-}
-.section.band + .section {
-  padding-top: var(--section);
 }
 .grid {
   display: grid;
-  gap: 20px;
+  gap: var(--space-5);
+  align-items: stretch;
+}
+.grid > .card {
+  height: 100%;
 }
 .grid-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1271,6 +1288,150 @@ main:focus {
   }
 }
 
+/* ---------- Tones ----------
+   Add .tone-<name> to any card / icon-tile / badge / section to colour it. */
+.tone-blue { --tone: var(--blue); }
+.tone-violet { --tone: var(--violet); }
+.tone-teal { --tone: var(--teal); }
+.tone-orange { --tone: var(--orange); }
+.tone-pink { --tone: var(--pink); }
+.tone-amber { --tone: var(--amber); }
+.tone-cyan { --tone: var(--cyan); }
+.tone-green { --tone: var(--green); }
+.tone-indigo { --tone: var(--indigo); }
+.tone-rose { --tone: var(--rose); }
+[class*="tone-"] .icon-tile,
+.icon-tile[class*="tone-"] {
+  background: linear-gradient(
+    135deg,
+    var(--tone),
+    color-mix(in srgb, var(--tone) 55%, #ffffff)
+  );
+  color: #fff;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--tone) 30%, transparent);
+}
+.card[class*="tone-"] {
+  border-top: 4px solid var(--tone);
+}
+.card[class*="tone-"]:hover {
+  border-color: var(--tone);
+}
+[class*="tone-"] .badge,
+.badge[class*="tone-"] {
+  background: color-mix(in srgb, var(--tone) 12%, var(--surface));
+  color: color-mix(in srgb, var(--tone) 55%, #0f1b2d);
+}
+[class*="tone-"] .eyebrow,
+.eyebrow[class*="tone-"] {
+  color: var(--tone);
+}
+[data-theme="dark"] [class*="tone-"] .badge,
+[data-theme="dark"] .badge[class*="tone-"] {
+  color: color-mix(in srgb, var(--tone) 45%, #ffffff);
+}
+.stat {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--tone, var(--primary));
+}
+.stat strong {
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.stat span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  width: fit-content;
+  max-width: 100%;
+}
+.tabs button {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+.tabs button .count {
+  margin-left: 6px;
+  opacity: 0.75;
+  font-weight: 600;
+}
+/* Colourful page header accent */
+.page-head {
+  position: relative;
+  overflow: hidden;
+}
+.page-head::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--blue),
+    var(--violet),
+    var(--pink),
+    var(--orange),
+    var(--teal)
+  );
+}
+dialog.viewer {
+  width: min(960px, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+dialog.viewer::backdrop {
+  background: rgb(8 15 30 / 70%);
+}
+dialog.viewer header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+dialog.viewer img,
+dialog.viewer iframe {
+  display: block;
+  width: 100%;
+  max-height: calc(92vh - 64px);
+  object-fit: contain;
+  border: 0;
+  background: #fff;
+}
+dialog.viewer iframe {
+  height: calc(92vh - 64px);
+}
+
 /* Employer accents are tuned for light surfaces; lighten them on dark. */
 [data-theme="dark"] .job-index,
 [data-theme="dark"] .job-block h3 {
@@ -1295,4 +1456,9 @@ main:focus {
     box-shadow: none;
     break-inside: avoid;
   }
+}
+/* Accent text must stay AA on light surfaces whatever the employer tone. */
+:root:not([data-theme="dark"]) .job-index,
+:root:not([data-theme="dark"]) .job-block h3 {
+  color: color-mix(in srgb, var(--job) 65%, #0f1b2d);
 }

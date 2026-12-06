@@ -28,6 +28,8 @@ for (const name of (await readdir("src/i18n/de")).filter((n) =>
   for (const [source, translation] of Object.entries(data)) {
     if (typeof translation !== "string" || !translation.trim())
       throw Error(`Empty German translation: ${name}: ${source}`);
+    if (/^\s*\[DE\]/.test(translation))
+      throw Error(`Placeholder German translation: ${name}: ${source}`);
     if (dictionary[source] && dictionary[source] !== translation)
       throw Error(`Conflicting German translation: ${source}`);
     dictionary[source] = translation;

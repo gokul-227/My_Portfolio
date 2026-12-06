@@ -103,7 +103,7 @@ const fromConsulting: CatalogService[] = consultingServices
     title: s.title,
     icon: s.icon,
     summary: s.description,
-    overview: [s.problem, s.description],
+    overview: [s.problem],
     usefulWhen: [s.problem],
     scope: s.offers,
     deliverables: s.deliverables,

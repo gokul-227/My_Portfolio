@@ -4,13 +4,32 @@ import PageHead from "../../components/PageHead.astro";
 import Icon from "../../components/Icon.astro";
 import Cta from "../../components/Cta.astro";
 import { products } from "../../data/products";
+import { ventureDetails } from "../../data/ventureDetails";
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
 }
 const { product: p } = Astro.props;
+const d = ventureDetails[p.slug]!;
 const anchor = (title: string) =>
   title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const others = products.filter((o) => o.slug !== p.slug);
+const toc: [string, string][] = [
+  ["overview", "Overview"],
+  ["problem", "Problem & solution"],
+  ["audience", "Who it is for"],
+  ["features", "Key features"],
+  ["journeys", "User journeys"],
+  ["architecture", "Architecture"],
+  ["stack", "Technology stack"],
+  ["security", "Data & security"],
+  ...(d.ai.length ? ([["ai", "AI capabilities"]] as [string, string][]) : []),
+  ["status", "Status & verification"],
+  ...(d.businessModel ? ([["business-model", "Business model"]] as [string, string][]) : []),
+  ["roadmap", "Roadmap"],
+  ["founder", "Founder role"],
+  ["dossier", "Engineering dossier"],
+  ["links", "Links"],
+];
 ---
 
 <Layout
@@ -26,66 +45,162 @@ const others = products.filter((o) => o.slug !== p.slug);
   }}
 >
   <PageHead
-    eyebrow="Venture · Founder"
+    eyebrow={`Venture · ${d.category}`}
     title={p.name}
     lead={p.pitch}
     crumbs={[{ href: "/ventures/", label: "Ventures" }, { href: "", label: p.name }]}
   >
     <div class="btn-row">
-      <a class="btn btn-primary" href={p.website}><Icon name="external" size={16} illustrated={false} /> {p.previewTemporary ? "Open temporary preview" : "Visit live product"}</a>
-      {p.repositoryVisibility === "public" ? (
-        <a class="btn btn-secondary" href={p.repository}><Icon name="github" size={16} illustrated={false} /> Public source repository</a>
-      ) : (
-        <span class="badge">Private repository</span>
-      )}
+      {d.ctas.map((c) => <a class:list={["btn", c.primary ? "btn-primary" : "btn-secondary"]} href={c.href}>{c.label}</a>)}
+      <a class="btn btn-secondary" href={p.website}><Icon name="external" size={16} illustrated={false} /> {p.previewTemporary ? "Open temporary preview" : "Visit live product"}</a>
     </div>
   </PageHead>
 
-  <div class="container section">
+  <div class={`container section tone-${d.tone}`}>
+    <div class="grid grid-4 venture-stats">
+      <div class="stat"><strong>{d.stage.split(" · ")[0]}</strong><span>Stage</span></div>
+      <div class="stat"><strong>{d.featureGroups.reduce((n, g) => n + g.items.length, 0)}</strong><span>Documented capabilities</span></div>
+      <div class="stat"><strong>{p.stack.length}</strong><span>Core technologies</span></div>
+      <div class="stat"><strong>{p.repositoryVisibility === "public" ? "Public" : "Private"}</strong><span>Source repository</span></div>
+    </div>
+
     <div class="detail-layout">
       <div>
-        <figure class="figure" style="margin-bottom:20px">
+        <figure class="figure" style="margin-bottom:var(--space-5)">
           <img src={p.image} alt={`${p.name} product screen`} width="1200" height="675" />
           {p.imageCaption && <figcaption>{p.imageCaption}</figcaption>}
         </figure>
+
         <section class="detail-section" id="overview">
           <h2>Overview</h2>
           <p>{p.summary}</p>
+          <span class="badge">{d.category}</span>
         </section>
-        <section class="detail-section" id="status">
-          <h2>Current status</h2>
-          <p><span class="badge accent">Verified</span> {p.live}</p>
-          <p class="muted">{p.boundary}</p>
-          {p.legacy && <p><a href={p.legacy}>Earlier version of this product</a></p>}
+
+        <section class="detail-section" id="problem">
+          <h2>Problem &amp; solution</h2>
+          <div class="grid grid-2">
+            <div class="panel"><h3>The problem</h3><p>{d.problem}</p></div>
+            <div class="panel ps-solution"><h3>The solution</h3><p>{d.solution}</p></div>
+          </div>
         </section>
+
+        <section class="detail-section" id="audience">
+          <h2>Who it is for</h2>
+          <ul class="check-list">{d.audience.map((a) => <li>{a}</li>)}</ul>
+        </section>
+
+        <section class="detail-section" id="features">
+          <h2>Key features</h2>
+          <div class="grid grid-2">
+            {d.featureGroups.map((g) => (
+              <div class="panel">
+                <h3>{g.title}</h3>
+                <ul class="check-list">{g.items.map((i) => <li>{i}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="detail-section" id="journeys">
+          <h2>User journeys</h2>
+          {d.journeys.map((j) => (
+            <div class="journey">
+              <h3>{j.title}</h3>
+              <ol class="journey-steps">{j.steps.map((s) => <li>{s}</li>)}</ol>
+            </div>
+          ))}
+        </section>
+
         <section class="detail-section" id="architecture">
           <h2>Architecture</h2>
           <ol class="steps">{p.architecture.nodes.map((n) => <li><h3>{n.label}</h3><p>{n.detail}</p></li>)}</ol>
-          <p class="muted small" style="margin-top:14px">{p.architecture.boundary}</p>
+          <p class="muted small" style="margin-top:var(--space-4)">{p.architecture.boundary}</p>
         </section>
-        {p.sections.map((s) => (
-          <section class="detail-section" id={anchor(s.title)}>
-            <h2>{s.title}</h2>
-            {s.paragraphs.map((para) => <p>{para}</p>)}
-            {s.items.length > 0 && <ul class="check-list">{s.items.map((i) => <li>{i}</li>)}</ul>}
-          </section>
-        ))}
+
         <section class="detail-section" id="stack">
           <h2>Technology stack</h2>
-          <ul class="tags">{p.stack.map((t) => <li class="tag">{t}</li>)}</ul>
+          <div class="grid grid-2">
+            {d.stackGroups.map((g) => (
+              <div><h3 class="small muted stack-title">{g.title}</h3><ul class="tags">{g.items.map((t) => <li class="tag">{t}</li>)}</ul></div>
+            ))}
+          </div>
+        </section>
+
+        <section class="detail-section" id="security">
+          <h2>Data &amp; security</h2>
+          <ul class="check-list">{d.dataSecurity.map((s) => <li>{s}</li>)}</ul>
+        </section>
+
+        {d.ai.length > 0 && (
+          <section class="detail-section" id="ai">
+            <h2>AI capabilities</h2>
+            <ul class="check-list">{d.ai.map((s) => <li>{s}</li>)}</ul>
+          </section>
+        )}
+
+        <section class="detail-section" id="status">
+          <h2>Status &amp; verification</h2>
+          <p><span class="badge">{d.stage}</span></p>
+          <p>{p.live}</p>
+          <p class="muted">{p.boundary}</p>
+          {p.legacy && <p><a href={p.legacy}>Earlier version of this product</a></p>}
+        </section>
+
+        {d.businessModel && (
+          <section class="detail-section" id="business-model">
+            <h2>Business model</h2>
+            <p>{d.businessModel}</p>
+          </section>
+        )}
+
+        <section class="detail-section" id="roadmap">
+          <h2>Roadmap</h2>
+          <p class="small muted">Planned work from the product repository. Not yet delivered.</p>
+          <ol class="steps">{d.roadmap.map((r) => <li><p>{r}</p></li>)}</ol>
+        </section>
+
+        <section class="detail-section" id="founder">
+          <h2>Founder role</h2>
+          <p>I founded and build {p.name} myself, end to end:</p>
+          <ul class="check-list">{d.founderRole.map((r) => <li>{r}</li>)}</ul>
+        </section>
+
+        <section class="detail-section" id="dossier">
+          <h2>Engineering dossier</h2>
+          {p.sections.map((s) => (
+            <details class="dossier" id={anchor(s.title)}>
+              <summary>{s.title}</summary>
+              {s.paragraphs.map((para) => <p>{para}</p>)}
+              {s.items.length > 0 && <ul class="check-list">{s.items.map((i) => <li>{i}</li>)}</ul>}
+            </details>
+          ))}
+        </section>
+
+        <section class="detail-section" id="links">
+          <h2>Links</h2>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href={p.website}><Icon name="external" size={16} illustrated={false} /> {p.previewTemporary ? "Open temporary preview" : "Visit live product"}</a>
+            {p.repositoryVisibility === "public" ? (
+              <a class="btn btn-secondary" href={p.repository}><Icon name="github" size={16} illustrated={false} /> Public source repository</a>
+            ) : (
+              <span class="badge">Private repository · access on request</span>
+            )}
+          </div>
         </section>
       </div>
+
       <aside class="detail-aside">
         <nav class="toc" aria-label="On this page">
           <h2>On this page</h2>
-          <ol>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#status">Current status</a></li>
-            <li><a href="#architecture">Architecture</a></li>
-            {p.sections.map((s) => <li><a href={`#${anchor(s.title)}`}>{s.title}</a></li>)}
-            <li><a href="#stack">Technology stack</a></li>
-          </ol>
+          <ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
         </nav>
+        <div class="panel">
+          <h3>{p.slug === "agentic-cloud-factory" ? "See it in action" : "Get involved"}</h3>
+          <div class="btn-row">
+            {d.ctas.map((c) => <a class:list={["btn", "btn-sm", c.primary ? "btn-primary" : "btn-secondary"]} href={c.href}>{c.label}</a>)}
+          </div>
+        </div>
       </aside>
     </div>
   </div>
@@ -94,9 +209,84 @@ const others = products.filter((o) => o.slug !== p.slug);
     <h2>Other ventures</h2>
     <div class="grid grid-2">
       {others.map((o) => (
-        <article class="card card-link"><h3><a href={`/ventures/${o.slug}/`}>{o.name}</a></h3><p class="small">{o.pitch}</p></article>
+        <article class={`card card-link tone-${ventureDetails[o.slug]!.tone}`}>
+          <span class="badge" style="width:fit-content">{ventureDetails[o.slug]!.category}</span>
+          <h3 style="margin-top:var(--space-3)"><a href={`/ventures/${o.slug}/`}>{o.name}</a></h3>
+          <p class="small">{o.pitch}</p>
+        </article>
       ))}
     </div>
   </section>
-  <Cta title="Talk about this product" text="Partnerships, investment or collaboration: book a call." />
+  <Cta
+    title={p.slug === "agentic-cloud-factory" ? "Want to see Agentic Cloud Factory on your codebase?" : `Talk about ${p.name}`}
+    text={p.slug === "agentic-cloud-factory" ? "Request a demo, or book a call to discuss a pilot." : "Investment, partnership or feedback: book a call or send a message."}
+  />
 </Layout>
+
+<style>
+  .venture-stats {
+    margin-bottom: var(--space-6);
+  }
+  .venture-stats .stat strong {
+    font-size: 1.25rem;
+  }
+  .ps-solution {
+    border-color: color-mix(in srgb, var(--tone) 45%, var(--line));
+    background: color-mix(in srgb, var(--tone) 7%, var(--surface));
+  }
+  .journey + .journey {
+    margin-top: var(--space-5);
+  }
+  .journey-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-3);
+    list-style: none;
+    counter-reset: j;
+    padding: 0;
+    margin: 0;
+  }
+  .journey-steps li {
+    counter-increment: j;
+    position: relative;
+    padding: var(--space-4);
+    padding-top: var(--space-7);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 0.92rem;
+  }
+  .journey-steps li::before {
+    content: counter(j);
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-4);
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--tone);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .stack-title {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--space-2);
+  }
+  .dossier {
+    border-top: 1px solid var(--line);
+    padding: var(--space-3) 0;
+  }
+  .dossier summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 28px;
+  }
+  .dossier p {
+    margin-top: var(--space-3);
+  }
+</style>

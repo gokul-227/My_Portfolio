@@ -1,8 +1,11 @@
 ---
-import { contactFormsEnabled, contactBriefs } from "../data/contactBriefs";
+import { contactFormsEnabled } from "../data/contactBriefs";
 import documentAccess from "../data/document-access.json";
+type Field =
+  | { name: string; label: string; options: readonly (readonly [string, string])[] }
+  | { name: string; label: string; max: number; multiline?: boolean; optional?: boolean };
 interface Props {
-  brief: (typeof contactBriefs)[number];
+  brief: { journey: string; title: string; fields: readonly Field[] };
 }
 const { brief } = Astro.props;
 ---
@@ -37,7 +40,7 @@ const { brief } = Astro.props;
         {field.label}
         {"options" in field ? (
           <select name={field.name} required>
-            <option value="">Select an option</option>
+            {field.options.length > 1 && <option value="">Select an option</option>}
             {field.options.map(([value, label]) => (
               <option value={value}>{label}</option>
             ))}

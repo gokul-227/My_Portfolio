@@ -1,47 +1,140 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import PageHead from "../../components/PageHead.astro";
+import SectionHead from "../../components/SectionHead.astro";
 import Icon from "../../components/Icon.astro";
 import Cta from "../../components/Cta.astro";
 import { products } from "../../data/products";
+import { ventureDetails } from "../../data/ventureDetails";
+const ventures = products.map((p) => ({ p, d: ventureDetails[p.slug]! }));
+const liveCount = ventures.filter(({ p }) => !p.previewTemporary).length;
 ---
 
 <Layout
   title="Ventures"
-  description="Gokul Raja is the founder of three software products: Remote AI Platform, Meet-Date-Party and Agentic Cloud Factory. Product vision, architecture, stack and current status."
+  description="Gokul Raja is the founder of three software products: Remote AI Platform, Meet-Date-Party and Agentic Cloud Factory. Problem, solution, audience, stage and technology for each."
 >
   <PageHead
     eyebrow="Ventures"
     title="Founder of three software products"
-    lead="Alongside my employment and consulting work, I found and build my own products: product idea, architecture, implementation and deployment. Each page separates what is live today from what is still planned."
+    lead="I take products from idea to production on my own: product definition, architecture, backend, frontend, infrastructure and operations. Each venture below shows the problem, the solution, who it is for and exactly how far it has come."
     crumbs={[{ href: "", label: "Ventures" }]}
-  />
+  >
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/contact/?product=agentic-cloud-factory&request=demo#product-enquiry">Request an Agentic Cloud Factory demo</a>
+      <a class="btn btn-secondary" href="/contact/?request=invest#product-enquiry">Invest or partner</a>
+    </div>
+  </PageHead>
 
   <section class="container section">
-    {products.map((p, i) => (
-      <article class="card" style="margin-bottom:28px" id={p.slug}>
-        <div class="split" style="align-items:center">
+    <h2 class="sr-only">At a glance</h2>
+    <div class="grid grid-4">
+      <div class="stat tone-indigo"><strong>3</strong><span>Products founded and built</span></div>
+      <div class="stat tone-green"><strong>{liveCount}</strong><span>Live in production</span></div>
+      <div class="stat tone-teal"><strong>1</strong><span>B2B product with a working demo</span></div>
+      <div class="stat tone-pink"><strong>Full stack</strong><span>Product, architecture, code and operations</span></div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <SectionHead number={1} title="The ventures" lead="Every number and status on this page comes from the product repositories and live checks." />
+    {ventures.map(({ p, d }, i) => (
+      <article class={`card venture tone-${d.tone}`} id={p.slug}>
+        <div class="venture-grid">
           <div>
-            <span class="badge accent">Venture {i + 1} · Founder</span>
-            <h2 style="margin-top:12px">{p.name}</h2>
-            <p class="lead" style="font-size:1.05rem">{p.pitch}</p>
-            <p>{p.summary}</p>
-            <dl class="facts" style="margin:16px 0">
-              <div><dt>Status</dt><dd>{p.previewTemporary ? "Temporary preview" : "Live"}</dd></div>
-              <div><dt>Source</dt><dd>{p.repositoryVisibility === "public" ? "Public repository" : "Private repository"}</dd></div>
+            <div class="venture-head">
+              <span class="icon-tile"><Icon name={d.icon} illustrated={false} /></span>
+              <div>
+                <span class="badge">Venture {i + 1} · {d.category}</span>
+                <h3 class="venture-name">{p.name}</h3>
+              </div>
+            </div>
+            <p class="lead venture-pitch">{p.pitch}</p>
+            <dl class="venture-facts">
+              <div><dt>Problem</dt><dd>{d.problem}</dd></div>
+              <div><dt>Solution</dt><dd>{d.solution}</dd></div>
+              <div><dt>For</dt><dd>{d.audience.slice(0, 2).join(" · ")}</dd></div>
+              <div><dt>Stage</dt><dd>{p.previewTemporary ? `${d.stage} (temporary preview URL)` : d.stage}</dd></div>
             </dl>
-            <ul class="tags" style="margin-bottom:16px">{p.stack.map((t) => <li class="tag">{t}</li>)}</ul>
-            <div class="btn-row">
+            <ul class="tags">{p.stack.map((t) => <li class="tag">{t}</li>)}</ul>
+            <div class="btn-row venture-actions">
               <a class="btn btn-primary" href={`/ventures/${p.slug}/`}>Product details</a>
-              <a class="btn btn-secondary" href={p.website}><Icon name="external" size={16} illustrated={false} /> {p.previewTemporary ? "Open temporary preview" : "Visit live product"}</a>
-              {p.repositoryVisibility === "public" && <a class="btn btn-secondary" href={p.repository}><Icon name="github" size={16} illustrated={false} /> Source</a>}
+              {d.ctas.map((c) => <a class="btn btn-secondary" href={c.href}>{c.label}</a>)}
+              <a class="text-link" href={p.website}><Icon name="external" size={16} illustrated={false} /> {p.previewTemporary ? "Open temporary preview" : "Visit live product"}</a>
             </div>
           </div>
-          <figure class="figure"><img src={p.image} alt={`${p.name} product screen`} width="800" height="450" loading={i === 0 ? "eager" : "lazy"} /></figure>
+          <figure class="figure venture-shot">
+            <img src={p.image} alt={`${p.name} product screen`} width="800" height="450" loading={i === 0 ? "eager" : "lazy"} />
+          </figure>
         </div>
       </article>
     ))}
   </section>
 
-  <Cta title="Interested in a venture?" text="For partnerships, investment conversations or product collaboration, book a call." />
+  <Cta title="Interested in a venture?" text="Request a demo, discuss investment or partnership, or share product feedback." />
 </Layout>
+
+<style>
+  .venture + .venture {
+    margin-top: var(--space-6);
+  }
+  .venture-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .venture-head {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+  }
+  .venture-head .icon-tile {
+    margin: 0;
+  }
+  .venture-name {
+    margin: var(--space-2) 0 0;
+    font-size: 1.6rem;
+  }
+  .venture-pitch {
+    margin: var(--space-4) 0;
+    font-size: 1.05rem;
+  }
+  .venture-facts {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-4);
+  }
+  .venture-facts > div {
+    padding-left: var(--space-3);
+    border-left: 3px solid color-mix(in srgb, var(--tone) 40%, var(--line));
+  }
+  .venture-facts dt {
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .venture-facts dd {
+    margin: 2px 0 0;
+    color: var(--ink-2);
+  }
+  .venture-actions {
+    margin-top: var(--space-5);
+    align-items: center;
+  }
+  .venture-shot {
+    position: sticky;
+    top: calc(var(--header) + var(--space-5));
+  }
+  @media (max-width: 899px) {
+    .venture-grid {
+      grid-template-columns: 1fr;
+    }
+    .venture-shot {
+      position: static;
+      order: -1;
+    }
+  }
+</style>

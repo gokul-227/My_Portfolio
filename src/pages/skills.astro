@@ -4,97 +4,81 @@ import PageHead from "../components/PageHead.astro";
 import SectionHead from "../components/SectionHead.astro";
 import Icon from "../components/Icon.astro";
 import Cta from "../components/Cta.astro";
-import { skills } from "../data/profile";
-import { skillApplications } from "../data/pageGuides";
-
-/** Top-level areas; each lists the skill groups (by name prefix) it contains. */
-const areas = [
-  {
-    key: "cloud",
-    title: "Cloud platforms",
-    icon: "cloud",
-    lead: "AWS is my primary platform, with working experience on Google Cloud and Azure.",
-    groups: ["AWS solution", "AWS security", "Google Cloud", "Azure"],
-  },
-  {
-    key: "data",
-    title: "Data engineering & AI",
-    icon: "database",
-    lead: "Pipelines, lakehouses, data modelling and applied AI on top of governed data.",
-    groups: ["Data engineering", "Data architecture", "Applied AI"],
-  },
-  {
-    key: "software",
-    title: "Software engineering",
-    icon: "code",
-    lead: "Languages, backend services, product front ends and the tests that keep them correct.",
-    groups: ["Programming", "Backend development", "Software products", "Testing"],
-  },
-  {
-    key: "platform",
-    title: "DevOps & platform",
-    icon: "terminal",
-    lead: "Infrastructure as code, CI/CD, containers, monitoring and reliability.",
-    groups: ["DevOps"],
-  },
-  {
-    key: "architecture",
-    title: "Architecture & leadership",
-    icon: "layers",
-    lead: "System design practice and the delivery skills that turn designs into shipped systems.",
-    groups: ["Solution architecture", "Technical leadership"],
-  },
-];
-const groupsFor = (prefixes: string[]) =>
-  prefixes.flatMap((prefix) => skills.filter((s) => s.name.startsWith(prefix) || s.name.toLowerCase().startsWith(prefix.toLowerCase())));
-const usedIn = (name: string) =>
-  skillApplications.find((a) => name.startsWith(a.match))?.work ?? [];
-const assigned = new Set(areas.flatMap((a) => groupsFor(a.groups).map((g) => g.name)));
-const unassigned = skills.filter((s) => !assigned.has(s.name));
-if (unassigned.length) throw new Error(`Skill groups without an area: ${unassigned.map((s) => s.name).join(", ")}`);
+import { skillAreas, skillStats, tracks } from "../data/skillsCatalog";
 ---
 
 <Layout
   title="Skills"
-  description="Gokul Raja’s technical skills in five areas: cloud platforms (AWS, Google Cloud, Azure), data engineering and AI, software engineering, DevOps and platform, and architecture and leadership."
+  description={`Gokul Raja’s technical skills: ${skillStats.total} skills across AWS, Google Cloud, Azure, data engineering and analytics, backend engineering, DevOps, AI and architecture, with production-proven skills marked.`}
 >
   <PageHead
     eyebrow="Skills"
-    title="Technical skills, by area"
-    lead="Five areas, each broken into groups. Every group lists the tools and links to the projects where I used them. No self-rated percentages."
+    title="Skills across the full cloud and software stack"
+    lead="Organised by platform and discipline, and filterable by role. Skills marked Core are proven in production work; Working knowledge covers the broader role."
     crumbs={[{ href: "", label: "Skills" }]}
   />
 
   <section class="container section">
-    <h2 class="sr-only">Overview</h2>
-    <div class="grid grid-4" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-      {areas.map((a) => (
-        <a class="card card-link" href={`#${a.key}`} style="text-decoration:none">
-          <span class="icon-tile"><Icon name={a.icon} illustrated={false} /></span>
-          <strong style="color:var(--ink)">{a.title}</strong>
-          <span class="small muted">{groupsFor(a.groups).reduce((n, g) => n + g.items.length, 0)} skills · {groupsFor(a.groups).length} groups</span>
+    <h2 class="sr-only">Summary</h2>
+    <div class="grid grid-4">
+      <div class="stat tone-blue"><strong>{skillStats.total}</strong><span>Skills catalogued</span></div>
+      <div class="stat tone-green"><strong>{skillStats.core}</strong><span>Core, proven in production work</span></div>
+      <div class="stat tone-violet"><strong>{skillStats.areas}</strong><span>Platforms &amp; disciplines</span></div>
+      <div class="stat tone-orange"><strong>{tracks.length}</strong><span>Role tracks</span></div>
+    </div>
+
+    <div class="skills-controls">
+      <div class="tabs" role="group" aria-label="Filter by role" data-track-tabs hidden>
+        <button type="button" data-track="all" aria-pressed="true">All</button>
+        {tracks.map((t) => (
+          <button type="button" data-track={t.key} aria-pressed="false">{t.label}</button>
+        ))}
+      </div>
+      <ul class="legend" aria-label="Legend">
+        <li><span class="chip core">Core</span> Used in production work</li>
+        <li><span class="chip working">Working knowledge</span> Broader familiarity for the role</li>
+      </ul>
+      <p class="small muted" role="status" aria-live="polite" data-track-status></p>
+    </div>
+
+    <nav class="area-index" aria-label="Skill areas">
+      {skillAreas.map((a) => (
+        <a class:list={["area-link", `tone-${a.tone}`]} href={`#${a.key}`}>
+          <span class="icon-tile"><Icon name={a.icon} size={18} illustrated={false} /></span>
+          <span>{a.title}</span>
         </a>
       ))}
-    </div>
+    </nav>
   </section>
 
-  {areas.map((area, i) => (
-    <section class:list={["section", { band: i % 2 === 0 }]}>
+  {skillAreas.map((area, i) => (
+    <section class:list={["section", { band: i % 2 === 0 }, `tone-${area.tone}`]} data-area>
       <div class="container">
         <SectionHead number={i + 1} id={area.key} title={area.title} lead={area.lead} />
         <div class="grid grid-2">
-          {groupsFor(area.groups).map((g) => (
-            <article class="card">
-              <h3>{g.name}</h3>
-              <p class="small">{g.description}</p>
-              <ul class="tags">{g.items.map((item) => <li class="tag">{item}</li>)}</ul>
-              {usedIn(g.name).length > 0 && (
-                <div class="card-foot">
-                  <span class="small muted">Used in: </span>
-                  {usedIn(g.name).map((w, j) => (
-                    <>{j > 0 && " · "}<a class="small" href={w.href}>{w.title}</a></>
-                  ))}
-                </div>
+          {area.groups.map((g) => (
+            <article class:list={["card", `tone-${area.tone}`]} data-tracks={g.tracks.join(" ")}>
+              <div class="group-head">
+                <span class="icon-tile"><Icon name={area.icon} size={18} illustrated={false} /></span>
+                <h3>{g.title}</h3>
+              </div>
+              <ul class="chips">
+                {g.skills.map((s) => (
+                  <li class:list={["chip", s.level]}>
+                    {s.name}
+                    <span class="sr-only">{s.level === "core" ? " (core)" : " (working knowledge)"}</span>
+                  </li>
+                ))}
+              </ul>
+              {g.skills.some((s) => s.usedIn.length) && (
+                <p class="used-in small">
+                  <span class="muted">Used in: </span>
+                  {[...new Map(g.skills.flatMap((s) => s.usedIn).map((u) => [u.href, u])).values()]
+                    .slice(0, 3)
+                    .map((u, j) => (
+                      <>{j > 0 && " · "}<a href={u.href}>{u.title}</a></>
+                    ))}
+                </p>
               )}
             </article>
           ))}
@@ -103,5 +87,149 @@ if (unassigned.length) throw new Error(`Skill groups without an area: ${unassign
     </section>
   ))}
 
-  <Cta />
+  <Cta title="Need these skills on your team?" text="Book a call to talk about a role or a project." />
 </Layout>
+
+<style>
+  .skills-controls {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .area-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+  .area-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .area-link:hover {
+    border-color: var(--tone);
+  }
+  .area-link .icon-tile {
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    border-radius: 999px;
+  }
+  .group-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .group-head .icon-tile {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+  .group-head h3 {
+    margin: 0;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .chip.core {
+    background: color-mix(in srgb, var(--tone, var(--green)) 14%, var(--surface));
+    color: color-mix(in srgb, var(--tone, var(--green)) 70%, var(--ink));
+    border: 1px solid color-mix(in srgb, var(--tone, var(--green)) 45%, transparent);
+  }
+  .chip.core::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tone, var(--green));
+  }
+  .legend .chip.core {
+    --tone: var(--green);
+  }
+  .chip.working {
+    background: var(--surface);
+    color: var(--ink-2);
+    border: 1px dashed var(--line-strong);
+  }
+  :global([data-theme="dark"]) .chip.core {
+    color: color-mix(in srgb, var(--tone, var(--green)) 40%, #ffffff);
+  }
+  .used-in {
+    margin: var(--space-4) 0 0;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+</style>
+
+<script>
+  const tabs = document.querySelector<HTMLElement>("[data-track-tabs]");
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-track]")];
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-tracks]")];
+  const areas = [...document.querySelectorAll<HTMLElement>("[data-area]")];
+  const status = document.querySelector("[data-track-status]");
+  const german = document.documentElement.lang === "de";
+  if (tabs) tabs.hidden = false;
+  const apply = (track: string) => {
+    for (const card of cards)
+      card.hidden = track !== "all" && !(card.dataset.tracks ?? "").split(" ").includes(track);
+    for (const area of areas)
+      area.hidden = [...area.querySelectorAll<HTMLElement>("[data-tracks]")].every((c) => c.hidden);
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.track === track));
+    const shown = cards.filter((c) => !c.hidden).length;
+    if (status)
+      status.textContent =
+        track === "all" ? "" : german ? `${shown} Skill-Gruppen` : `${shown} skill groups`;
+  };
+  for (const b of buttons)
+    b.addEventListener("click", () => {
+      const track = b.dataset.track ?? "all";
+      apply(track);
+      const url = new URL(location.href);
+      if (track === "all") url.searchParams.delete("track");
+      else url.searchParams.set("track", track);
+      history.replaceState(null, "", url);
+    });
+  const initial = new URLSearchParams(location.search).get("track");
+  if (initial && buttons.some((b) => b.dataset.track === initial)) apply(initial);
+</script>
