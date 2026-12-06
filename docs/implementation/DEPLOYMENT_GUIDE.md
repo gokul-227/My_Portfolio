@@ -1,6 +1,6 @@
 # Deployment readiness and rollback
 
-Status: local implementation verified. The user explicitly authorized publishing to the existing gokul-raja.com site on6December2026. Release and live verification are now in progress.
+Status: local implementation verified. The user explicitly authorized publishing to the existing gokul-raja.com site on 6 December 2026. Release and live verification completed successfully for source `878fd72`; see RELEASE_REPORT.md.
 
 ## Isolated target
 

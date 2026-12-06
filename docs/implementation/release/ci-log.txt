@@ -1,0 +1,945 @@
+verify	Set up job	﻿2026-12-06T13:40:26.2957461Z Current runner version: '2.338.2'
+verify	Set up job	2026-12-06T13:40:26.2984761Z ##[group]Runner Image Provisioner
+verify	Set up job	2026-12-06T13:40:26.2985814Z Hosted Compute Agent
+verify	Set up job	2026-12-06T13:40:26.2986515Z Version: 20261111.635
+verify	Set up job	2026-12-06T13:40:26.2987190Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+verify	Set up job	2026-12-06T13:40:26.2987903Z Build Date: 2026-11-11T01:49:01Z
+verify	Set up job	2026-12-06T13:40:26.2988657Z Worker ID: {9c63a448-9f30-4df4-a757-1238866d3d60}
+verify	Set up job	2026-12-06T13:40:26.2989359Z Region: westus
+verify	Set up job	2026-12-06T13:40:26.2989921Z Cloud: Azure
+verify	Set up job	2026-12-06T13:40:26.2990509Z ##[endgroup]
+verify	Set up job	2026-12-06T13:40:26.2991960Z ##[group]Operating System
+verify	Set up job	2026-12-06T13:40:26.2992741Z Ubuntu
+verify	Set up job	2026-12-06T13:40:26.2993272Z 26.04.1
+verify	Set up job	2026-12-06T13:40:26.2993852Z LTS
+verify	Set up job	2026-12-06T13:40:26.2994415Z ##[endgroup]
+verify	Set up job	2026-12-06T13:40:26.2995138Z ##[group]Runner Image
+verify	Set up job	2026-12-06T13:40:26.2995811Z Image: ubuntu-26.04
+verify	Set up job	2026-12-06T13:40:26.2996429Z Version: 20261129.15.1
+verify	Set up job	2026-12-06T13:40:26.2997497Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+verify	Set up job	2026-12-06T13:40:26.2999342Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+verify	Set up job	2026-12-06T13:40:26.3000729Z ##[endgroup]
+verify	Set up job	2026-12-06T13:40:26.3001887Z ##[group]GITHUB_TOKEN Permissions
+verify	Set up job	2026-12-06T13:40:26.3004069Z Contents: read
+verify	Set up job	2026-12-06T13:40:26.3004686Z Metadata: read
+verify	Set up job	2026-12-06T13:40:26.3005386Z ##[endgroup]
+verify	Set up job	2026-12-06T13:40:26.3007596Z Secret source: Actions
+verify	Set up job	2026-12-06T13:40:26.3008540Z Cache mode: write
+verify	Set up job	2026-12-06T13:40:26.3009365Z Prepare workflow directory
+verify	Set up job	2026-12-06T13:40:26.3343845Z Prepare all required actions
+verify	Set up job	2026-12-06T13:40:26.3415813Z Getting action download info
+verify	Set up job	2026-12-06T13:40:26.7214762Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+verify	Set up job	2026-12-06T13:40:26.8189136Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+verify	Set up job	2026-12-06T13:40:26.8871374Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+verify	Set up job	2026-12-06T13:40:27.0776964Z Complete job name: verify
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-06T13:40:27.1693256Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1694401Z with:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1694865Z   repository: gokul-227/My_Portfolio
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1698974Z   token: ***
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1699419Z   ssh-strict: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1699854Z   ssh-user: git
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1700302Z   persist-credentials: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1700789Z   clean: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1701230Z   sparse-checkout-cone-mode: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1701752Z   fetch-depth: 1
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1702182Z   fetch-tags: false
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1702626Z   show-progress: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1703071Z   lfs: false
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1703480Z   submodules: false
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1703915Z   set-safe-directory: true
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1704418Z   allow-unsafe-pr-checkout: false
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.1705385Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4540425Z Syncing repository: gokul-227/My_Portfolio
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4543349Z ##[group]Getting Git version info
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4544816Z Working directory is '/home/runner/work/My_Portfolio/My_Portfolio'
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4546983Z [command]/usr/bin/git version
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4548018Z git version 2.56.1
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4563765Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4580654Z Temporarily overriding HOME='/home/runner/work/_temp/7a3559d8-778f-40e7-a79f-970897fbba58' before making global git config changes
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4583133Z Adding repository directory to the temporary git global config as a safe directory
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4587077Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/My_Portfolio/My_Portfolio
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4655668Z Deleting the contents of '/home/runner/work/My_Portfolio/My_Portfolio'
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4660518Z ##[group]Initializing the repository
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4666072Z [command]/usr/bin/git init /home/runner/work/My_Portfolio/My_Portfolio
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4773319Z hint: Using 'master' as the name for the initial branch. This default branch name
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4774788Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4776526Z hint: to use in all of your new repositories, which will suppress this warning,
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4777368Z hint: call:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4777796Z hint:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4778616Z hint: 	git config --global init.defaultBranch <name>
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4779307Z hint:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4779935Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4781141Z hint: 'development'. The just-created branch can be renamed via this command:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4781972Z hint:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4782413Z hint: 	git branch -m <name>
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4782924Z hint:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4783794Z hint: Disable this message with "git config set advice.defaultBranchName false"
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4786570Z Initialized empty Git repository in /home/runner/work/My_Portfolio/My_Portfolio/.git/
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4798793Z [command]/usr/bin/git remote add origin https://github.com/gokul-227/My_Portfolio
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4857276Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4858756Z ##[group]Disabling automatic garbage collection
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4861609Z [command]/usr/bin/git config --local gc.auto 0
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4900858Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4902085Z ##[group]Setting up auth
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4913869Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.4946726Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.5508167Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.5547212Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.5830105Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.5866021Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.6155735Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.6197670Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.6206767Z ##[group]Fetching the repository
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:27.6208484Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +878fd72d30d880de74d9aa385f6c32507b6fb9eb:refs/remotes/origin/main
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.3418591Z From https://github.com/gokul-227/My_Portfolio
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.3420216Z  * [new ref]         878fd72d30d880de74d9aa385f6c32507b6fb9eb -> origin/main
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.3423438Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.3424518Z ##[group]Determining the checkout info
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.3456586Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.3466682Z [command]/usr/bin/git sparse-checkout disable
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.3496433Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.3526071Z ##[group]Checking out the ref
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.3531810Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.9443058Z Switched to a new branch 'main'
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.9448711Z branch 'main' set up to track 'origin/main'.
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.9482151Z ##[endgroup]
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.9532414Z [command]/usr/bin/git log -1 --format=%H
+verify	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:40:32.9557402Z 878fd72d30d880de74d9aa385f6c32507b6fb9eb
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-12-06T13:40:33.0026962Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.0028991Z with:
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.0029821Z   node-version: 24
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.0030722Z   cache: npm
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.0031581Z   always-auth: false
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.0032544Z   check-latest: false
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.0043013Z   token: ***
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.0043883Z ##[endgroup]
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.1540479Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.1544799Z (node:2404) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.1549652Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.1557073Z ##[group]Environment details
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.6124237Z node: v24.22.3
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.6124747Z npm: 11.19.1
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.6125237Z yarn: 1.22.22
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.6126799Z ##[endgroup]
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.6152936Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.7366793Z /home/runner/.npm
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:33.9957083Z Cache hit for: node-cache-Linux-x64-npm-e3047d9d2bba5b96f6fa3668bfcddb3399ea5bf289bb74e18e537f285ffea5d9
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:34.0069044Z (node:2404) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:35.2996334Z Received 20971520 of 69085513 (30.4%), 20.0 MBs/sec
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:35.7230185Z Received 69085513 of 69085513 (100.0%), 46.3 MBs/sec
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:35.7230959Z Cache Size: ~66 MB (69085513 B)
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:35.7259952Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e9166f58-6a57-44a8-901e-cc6aedc0edb0/cache.tzst -P -C /home/runner/work/My_Portfolio/My_Portfolio --use-compress-program unzstd
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:35.9056553Z Cache restored successfully
+verify	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:40:35.9089642Z Cache restored from key: node-cache-Linux-x64-npm-e3047d9d2bba5b96f6fa3668bfcddb3399ea5bf289bb74e18e537f285ffea5d9
+verify	Run npm ci	﻿2026-12-06T13:40:35.9414775Z ##[group]Run npm ci
+verify	Run npm ci	2026-12-06T13:40:35.9415632Z ^[[36;1mnpm ci^[[0m
+verify	Run npm ci	2026-12-06T13:40:35.9460891Z shell: /usr/bin/bash -e {0}
+verify	Run npm ci	2026-12-06T13:40:35.9461216Z ##[endgroup]
+verify	Run npm ci	2026-12-06T13:40:41.2350958Z 
+verify	Run npm ci	2026-12-06T13:40:41.2360765Z added 386 packages, and audited 387 packages in 5s
+verify	Run npm ci	2026-12-06T13:40:41.2361321Z 
+verify	Run npm ci	2026-12-06T13:40:41.2361648Z 118 packages are looking for funding
+verify	Run npm ci	2026-12-06T13:40:41.2362245Z   run `npm fund` for details
+verify	Run npm ci	2026-12-06T13:40:41.2367767Z 
+verify	Run npm ci	2026-12-06T13:40:41.2368162Z found 0 vulnerabilities
+verify	Run npm run lint	﻿2026-12-06T13:40:41.3174532Z ##[group]Run npm run lint
+verify	Run npm run lint	2026-12-06T13:40:41.3174856Z ^[[36;1mnpm run lint^[[0m
+verify	Run npm run lint	2026-12-06T13:40:41.3210817Z shell: /usr/bin/bash -e {0}
+verify	Run npm run lint	2026-12-06T13:40:41.3211098Z ##[endgroup]
+verify	Run npm run lint	2026-12-06T13:40:41.4209779Z 
+verify	Run npm run lint	2026-12-06T13:40:41.4210495Z > gokul-professional-portfolio@1.0.0 lint
+verify	Run npm run lint	2026-12-06T13:40:41.4211089Z > eslint .
+verify	Run npm run lint	2026-12-06T13:40:41.4211261Z 
+verify	Run npm run typecheck	﻿2026-12-06T13:40:43.7952161Z ##[group]Run npm run typecheck
+verify	Run npm run typecheck	2026-12-06T13:40:43.7952694Z ^[[36;1mnpm run typecheck^[[0m
+verify	Run npm run typecheck	2026-12-06T13:40:43.7997473Z shell: /usr/bin/bash -e {0}
+verify	Run npm run typecheck	2026-12-06T13:40:43.7997913Z ##[endgroup]
+verify	Run npm run typecheck	2026-12-06T13:40:43.9495574Z 
+verify	Run npm run typecheck	2026-12-06T13:40:43.9501916Z > gokul-professional-portfolio@1.0.0 typecheck
+verify	Run npm run typecheck	2026-12-06T13:40:43.9502747Z > astro check
+verify	Run npm run typecheck	2026-12-06T13:40:43.9503142Z 
+verify	Run npm run typecheck	2026-12-06T13:40:45.2723768Z ^[[2m13:40:45^[[22m ^[[34m[types]^[[39m Generated ^[[2m133ms^[[22m
+verify	Run npm run typecheck	2026-12-06T13:40:45.2800150Z ^[[2m13:40:45^[[22m ^[[34m[check]^[[39m Getting diagnostics for Astro files in /home/runner/work/My_Portfolio/My_Portfolio...
+verify	Run npm run typecheck	2026-12-06T13:40:50.4248003Z Result (94 files): 
+verify	Run npm run typecheck	2026-12-06T13:40:50.4248509Z - 0 errors
+verify	Run npm run typecheck	2026-12-06T13:40:50.4248915Z - 0 warnings
+verify	Run npm run typecheck	2026-12-06T13:40:50.4249256Z - 0 hints
+verify	Run npm run typecheck	2026-12-06T13:40:50.4249435Z 
+verify	Run npm run build	﻿2026-12-06T13:40:50.4933141Z ##[group]Run npm run build
+verify	Run npm run build	2026-12-06T13:40:50.4933480Z ^[[36;1mnpm run build^[[0m
+verify	Run npm run build	2026-12-06T13:40:50.4967117Z shell: /usr/bin/bash -e {0}
+verify	Run npm run build	2026-12-06T13:40:50.4967413Z ##[endgroup]
+verify	Run npm run build	2026-12-06T13:40:50.5987002Z 
+verify	Run npm run build	2026-12-06T13:40:50.5987595Z > gokul-professional-portfolio@1.0.0 build
+verify	Run npm run build	2026-12-06T13:40:50.5989578Z > astro build && node scripts/build-locales.mjs && node scripts/build-search-index.mjs && node scripts/build-security-policy.mjs
+verify	Run npm run build	2026-12-06T13:40:50.5990563Z 
+verify	Run npm run build	2026-12-06T13:40:51.3894131Z ^[[2m13:40:51^[[22m ^[[34m[types]^[[39m Generated ^[[2m56ms^[[22m
+verify	Run npm run build	2026-12-06T13:40:51.3896904Z ^[[2m13:40:51^[[22m ^[[34m[build]^[[39m output: ^[[34m"static"^[[39m
+verify	Run npm run build	2026-12-06T13:40:51.3898042Z ^[[2m13:40:51^[[22m ^[[34m[build]^[[39m mode: ^[[34m"static"^[[39m
+verify	Run npm run build	2026-12-06T13:40:51.3899421Z ^[[2m13:40:51^[[22m ^[[34m[build]^[[39m directory: ^[[34m/home/runner/work/My_Portfolio/My_Portfolio/dist/^[[39m
+verify	Run npm run build	2026-12-06T13:40:51.3900843Z ^[[2m13:40:51^[[22m ^[[34m[build]^[[39m Collecting build info...
+verify	Run npm run build	2026-12-06T13:40:51.3903730Z ^[[2m13:40:51^[[22m ^[[34m[build]^[[39m ^[[32m✓ Completed in 111ms.^[[39m
+verify	Run npm run build	2026-12-06T13:40:51.3915506Z ^[[2m13:40:51^[[22m ^[[34m[build]^[[39m Building static entrypoints...
+verify	Run npm run build	2026-12-06T13:40:51.7654011Z ^[[2m13:40:51^[[22m ^[[34m[vite]^[[39m ^[[32m✓ built in 346ms^[[39m
+verify	Run npm run build	2026-12-06T13:40:51.8091730Z ^[[2m13:40:51^[[22m ^[[34m[vite]^[[39m ^[[32m✓ built in 40ms^[[39m
+verify	Run npm run build	2026-12-06T13:40:51.8796983Z ^[[2m13:40:51^[[22m ^[[34m[build]^[[39m Rearranging server assets...
+verify	Run npm run build	2026-12-06T13:40:51.8943609Z 
+verify	Run npm run build	2026-12-06T13:40:51.8944612Z ^[[42m^[[30m generating static routes ^[[39m^[[49m
+verify	Run npm run build	2026-12-06T13:40:51.9303375Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/404.html^[[22m ^[[2m(+23ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9396283Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/about/index.html^[[22m ^[[2m(+9ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9433937Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/architecture/enterprise-archival-platform/index.html^[[22m ^[[2m(+4ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9454499Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/architecture/enterprise-api-integration/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9474484Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/architecture/remote-ai-workspace/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9492124Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/architecture/resilient-serverless-ingestion/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9510320Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/architecture/multi-account-landing-zone/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9539030Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/architecture/index.html^[[22m ^[[2m(+3ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9579843Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/certifications/index.html^[[22m ^[[2m(+4ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9622525Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/contact/index.html^[[22m ^[[2m(+4ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9656509Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/creative/index.html^[[22m ^[[2m(+3ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9681364Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/documents/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9709095Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/education/index.html^[[22m ^[[2m(+3ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9765655Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/experience/index.html^[[22m ^[[2m(+6ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9789525Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/insights/metadata-driven-pipelines/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9806529Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/insights/serverless-or-containers/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9830308Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/insights/tenant-boundaries/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9853762Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/insights/migration-cutover/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9879074Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/insights/index.html^[[22m ^[[2m(+3ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9899791Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/products/remote-ai-platform/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9915194Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/products/meet-date-party/index.html^[[22m ^[[2m(+1ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9933736Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/products/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9977901Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/projects/neobim-cloud-platform/index.html^[[22m ^[[2m(+4ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:51.9999874Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/projects/pliera-platform/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0019555Z ^[[2m13:40:51^[[22m   ^[[34m├─^[[39m ^[[2m/projects/remote-ai-platform/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0038959Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/followers-only/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0059444Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/inhouse-cloud-archival-solution/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0079791Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/api-system-integration/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0103736Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/data-extract-report-migration/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0124385Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/csv-to-api-migration/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0145366Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/ciam-data-ingestion/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0166951Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/healthscore-card/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0189093Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/healthcare-application-modernization-on-aws/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0212049Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/lrl-data-ingestion/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0235341Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/database-archival-solution/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0256965Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/history-data-migration/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0281695Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/aws-rdbms-archival-governance-lakehouse/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0308355Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/aws-flat-file-archival-lakehouse/index.html^[[22m ^[[2m(+3ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0328309Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/aws-multidb-archival-governance-lakehouse/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0359859Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/aws-lakehouse-conversational-analytics/index.html^[[22m ^[[2m(+3ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0381440Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/aws-engineering-knowledge-chatbot/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0403101Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/aws-data-anamoly-intelligence-platform/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0460066Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/projects/index.html^[[22m ^[[2m(+6ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0480221Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/resume/ats/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0503668Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/resume/architecture/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0527439Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/resume/software/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0544321Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/resume/data/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0569740Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/resume/index.html^[[22m ^[[2m(+3ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0601815Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/search/index.html^[[22m ^[[2m(+3ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0635698Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/cloud-architecture-design/index.html^[[22m ^[[2m(+3ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0655207Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/cloud-cost-optimization/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0673885Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/cloud-data-security-and-governance/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0691084Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/cloud-infrastructure-automation/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0708150Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/data-engineering-warehousing/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0725183Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/real-time-data-processing/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0744630Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/software-product-engineering/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0763895Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/backend-api-engineering/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0783616Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/applied-ai-data-applications/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0802241Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/multi-cloud-platform-advisory/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0821809Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/architecture-delivery-review/index.html^[[22m ^[[2m(+2ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0860616Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/services/index.html^[[22m ^[[2m(+4ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0895302Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/skills/index.html^[[22m ^[[2m(+3ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0942521Z ^[[2m13:40:52^[[22m   ^[[34m├─^[[39m ^[[2m/index.html^[[22m ^[[2m(+5ms)^[[22m 
+verify	Run npm run build	2026-12-06T13:40:52.0948392Z ^[[2m13:40:52^[[22m ^[[32m✓ Completed in 214ms.
+verify	Run npm run build	2026-12-06T13:40:52.0949180Z ^[[39m
+verify	Run npm run build	2026-12-06T13:40:52.0983720Z ^[[2m13:40:52^[[22m ^[[34m[build]^[[39m ^[[32m✓ Completed in 707ms.^[[39m
+verify	Run npm run build	2026-12-06T13:40:52.1110761Z ^[[2m13:40:52^[[22m ^[[34m[@astrojs/sitemap]^[[39m `sitemap-index.xml` created at `dist`
+verify	Run npm run build	2026-12-06T13:40:52.1112069Z ^[[2m13:40:52^[[22m ^[[34m[build]^[[39m 63 page(s) built in ^[[1m832ms^[[22m
+verify	Run npm run build	2026-12-06T13:40:52.1113081Z ^[[2m13:40:52^[[22m ^[[34m[build]^[[39m ^[[1mComplete!^[[22m
+verify	Run npm run build	2026-12-06T13:40:52.6746011Z Generated 63 complete German pages from 3924 reviewed translations; canonical, hreflang, navigation and sitemap localized.
+verify	Run npm run build	2026-12-06T13:40:53.0271694Z Indexed 61 en pages for local site-wide search
+verify	Run npm run build	2026-12-06T13:40:53.7868557Z Indexed 61 de pages for local site-wide search
+verify	Run npm run build	2026-12-06T13:40:54.2537686Z Generated CSP with 13 exact inline-script hashes; no inline-script wildcard
+verify	Run npm run validate	﻿2026-12-06T13:40:54.2731991Z ##[group]Run npm run validate
+verify	Run npm run validate	2026-12-06T13:40:54.2732347Z ^[[36;1mnpm run validate^[[0m
+verify	Run npm run validate	2026-12-06T13:40:54.2765672Z shell: /usr/bin/bash -e {0}
+verify	Run npm run validate	2026-12-06T13:40:54.2765961Z ##[endgroup]
+verify	Run npm run validate	2026-12-06T13:40:54.3782272Z 
+verify	Run npm run validate	2026-12-06T13:40:54.3782976Z > gokul-professional-portfolio@1.0.0 validate
+verify	Run npm run validate	2026-12-06T13:40:54.3783756Z > node scripts/validate-build.mjs
+verify	Run npm run validate	2026-12-06T13:40:54.3784093Z 
+verify	Run npm run validate	2026-12-06T13:40:55.1262514Z Validated 126 HTML pages, their local assets and fragment links, 35 legacy redirects, metadata, public allowlist and resume PDF.
+verify	Run npx playwright install --with-deps chromium	﻿2026-12-06T13:40:55.1461974Z ##[group]Run npx playwright install --with-deps chromium
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:55.1462767Z ^[[36;1mnpx playwright install --with-deps chromium^[[0m
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:55.1508051Z shell: /usr/bin/bash -e {0}
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:55.1508478Z ##[endgroup]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:55.8926971Z Installing dependencies...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:55.9071816Z Switching to root user to install dependencies...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:55.9909233Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.0117402Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.0341007Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [184 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.0464014Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [199 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1459936Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1478451Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1512279Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1525204Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1722399Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [961 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1783053Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [213 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1794715Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [439 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1848917Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1860953Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [690 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1868120Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [142 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1880188Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1886331Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.1970561Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [780 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.2013942Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [170 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.2497038Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [250 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.2516397Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [83.9 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.2528665Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.2559459Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.2569030Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:56.2577229Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:40:59.6190314Z Fetched 5518 kB in 1s (10.6 MB/s)
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.3035222Z Reading package lists...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.3319122Z Reading package lists...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.4851830Z Building dependency tree...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.4859893Z Reading state information...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5196434Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5197347Z libatk-bridge2.0-0t64 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5198101Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5198748Z libatk1.0-0t64 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5199445Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5200147Z libatspi2.0-0t64 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5201365Z libcairo2 is already the newest version (1.18.4-3).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5201938Z libcairo2 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5202599Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.3).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5203306Z libcups2t64 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5203985Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5204607Z libdbus-1-3 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5205538Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5206247Z libglib2.0-0t64 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5206926Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5207546Z libnspr4 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5208157Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5208724Z libnss3 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5209307Z libpango-1.0-0 is already the newest version (1.57.0-1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5209904Z libpango-1.0-0 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5210542Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5211128Z libx11-6 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5211693Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5212282Z libxcb1 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5212913Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5213856Z libxcomposite1 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5214459Z libxdamage1 is already the newest version (1:1.1.7-1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5215222Z libxdamage1 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5215831Z libxext6 is already the newest version (2:1.3.4-1build3).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5216404Z libxext6 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5217031Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5217639Z libxfixes3 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5218230Z libxkbcommon0 is already the newest version (1.13.1-1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5218829Z libxkbcommon0 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5219466Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5220055Z libxrandr2 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5220656Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5221448Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5222279Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5222922Z libfontconfig1 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5223619Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5224274Z libfreetype6 set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5225085Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5225769Z fonts-liberation set to manually installed.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.5764735Z Solving dependencies...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6633587Z The following additional packages will be installed:
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6634665Z   libasound2-data libdrm-amdgpu1 libdrm-common libdrm-intel1 libgl1-mesa-dri
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6640971Z   libglx-mesa0 mesa-libgallium xfonts-encodings xfonts-utils
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6646796Z Recommended packages:
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6647284Z   fonts-ipafont-mincho fonts-tlwg-loma
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6908638Z The following NEW packages will be installed:
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6909464Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6915679Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6916211Z   xfonts-utils
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6919891Z The following packages will be upgraded:
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6920676Z   libasound2-data libasound2t64 libdrm-amdgpu1 libdrm-common libdrm-intel1
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.6926401Z   libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0 mesa-libgallium
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.7132372Z 10 upgraded, 9 newly installed, 0 to remove and 53 not upgraded.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.7133328Z Need to get 35.1 MB of archives.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.7133861Z After this operation, 84.5 MB of additional disk space will be used.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.7134470Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.7320840Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.9778320Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.9796598Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:00.9828920Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:01.3070278Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:01.3158783Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:01.5584366Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:02.1400179Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:02.1782873Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:02.1817833Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:02.1852735Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:02.1956784Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:02.1987810Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:02.2125447Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:02.2201149Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.3880274Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.4306076Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.4416260Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.5141883Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.8564611Z Fetched 35.1 MB in 3s (12.4 MB/s)
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.8806822Z Selecting previously unselected package fonts-ipafont-gothic.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9084811Z (Reading database ... 
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9085500Z (Reading database ... 5%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9085926Z (Reading database ... 10%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9086220Z (Reading database ... 15%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9086537Z (Reading database ... 20%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9086813Z (Reading database ... 25%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9087229Z (Reading database ... 30%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9087702Z (Reading database ... 35%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9088074Z (Reading database ... 40%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9088350Z (Reading database ... 45%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9088631Z (Reading database ... 50%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9406319Z (Reading database ... 55%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:03.9772800Z (Reading database ... 60%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.0101189Z (Reading database ... 65%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.0504661Z (Reading database ... 70%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.0986722Z (Reading database ... 75%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.2251049Z (Reading database ... 80%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.4132708Z (Reading database ... 85%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.5750803Z (Reading database ... 90%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.7862351Z (Reading database ... 95%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.7863211Z (Reading database ... 100%
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.7864507Z (Reading database ... 214387 files and directories currently installed.)
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.7908887Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.8012282Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.8869085Z Preparing to unpack .../01-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.8891978Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.9345597Z Preparing to unpack .../02-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.9382414Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.9628373Z Selecting previously unselected package fonts-freefont-ttf.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.9770764Z Preparing to unpack .../03-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:04.9787051Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.0652912Z Selecting previously unselected package fonts-tlwg-loma-otf.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.0794132Z Preparing to unpack .../04-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.0802973Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.1042342Z Selecting previously unselected package fonts-unifont.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.1183261Z Preparing to unpack .../05-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.1191815Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.2337475Z Selecting previously unselected package fonts-wqy-zenhei.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.2480703Z Preparing to unpack .../06-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.2624231Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.3742657Z Preparing to unpack .../07-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.3774370Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.4226630Z Preparing to unpack .../08-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.4249374Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.4787095Z Preparing to unpack .../09-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.4816691Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.5198108Z Preparing to unpack .../10-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.5226681Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.5628929Z Preparing to unpack .../11-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.5828640Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.6380700Z Preparing to unpack .../12-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.6411886Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.6814357Z Preparing to unpack .../13-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.6841563Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.7278801Z Preparing to unpack .../14-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.7306277Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.9339999Z Selecting previously unselected package xfonts-encodings.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.9488275Z Preparing to unpack .../15-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.9496760Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.9797910Z Selecting previously unselected package xfonts-utils.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.9938936Z Preparing to unpack .../16-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:05.9946672Z Unpacking xfonts-utils (1:7.7+7build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.0316695Z Selecting previously unselected package xfonts-cyrillic.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.0455965Z Preparing to unpack .../17-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.0465304Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.0829805Z Selecting previously unselected package xfonts-scalable.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.0969374Z Preparing to unpack .../18-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.0978409Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1474360Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1630328Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1651865Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1674018Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1696106Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1719564Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1739750Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1815445Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1832041Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1853732Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1874877Z Setting up xfonts-utils (1:7.7+7build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1934823Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.1956998Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.2465628Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.2878986Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.2899672Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.2921164Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.2943896Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.2963975Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.3059874Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.3087915Z Processing triggers for man-db (2.13.1-1build1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.3113199Z Not building database; man-db/auto-update is not 'true'.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.3132282Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:06.3997662Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0807221Z 
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0808085Z Running kernel seems to be up-to-date.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0808790Z 
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0809063Z Restarting services...
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0905499Z 
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0906040Z Service restarts being deferred:
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0910030Z  systemctl restart hosted-compute-agent.service
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0910345Z 
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0911056Z No containers need to be restarted.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0911467Z 
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0911815Z No user sessions are running outdated binaries.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0912226Z 
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.0912765Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:07.9362063Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:08.3453676Z |                                                                                |   0% of 199.3 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:08.4970846Z |■■■■■■■■                                                                        |  10% of 199.3 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:08.6071175Z |■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:08.6933569Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:08.7893798Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:08.8926468Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:08.9890142Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:09.0863783Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:09.2046266Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:09.2866942Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:09.3906782Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.3330598Z Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.3335390Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.6788349Z |                                                                                |   0% of 2.2 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.6818420Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.6841929Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.6861673Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.6875341Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.6890264Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.6902446Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.6913629Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.6925885Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.6948933Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.6955143Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.7525183Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:12.7528251Z Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:13.1681239Z |                                                                                |   0% of 125.7 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:13.2881221Z |■■■■■■■■                                                                        |  10% of 125.7 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:13.3875193Z |■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:13.5085095Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:13.5923083Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:13.6948546Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:13.7727158Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:13.8373285Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:13.9056888Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:13.9633750Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:14.0237562Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+verify	Run npx playwright install --with-deps chromium	2026-12-06T13:41:16.1748768Z Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+verify	Run npm test	﻿2026-12-06T13:41:16.2107674Z ##[group]Run npm test
+verify	Run npm test	2026-12-06T13:41:16.2107975Z ^[[36;1mnpm test^[[0m
+verify	Run npm test	2026-12-06T13:41:16.2141289Z shell: /usr/bin/bash -e {0}
+verify	Run npm test	2026-12-06T13:41:16.2141604Z ##[endgroup]
+verify	Run npm test	2026-12-06T13:41:16.3260640Z 
+verify	Run npm test	2026-12-06T13:41:16.3261455Z > gokul-professional-portfolio@1.0.0 test
+verify	Run npm test	2026-12-06T13:41:16.3262160Z > playwright test
+verify	Run npm test	2026-12-06T13:41:16.3262375Z 
+verify	Run npm test	2026-12-06T13:41:18.1797331Z 
+verify	Run npm test	2026-12-06T13:41:18.1798020Z Running 74 tests using 3 workers
+verify	Run npm test	2026-12-06T13:41:18.1798386Z 
+verify	Run npm test	2026-12-06T13:41:21.5247627Z   ✓   1 tests/bilingual.spec.ts:188:1 › German project filtering supports translated text, technology search, counts and reset (2.3s)
+verify	Run npm test	2026-12-06T13:41:23.5061003Z   ✓   4 tests/bilingual.spec.ts:231:1 › German employer document requests preserve company selection and German endpoint language (1.9s)
+verify	Run npm test	2026-12-06T13:41:25.4333049Z   ✓   5 tests/bilingual.spec.ts:264:1 › German mobile menu updates accessible state and manual theme persists across languages (1.9s)
+verify	Run npm test	2026-12-06T13:41:26.2307219Z   ✓   6 tests/bilingual.spec.ts:289:1 › both language profiles disclose the confirmed EU Blue Card and German B1 level (760ms)
+verify	Run npm test	2026-12-06T13:41:30.4036766Z   ✓   7 tests/bilingual.spec.ts:302:1 › German contact, creative and service email briefs use German subjects and body text (4.1s)
+verify	Run npm test	2026-12-06T13:41:43.4335725Z   ✓   8 tests/brief-completion.spec.ts:5:3 › top-only navigation preserves active destinations on desktop and mobile en (12.9s)
+verify	Run npm test	2026-12-06T13:41:45.4356441Z   ✓   9 tests/brief-completion.spec.ts:51:3 › migration and modernization combine with search, category and reset en (2.0s)
+verify	Run npm test	2026-12-06T13:41:48.5496863Z   ✓  10 tests/brief-completion.spec.ts:78:3 › all inquiry topics retain localized service selection en (3.1s)
+verify	Run npm test	2026-12-06T13:42:01.5493528Z   ✓  11 tests/brief-completion.spec.ts:5:3 › top-only navigation preserves active destinations on desktop and mobile /de (13.0s)
+verify	Run npm test	2026-12-06T13:42:03.1963654Z   ✓  12 tests/brief-completion.spec.ts:51:3 › migration and modernization combine with search, category and reset /de (1.6s)
+verify	Run npm test	2026-12-06T13:42:05.9538385Z   ✓  13 tests/brief-completion.spec.ts:78:3 › all inquiry topics retain localized service selection /de (2.7s)
+verify	Run npm test	2026-12-06T13:42:21.9882208Z   ✓  14 tests/brief-completion.spec.ts:115:1 › shared shell and contact remain accessible under WCAG 2.2 AA rules (16.0s)
+verify	Run npm test	2026-12-06T13:42:25.3507330Z   ✓  15 tests/brief-completion.spec.ts:131:1 › architecture and article category navigation select real content, and reference code can be copied (3.3s)
+verify	Run npm test	2026-12-06T13:42:28.4927278Z   ✓  16 tests/certificates.spec.ts:4:1 › all seven certificate originals preview with native dialog and retain download links (3.1s)
+verify	Run npm test	2026-12-06T13:42:30.2669863Z   ✓   2 tests/bilingual.spec.ts:124:1 › every English and German route has matching language, canonical, hreflang and top language switch (1.2m)
+verify	Run npm test	2026-12-06T13:42:30.8960992Z   ✓  18 tests/certificates.spec.ts:62:1 › German preview controls are localized (518ms)
+verify	Run npm test	2026-12-06T13:42:31.2017495Z   ✓  17 tests/certificates.spec.ts:38:1 › preview works at 320px and native modal keeps keyboard focus inside (2.7s)
+verify	Run npm test	2026-12-06T13:42:31.7262987Z   ✓  19 tests/certificates.spec.ts:76:1 › without JavaScript certificates remain direct original links (807ms)
+verify	Run npm test	2026-12-06T13:42:34.0775111Z   ✓  20 tests/focused-resumes.spec.ts:4:1 › focused resume views expose three distinct PDFs and preserve the original CV (2.8s)
+verify	Run npm test	2026-12-06T13:42:36.5043182Z   ✓  22 tests/portfolio.spec.ts:90:1 › all project filters, search, empty state and reset work together (2.4s)
+verify	Run npm test	2026-12-06T13:42:38.2409565Z   ✓  23 tests/portfolio.spec.ts:136:1 › theme follows system, persists manual choice and responds to system changes (1.7s)
+verify	Run npm test	2026-12-06T13:42:39.4860945Z   ✓  24 tests/portfolio.spec.ts:155:1 › mobile menu opens, closes with Escape and navigates (1.2s)
+verify	Run npm test	2026-12-06T13:42:41.1240771Z   ✓  25 tests/portfolio.spec.ts:183:1 › resume is the exact approved file and all eight roles are retained (1.6s)
+verify	Run npm test	2026-12-06T13:42:46.9599078Z   ✓  21 tests/portfolio.spec.ts:48:1 › every route renders without console errors, missing assets or broken images (15.2s)
+verify	Run npm test	2026-12-06T13:43:15.2816980Z   ✓  26 tests/portfolio.spec.ts:216:3 › WCAG automated accessibility in light theme across primary pages (34.1s)
+verify	Run npm test	2026-12-06T13:43:18.2019970Z   ✓  28 tests/portfolio.spec.ts:261:3 › layouts fit 320px across main pages and a case study (2.9s)
+verify	Run npm test	2026-12-06T13:43:20.6263708Z   ✓  27 tests/portfolio.spec.ts:216:3 › WCAG automated accessibility in dark theme across primary pages (33.6s)
+verify	Run npm test	2026-12-06T13:43:21.1527025Z   ✓  29 tests/portfolio.spec.ts:261:3 › layouts fit 390px across main pages and a case study (2.9s)
+verify	Run npm test	2026-12-06T13:43:24.3237529Z   ✓  30 tests/portfolio.spec.ts:261:3 › layouts fit 768px across main pages and a case study (3.7s)
+verify	Run npm test	2026-12-06T13:43:24.9891605Z   ✓  31 tests/portfolio.spec.ts:261:3 › layouts fit 1024px across main pages and a case study (3.8s)
+verify	Run npm test	2026-12-06T13:43:28.1977763Z   ✓  32 tests/portfolio.spec.ts:261:3 › layouts fit 1440px across main pages and a case study (3.8s)
+verify	Run npm test	2026-12-06T13:43:28.7865443Z   ✓  33 tests/portfolio.spec.ts:261:3 › layouts fit 1920px across main pages and a case study (3.8s)
+verify	Run npm test	2026-12-06T13:43:28.7946705Z   ✓  34 tests/portfolio.spec.ts:296:1 › keyboard skip link reaches main content (558ms)
+verify	Run npm test	2026-12-06T13:43:29.3900003Z   ✓  35 tests/portfolio.spec.ts:306:1 › private project repositories are identified without sending visitors to inaccessible links (579ms)
+verify	Run npm test	2026-12-06T13:43:52.9631419Z   ✓  36 tests/portfolio.spec.ts:326:3 › mobile accessibility and expanded navigation in light theme (24.1s)
+verify	Run npm test	2026-12-06T13:43:53.1970437Z   ✓  37 tests/portfolio.spec.ts:326:3 › mobile accessibility and expanded navigation in dark theme (23.8s)
+verify	Run npm test	2026-12-06T13:43:53.7657920Z   ✓  39 tests/portfolio.spec.ts:419:1 › contact offers marketplace profiles and a real 30-minute booking path (546ms)
+verify	Run npm test	2026-12-06T13:43:54.4281917Z   ✓  40 tests/portfolio.spec.ts:450:1 › profile identity and current professional summary remain visible on the homepage (643ms)
+verify	Run npm test	2026-12-06T13:43:55.0147680Z   ✓  41 tests/portfolio.spec.ts:483:1 › all seven original certification records are linked and unchanged (565ms)
+verify	Run npm test	2026-12-06T13:44:01.2631624Z   ✓  42 tests/portfolio.spec.ts:514:1 › eleven services have detailed pages and Engineering navigation supports keyboard access (6.2s)
+verify	Run npm test	2026-12-06T13:44:02.8523733Z   ✓  43 tests/portfolio.spec.ts:567:1 › document requests preserve each selected employer without exposing private records (1.6s)
+verify	Run npm test	2026-12-06T13:44:03.6577123Z   ✓  44 tests/search-suggestions.spec.ts:4:3 › suggested topics support keyboard discovery and certification filtering en (785ms)
+verify	Run npm test	2026-12-06T13:44:04.7437273Z   ✓  45 tests/search-suggestions.spec.ts:4:3 › suggested topics support keyboard discovery and certification filtering /de (1.1s)
+verify	Run npm test	2026-12-06T13:44:05.6686226Z   ✓  46 tests/search-suggestions.spec.ts:41:1 › search suggestions and the browsing fallback remain available without JavaScript (902ms)
+verify	Run npm test	2026-12-06T13:44:11.2425689Z   ✓  38 tests/portfolio.spec.ts:370:1 › current role and new engineering projects are represented with complete case studies (18.3s)
+verify	Run npm test	2026-12-06T13:44:13.7339175Z   ✓   3 tests/bilingual.spec.ts:46:1 › every built source page has a German counterpart and no untranslated English prose (2.9m)
+verify	Run npm test	2026-12-06T13:44:15.3837882Z   ✓  49 tests/service-faq.spec.ts:52:1 › service answers remain available without JavaScript (1.4s)
+verify	Run npm test	2026-12-06T13:44:17.0093038Z   ✓  47 tests/service-faq.spec.ts:4:3 › every service provides keyboard-operable scoped engagement FAQs en (11.3s)
+verify	Run npm test	2026-12-06T13:44:18.6477154Z   ✓  50 tests/top-navigation.spec.ts:4:3 › categorized top navigation exposes every section at 360px (3.2s)
+verify	Run npm test	2026-12-06T13:44:19.9617522Z   ✓  51 tests/top-navigation.spec.ts:4:3 › categorized top navigation exposes every section at 390px (2.9s)
+verify	Run npm test	2026-12-06T13:44:21.5984070Z   ✓  52 tests/top-navigation.spec.ts:4:3 › categorized top navigation exposes every section at 768px (2.9s)
+verify	Run npm test	2026-12-06T13:44:21.9338072Z   ✓  48 tests/service-faq.spec.ts:4:3 › every service provides keyboard-operable scoped engagement FAQs /de (10.7s)
+verify	Run npm test	2026-12-06T13:44:22.9268744Z   ✓  53 tests/top-navigation.spec.ts:4:3 › categorized top navigation exposes every section at 1024px (2.9s)
+verify	Run npm test	2026-12-06T13:44:24.3211110Z   ✓  56 tests/top-navigation.spec.ts:44:1 › top dropdowns support keyboard entry, Escape, route state and return navigation (1.4s)
+verify	Run npm test	2026-12-06T13:44:24.7953822Z   ✓  54 tests/top-navigation.spec.ts:4:3 › categorized top navigation exposes every section at 1280px (3.2s)
+verify	Run npm test	2026-12-06T13:44:25.1321287Z   ✓  55 tests/top-navigation.spec.ts:4:3 › categorized top navigation exposes every section at 1440px (3.2s)
+verify	Run npm test	2026-12-06T13:44:26.0885863Z   ✓  57 tests/top-navigation.spec.ts:72:1 › expanded mobile categories remain above their panels and header controls dismiss dropdowns (1.7s)
+verify	Run npm test	2026-12-06T13:44:26.4896046Z   ✓  59 tests/transformation.spec.ts:64:1 › local site search indexes every content route with matching German destinations and finds work beyond projects (1.3s)
+verify	Run npm test	2026-12-06T13:44:27.2904236Z   ✓  61 tests/transformation.spec.ts:160:1 › release HTML preserves public contact privacy, structured metadata and isolated Hosting targets (768ms)
+verify	Run npm test	2026-12-06T13:44:28.8500497Z   ✓  60 tests/transformation.spec.ts:117:1 › contact deep links reveal the correct journey and unpublished forms honestly retain email fallback (2.7s)
+verify	Run npm test	2026-12-06T13:44:31.5960747Z   ✓  58 tests/transformation.spec.ts:19:1 › architecture, products and insights expose substantive, distinct detail destinations in both languages (6.8s)
+verify	Run npm test	2026-12-06T13:44:32.6287097Z   ✓  64 tests/visual-consistency.spec.ts:4:3 › catalog artwork stays inside cards and shared rows align at 320px (1.0s)
+verify	Run npm test	2026-12-06T13:44:33.7360783Z   ✓  65 tests/visual-consistency.spec.ts:4:3 › catalog artwork stays inside cards and shared rows align at 768px (1.1s)
+verify	Run npm test	2026-12-06T13:44:35.0294647Z   ✓  66 tests/visual-consistency.spec.ts:4:3 › catalog artwork stays inside cards and shared rows align at 1440px (1.3s)
+verify	Run npm test	2026-12-06T13:44:35.4830017Z   ✓  62 tests/transformation.spec.ts:186:1 › homepage connects founder evidence and engineering process to distinct contact journeys in both languages (8.2s)
+verify	Run npm test	2026-12-06T13:44:37.3187051Z   ✓  68 tests/visual-consistency.spec.ts:127:1 › About retains a usable content column and unclipped controls at tablet widths (1.8s)
+verify	Run npm test	2026-12-06T13:44:43.3177392Z   ✓  67 tests/visual-consistency.spec.ts:82:1 › shared page typography and cards remain visually consistent (8.3s)
+verify	Run npm test	2026-12-06T13:44:51.8172862Z   ✓  69 tests/visual-enhancements.spec.ts:4:1 › skill categories retain their complete toolkit and reveal practice through keyboard disclosures (14.5s)
+verify	Run npm test	2026-12-06T13:44:52.0330207Z   ✓  70 tests/visual-enhancements.spec.ts:34:1 › all eleven service cards preserve expandable work packages and detail navigation (8.6s)
+verify	Run npm test	2026-12-06T13:44:53.0967953Z   ✓  71 tests/visual-enhancements.spec.ts:59:1 › service illustrations render and reduced motion disables decorative motion (1.3s)
+verify	Run npm test	2026-12-06T13:44:57.9517820Z   ✓  72 tests/visual-enhancements.spec.ts:97:1 › enhanced German skills and services remain accessible and fit a narrow screen (5.9s)
+verify	Run npm test	2026-12-06T13:45:03.0380755Z   ✓  73 tests/workspace-visuals.spec.ts:4:3 › workspace headings, covers and filter controls stay readable at 390px (9.9s)
+verify	Run npm test	2026-12-06T13:45:07.6578175Z   ✓  74 tests/workspace-visuals.spec.ts:4:3 › workspace headings, covers and filter controls stay readable at 1440px (9.7s)
+verify	Run npm test	2026-12-06T13:45:25.2970289Z   ✓  63 tests/transformation.spec.ts:220:1 › every published content page fits desktop, tablet and mobile in both languages (56.4s)
+verify	Run npm test	2026-12-06T13:45:25.7316362Z 
+verify	Run npm test	2026-12-06T13:45:25.7322801Z   74 passed (4.1m)
+verify	Run npm run test:documents	﻿2026-12-06T13:45:27.5411850Z ##[group]Run npm run test:documents
+verify	Run npm run test:documents	2026-12-06T13:45:27.5412466Z ^[[36;1mnpm run test:documents^[[0m
+verify	Run npm run test:documents	2026-12-06T13:45:27.5461176Z shell: /usr/bin/bash -e {0}
+verify	Run npm run test:documents	2026-12-06T13:45:27.5461641Z ##[endgroup]
+verify	Run npm run test:documents	2026-12-06T13:45:27.6513456Z 
+verify	Run npm run test:documents	2026-12-06T13:45:27.6514341Z > gokul-professional-portfolio@1.0.0 test:documents
+verify	Run npm run test:documents	2026-12-06T13:45:27.6515514Z > node --test integrations/document-access/test.mjs
+verify	Run npm run test:documents	2026-12-06T13:45:27.6515983Z 
+verify	Run npm run test:documents	2026-12-06T13:45:27.8434204Z ✔ verification gates owner review and GET does not mutate state (6.322032ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8436182Z ✔ approval exposes selected same-company bytes only; every download rechecks authorization (3.413579ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8437842Z ✔ server expires access at exactly 24h, including a stale access page (2.123064ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8439384Z ✔ revocation invalidates already rendered access links immediately (1.898443ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8440913Z ✔ decline and malformed email never grant access; personal rate limit enforced (2.359165ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8442778Z ✔ expired verification and mismatched request bearer fail without sending owner email (1.253586ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8444537Z ✔ all storage/setup utilities remain private RPC names and no public Drive sharing exists (0.419264ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8446361Z ✔ rendered RPC bridge preserves arguments and success/failure handlers through apply (1.921476ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8458013Z ✔ missing and nonfinite form timestamps cannot bypass minimum dwell time (1.202901ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8459879Z ✔ late approval remains revocable after original review deadline (3.084603ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8461526Z ✔ setup ready guard prevents duplicate private imports (1.420279ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8462639Z ✔ verification expires at exact deadline (1.27166ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8464000Z ✔ failed access notification rolls approval back without issuing a usable bearer (2.034237ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8465678Z ✔ failed verification email removes the unusable request record (1.02596ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8467204Z ✔ multibyte UTF8 budget rejects oversized submissions before persistence or mail (1.395522ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8473746Z ✔ save byte guard preserves existing record when oversized (1.701504ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8475202Z ✔ approval cannot exceed fifty selected files (1.16459ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8478636Z ✔ unconfigured endpoint refuses submissions and sends no emails (0.837277ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8480399Z ✔ initialization requires active owner identity; anonymous and other RPC users fail (0.959686ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8482417Z ✔ owner importer uses private VIEW sharing, creates catalogue, readiness and daily cleanup (1.707276ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8484494Z ✔ requests-only activation is owner protected, idempotent and never touches Drive (1.492644ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8486477Z ✔ failed cleanup registration never activates requests (0.829042ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8496748Z ✔ request count and total storage caps reject before sending mail (29.469214ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8500018Z ✔ decline and revoke retention ends at exactly seven days after closure (2.700193ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8502890Z ✔ older closed records without closedAt use created time for safe cleanup (0.743952ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8506266Z ✔ approved records retain expiry-based cleanup and live access expires independently (1.273433ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8518139Z ✔ German form, verification email and owner review preserve language and submitted details (1.904885ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8520569Z ✔ German access approval, denied files, expiry and revocation retain all security checks (2.041491ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8522683Z ✔ German invalid input and invalid-link pages are localized; unknown language defaults to English (0.829171ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8525181Z ✔ contact requires separate readiness, validates every hiring field and rejects injection and consent bypass (1.713477ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8527368Z ✔ all three contact journeys validate independently; optional budget may be blank (1.136758ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8529429Z ✔ contact GET is nonmutating; verified delivery is one-use and cannot cross document namespaces (1.767839ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8533035Z ✔ contact expiry, rate, byte limits and cleanup remain independent of private documents (3.21149ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8537574Z ✔ contact mail failure rolls back submission and retains retryable verification without granting access (2.046821ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8539366Z ✔ owner alias is not an authentication identity; private owner property and status stay isolated (0.970106ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8576984Z ✔ contact activation fails closed for persisted false and malformed readiness values (2.904756ms)
+verify	Run npm run test:documents	2026-12-06T13:45:27.8719670Z ℹ tests 36
+verify	Run npm run test:documents	2026-12-06T13:45:27.8720090Z ℹ suites 0
+verify	Run npm run test:documents	2026-12-06T13:45:27.8720465Z ℹ pass 36
+verify	Run npm run test:documents	2026-12-06T13:45:27.8720818Z ℹ fail 0
+verify	Run npm run test:documents	2026-12-06T13:45:27.8721181Z ℹ cancelled 0
+verify	Run npm run test:documents	2026-12-06T13:45:27.8721562Z ℹ skipped 0
+verify	Run npm run test:documents	2026-12-06T13:45:27.8721848Z ℹ todo 0
+verify	Run npm run test:documents	2026-12-06T13:45:27.8722122Z ℹ duration_ms 186.520579
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	﻿2026-12-06T13:45:27.8921224Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:27.8921680Z with:
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:27.8921892Z   name: portfolio-dist
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:27.8922125Z   path: dist
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:27.8922331Z   retention-days: 7
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:27.8922547Z   if-no-files-found: warn
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:27.8922781Z   compression-level: 6
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:27.8922999Z   overwrite: false
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:27.8923215Z   include-hidden-files: false
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:27.8923466Z ##[endgroup]
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:28.0790995Z (node:5507) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:28.0792699Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:28.1736438Z With the provided path, there will be 257 files uploaded
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:28.1737410Z Artifact name is valid!
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:28.1737926Z Root directory input is valid!
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:28.5745442Z Beginning upload of artifact content to blob storage
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:29.0893525Z (node:5507) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:30.0050298Z Uploaded bytes 6832389
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:30.0843939Z Finished uploading artifact content to blob storage!
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:30.0845847Z SHA256 digest of uploaded artifact zip is 21fc016d63b425e2ce1d5de015ebf1f8e64e742270c819f3b311c87ab162fa9e
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:30.0847151Z Finalizing artifact upload
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:30.4538236Z Artifact portfolio-dist.zip successfully finalized. Artifact ID 15990796268
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:30.4539465Z Artifact portfolio-dist has been successfully uploaded! Final size is 6832389 bytes. Artifact ID is 15990796268
+verify	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-06T13:45:30.4546293Z Artifact download URL: https://github.com/gokul-227/My_Portfolio/actions/runs/47656337900/artifacts/15990796268
+verify	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-12-06T13:45:30.4800053Z Post job cleanup.
+verify	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:30.6063407Z (node:5519) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:30.6065260Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:30.6068457Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-e3047d9d2bba5b96f6fa3668bfcddb3399ea5bf289bb74e18e537f285ffea5d9, not saving cache.
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-06T13:45:30.6217269Z Post job cleanup.
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.7126626Z [command]/usr/bin/git version
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.7205412Z git version 2.56.1
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.7245319Z Temporarily overriding HOME='/home/runner/work/_temp/29c00ada-5668-4d8d-8dcc-ed249b81f1fe' before making global git config changes
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.7246967Z Adding repository directory to the temporary git global config as a safe directory
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.7250897Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/My_Portfolio/My_Portfolio
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.7293452Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.7331686Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.7707480Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.7748664Z http.https://github.com/.extraheader
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.7793874Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.7820557Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.8240208Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:30.8284635Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Complete job	﻿2026-12-06T13:45:30.8773000Z Cleaning up orphan processes
+verify	Complete job	2026-12-06T13:45:30.9238319Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+deploy	Set up job	﻿2026-12-06T13:45:36.7395356Z Current runner version: '2.338.2'
+deploy	Set up job	2026-12-06T13:45:36.7414700Z ##[group]Runner Image Provisioner
+deploy	Set up job	2026-12-06T13:45:36.7415465Z Hosted Compute Agent
+deploy	Set up job	2026-12-06T13:45:36.7415903Z Version: 20261111.635
+deploy	Set up job	2026-12-06T13:45:36.7416390Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+deploy	Set up job	2026-12-06T13:45:36.7416950Z Build Date: 2026-11-11T01:49:01Z
+deploy	Set up job	2026-12-06T13:45:36.7417451Z Worker ID: {8826eb36-61ca-44fa-abc6-80e4111b2a8f}
+deploy	Set up job	2026-12-06T13:45:36.7417997Z Region: us-west-2
+deploy	Set up job	2026-12-06T13:45:36.7418415Z Cloud: AWS
+deploy	Set up job	2026-12-06T13:45:36.7418797Z ##[endgroup]
+deploy	Set up job	2026-12-06T13:45:36.7419763Z ##[group]Operating System
+deploy	Set up job	2026-12-06T13:45:36.7420205Z Ubuntu
+deploy	Set up job	2026-12-06T13:45:36.7420585Z 26.04.1
+deploy	Set up job	2026-12-06T13:45:36.7420981Z LTS
+deploy	Set up job	2026-12-06T13:45:36.7421386Z ##[endgroup]
+deploy	Set up job	2026-12-06T13:45:36.7422060Z ##[group]Runner Image
+deploy	Set up job	2026-12-06T13:45:36.7422509Z Image: ubuntu-26.04
+deploy	Set up job	2026-12-06T13:45:36.7422923Z Version: 20261129.15.1
+deploy	Set up job	2026-12-06T13:45:36.7423716Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+deploy	Set up job	2026-12-06T13:45:36.7425201Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+deploy	Set up job	2026-12-06T13:45:36.7425893Z ##[endgroup]
+deploy	Set up job	2026-12-06T13:45:36.7426735Z ##[group]GITHUB_TOKEN Permissions
+deploy	Set up job	2026-12-06T13:45:36.7428376Z Contents: read
+deploy	Set up job	2026-12-06T13:45:36.7428773Z Metadata: read
+deploy	Set up job	2026-12-06T13:45:36.7429188Z ##[endgroup]
+deploy	Set up job	2026-12-06T13:45:36.7430704Z Secret source: Actions
+deploy	Set up job	2026-12-06T13:45:36.7431388Z Cache mode: write
+deploy	Set up job	2026-12-06T13:45:36.7432092Z Prepare workflow directory
+deploy	Set up job	2026-12-06T13:45:36.7658405Z Prepare all required actions
+deploy	Set up job	2026-12-06T13:45:36.7709287Z Getting action download info
+deploy	Set up job	2026-12-06T13:45:37.1659116Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+deploy	Set up job	2026-12-06T13:45:38.7681087Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+deploy	Set up job	2026-12-06T13:45:38.9839113Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+deploy	Set up job	2026-12-06T13:45:39.4101090Z Download action repository 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093' (SHA:7c6bc770dae815cd3e89ee6cdf493a5fab2cc093)
+deploy	Set up job	2026-12-06T13:45:39.7852025Z Complete job name: deploy
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-06T13:45:39.8426947Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8427566Z with:
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8427900Z   repository: gokul-227/My_Portfolio
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8429936Z   token: ***
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8430217Z   ssh-strict: true
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8430492Z   ssh-user: git
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8430782Z   persist-credentials: true
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8431071Z   clean: true
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8431353Z   sparse-checkout-cone-mode: true
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8431872Z   fetch-depth: 1
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8432184Z   fetch-tags: false
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8432449Z   show-progress: true
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8432719Z   lfs: false
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8432992Z   submodules: false
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8433275Z   set-safe-directory: true
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8433569Z   allow-unsafe-pr-checkout: false
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:39.8434045Z ##[endgroup]
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.3802458Z Syncing repository: gokul-227/My_Portfolio
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.3803851Z ##[group]Getting Git version info
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.3804439Z Working directory is '/home/runner/work/My_Portfolio/My_Portfolio'
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.3805109Z [command]/usr/bin/git version
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.3811227Z git version 2.56.1
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.3823959Z ##[endgroup]
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.3833487Z Temporarily overriding HOME='/home/runner/work/_temp/00e389d5-1716-4b0b-89a2-940dd3b15d38' before making global git config changes
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.3834605Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.3836654Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/My_Portfolio/My_Portfolio
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.4269624Z Deleting the contents of '/home/runner/work/My_Portfolio/My_Portfolio'
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.4271363Z ##[group]Initializing the repository
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.4275178Z [command]/usr/bin/git init /home/runner/work/My_Portfolio/My_Portfolio
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5094868Z hint: Using 'master' as the name for the initial branch. This default branch name
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5095778Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5096316Z hint: to use in all of your new repositories, which will suppress this warning,
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5096737Z hint: call:
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5096982Z hint:
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5097291Z hint: 	git config --global init.defaultBranch <name>
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5097579Z hint:
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5097899Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5098333Z hint: 'development'. The just-created branch can be renamed via this command:
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5098703Z hint:
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5098938Z hint: 	git branch -m <name>
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5099183Z hint:
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5099546Z hint: Disable this message with "git config set advice.defaultBranchName false"
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5120019Z Initialized empty Git repository in /home/runner/work/My_Portfolio/My_Portfolio/.git/
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5128686Z [command]/usr/bin/git remote add origin https://github.com/gokul-227/My_Portfolio
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5193193Z ##[endgroup]
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5193686Z ##[group]Disabling automatic garbage collection
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5195874Z [command]/usr/bin/git config --local gc.auto 0
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5220063Z ##[endgroup]
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5220822Z ##[group]Setting up auth
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5226093Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.5248518Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.8879958Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.8903105Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.9089323Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.9112291Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.9289929Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.9315280Z ##[endgroup]
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.9315863Z ##[group]Fetching the repository
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:41.9321932Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +878fd72d30d880de74d9aa385f6c32507b6fb9eb:refs/remotes/origin/main
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:44.6014725Z From https://github.com/gokul-227/My_Portfolio
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:44.6015321Z  * [new ref]         878fd72d30d880de74d9aa385f6c32507b6fb9eb -> origin/main
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:44.6025004Z ##[endgroup]
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:44.6025637Z ##[group]Determining the checkout info
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:44.6026174Z ##[endgroup]
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:44.6026437Z [command]/usr/bin/git sparse-checkout disable
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:44.6085981Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:44.6111051Z ##[group]Checking out the ref
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:44.6111756Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:45.1934195Z Switched to a new branch 'main'
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:45.1942981Z branch 'main' set up to track 'origin/main'.
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:45.1960997Z ##[endgroup]
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:45.2012333Z [command]/usr/bin/git log -1 --format=%H
+deploy	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:45:45.2029874Z 878fd72d30d880de74d9aa385f6c32507b6fb9eb
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-12-06T13:45:45.2236440Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:45.2236800Z with:
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:45.2237014Z   node-version: 24
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:45.2237283Z   always-auth: false
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:45.2237492Z   check-latest: false
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:45.2239409Z   token: ***
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:45.2239618Z ##[endgroup]
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:45.5438955Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:45.5441983Z (node:2359) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:45.5442657Z (Use `node --trace-deprecation ...` to show where the warning was created)
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:45.5445060Z ##[group]Environment details
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:47.6690281Z node: v24.22.3
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:47.6690780Z npm: 11.19.1
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:47.6691031Z yarn: 1.22.22
+deploy	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:45:47.6692377Z ##[endgroup]
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	﻿2026-12-06T13:45:47.6810588Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:47.6811011Z with:
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:47.6811253Z   name: portfolio-dist
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:47.6811483Z   path: dist
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:47.6812498Z   merge-multiple: false
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:47.6812762Z   repository: gokul-227/My_Portfolio
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:47.6813080Z   run-id: 47656337900
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:47.6813309Z ##[endgroup]
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:47.7963401Z Downloading single artifact
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:47.8197185Z (node:2391) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:47.8198044Z (Use `node --trace-deprecation ...` to show where the warning was created)
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:48.1233648Z Preparing to download the following artifacts:
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:48.1235077Z - portfolio-dist (ID: 15990796268, Size: 6832389, Expected Digest: sha256:21fc016d63b425e2ce1d5de015ebf1f8e64e742270c819f3b311c87ab162fa9e)
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:48.4885143Z Redirecting to blob download url: https://productionresultssa4.blob.core.windows.net/actions-results/bdbc77ad-3ea1-8ada-9845-1d3cc139cff2/workflow-job-run-4ef0e6df-0ecb-565e-b493-157b7144fa8a/artifacts/9b513c6e2723060118616523d2573570affd24cef70523af9f78b57a057affde.zip
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:48.4886544Z Starting download of artifact to: /home/runner/work/My_Portfolio/My_Portfolio/dist
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:48.8829526Z (node:2391) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:50.2981816Z SHA256 digest of downloaded artifact is 21fc016d63b425e2ce1d5de015ebf1f8e64e742270c819f3b311c87ab162fa9e
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:50.2982875Z Artifact download completed successfully.
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:50.2983637Z Total of 1 artifact(s) downloaded
+deploy	Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093	2026-12-06T13:45:50.2986759Z Download artifact has finished successfully
+deploy	Verify isolated Hosting destination	﻿2026-12-06T13:45:50.3099341Z ##[group]Run node -e "const c=require('./firebase.json');if(c.hosting.site!=='gokul-raja-com'||c.hosting.public!=='dist')process.exit(1)"
+deploy	Verify isolated Hosting destination	2026-12-06T13:45:50.3100278Z ^[[36;1mnode -e "const c=require('./firebase.json');if(c.hosting.site!=='gokul-raja-com'||c.hosting.public!=='dist')process.exit(1)"^[[0m
+deploy	Verify isolated Hosting destination	2026-12-06T13:45:50.3502341Z shell: /usr/bin/bash -e {0}
+deploy	Verify isolated Hosting destination	2026-12-06T13:45:50.3502689Z ##[endgroup]
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	﻿2026-12-06T13:45:50.3850209Z ##[group]Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3850640Z with:
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3850878Z   project_id: gokul-portfolio-227
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3851388Z   workload_identity_provider: projects/1071620158797/locations/global/workloadIdentityPools/portfolio-github/providers/github
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3852172Z   service_account: portfolio-modern@gokul-portfolio-227.iam.gserviceaccount.com
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3852598Z   create_credentials_file: true
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3852868Z   export_environment_variables: true
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3853144Z   universe: googleapis.com
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3853426Z   cleanup_credentials: true
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3853817Z   access_token_lifetime: 3600s
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3854166Z   access_token_scopes: https://www.googleapis.com/auth/cloud-platform
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3854539Z   id_token_include_email: false
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.3855061Z ##[endgroup]
+deploy	Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:45:50.7885582Z Created credentials file at "/home/runner/work/My_Portfolio/My_Portfolio/gha-creds-0bd0f8824e93659f.json"
+deploy	Deploy modern portfolio only	﻿2026-12-06T13:45:50.8883586Z ##[group]Run npx --yes firebase-tools@15.37.0 deploy --only hosting --project gokul-portfolio-227 --non-interactive
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8884272Z ^[[36;1mnpx --yes firebase-tools@15.37.0 deploy --only hosting --project gokul-portfolio-227 --non-interactive^[[0m
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8902500Z shell: /usr/bin/bash -e {0}
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8902771Z env:
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8903298Z   CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: /home/runner/work/My_Portfolio/My_Portfolio/gha-creds-0bd0f8824e93659f.json
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8903905Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/work/My_Portfolio/My_Portfolio/gha-creds-0bd0f8824e93659f.json
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8904526Z   GOOGLE_GHA_CREDS_PATH: /home/runner/work/My_Portfolio/My_Portfolio/gha-creds-0bd0f8824e93659f.json
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8904954Z   CLOUDSDK_CORE_PROJECT: gokul-portfolio-227
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8905276Z   CLOUDSDK_PROJECT: gokul-portfolio-227
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8905618Z   GCLOUD_PROJECT: gokul-portfolio-227
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8905885Z   GCP_PROJECT: gokul-portfolio-227
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8906283Z   GOOGLE_CLOUD_PROJECT: gokul-portfolio-227
+deploy	Deploy modern portfolio only	2026-12-06T13:45:50.8906600Z ##[endgroup]
+deploy	Deploy modern portfolio only	2026-12-06T13:45:59.5286775Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+deploy	Deploy modern portfolio only	2026-12-06T13:46:00.1339534Z npm warn deprecated json-ptr@3.1.1: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+deploy	Deploy modern portfolio only	2026-12-06T13:46:00.3397916Z npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+deploy	Deploy modern portfolio only	2026-12-06T13:46:00.4138933Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+deploy	Deploy modern portfolio only	2026-12-06T13:46:04.6448284Z ^[[33m^[[1m⚠  hosting:^[[22m^[[39m ^[[1mUnable to check whether firebasehosting.googleapis.com is enabled on project gokul-portfolio-227. Grant the caller the roles/serviceusage.serviceUsageConsumer role to check API enablement, or ensure the API is enabled at https://console.cloud.google.com/apis/library/firebasehosting.googleapis.com?project=gokul-portfolio-227 if subsequent requests fail.^[[22m
+deploy	Deploy modern portfolio only	2026-12-06T13:46:05.0144390Z 
+deploy	Deploy modern portfolio only	2026-12-06T13:46:05.0146143Z ^[[1m^[[37m===^[[39m Deploying to 'gokul-portfolio-227'...^[[22m
+deploy	Deploy modern portfolio only	2026-12-06T13:46:05.0146475Z 
+deploy	Deploy modern portfolio only	2026-12-06T13:46:05.0146968Z ^[[36m^[[1mi ^[[22m^[[39m deploying ^[[1mhosting^[[22m
+deploy	Deploy modern portfolio only	2026-12-06T13:46:06.0504370Z ^[[36m^[[1mi  hosting[gokul-raja-com]:^[[22m^[[39m beginning deploy...
+deploy	Deploy modern portfolio only	2026-12-06T13:46:06.0689375Z ^[[36m^[[1mi  hosting[gokul-raja-com]:^[[22m^[[39m found 257 files in ^[[1mdist^[[22m
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.0674142Z ^[[36m^[[1mi  hosting:^[[22m^[[39m uploading new files [130/133] (^[[1m^[[32m97%^[[39m^[[22m)
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.1907357Z ^[[36m^[[1mi  hosting:^[[22m^[[39m upload complete
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.1908258Z ^[[32m^[[1m✔  hosting[gokul-raja-com]:^[[22m^[[39m file upload complete
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.1911259Z ^[[36m^[[1mi  hosting[gokul-raja-com]:^[[22m^[[39m finalizing version...
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.5190651Z ^[[32m^[[1m✔  hosting[gokul-raja-com]:^[[22m^[[39m version finalized
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.5192095Z ^[[36m^[[1mi  hosting[gokul-raja-com]:^[[22m^[[39m releasing new version...
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.9245633Z ^[[32m^[[1m✔  hosting[gokul-raja-com]:^[[22m^[[39m release complete
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.9246185Z 
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.9247164Z ^[[32m^[[1m✔ ^[[22m^[[39m ^[[1m^[[4mDeploy complete!^[[24m^[[22m
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.9247916Z 
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.9249150Z ^[[1mProject Console:^[[22m https://console.firebase.google.com/project/gokul-portfolio-227/overview
+deploy	Deploy modern portfolio only	2026-12-06T13:46:08.9249965Z ^[[1mHosting URL:^[[22m https://gokul-raja-com.web.app
+deploy	Verify published modern build	﻿2026-12-06T13:46:08.9924587Z ##[group]Run node scripts/verify-deployment.mjs https://gokul-raja-com.web.app
+deploy	Verify published modern build	2026-12-06T13:46:08.9925188Z ^[[36;1mnode scripts/verify-deployment.mjs https://gokul-raja-com.web.app^[[0m
+deploy	Verify published modern build	2026-12-06T13:46:08.9943054Z shell: /usr/bin/bash -e {0}
+deploy	Verify published modern build	2026-12-06T13:46:08.9943402Z env:
+deploy	Verify published modern build	2026-12-06T13:46:08.9943830Z   CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: /home/runner/work/My_Portfolio/My_Portfolio/gha-creds-0bd0f8824e93659f.json
+deploy	Verify published modern build	2026-12-06T13:46:08.9944512Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/work/My_Portfolio/My_Portfolio/gha-creds-0bd0f8824e93659f.json
+deploy	Verify published modern build	2026-12-06T13:46:08.9945117Z   GOOGLE_GHA_CREDS_PATH: /home/runner/work/My_Portfolio/My_Portfolio/gha-creds-0bd0f8824e93659f.json
+deploy	Verify published modern build	2026-12-06T13:46:08.9945556Z   CLOUDSDK_CORE_PROJECT: gokul-portfolio-227
+deploy	Verify published modern build	2026-12-06T13:46:08.9945902Z   CLOUDSDK_PROJECT: gokul-portfolio-227
+deploy	Verify published modern build	2026-12-06T13:46:08.9946184Z   GCLOUD_PROJECT: gokul-portfolio-227
+deploy	Verify published modern build	2026-12-06T13:46:08.9946519Z   GCP_PROJECT: gokul-portfolio-227
+deploy	Verify published modern build	2026-12-06T13:46:08.9946792Z   GOOGLE_CLOUD_PROJECT: gokul-portfolio-227
+deploy	Verify published modern build	2026-12-06T13:46:08.9947173Z ##[endgroup]
+deploy	Verify published modern build	2026-12-06T13:46:12.5092809Z Published 27 representative EN/DE artifacts match verified bytes; HTML security headers match expected values. Apps Script delivery and private import require separate runtime verification.
+deploy	Post Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	﻿2026-12-06T13:46:12.5230012Z Post job cleanup.
+deploy	Post Run google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093	2026-12-06T13:46:12.5909945Z Removed exported credentials at "/home/runner/work/My_Portfolio/My_Portfolio/gha-creds-0bd0f8824e93659f.json".
+deploy	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-12-06T13:46:12.5990419Z Post job cleanup.
+deploy	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:46:12.6943828Z (node:2519) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+deploy	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-06T13:46:12.6944998Z (Use `node --trace-deprecation ...` to show where the warning was created)
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-06T13:46:12.7058449Z Post job cleanup.
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.7751808Z [command]/usr/bin/git version
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.7782592Z git version 2.56.1
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.7807134Z Temporarily overriding HOME='/home/runner/work/_temp/2a20223e-452d-429f-b77f-889d505ac78c' before making global git config changes
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.7808415Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.7810282Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/My_Portfolio/My_Portfolio
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.7838954Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.7863737Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.8051884Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.8074322Z http.https://github.com/.extraheader
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.8084965Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.8116790Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.8313874Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-06T13:46:12.8336743Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Complete job	﻿2026-12-06T13:46:12.8627592Z Cleaning up orphan processes
+deploy	Complete job	2026-12-06T13:46:12.8892362Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

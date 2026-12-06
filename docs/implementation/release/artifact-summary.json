@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "878fd72d30d880de74d9aa385f6c32507b6fb9eb",
+  "workflowRun": 47656337900,
+  "htmlComparisons": 252,
+  "htmlFailures": 0,
+  "representativeArtifactsPerOrigin": 27,
+  "origins": [
+    "https://gokul-raja.com",
+    "https://gokul-raja-com.web.app"
+  ],
+  "securityHeaders": "matched",
+  "legacyUnchanged": true
+}
