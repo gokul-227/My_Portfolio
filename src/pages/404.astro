@@ -1,40 +1,30 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PageHeading from "../components/PageHeading.astro";
+import PageHead from "../components/PageHead.astro";
+const routes = [
+  { href: "/experience/", title: "Experience", text: "Career history since 2018." },
+  { href: "/services/", title: "Services", text: "Cloud, engineering, operations and creative services." },
+  { href: "/portfolio/", title: "Portfolio", text: "Enterprise and personal projects in detail." },
+  { href: "/contact/", title: "Contact", text: "Call, book a Google Meet or send a message." },
+];
 ---
 
 <Layout title="Page Not Found" noindex>
-  <PageHeading
-    eyebrow="PAGE NOT FOUND"
+  <PageHead
+    eyebrow="Page not found"
     title="Let’s get you back on track."
-    description="This page may have moved. Explore my profile or project collection to find what you need."
-  />
-  <div class="button-row">
-    <a class="button primary" href="/">
-      Go home
-    </a>
-    <a class="button secondary" href="/projects/">
-      Explore projects
-    </a>
-  </div>
-  <section class="card card-pad" style="margin-top:28px">
-    <h2>Find the right starting point</h2>
-    <p>
-      For a career overview, visit my experience page. For architecture, data
-      engineering, backend systems or applied AI, explore the project case
-      studies. If you have a role or a project in mind, you can book a
-      conversation from the contact page.
-    </p>
-    <div class="button-row">
-      <a class="button secondary" href="/experience/">
-        Professional experience
-      </a>
-      <a class="button secondary" href="/services/">
-        Engineering services
-      </a>
-      <a class="button secondary" href="/contact/">
-        Contact and booking
-      </a>
+    lead="This page may have moved. Pick a starting point below."
+  >
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/">Go home</a>
+      <a class="btn btn-secondary" href="/search/">Search the site</a>
+    </div>
+  </PageHead>
+  <section class="container section">
+    <div class="grid grid-4">
+      {routes.map((r) => (
+        <article class="card card-link"><h2 style="font-size:1.1rem"><a href={r.href} style="color:var(--ink);text-decoration:none">{r.title}</a></h2><p class="small">{r.text}</p></article>
+      ))}
     </div>
   </section>
 </Layout>

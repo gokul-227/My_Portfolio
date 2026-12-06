@@ -1,0 +1,102 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHead from "../../components/PageHead.astro";
+import Icon from "../../components/Icon.astro";
+import Cta from "../../components/Cta.astro";
+import { products } from "../../data/products";
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product: p } = Astro.props;
+const anchor = (title: string) =>
+  title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const others = products.filter((o) => o.slug !== p.slug);
+---
+
+<Layout
+  title={`${p.name} — venture`}
+  description={`${p.name}: ${p.pitch}`}
+  structuredData={{
+    "@type": "SoftwareApplication",
+    name: p.name,
+    description: p.summary,
+    url: p.previewTemporary ? `https://gokul-raja.com/ventures/${p.slug}/` : p.website,
+    applicationCategory: "WebApplication",
+    creator: { "@type": "Person", name: "Gokul Raja" },
+  }}
+>
+  <PageHead
+    eyebrow="Venture · Founder"
+    title={p.name}
+    lead={p.pitch}
+    crumbs={[{ href: "/ventures/", label: "Ventures" }, { href: "", label: p.name }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn-primary" href={p.website}><Icon name="external" size={16} illustrated={false} /> {p.previewTemporary ? "Open temporary preview" : "Visit live product"}</a>
+      {p.repositoryVisibility === "public" ? (
+        <a class="btn btn-secondary" href={p.repository}><Icon name="github" size={16} illustrated={false} /> Public source repository</a>
+      ) : (
+        <span class="badge">Private repository</span>
+      )}
+    </div>
+  </PageHead>
+
+  <div class="container section">
+    <div class="detail-layout">
+      <div>
+        <figure class="figure" style="margin-bottom:20px">
+          <img src={p.image} alt={`${p.name} product screen`} width="1200" height="675" />
+          {p.imageCaption && <figcaption>{p.imageCaption}</figcaption>}
+        </figure>
+        <section class="detail-section" id="overview">
+          <h2>Overview</h2>
+          <p>{p.summary}</p>
+        </section>
+        <section class="detail-section" id="status">
+          <h2>Current status</h2>
+          <p><span class="badge accent">Verified</span> {p.live}</p>
+          <p class="muted">{p.boundary}</p>
+          {p.legacy && <p><a href={p.legacy}>Earlier version of this product</a></p>}
+        </section>
+        <section class="detail-section" id="architecture">
+          <h2>Architecture</h2>
+          <ol class="steps">{p.architecture.nodes.map((n) => <li><h3>{n.label}</h3><p>{n.detail}</p></li>)}</ol>
+          <p class="muted small" style="margin-top:14px">{p.architecture.boundary}</p>
+        </section>
+        {p.sections.map((s) => (
+          <section class="detail-section" id={anchor(s.title)}>
+            <h2>{s.title}</h2>
+            {s.paragraphs.map((para) => <p>{para}</p>)}
+            {s.items.length > 0 && <ul class="check-list">{s.items.map((i) => <li>{i}</li>)}</ul>}
+          </section>
+        ))}
+        <section class="detail-section" id="stack">
+          <h2>Technology stack</h2>
+          <ul class="tags">{p.stack.map((t) => <li class="tag">{t}</li>)}</ul>
+        </section>
+      </div>
+      <aside class="detail-aside">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#status">Current status</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            {p.sections.map((s) => <li><a href={`#${anchor(s.title)}`}>{s.title}</a></li>)}
+            <li><a href="#stack">Technology stack</a></li>
+          </ol>
+        </nav>
+      </aside>
+    </div>
+  </div>
+
+  <section class="container section">
+    <h2>Other ventures</h2>
+    <div class="grid grid-2">
+      {others.map((o) => (
+        <article class="card card-link"><h3><a href={`/ventures/${o.slug}/`}>{o.name}</a></h3><p class="small">{o.pitch}</p></article>
+      ))}
+    </div>
+  </section>
+  <Cta title="Talk about this product" text="Partnerships, investment or collaboration: book a call." />
+</Layout>

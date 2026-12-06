@@ -6,7 +6,7 @@ export const awsCredentials = [
     expires: "8 July 2027",
     scope:
       "Architecture choices across compute, storage, networking, security, resilience and cost. In my portfolio, that foundation connects to governed AWS data platforms and cloud modernization.",
-    project: "/projects/inhouse-cloud-archival-solution/",
+    project: "/portfolio/inhouse-cloud-archival-solution/",
   },
   {
     title: "AWS Certified Data Engineer – Associate",
@@ -15,7 +15,7 @@ export const awsCredentials = [
     expires: "28 October 2027",
     scope:
       "Data ingestion, transformation, orchestration, storage and operational quality. Relevant work includes Glue and PySpark pipelines, lakehouse structures and historical data management.",
-    project: "/projects/ciam-data-ingestion/",
+    project: "/portfolio/ciam-data-ingestion/",
   },
   {
     title: "AWS Certified Developer – Associate",
@@ -24,7 +24,7 @@ export const awsCredentials = [
     expires: "3 June 2027",
     scope:
       "Application development and delivery on AWS, including service integration, access control, deployment and troubleshooting. Explore the backend and integration case studies for implementation context.",
-    project: "/projects/api-system-integration/",
+    project: "/portfolio/api-system-integration/",
   },
   {
     title: "AWS Certified Cloud Practitioner",

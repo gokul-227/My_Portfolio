@@ -16,13 +16,13 @@ const { brief } = Astro.props;
   <input type="hidden" name="journey" value={brief.journey} />
   <input type="hidden" name="language" value="en" data-contact-language />
   <input type="hidden" name="started" value="0" data-contact-started />
-  <fieldset disabled={!contactFormsEnabled}>
-    <legend>{brief.title}</legend>
-    <label>
+  <fieldset disabled={!contactFormsEnabled} style="border:0;margin:0;padding:0;min-width:0">
+    <legend class="sr-only">{brief.title}</legend>
+    <label class="field">
       Your full name
       <input name="name" required maxlength="120" autocomplete="name" />
     </label>
-    <label>
+    <label class="field">
       Email address
       <input
         name="email"
@@ -33,7 +33,7 @@ const { brief } = Astro.props;
       />
     </label>
     {brief.fields.map((field) => (
-      <label>
+      <label class="field">
         {field.label}
         {"options" in field ? (
           <select name={field.name} required>
@@ -58,23 +58,23 @@ const { brief } = Astro.props;
         )}
       </label>
     ))}
-    <div class="contact-honeypot" aria-hidden="true">
+    <div class="sr-only" aria-hidden="true">
       <label>
         Leave blank
         <input name="website" tabindex="-1" autocomplete="off" />
       </label>
     </div>
-    <label class="contact-consent">
-      <input name="consent" type="checkbox" value="yes" required />
+    <label class="small" style="display:flex;gap:10px;align-items:flex-start;margin:8px 0 16px">
+      <input name="consent" type="checkbox" value="yes" required style="margin-top:4px;width:18px;height:18px;flex-shrink:0" />
       <span>
         I consent to my inquiry being verified by email, delivered to Gokul and
         retained as described above. I understand this does not request
         employment documents.
       </span>
     </label>
-    <button type="submit" class="button primary">
+    <button type="submit" class="btn btn-primary">
       Send verification email
     </button>
   </fieldset>
-  <p data-contact-status role="status" aria-live="polite"></p>
+  <p class="small muted" data-contact-status role="status" aria-live="polite"></p>
 </form>

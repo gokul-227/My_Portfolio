@@ -1,7 +1,8 @@
 ---
-import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
-import PageHeading from "../components/PageHeading.astro";
+import PageHead from "../components/PageHead.astro";
+import SectionHead from "../components/SectionHead.astro";
+import Cta from "../components/Cta.astro";
 import { college } from "../data/institutions";
 import { profile, curriculumAreas } from "../data/profile";
 import { academicWork } from "../data/pageGuides";
@@ -11,244 +12,76 @@ import { academicWork } from "../data/pageGuides";
   title="Education & Academic Projects"
   description="Gokul Raja’s Information Technology degree, software-engineering foundations and academic projects in weather prediction, agricultural market pricing and election analysis."
 >
-  <PageHeading
-    eyebrow="EDUCATION & ENGINEERING FOUNDATIONS"
-    title="A technical foundation shaped by building."
-    description="Formal study, academic projects and continued engineering practice connect computer-science fundamentals with the systems I design and implement today."
+  <PageHead
+    eyebrow="Education"
+    title="Education"
+    lead="A Bachelor of Technology in Information Technology, the foundations it covered and the academic projects that came with it."
+    crumbs={[{ href: "/about/", label: "About" }, { href: "", label: "Education" }]}
   />
-  <div class="content-grid">
-    <div class="stack">
-      <section class="card card-pad">
-        <div class="experience-top">
-          <a
-            class="college-logo"
-            href={college.website}
-            aria-label="Adhiyamaan College of Engineering official website"
-          >
-            <img
-              src={college.logo}
-              alt="Adhiyamaan College of Engineering"
-              width="250"
-              height="63"
-            />
-          </a>
-          <div>
-            <h2>{profile.education.degree}</h2>
-            <p>{profile.education.field}</p>
-            <span class="dates">{profile.education.dates}</span>
+
+  <section class="container section">
+    <SectionHead number={1} title="Degree" />
+    <article class="card">
+      <div class="split" style="align-items:center">
+        <div>
+          <span class="badge">{profile.education.dates}</span>
+          <h3 style="margin-top:10px;font-size:1.35rem">{profile.education.degree}, {profile.education.field}</h3>
+          <p style="margin-bottom:4px"><a href={college.website}>{profile.education.institution}</a></p>
+          <p class="muted">{profile.education.location} · Affiliated to {profile.education.university}</p>
+          <p class="small muted">
+            An Information Technology foundation covering programming, databases,
+            systems and software-engineering practice.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-secondary btn-sm" href={college.website}>Official college website</a>
+            <a class="btn btn-secondary btn-sm" href={college.facebook}>College on Facebook</a>
           </div>
         </div>
-        <h3>
-          <a href={college.website}>{profile.education.institution}</a>
-        </h3>
-        <p>{profile.education.location}</p>
-        <p>Affiliated to {profile.education.university}</p>
-        <div class="button-row">
-          <a class="text-link" href={college.website}>
-            Official college website
-          </a>
-          <a class="text-link" href={college.facebook}>
-            College on Facebook
-          </a>
-        </div>
-        <p class="muted">
-          An Information Technology foundation covering programming, databases,
-          systems and software-engineering practice. Academic project work
-          helped connect problem definition, application design, data handling
-          and testing with practical implementation.
-        </p>
-      </section>
-      <section class="card card-pad">
-        <p class="eyebrow">FOUNDATIONS & PROJECT PRACTICE</p>
-        <details class="education-foundations">
-          <summary>From software concepts to working applications</summary>
-          <div class="curriculum-grid">
-            {curriculumAreas.map((area, index) => (
-              <div>
-                <ChapterHeading title={area.title} level={3} index={index} />
-                <ul>
-                  {area.items.map((t) => (
-                    <li>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </details>
-      </section>
-      <section class="card card-pad">
-        <p class="eyebrow">ACADEMIC PROJECTS</p>
-        <ChapterHeading
-          title="Early work with real-world information problems"
-          index={1}
-        />
-        <p class="muted">
-          These academic projects explored how software and data can address
-          everyday information needs. Their value lies in problem framing,
-          technical design and the engineering questions they introduced.
-        </p>
-        <div class="academic-projects">
-          {academicWork.map((p, index) => (
-            <article>
-              <span class="academic-context">{p.context}</span>
-              <ChapterHeading title={p.title} level={3} index={index} />
-              <p>{p.purpose}</p>
-              <details class="academic-design">
-                <summary>Technical design considerations</summary>
-                <ul>
-                  {p.designFocus.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-                <p class="muted">{p.learning}</p>
-              </details>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section class="card card-pad">
-        <ChapterHeading
-          title="From academic foundations to professional systems"
-          index={2}
-        />
-        <p>
-          Requirements become service contracts; structured information becomes
-          governed datasets; application testing becomes repeatable checks
-          across pipelines and integrations. My professional work builds on
-          those foundations while adding the operational constraints of
-          enterprise systems.
-        </p>
-        <ul>
-          <li>
-            <a href="/projects/lrl-data-ingestion/">
-              Data ingestion: preparation, transformation and consumption
-            </a>
-          </li>
-          <li>
-            <a href="/projects/api-system-integration/">
-              API integration: contracts, validation and system boundaries
-            </a>
-          </li>
-          <li>
-            <a href="/projects/neobim-cloud-platform/">
-              Cloud platforms: infrastructure, identity and delivery
-            </a>
-          </li>
-        </ul>
-        <h3>Continuing professional development</h3>
-        <p class="muted">
-          My later work extends those foundations into enterprise cloud
-          architecture, governed data platforms, backend services and applied-AI
-          applications. Professional certifications and supporting credentials
-          are organized separately.
-        </p>
-        <div class="button-row">
-          <a class="button primary" href="/certifications/">
-            View certifications
-          </a>
-          <a class="button secondary" href="/documents/">
-            Professional documents
-          </a>
-          <a class="button secondary" href="/projects/">
-            Engineering projects
-          </a>
-        </div>
-      </section>
-    </div>
-    <aside class="stack">
-      <section class="card card-pad">
-        <ChapterHeading title="Languages" index={3} />
-        {profile.languages.map((l) => (
-          <p class="muted small">{l}</p>
-        ))}
-      </section>
-      <section class="card card-pad">
-        <ChapterHeading title="Learning through delivery" index={4} />
-        <p class="muted small">
-          Academic foundations are strengthened through architecture decisions,
-          implementation, testing, operational feedback and technical
-          collaboration.
-        </p>
-        <a href="/experience/" class="text-link">
-          Explore professional experience
+        <a href={college.website} class="panel" style="display:grid;place-items:center;background:#fff">
+          <img src={college.logo} alt="Adhiyamaan College of Engineering" width="250" height="63" />
         </a>
-      </section>
-    </aside>
-  </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={2} title="Curriculum foundations" lead="The computer-science and engineering areas the degree covered." />
+      <div class="grid grid-2">
+        {curriculumAreas.map((area) => (
+          <article class="card">
+            <h3>{area.title}</h3>
+            <ul class="check-list">{area.items.map((t) => <li>{t}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" style="padding-top:var(--section)">
+    <SectionHead number={3} title="Academic projects" lead="Early work on real-world information problems: problem framing, technical design and data handling." />
+    <div class="grid grid-3">
+      {academicWork.map((p) => (
+        <article class="card">
+          <span class="badge accent" style="width:fit-content">{p.context}</span>
+          <h3 style="margin-top:10px">{p.title}</h3>
+          <p class="small">{p.purpose}</p>
+          <h4>Design focus</h4>
+          <ul class="small">{p.designFocus.map((item) => <li>{item}</li>)}</ul>
+          <p class="small muted">{p.learning}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section">
+    <SectionHead number={4} title="Languages" />
+    <ul class="tags">{profile.languages.map((l) => <li class="tag">{l}</li>)}</ul>
+    <div class="btn-row" style="margin-top:24px">
+      <a class="btn btn-primary" href="/certifications/">View certifications</a>
+      <a class="btn btn-secondary" href="/experience/">Professional experience</a>
+    </div>
+  </section>
+
+  <Cta />
 </Layout>
-
-<style>
-  .education-foundations summary {
-    font-size: 20px;
-    font-weight: 650;
-    cursor: pointer;
-    color: var(--text);
-    line-height: 1.4;
-  }
-  .education-foundations[open] summary {
-    margin-bottom: 26px;
-  }
-  .academic-design {
-    margin-top: 16px;
-  }
-  .academic-design summary {
-    font-size: 13px;
-    font-weight: 650;
-    color: var(--primary);
-    cursor: pointer;
-  }
-  .academic-projects article h3 {
-    font-size: 20px;
-  }
-  .academic-projects .chapter-heading {
-    padding: 0;
-    border: 0;
-    margin: 12px 0;
-  }
-  .academic-projects article > p {
-    font-size: 14px;
-  }
-  .academic-context {
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .college-logo {
-    display: flex;
-    align-items: center;
-    flex: none;
-    max-width: 100%;
-    width: 200px;
-    padding: 10px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-  .college-logo img {
-    width: 100%;
-    height: auto;
-  }
-  @media (max-width: 640px) {
-    .experience-top {
-      flex-wrap: wrap;
-    }
-    .college-logo {
-      width: 180px;
-    }
-  }
-
-  .academic-projects h4 {
-    font-size: 14px;
-    margin: 22px 0 10px;
-  }
-  .academic-projects ul {
-    padding-left: 21px;
-    color: var(--muted);
-    line-height: 1.9;
-  }
-  .academic-projects article + article {
-    border-top: 1px solid var(--line);
-    padding-top: 26px;
-    margin-top: 26px;
-  }
-</style>

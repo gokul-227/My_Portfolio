@@ -1,373 +1,123 @@
 ---
 import Icon from "./Icon.astro";
-import { profile } from "../data/profile";
 import { primaryNavigation } from "../data/navigation";
 const path = Astro.url.pathname;
 const languagePath = path === "/404/" ? "/404.html" : path;
-const sectionCurrent = (href: string) =>
-  href === "/"
+const isCurrent = (item: (typeof primaryNavigation)[number]) =>
+  item.href === "/"
     ? path === "/"
-    : path === href || path.startsWith(`${href}`);
-const consultingActive = path.startsWith("/consulting/") || path.startsWith("/services/");
-const isGroupCurrent = (id: string) => {
-  if (id === "architecture") return path.startsWith("/architecture/");
-  if (id === "projects") return path.startsWith("/projects/");
-  if (id === "products") return path.startsWith("/products/");
-  if (id === "consulting") return consultingActive;
-  return false;
-};
-/** Pages without their own top-level item highlight a logical parent. */
-const parentSections: Record<string, string> = {
-  "/certifications/": "/about/",
-  "/education/": "/about/",
-  "/creative/": "/about/",
-  "/documents/": "/experience/",
-  "/resume/": "/experience/",
-};
-const parentHref = Object.entries(parentSections).find(([prefix]) =>
-  path.startsWith(prefix),
-)?.[1];
-const isLinkCurrent = (href: string) =>
-  href === "/" ? path === "/" : sectionCurrent(href) || parentHref === href;
-const menuCurrent = (href: string) => {
-  const [pathname] = href.split(/[?#]/);
-  if (pathname === "/consulting/") return path === "/consulting/";
-  return pathname !== "/" && path.startsWith(pathname);
-};
+    : [item.href, ...(item.also ?? [])].some((prefix) =>
+        path.startsWith(prefix),
+      );
 ---
 
 <header class="site-header">
   <div class="nav-shell">
     <a href="/" class="brand">
-      <span class="brand-mark brand-monogram" aria-hidden="true">
-        <img
-          src="/images/brand/gr-monogram.svg"
-          alt=""
-          width="40"
-          height="40"
-        />
-      </span>
-      <span>
-        Gokul Raja<span class="brand-sub">CLOUD & SOFTWARE ENGINEERING</span>
-      </span>
+      <img src="/images/brand/gr-monogram.svg" alt="" width="36" height="36" />
+      <span>Gokul Raja<small>Cloud &amp; Software Architect</small></span>
     </a>
     <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
-      {primaryNavigation.map((group) => group.menu ? (
-        <details
-          class:list={[
-            "nav-group",
-            { "group-current": isGroupCurrent(group.id) },
-          ]}
-          data-nav-group={group.id}
-          name="portfolio-top-navigation"
-        >
-          <summary aria-controls={`top-menu-${group.id}`}>
-            <Icon name={group.icon} size={23} illustrated={false} />
-            <span>
-              {group.label}
-              <svg
-                class="nav-chevron"
-                width="10"
-                height="10"
-                viewBox="0 0 12 12"
-                aria-hidden="true"
-              >
-                <path
-                  d="m2 4 4 4 4-4"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                />
-              </svg>
-            </span>
-          </summary>
-          <div class="nav-category-menu" id={`top-menu-${group.id}`}>
-            <p class="nav-category-heading">{group.menuLabel || group.label}</p>
-            {group.menu?.map(([href, label, icon]) => (
-              <a
-                href={href}
-                aria-current={menuCurrent(href) ? "page" : undefined}
-              >
-                <span class="nav-link-icon">
-                  <Icon name={icon} size={22} illustrated={false} />
-                </span>
-                <span>{label}</span>
-              </a>
-            ))}
-          </div>
-        </details>
-      ) : (
-        <a
-          href={group.href}
-          class:list={["top-link", { active: isLinkCurrent(group.href) }]}
-          aria-current={isLinkCurrent(group.href) ? "page" : undefined}
-        >
-          <Icon name={group.icon} size={23} illustrated={false} />
-          <span>{group.label}</span>
-        </a>
-      ))}
+      {
+        primaryNavigation.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isCurrent(item) ? "page" : undefined}
+          >
+            <Icon name={item.icon} size={20} illustrated={false} />
+            <span>{item.label}</span>
+          </a>
+        ))
+      }
     </nav>
     <div class="nav-actions">
-      <a
-        class="nav-action search-shortcut"
-        href="/search/"
-        aria-label="Search portfolio"
-      >
-        <Icon name="search" size={19} />
+      <a class="icon-btn hide-xs" href="/search/" aria-label="Search portfolio">
+        <Icon name="search" size={18} illustrated={false} />
       </a>
-      <div class="language-picker" role="group" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Language">
         <a
-          class="language-option"
-          data-header-language="en"
           href={languagePath}
+          data-header-language="en"
           lang="en"
           hreflang="en"
           aria-current="page"
-          aria-label="EN: Read this page in English"
+          aria-label="EN: Read this page in English">EN</a
         >
-          EN
-        </a>
         <a
-          class="language-option language-switch"
-          data-header-language="de"
-          data-language-switch
           href={`/de${languagePath}`}
+          data-header-language="de"
           lang="de"
           hreflang="de"
-          aria-label="DE: Read this page in German"
+          data-language-switch
+          aria-label="DE: Read this page in German">DE</a
         >
-          DE
-        </a>
       </div>
-      <label class="theme-control">
-        <Icon name="sun" size={18} />
-        <span class="sr-only">Color theme</span>
-        <select id="theme-select" aria-label="Color theme">
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
-      <a
-        class="button primary nav-resume"
-        aria-label="Resume download"
-        href={profile.resume}
-        download="Resume_Gokul.pdf"
-      >
-        <Icon name="download" size={17} />
-        <span>Resume</span>
-      </a>
-      <a
-        class="nav-action nav-contact"
-        href="/contact/"
-        aria-label="Contact"
-        aria-current={path.startsWith("/contact/") ? "page" : undefined}
-      >
-        <Icon name="mail" size={19} />
-      </a>
-      <a
-        class="header-avatar"
-        href="/about/"
-        aria-label="View professional profile"
-      >
-        <img src="/images/gokul-raja.webp" width="34" height="34" alt="" />
-      </a>
       <button
+        type="button"
+        class="icon-btn hide-xs"
+        id="theme-toggle"
+        aria-label="Switch colour theme"
+      >
+        <Icon name="sun" size={18} illustrated={false} />
+      </button>
+      <button
+        type="button"
         id="menu-toggle"
-        class="icon-button menu-toggle"
+        class="icon-btn menu-toggle"
         aria-label="Open navigation"
         aria-expanded="false"
         aria-controls="main-navigation"
       >
-        <Icon name="menu" />
+        <Icon name="menu" size={20} illustrated={false} />
       </button>
     </div>
   </div>
 </header>
 <script>
   const german = document.documentElement.lang === "de";
-  const select = document.querySelector<HTMLSelectElement>("#theme-select");
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  function preference() {
+  const root = document.documentElement;
+  const themeButton = document.querySelector<HTMLButtonElement>("#theme-toggle");
+  themeButton?.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
     try {
-      return localStorage.getItem("portfolio-theme") || "system";
-    } catch {
-      return "system";
-    }
-  }
-  function apply(value: string) {
-    document.documentElement.dataset.theme =
-      value === "system" ? (media.matches ? "dark" : "light") : value;
-    if (select) select.value = value;
-  }
-  apply(preference());
-  select?.addEventListener("change", () => {
-    const v = select.value;
-    try {
-      localStorage.setItem("portfolio-theme", v);
+      localStorage.setItem("portfolio-theme", next);
     } catch {
       /* Session-only theme if storage is unavailable. */
     }
-    apply(v);
   });
-  media.addEventListener("change", () => {
-    if (preference() === "system") apply("system");
-  });
-  window.addEventListener("storage", () => apply(preference()));
   const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
   const nav = document.querySelector<HTMLElement>("#main-navigation");
-  const groups = [
-    ...document.querySelectorAll<HTMLDetailsElement>(".nav-group"),
-  ];
-  function closeGroups(except?: HTMLDetailsElement) {
-    for (const group of groups) if (group !== except) group.open = false;
-  }
-  for (const group of groups) {
-    group.addEventListener("toggle", () => {
-      if (group.open) closeGroups(group);
-    });
-    group.addEventListener("focusout", (event) => {
-      // In the mobile drawer, collapsing on focusout reflows the list between
-      // mousedown and click, so the tap lands outside the header.
-      if (nav?.classList.contains("is-open")) return;
-      if (
-        event.relatedTarget instanceof Node &&
-        !group.contains(event.relatedTarget)
-      )
-        group.open = false;
-    });
-    group.querySelector("summary")?.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-        event.preventDefault();
-        closeGroups(group);
-        group.open = true;
-        const links = [
-          ...group.querySelectorAll<HTMLAnchorElement>(".nav-category-menu a"),
-        ];
-        (event.key === "ArrowDown" ? links[0] : links.at(-1))?.focus();
-      }
-    });
-  }
-  function closeMenu() {
-    toggle?.setAttribute("aria-expanded", "false");
-    toggle?.setAttribute(
-      "aria-label",
-      german ? "Navigation öffnen" : "Open navigation",
-    );
-    nav?.classList.remove("is-open");
-    closeGroups();
-  }
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute(
-      "aria-label",
-      open
-        ? german
-          ? "Navigation schließen"
-          : "Close navigation"
-        : german
-          ? "Navigation öffnen"
-          : "Open navigation",
-    );
+  const label = (open: boolean) =>
+    open
+      ? german
+        ? "Navigation schließen"
+        : "Close navigation"
+      : german
+        ? "Navigation öffnen"
+        : "Open navigation";
+  function setOpen(open: boolean) {
+    toggle?.setAttribute("aria-expanded", String(open));
+    toggle?.setAttribute("aria-label", label(open));
     nav?.classList.toggle("is-open", open);
-  });
+  }
+  toggle?.addEventListener("click", () =>
+    setOpen(toggle.getAttribute("aria-expanded") !== "true"),
+  );
   document.addEventListener("keydown", (e) => {
-    const openGroup = groups.find((group) => group.open);
-    if (e.key === "Escape" && openGroup) {
-      e.preventDefault();
-      openGroup.open = false;
-      openGroup.querySelector<HTMLElement>("summary")?.focus();
-      return;
-    }
-    if (
-      e.key === "Escape" &&
-      toggle?.getAttribute("aria-expanded") === "true"
-    ) {
-      closeMenu();
+    if (e.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
       toggle.focus();
     }
   });
   document.addEventListener("click", (e) => {
-    if (e.target instanceof Node) {
-      const target = e.target;
-      for (const group of groups)
-        if (group.open && !group.contains(target)) group.open = false;
-    }
     if (
       e.target instanceof Node &&
       !document.querySelector(".site-header")?.contains(e.target)
     )
-      closeMenu();
+      setOpen(false);
   });
-  window.matchMedia("(min-width: 900px)").addEventListener("change", (e) => {
-    if (e.matches) closeMenu();
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => {
+    if (e.matches) setOpen(false);
   });
 </script>
-<style>
-  .language-picker {
-    display: inline-flex;
-    flex-shrink: 0;
-    padding: 2px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--surface-alt);
-  }
-  .language-option {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 28px;
-    min-height: 32px;
-    font-weight: 700;
-    font-size: 0.875rem;
-    color: var(--accent);
-    text-decoration: none;
-    border-radius: 5px;
-  }
-  .language-option[aria-current="page"] {
-    background: #0a66c2;
-    color: white;
-  }
-  .language-option:hover {
-    text-decoration: underline;
-  }
-  .language-option:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-  .brand-monogram {
-    background: transparent;
-    overflow: hidden;
-    line-height: 0;
-  }
-  .brand-monogram img {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  @media (max-width: 380px) {
-    .nav-shell {
-      padding-inline: 8px;
-      gap: 4px;
-    }
-    .nav-actions {
-      gap: 4px;
-    }
-    .menu-toggle {
-      width: 31px;
-      height: 31px;
-      min-width: 31px;
-    }
-    .brand {
-      gap: 5px;
-    }
-    .theme-control select {
-      max-width: 55px;
-    }
-    .language-option {
-      min-width: 25px;
-    }
-  }
-</style>

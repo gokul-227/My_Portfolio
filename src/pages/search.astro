@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PageHeading from "../components/PageHeading.astro";
+import PageHead from "../components/PageHead.astro";
 const suggestedTopics = [
   { label: "AWS architecture", query: "AWS" },
   { label: "Cloud migration", query: "migration" },
@@ -15,63 +15,58 @@ const suggestedTopics = [
   description="Search the portfolio across professional experience, projects, architecture decisions, services, technical expertise and engineering articles."
   noindex
 >
-  <PageHeading
-    eyebrow="Portfolio search"
-    title="Find the work behind the expertise."
-    description="Search the portfolio across professional experience, projects, architecture decisions, services, technical expertise and engineering articles."
+  <PageHead
+    eyebrow="Search"
+    title="Search the portfolio"
+    lead="Search across experience, services, portfolio projects, ventures, skills, certifications and engineering notes."
   />
-  <section class="card card-pad search-panel">
-    <form id="site-search-form" role="search">
-      <label for="site-query">Search the entire portfolio</label>
-      <div class="search-controls">
-        <input
-          id="site-query"
-          name="q"
-          type="search"
-          maxlength="120"
-          placeholder="Try AWS, migration, Python or API integration"
-          autocomplete="off"
-        />
-        <label for="search-category" class="sr-only">
-          Content type
-        </label>
-        <select id="search-category" name="category">
-          <option value="">All content</option>
-          <option value="projects">Projects</option>
-          <option value="architecture">Architecture & Engineering</option>
-          <option value="products">Products & Ventures</option>
-          <option value="services">Services</option>
-          <option value="insights">Engineering insights</option>
-          <option value="experience">Experience</option>
-          <option value="skills">Technical expertise</option>
-          <option value="certifications">Certifications</option>
-        </select>
-        <button class="button primary" type="submit">
-          Search
-        </button>
-      </div>
-    </form>
-    <section
-      class="search-suggestions"
-      aria-labelledby="search-suggestions-heading"
-    >
-      <h2 id="search-suggestions-heading">Suggested searches</h2>
-      <div class="search-topic-links">
-        {suggestedTopics.map(({ label, query }) => (
-          <a href={`/search/?q=${encodeURIComponent(query)}`}>{label}</a>
-        ))}
-      </div>
-    </section>
-    <p id="search-status" role="status" aria-live="polite">
-      Enter a topic to search published portfolio pages.
-    </p>
-    <div id="search-results"></div>
-    <noscript>
-      <p>
-        Interactive search needs JavaScript. Browse the project, architecture,
-        service and article libraries using the navigation links.
+  <section class="container section">
+    <div class="card search-panel">
+      <form id="site-search-form" role="search">
+        <label for="site-query" style="font-weight:650">Search the entire portfolio</label>
+        <div class="search-controls">
+          <input
+            id="site-query"
+            name="q"
+            type="search"
+            maxlength="120"
+            placeholder="Try AWS, migration, Python or API integration"
+            autocomplete="off"
+          />
+          <label for="search-category" class="sr-only">Content type</label>
+          <select id="search-category" name="category">
+            <option value="">All content</option>
+            <option value="experience">Experience</option>
+            <option value="services">Services</option>
+            <option value="portfolio">Portfolio</option>
+            <option value="architecture">Architecture case studies</option>
+            <option value="ventures">Ventures</option>
+            <option value="skills">Skills</option>
+            <option value="certifications">Certifications</option>
+            <option value="insights">Engineering notes</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+      </form>
+      <section class="search-suggestions" aria-labelledby="search-suggestions-heading">
+        <h2 id="search-suggestions-heading">Suggested searches</h2>
+        <div class="search-topic-links">
+          {suggestedTopics.map(({ label, query }) => (
+            <a href={`/search/?q=${encodeURIComponent(query)}`}>{label}</a>
+          ))}
+        </div>
+      </section>
+      <p id="search-status" role="status" aria-live="polite">
+        Enter a topic to search published portfolio pages.
       </p>
-    </noscript>
+      <div id="search-results"></div>
+      <noscript>
+        <p>
+          Interactive search needs JavaScript. Browse the project, architecture,
+          service and article libraries using the navigation links.
+        </p>
+      </noscript>
+    </div>
   </section>
 </Layout>
 <script>
@@ -184,23 +179,23 @@ const suggestedTopics = [
       const groups = new Map<string, HTMLElement>();
       const labels: Record<string, string> = german
         ? {
-            projects: "Projekte",
-            architecture: "Architektur",
-            products: "Produkte",
+            portfolio: "Portfolio",
+            architecture: "Architektur-Fallstudien",
+            ventures: "Ventures",
             services: "Leistungen",
-            insights: "Engineering-Beiträge",
+            insights: "Engineering-Notizen",
             experience: "Berufserfahrung",
-            skills: "Fachkompetenzen",
+            skills: "Fähigkeiten",
             certifications: "Zertifizierungen",
           }
         : {
-            projects: "Projects",
-            architecture: "Architecture",
-            products: "Products",
+            portfolio: "Portfolio",
+            architecture: "Architecture case studies",
+            ventures: "Ventures",
             services: "Services",
-            insights: "Engineering insights",
+            insights: "Engineering notes",
             experience: "Experience",
-            skills: "Technical expertise",
+            skills: "Skills",
             certifications: "Certifications",
           };
       for (const { e } of found) {
@@ -252,11 +247,11 @@ const suggestedTopics = [
     margin: auto;
   }
   .search-suggestions {
-    margin: 0 0 24px;
+    margin: 0 0 20px;
   }
   .search-suggestions h2 {
     margin: 0 0 10px;
-    font-size: 15px;
+    font-size: 0.95rem;
   }
   .search-topic-links {
     display: flex;
@@ -266,24 +261,24 @@ const suggestedTopics = [
   .search-topic-links a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 8px 14px;
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    background: var(--surface-alt);
-    color: var(--text);
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink-2);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 0.875rem;
     font-weight: 600;
   }
   .search-topic-links a:hover {
-    background: var(--soft);
+    border-color: var(--primary);
     color: var(--primary);
   }
   .search-controls {
     display: flex;
     gap: 12px;
-    margin: 12px 0 24px;
+    margin: 10px 0 24px;
   }
   .search-controls input {
     flex: 1;
@@ -291,21 +286,32 @@ const suggestedTopics = [
   }
   .search-controls input,
   .search-controls select {
-    padding: 12px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    color: var(--text);
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
     background: var(--surface);
+    font: inherit;
+  }
+  :global(.search-result-group > h2) {
+    margin-top: 24px;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
   :global(.search-result) {
     border-top: 1px solid var(--line);
-    padding: 24px 0;
+    padding: 16px 0;
   }
-  :global(.search-result h2) {
-    font-size: 22px;
+  :global(.search-result h3) {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
   }
   :global(.search-result p) {
     margin-bottom: 0;
+    color: var(--ink-2);
   }
   @media (max-width: 720px) {
     .search-controls {

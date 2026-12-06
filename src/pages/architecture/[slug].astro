@@ -1,153 +1,71 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import PageHeading from "../../components/PageHeading.astro";
-import ArchitectureFigure from "../../components/ArchitectureFigure.astro";
+import PageHead from "../../components/PageHead.astro";
+import Cta from "../../components/Cta.astro";
 import cases from "../../data/architecture.json";
+import { projects } from "../../data/profile";
+const labelFor = (href: string) =>
+  projects.find((p) => href === `/portfolio/${p.slug}/`)?.title ??
+  (href.startsWith("/experience/") ? "Professional experience" : href.startsWith("/ventures/") ? "Ventures" : href);
 export function getStaticPaths() {
-  return cases.map((item) => ({
-    params: { slug: item.slug },
-    props: { item },
-  }));
+  return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
 }
 const { item } = Astro.props;
-const diagram =
-  "flowchart LR\n" +
-  item.nodes.map((n, i) => `  N${i}["${n.label}"]`).join("\n") +
-  "\n" +
-  item.nodes
-    .slice(1)
-    .map((_, i) => `  N${i} --> N${i + 1}`)
-    .join("\n");
+const others = cases.filter((c) => c.slug !== item.slug);
 ---
 
 <Layout title={item.title} description={item.summary}>
-  <a class="back-link" href="/architecture/">
-    ← Architecture & Engineering
-  </a>
-  <PageHeading
-    eyebrow={item.status}
+  <PageHead
+    eyebrow={`Architecture case study · ${item.status}`}
     title={item.title}
-    description={item.summary}
-  />
-  <article class="card card-pad engineering-dossier">
-    <div class="tag-list">
-      {item.tags.map((tag) => (
-        <span class="tag">{tag}</span>
-      ))}
-    </div>
-    <ArchitectureFigure
-      title="System boundaries and data flow"
-      nodes={item.nodes}
-      boundary={item.status}
-      diagram={diagram}
-    />
-    <nav class="contents" aria-label="On this page">
-      {item.sections.map((s, i) => (
-        <a href={`#section-${i}`}>{s.title}</a>
-      ))}
-      <a href="#decisions">Architecture decision record</a>
-    </nav>
-    {item.sections.map((s, i) => (
-      <section id={`section-${i}`}>
+    lead={item.summary}
+    crumbs={[{ href: "/portfolio/", label: "Portfolio" }, { href: "/portfolio/#architecture", label: "Architecture" }, { href: "", label: item.title }]}
+  >
+    <ul class="tags" style="margin-top:16px">{item.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+  </PageHead>
+
+  <div class="container section">
+    <section class="detail-section">
+      <h2>System flow</h2>
+      <ol class="steps">
+        {item.nodes.map((n) => <li><h3>{n.label}</h3><p>{n.detail}</p></li>)}
+      </ol>
+    </section>
+    {item.sections.map((s) => (
+      <section class="detail-section">
         <h2>{s.title}</h2>
         <p>{s.body}</p>
       </section>
     ))}
-    <section id="decisions">
-      <h2>Architecture decision record</h2>
-      {item.decisions.map((a) => (
-        <div class="decision-record">
-          <h3>{a.title}</h3>
-          <dl>
-            <dt>Context</dt>
-            <dd>{a.context}</dd>
-            <dt>Decision</dt>
-            <dd>{a.decision}</dd>
-            <dt>Alternative considered</dt>
-            <dd>{a.alternative}</dd>
-            <dt>Consequences and evidence</dt>
-            <dd>{a.consequence}</dd>
-          </dl>
-        </div>
-      ))}
-    </section>
-    <section>
-      <h2>Related evidence and next steps</h2>
-      <p>
-        Read the linked case or product dossier for implementation scope. A
-        reference design requires workload-specific validation before production
-        use.
-      </p>
-      <ul>
-        {item.related.map((url) => (
-          <li>
-            <a href={url}>
-              {url.includes("/projects/")
-                ? "Read the project case study"
-                : url.includes("/products/")
-                  ? "Read the product dossier"
-                  : url.includes("/insights/")
-                    ? "Read the related engineering article"
-                    : url.includes("/experience/")
-                      ? "View the career context"
-                      : "Explore consulting services"}
-            </a>
-          </li>
+    <section class="detail-section">
+      <h2>Architecture decisions</h2>
+      <div class="grid grid-2">
+        {item.decisions.map((d) => (
+          <article class="card">
+            <h3>{d.title}</h3>
+            <p class="small"><strong>Context:</strong> {d.context}</p>
+            <p class="small"><strong>Decision:</strong> {d.decision}</p>
+            {d.alternative && <p class="small"><strong>Alternative considered:</strong> {d.alternative}</p>}
+            {d.consequence && <p class="small"><strong>Consequence:</strong> {d.consequence}</p>}
+          </article>
         ))}
-      </ul>
-      <a class="button primary" href="/contact/#consulting-inquiry">
-        Discuss an architecture review
-      </a>
+      </div>
     </section>
-  </article>
+    {item.related?.length > 0 && (
+      <section class="detail-section">
+        <h2>Related work</h2>
+        <ul class="check-list">{item.related.map((r) => <li><a href={r}>{labelFor(r)}</a></li>)}</ul>
+      </section>
+    )}
+  </div>
+
+  <section class="container section">
+    <h2>Other case studies</h2>
+    <div class="grid grid-2">
+      {others.map((c) => (
+        <article class="card card-link"><h3><a href={`/architecture/${c.slug}/`}>{c.title}</a></h3><p class="small">{c.summary}</p></article>
+      ))}
+    </div>
+  </section>
+  <Cta />
 </Layout>
-<style>
-  .engineering-dossier {
-    max-width: 1000px;
-    margin: auto;
-  }
-  .engineering-dossier section {
-    scroll-margin-top: 100px;
-    margin-top: 40px;
-    padding-top: 28px;
-    border-top: 1px solid var(--line);
-  }
-  .engineering-dossier p,
-  .engineering-dossier dd {
-    max-width: 82ch;
-  }
-  .contents {
-    display: grid;
-    gap: 10px;
-    padding: 22px;
-    background: var(--surface-alt);
-    border-radius: 8px;
-  }
-  .tag-list {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .decision-record {
-    padding: 24px;
-    background: var(--surface-alt);
-    border-radius: 10px;
-  }
-  .decision-record dt {
-    font-weight: 650;
-    margin-top: 18px;
-  }
-  .decision-record dd {
-    margin: 6px 0 0;
-    color: var(--muted);
-  }
-  .back-link {
-    display: inline-block;
-    margin-bottom: 20px;
-  }
-  @media (max-width: 600px) {
-    .decision-record {
-      padding: 18px;
-    }
-  }
-</style>

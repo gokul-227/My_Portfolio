@@ -80,7 +80,7 @@ export const insights: EngineeringInsight[] = [
     related: [
       {
         label: "Enterprise archival case study",
-        href: "/projects/inhouse-cloud-archival-solution/",
+        href: "/portfolio/inhouse-cloud-archival-solution/",
       },
       {
         label: "Archival architecture dossier",
@@ -161,11 +161,11 @@ export const insights: EngineeringInsight[] = [
     related: [
       {
         label: "neoBIM platform case study",
-        href: "/projects/neobim-cloud-platform/",
+        href: "/portfolio/neobim-cloud-platform/",
       },
       {
         label: "Healthcare serverless modernization",
-        href: "/projects/healthcare-application-modernization-on-aws/",
+        href: "/portfolio/healthcare-application-modernization-on-aws/",
       },
     ],
   },
@@ -242,11 +242,11 @@ export const insights: EngineeringInsight[] = [
     related: [
       {
         label: "Remote AI Platform product dossier",
-        href: "/products/remote-ai-platform/",
+        href: "/ventures/remote-ai-platform/",
       },
       {
         label: "PLIERA application and data platform",
-        href: "/projects/pliera-platform/",
+        href: "/portfolio/pliera-platform/",
       },
     ],
   },
@@ -319,11 +319,11 @@ export const insights: EngineeringInsight[] = [
     related: [
       {
         label: "Historical data migration case study",
-        href: "/projects/history-data-migration/",
+        href: "/portfolio/history-data-migration/",
       },
       {
         label: "Database archival case study",
-        href: "/projects/database-archival-solution/",
+        href: "/portfolio/database-archival-solution/",
       },
     ],
   },

@@ -1,401 +1,69 @@
 ---
-import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
-import PageHeading from "../components/PageHeading.astro";
-import TechnologyLogo from "../components/TechnologyLogo.astro";
-import {
-  awsCredentials as aws,
-  azureCredentials as azure,
-} from "../data/certifications";
+import PageHead from "../components/PageHead.astro";
+import SectionHead from "../components/SectionHead.astro";
+import Cta from "../components/Cta.astro";
+import { awsCredentials, azureCredentials } from "../data/certifications";
+const preview = (file: string) =>
+  file.endsWith(".pdf")
+    ? `/certifications/previews/${file.replace(/\.pdf$/, ".webp")}`
+    : `/certifications/${file}`;
 ---
 
 <Layout
   title="Certifications"
-  description="Original AWS and Microsoft Azure certification records for Gokul Raja, including issue dates and certificate validity."
+  description={`Gokul Raja’s certifications: ${awsCredentials.length} active AWS certifications (Solutions Architect, Data Engineer, Developer, Cloud Practitioner) and ${azureCredentials.length} Microsoft Azure certifications.`}
 >
-  <PageHeading
-    eyebrow="CLOUD & AI CREDENTIALS"
-    title="Certifications, with the original records."
-    description="A foundation in cloud architecture, data engineering, application development and Azure AI. Open the original certificate to inspect the credential and its dates."
+  <PageHead
+    eyebrow="Certifications"
+    title="Certifications"
+    lead={`${awsCredentials.length} active AWS certifications and ${azureCredentials.length} Microsoft Azure certifications. Open any certificate to view the original document.`}
+    crumbs={[{ href: "", label: "Certifications" }]}
   />
-  <section aria-labelledby="aws-heading" class="stack">
-    <h2 id="aws-heading" class="provider-heading">
-      <TechnologyLogo name="aws" size="md" /> Amazon Web Services
-    </h2>
-    <div class="certification-grid">
-      {aws.map((c) => (
-        <article class="card card-pad">
-          <a
-            href={`/certifications/${c.file}`}
-            data-cert-preview
-            data-cert-preview-image={
-              c.file.endsWith(".pdf")
-                ? `/certifications/previews/${c.file.replace(/\.pdf$/, ".webp")}`
-                : undefined
-            }
-            data-cert-title={c.title}
-            aria-label={`View original ${c.title} certificate`}
-          >
-            <img
-              src={`/certifications/${c.file}`}
-              alt={c.title + " certificate issued to Gokul"}
-              width="1066"
-              height="808"
-              loading="lazy"
-            />
+
+  <section class="container section">
+    <SectionHead number={1} title="Amazon Web Services" lead="Active associate- and foundational-level certifications." />
+    <div class="grid grid-2">
+      {awsCredentials.map((c) => (
+        <article class="card">
+          <a class="card-media" href={`/certifications/${c.file}`} style="aspect-ratio:4/3;display:block">
+            <img src={preview(c.file)} alt={`${c.title} certificate`} loading="lazy" width="800" height="600" style="object-fit:contain;background:#fff" />
           </a>
-          <p class="credential-status">Within the printed validity period</p>
-          <h3>{c.title}</h3>
-          <p>{c.scope}</p>
-          <p class="small muted">
-            Issued {c.issued}
-            <br />
-            Valid until {c.expires}, as printed on the certificate.
-          </p>
-          <a
-            class="button secondary"
-            href={`/certifications/${c.file}`}
-            data-cert-preview
-            data-cert-preview-image={
-              c.file.endsWith(".pdf")
-                ? `/certifications/previews/${c.file.replace(/\.pdf$/, ".webp")}`
-                : undefined
-            }
-            data-cert-title={c.title}
-          >
-            View original certificate
-          </a>
-          <p style="margin-top:16px">
-            <a href={c.project}>Explore related engineering work</a>
-          </p>
+          <span class="badge accent" style="width:fit-content">Active</span>
+          <h3 style="margin-top:10px">{c.title}</h3>
+          <dl class="facts" style="margin:6px 0 14px">
+            <div><dt>Issuer</dt><dd>Amazon Web Services</dd></div>
+            <div><dt>Issued</dt><dd>{c.issued}</dd></div>
+            <div><dt>Valid until</dt><dd>{c.expires}</dd></div>
+          </dl>
+          <p class="small">{c.scope}</p>
+          <div class="card-foot btn-row">
+            <a class="btn btn-secondary btn-sm" href={`/certifications/${c.file}`}>View certificate</a>
+            <a class="text-link small" href={c.project}>Related work →</a>
+          </div>
         </article>
       ))}
     </div>
   </section>
-  <section
-    aria-labelledby="azure-heading"
-    class="stack"
-    style="margin-top:32px"
-  >
-    <h2 id="azure-heading" class="provider-heading">
-      <TechnologyLogo name="azure" size="md" /> Microsoft Azure
-    </h2>
-    <div class="certification-grid">
-      {azure.map((c) => (
-        <article class="card card-pad">
-          <a
-            href={`/certifications/${c.file}`}
-            data-cert-preview
-            data-cert-preview-image={`/certifications/previews/${c.file.replace(/\.pdf$/, ".webp")}`}
-            data-cert-title={c.title}
-            aria-label={c.title}
-          >
-            <img
-              src={`/certifications/previews/${c.file.replace(/\.pdf$/, ".webp")}`}
-              width="2105"
-              height="1488"
-              alt=""
-              loading="lazy"
-            />
-          </a>
-          <span class="eyebrow">MICROSOFT CERTIFIED</span>
-          <h3>{c.title}</h3>
-          <p class="small muted">Achieved {c.issued}</p>
-          <p>{c.status}</p>
-          <a
-            class="button secondary"
-            href={`/certifications/${c.file}`}
-            data-cert-preview
-            data-cert-preview-image={
-              c.file.endsWith(".pdf")
-                ? `/certifications/previews/${c.file.replace(/\.pdf$/, ".webp")}`
-                : undefined
-            }
-            data-cert-title={c.title}
-          >
-            View original certificate PDF
-          </a>
-        </article>
-      ))}
+
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={2} title="Microsoft Azure" lead="Earlier certifications, kept with their current status." />
+      <div class="grid grid-3">
+        {azureCredentials.map((c) => (
+          <article class="card">
+            <a class="card-media" href={`/certifications/${c.file}`} style="aspect-ratio:4/3;display:block">
+              <img src={preview(c.file)} alt={`${c.title} certificate`} loading="lazy" width="800" height="600" style="object-fit:contain;background:#fff" />
+            </a>
+            <span class:list={["badge", c.status.includes("expired") ? "warn" : ""]} style="width:fit-content">{c.status}</span>
+            <h3 style="margin-top:10px">{c.title}</h3>
+            <p class="small muted">Microsoft · issued {c.issued}</p>
+            <div class="card-foot"><a class="btn btn-secondary btn-sm" href={`/certifications/${c.file}`}>View certificate (PDF)</a></div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
-  <section class="card card-pad" style="margin-top:32px">
-    <ChapterHeading title="Credential verification" index={1} />
-    <p>
-      Original certificates show the credential dates and issuer details.
-      Historical credentials are labeled with their expiry dates. AWS
-      certificates include issuer verification instructions.
-    </p>
-    <p>
-      Need the supporting exam record or transcript for a hiring review?{" "}
-      <a href="/documents/?company=certifications">
-        Request supporting records
-      </a>
-      .
-    </p>
-  </section>
-  <section class="card card-pad" style="margin-top:28px">
-    <ChapterHeading title="Credentials in context" index={0} />
-    <p>
-      Certifications are one part of an engineering profile. My case studies
-      show how architecture, data processing, backend integration and operating
-      practices come together in actual work. For a hiring review, I recommend
-      considering the original credentials alongside the career timeline and
-      technical examples.
-    </p>
-    <div class="button-row">
-      <a class="button secondary" href="/experience/">
-        Career and client context
-      </a>
-      <a class="button secondary" href="/projects/">
-        Technical case studies
-      </a>
-      <a class="button secondary" href="/skills/">
-        Applied capabilities
-      </a>
-    </div>
-  </section>
-  <section class="card card-pad" style="margin-top:24px">
-    <ChapterHeading title="Cloud and AI learning in practice" index={2} />
-    <p>
-      The Azure records reflect a foundation in cloud services and AI concepts,
-      including an earlier Azure AI Engineer credential. My current applied-AI
-      project work includes knowledge retrieval, conversational analytics and
-      anomaly detection, while AWS remains the primary platform in my enterprise
-      data-engineering experience.
-    </p>
-    <p>
-      For a technical conversation, I can walk through a project's architecture,
-      explain the choice of services and discuss how validation, access
-      boundaries and operating requirements influenced implementation.
-    </p>
-    <a class="button primary" href="/contact/">
-      Arrange a technical conversation
-    </a>
-  </section>
-  <dialog id="certificate-viewer" aria-labelledby="certificate-viewer-title">
-    <div class="certificate-viewer-bar">
-      <h2 id="certificate-viewer-title">Certificate preview</h2>
-      <button
-        type="button"
-        class="button secondary"
-        id="certificate-close"
-        autofocus
-      >
-        Close preview
-      </button>
-    </div>
-    <p id="certificate-name"></p>
-    <div id="certificate-content"></div>
-    <div class="button-row">
-      <a class="button primary" id="certificate-download" download>
-        Download original certificate
-      </a>
-      <a
-        class="button secondary"
-        id="certificate-open"
-        target="_blank"
-        rel="noopener"
-      >
-        Open original in a new tab
-      </a>
-    </div>
-    <p class="small muted">
-      If the preview does not load, open or download the original certificate.
-    </p>
-  </dialog>
-  <script>
-    const dialog = document.querySelector<HTMLDialogElement>(
-      "#certificate-viewer",
-    );
-    const content = document.querySelector<HTMLDivElement>(
-      "#certificate-content",
-    );
-    const name =
-      document.querySelector<HTMLParagraphElement>("#certificate-name");
-    const download = document.querySelector<HTMLAnchorElement>(
-      "#certificate-download",
-    );
-    const original =
-      document.querySelector<HTMLAnchorElement>("#certificate-open");
-    let opener: HTMLAnchorElement | null = null;
-    document
-      .querySelectorAll<HTMLAnchorElement>("a[data-cert-preview]")
-      .forEach((link) => {
-        link.addEventListener("click", (event) => {
-          if (
-            event.button !== 0 ||
-            event.metaKey ||
-            event.ctrlKey ||
-            event.shiftKey ||
-            event.altKey ||
-            !dialog?.showModal ||
-            !content ||
-            !name ||
-            !download ||
-            !original
-          )
-            return;
-          event.preventDefault();
-          opener = link;
-          const title = link.dataset.certTitle || "";
-          const german = document.documentElement.lang === "de";
-          name.textContent = title;
-          download.href = link.href;
-          original.href = link.href;
-          const asset = document.createElement("img");
-          asset.src = link.dataset.certPreviewImage || link.href;
-          asset.alt =
-            (german ? "Zertifikatsvorschau: " : "Certificate preview: ") +
-            title;
-          content.replaceChildren(asset);
-          dialog.showModal();
-        });
-      });
-    document
-      .querySelector("#certificate-close")
-      ?.addEventListener("click", () => dialog?.close());
-    dialog?.addEventListener("keydown", (event) => {
-      if (event.key !== "Tab") return;
-      const controls = dialog.querySelectorAll<HTMLElement>("button, a[href]");
-      const first = controls[0];
-      const last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-    });
-    dialog?.addEventListener("close", () => {
-      content?.replaceChildren();
-      opener?.focus();
-    });
-  </script>
+
+  <Cta />
 </Layout>
-<style>
-  .credential-status {
-    font-size: 11px;
-    font-weight: 650;
-    color: var(--primary);
-    margin: 18px 0 9px;
-  }
-  .provider-heading {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 23px;
-    margin-bottom: 24px;
-  }
-  .certification-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-  .certification-grid article > p {
-    font-size: 14px;
-  }
-  .certification-grid article h3 {
-    font-size: 20px;
-    line-height: 1.4;
-  }
-  .certification-grid article > a:first-child {
-    display: block;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-  .certification-grid article > a:first-child img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .certificate-modal {
-    z-index: 100;
-  }
-  @media (max-width: 700px) {
-    .certification-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .provider-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  #certificate-viewer {
-    width: min(1100px, calc(100vw - 24px));
-    max-height: calc(100dvh - 24px);
-    box-sizing: border-box;
-    overflow: auto;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 20px;
-    background: var(--surface);
-    color: var(--text);
-  }
-  #certificate-viewer::backdrop {
-    background: rgb(0 0 0 / 0.72);
-  }
-  .certificate-viewer-bar {
-    display: flex;
-    gap: 16px;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  #certificate-viewer-title {
-    font-size: 22px;
-  }
-  #certificate-content {
-    margin: 16px 0;
-  }
-  #certificate-content :global(img) {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: auto;
-  }
-  #certificate-name {
-    overflow-wrap: anywhere;
-  }
-
-  .certification-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .certification-grid article > a:first-child {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 1.6;
-    width: 100%;
-    padding: 12px;
-    margin: 0 0 20px;
-    background: var(--surface-alt);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .certification-grid img {
-    width: 100%;
-    height: 100%;
-    max-height: 100%;
-    min-height: 0;
-    object-fit: contain;
-    background: transparent;
-    border-radius: 8px;
-    margin-bottom: 0;
-  }
-  .certification-grid h3 {
-    margin-top: 12px;
-  }
-  @media (max-width: 640px) {
-    .certification-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

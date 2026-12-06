@@ -8,7 +8,7 @@ export const skillApplications = [
     work: [
       {
         title: "Enterprise archival platform",
-        href: "/projects/inhouse-cloud-archival-solution/",
+        href: "/portfolio/inhouse-cloud-archival-solution/",
       },
     ],
   },
@@ -21,7 +21,7 @@ export const skillApplications = [
     work: [
       {
         title: "Governed data archival",
-        href: "/projects/inhouse-cloud-archival-solution/",
+        href: "/portfolio/inhouse-cloud-archival-solution/",
       },
     ],
   },
@@ -31,7 +31,7 @@ export const skillApplications = [
       "Platform work involving managed runtimes, data services, identity and infrastructure delivery.",
     decision:
       "How do runtime boundaries, service identities and environment isolation support the application?",
-    work: [{ title: "PLIERA platform", href: "/projects/pliera-platform/" }],
+    work: [{ title: "PLIERA platform", href: "/portfolio/pliera-platform/" }],
   },
   {
     match: "Azure",
@@ -55,7 +55,7 @@ export const skillApplications = [
     work: [
       {
         title: "Data-pipeline delivery",
-        href: "/projects/lrl-data-ingestion/",
+        href: "/portfolio/lrl-data-ingestion/",
       },
     ],
   },
@@ -68,11 +68,11 @@ export const skillApplications = [
     work: [
       {
         title: "Multi-source ingestion",
-        href: "/projects/lrl-data-ingestion/",
+        href: "/portfolio/lrl-data-ingestion/",
       },
       {
         title: "CIAM data integration",
-        href: "/projects/ciam-data-ingestion/",
+        href: "/portfolio/ciam-data-ingestion/",
       },
     ],
   },
@@ -85,7 +85,7 @@ export const skillApplications = [
     work: [
       {
         title: "Archival lakehouse",
-        href: "/projects/aws-rdbms-archival-governance-lakehouse/",
+        href: "/portfolio/aws-rdbms-archival-governance-lakehouse/",
       },
     ],
   },
@@ -98,7 +98,7 @@ export const skillApplications = [
     work: [
       {
         title: "Eightfold–HCM integration",
-        href: "/projects/api-system-integration/",
+        href: "/portfolio/api-system-integration/",
       },
     ],
   },
@@ -109,8 +109,8 @@ export const skillApplications = [
     decision:
       "Does the workflow remain coherent across loading, empty, error and unauthorized states?",
     work: [
-      { title: "Remote AI Platform", href: "/projects/remote-ai-platform/" },
-      { title: "FollowersOnly", href: "/projects/followers-only/" },
+      { title: "Remote AI Platform", href: "/portfolio/remote-ai-platform/" },
+      { title: "FollowersOnly", href: "/portfolio/followers-only/" },
     ],
   },
   {
@@ -122,11 +122,11 @@ export const skillApplications = [
     work: [
       {
         title: "Engineering knowledge chatbot",
-        href: "/projects/aws-engineering-knowledge-chatbot/",
+        href: "/portfolio/aws-engineering-knowledge-chatbot/",
       },
       {
         title: "SignalWatch AI",
-        href: "/projects/aws-data-anamoly-intelligence-platform/",
+        href: "/portfolio/aws-data-anamoly-intelligence-platform/",
       },
     ],
   },
@@ -139,7 +139,7 @@ export const skillApplications = [
     work: [
       {
         title: "PLIERA platform engineering",
-        href: "/projects/pliera-platform/",
+        href: "/portfolio/pliera-platform/",
       },
     ],
   },
@@ -152,7 +152,7 @@ export const skillApplications = [
     work: [
       {
         title: "Protected membership workflows",
-        href: "/projects/followers-only/",
+        href: "/portfolio/followers-only/",
       },
     ],
   },
@@ -165,7 +165,7 @@ export const skillApplications = [
     work: [
       {
         title: "neoBIM cloud platform",
-        href: "/projects/neobim-cloud-platform/",
+        href: "/portfolio/neobim-cloud-platform/",
       },
     ],
   },

@@ -180,7 +180,7 @@ export const products: ProductDossier[] = [
     live: "The public discovery landing and readiness endpoint were checked on 4 December 2026. The site returned HTTP 200 and readiness reported an available PostGIS-backed service.",
     boundary:
       "Public availability does not establish every authenticated feature, payment provider or moderation operation as production-accepted. The inspected local source can be newer than the deployed application.",
-    legacy: "/projects/followers-only/",
+    legacy: "/portfolio/followers-only/",
     architecture: {
       nodes: [
         { label: "Browser application", detail: "Next.js · React" },
@@ -284,8 +284,8 @@ export const products: ProductDossier[] = [
     ],
   },
   {
-    slug: "agentic-cloud-modernization",
-    name: "Agentic Cloud Modernization",
+    slug: "agentic-cloud-factory",
+    name: "Agentic Cloud Factory",
     website:
       "https://metropolitan-suit-coating-hero.trycloudflare.com",
     previewTemporary: true,

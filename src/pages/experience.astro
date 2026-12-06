@@ -1,561 +1,114 @@
 ---
-import ChapterHeading from "../components/ChapterHeading.astro";
-import ProjectTechnologyStack from "../components/ProjectTechnologyStack.astro";
 import Layout from "../layouts/Layout.astro";
-import PageHeading from "../components/PageHeading.astro";
+import PageHead from "../components/PageHead.astro";
 import Icon from "../components/Icon.astro";
-import { experience, profile, projects } from "../data/profile";
+import Cta from "../components/Cta.astro";
+import { experience, projects, profile } from "../data/profile";
 import { companies } from "../data/companies";
+
+/** One distinct accent per employer so each role reads as its own block. */
+const accents = [
+  "#1556b8",
+  "#5b2a86",
+  "#0e7c66",
+  "#b3401b",
+  "#0b6e99",
+  "#8a5a00",
+  "#2e5aac",
+  "#7a2e4d",
+];
+const projectTitle = (slug: string) =>
+  projects.find((p) => p.slug === slug)?.title;
+const companyName = (org: string) => org.split(",")[0].split(" (")[0];
 ---
 
 <Layout
-  title="Professional Experience"
-  description="Explore Gokul Raja’s cloud architecture, data-platform and enterprise engineering experience at neoBIM, NatWest, eClerx, Code Experts, Aligned Automation, Infosys, IBM and iPRIMED."
+  title="Experience & Career History"
+  description="Gokul Raja’s career since 2018: eight roles across cloud architecture, data engineering, backend development and business analysis, with dates, responsibilities and technologies."
 >
-  <PageHeading
-    eyebrow="EXPERIENCE & TECHNICAL OWNERSHIP"
-    title="Platform engineering. Enterprise delivery."
-    description="From healthcare claims migration to governed AWS archival and connected engineering platforms: the systems I built, the decisions I worked through and the delivery responsibilities behind each role."
-  />
-  <section class="card card-pad top-content-index">
-    <h2>Career journey</h2>
-    <nav aria-label="Experience organizations" class="career-jump-links">
-      {experience.map((e) => (
-        <a href={`#${e.slug}`}>
-          <img
-            src={companies[e.companyKey].logo}
-            width="28"
-            height="28"
-            alt=""
-          />
-          <span>{companies[e.companyKey].name}</span>
-        </a>
-      ))}
-    </nav>
-  </section>
-  <div class="content-grid experience-layout">
-    <div class="timeline">
-      <section class="card card-pad prose">
-        <p class="eyebrow">CAREER THROUGHLINE</p>
-        <h2>Engineering decisions carried into implementation.</h2>
-        <p>
-          My work has expanded from backend development and high-volume ETL into
-          cloud architecture, enterprise integration and platform delivery. Now
-          based in Berlin, I bring this background to conversations with
-          engineering teams across Germany and Europe. Across these roles, the
-          recurring challenge is the same: make data and services useful while
-          preserving validation, access control and operational clarity. Each
-          engagement below connects that technical scope with the client
-          context, applied skills and related case studies.
-        </p>
-      </section>
-      <section
-        class="card card-pad career-evidence"
-        aria-labelledby="ownership-evidence-title"
-      >
-        <p class="eyebrow">A TECHNICAL OWNERSHIP REVIEW</p>
-        <h2 id="ownership-evidence-title">
-          Review the decisions behind the delivery.
-        </h2>
-        <p>
-          Evaluate my experience through the boundaries I worked on, the
-          implementation I contributed and the controls that made the result
-          maintainable.
-        </p>
-        <div class="career-evidence-grid">
-          <a href="/architecture/enterprise-archival-platform/">
-            <span>01 · System architecture</span>
-            <strong>Data lifecycle and acceptance boundaries</strong>
-            <p>
-              Archival, reconciliation, controlled retention and retrieval
-              responsibilities.
-            </p>
-          </a>
-          <a href="/projects/api-system-integration/">
-            <span>02 · Backend engineering</span>
-            <strong>Contracts between enterprise systems</strong>
-            <p>
-              Endpoint controls, configuration, validation and traceable API
-              operations.
-            </p>
-          </a>
-          <a href="/projects/neobim-cloud-platform/">
-            <span>03 · Platform delivery</span>
-            <strong>Infrastructure connected to application needs</strong>
-            <p>
-              Runtime boundaries, service integration and controlled release
-              workflows.
-            </p>
-          </a>
-          <a href="/products/">
-            <span>04 · Independent products</span>
-            <strong>Product intent translated into working systems</strong>
-            <p>
-              Frontend, APIs, identity, persistence and deployment, with
-              maturity stated explicitly.
-            </p>
-          </a>
-        </div>
-      </section>
-      <div class="career-controls" hidden>
-        <button class="button secondary" data-career-expand>
-          Expand all role details
-        </button>
-        <button class="button secondary" data-career-collapse>
-          Collapse all role details
-        </button>
-      </div>
-      {experience.map((e) => {
-        const company = companies[e.companyKey];
-        const relatedProjects = e.projectSlugs
-          .map((slug) => projects.find((p) => p.slug === slug))
-          .filter((p) => p !== undefined);
-        return (
-          <article class="card experience-card" id={e.slug}>
-            <div class="experience-top">
-              <a
-                class="employer-logo"
-                href={company.linkedin}
-                aria-label={
-                  company.linkedinSearch
-                    ? `Find ${company.name} on LinkedIn`
-                    : `${company.name} on LinkedIn`
-                }
-              >
-                <img
-                  src={company.logo}
-                  alt=""
-                  width="64"
-                  height="64"
-                  loading="lazy"
-                />
-              </a>
-              <div class="experience-heading">
-                <h2>{e.role}</h2>
-                <p class="employer-name">{e.organization}</p>
-                <p class="experience-date-location">
-                  <span class="dates">
-                    {e.organization === "neoBIM"
-                      ? "1 July 2026 – Present"
-                      : e.dates}
-                  </span>
-                  <span>{e.location}</span>
-                </p>
-                <a class="company-profile-link" href={company.linkedin}>
-                  <Icon name="linkedin" size={15} />
-                  {company.linkedinSearch
-                    ? "Find company on LinkedIn"
-                    : "Company on LinkedIn"}
-                </a>
-              </div>
-            </div>
-            <ProjectTechnologyStack technologies={e.technologies} />
-            <p class="role-summary">{e.summary}</p>
-            <div class="engagement-context">
-              <h3>Professional context</h3>
-              <p>{e.clientContext}</p>
-              {e.clients.length > 0 && (
-                <p class="engagement-label">
-                  <strong>
-                    {e.clients.length === 1
-                      ? "Client / product organization"
-                      : "Client contexts"}
-                    :
-                  </strong>{" "}
-                  {e.clients.join(" · ")}
-                </p>
-              )}
-              {e.deliveryPartners.length > 0 && (
-                <p class="engagement-label">
-                  <strong>Delivery arrangement:</strong>{" "}
-                  {e.deliveryPartners.join(" · ")}
-                </p>
-              )}
-            </div>
-            <details class="role-detail">
-              <summary>
-                Role scope, responsibilities and outcomes{" "}
-                <span class="sr-only">{company.name}</span>
-              </summary>
-              <div class="experience-story">
-                {e.story.map((section, index) => (
-                  <section>
-                    <ChapterHeading
-                      title={section.title}
-                      level={3}
-                      index={index}
-                    />
-                    {section.paragraphs.map((paragraph) => (
-                      <p>{paragraph}</p>
-                    ))}
-                    {section.items.length > 0 && (
-                      <ul>
-                        {section.items.map((item) => (
-                          <li>{item}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </section>
-                ))}
-              </div>
-              <section class="responsibilities-section">
-                <h3>Responsibilities & delivery outcomes</h3>
-                <ul>
-                  {e.highlights.map((highlight) => (
-                    <li>{highlight}</li>
-                  ))}
-                </ul>
-              </section>
-            </details>
-            {relatedProjects.length > 0 && (
-              <section class="related-case-studies">
-                <h3>Explore the related work</h3>
-                <div class="case-study-links">
-                  {relatedProjects.map((p) => (
-                    <a href={`/projects/${p.slug}/`}>
-                      <Icon name="layers" size={17} />
-                      <span>{p.title}</span>
-                    </a>
-                  ))}
-                </div>
-              </section>
-            )}
-            <section class="role-skills">
-              <h3>Skills applied</h3>
-              <div class="tags">
-                {e.technologies.map((technology) => (
-                  <span class="badge">{technology}</span>
-                ))}
-              </div>
-            </section>
-            <div class="experience-documents">
-              <div>
-                <h3>Employment documents</h3>
-                <p>
-                  Request supporting experience documents for professional
-                  verification.
-                </p>
-              </div>
-              <a
-                class="button secondary"
-                href={`/documents/?company=${e.slug}`}
-              >
-                <Icon name="document" size={17} />
-                Request documents
-              </a>
-            </div>
-          </article>
-        );
-      })}
+  <PageHead
+    eyebrow="Experience"
+    title="Career history since 2018"
+    lead={`${experience.length} roles, newest first. Each block shows the employer, dates, context, key achievements, responsibilities and the technologies used.`}
+    crumbs={[{ href: "", label: "Experience" }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn-primary" href={profile.resume} download="Gokul-Raja-Resume.pdf">Download resume (PDF)</a>
+      <a class="btn btn-secondary" href="/documents/">Request employment documents</a>
     </div>
-    <aside class="stack experience-sidebar">
-      <section class="card card-pad">
-        <span class="icon-tile">
-          <Icon name="briefcase" />
-        </span>
-        <h2 style="margin-top:16px">
-          Architecture, implementation and outcomes.
-        </h2>
-        <p class="muted small">
-          Explore the system design, workflows and technical decisions through
-          detailed project case studies.
-        </p>
-        <a class="text-link" href="/projects/">
-          Explore projects
-        </a>
-      </section>
-      <section class="card card-pad">
-        <h2>Professional resume</h2>
-        <p class="muted small">
-          Review my background in cloud solution architecture, platform
-          engineering and data systems.
-        </p>
-        <a
-          class="button secondary full"
-          href={profile.resume}
-          download="Gokul-Raja-Resume.pdf"
-        >
-          <Icon name="download" size={17} />
-          Download resume
-        </a>
-      </section>
-      <section class="card card-pad">
-        <h2>Discuss a role or a project</h2>
-        <p class="muted small">
-          Discuss a senior role in cloud, data or platform engineering, or a
-          consulting engagement covering architecture, integration or delivery.
-        </p>
-        <a class="button primary full" href="/contact/">
-          Start a conversation
-        </a>
-      </section>
-    </aside>
-  </div>
+  </PageHead>
+
+  <section class="container section">
+    {experience.map((role, i) => {
+      const company = companies[role.companyKey];
+      const responsibilities = role.story.flatMap((s) => s.items);
+      return (
+        <article class="job" id={role.slug} style={`--job:${accents[i % accents.length]}`}>
+          <div class="job-side">
+            {company?.logo && (
+              <span class="job-logo"><img src={company.logo} alt={`${company.name} logo`} width="48" height="48" loading="lazy" /></span>
+            )}
+            <span class="job-period">{role.dates}</span>
+            <span class="job-location">{role.location}</span>
+            {i === 0 && <span class="badge accent" style="margin-top:8px;width:fit-content">Current role</span>}
+          </div>
+          <div class="job-main">
+            <span class="job-index">Role {experience.length - i} of {experience.length}</span>
+            <h2>{role.role}</h2>
+            <p class="job-org">
+              {company?.website ? <a href={company.website}>{companyName(role.organization)}</a> : companyName(role.organization)}
+              {role.deliveryPartners?.length ? <span class="muted"> · {role.deliveryPartners.join(" · ")}</span> : null}
+            </p>
+            <p>{role.summary}</p>
+            <div class="job-blocks">
+              <section class="job-block">
+                <h3><Icon name="chart" size={16} illustrated={false} /> Key achievements</h3>
+                <ul>{role.highlights.map((h) => <li>{h}</li>)}</ul>
+              </section>
+              <section class="job-block">
+                <h3><Icon name="check" size={16} illustrated={false} /> Responsibilities</h3>
+                <ul>{responsibilities.slice(0, 6).map((h) => <li>{h}</li>)}</ul>
+              </section>
+              {role.clientContext && (
+                <section class="job-block">
+                  <h3><Icon name="briefcase" size={16} illustrated={false} /> Client context</h3>
+                  <p style="margin:0">{role.clientContext}</p>
+                </section>
+              )}
+              <section class="job-block">
+                <h3><Icon name="code" size={16} illustrated={false} /> Technologies</h3>
+                <ul class="tags">{role.technologies.map((t) => <li class="tag">{t}</li>)}</ul>
+              </section>
+              {role.projectSlugs?.length ? (
+                <section class="job-block full">
+                  <h3><Icon name="layers" size={16} illustrated={false} /> Related portfolio projects</h3>
+                  <ul class="tags">
+                    {role.projectSlugs.filter(projectTitle).map((slug) => (
+                      <li><a class="tag" href={`/portfolio/${slug}/`}>{projectTitle(slug)}</a></li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+            </div>
+            {role.story.length > 0 && (
+              <details>
+                <summary>Read the full role story</summary>
+                {role.story.map((s) => (
+                  <div style="margin-top:14px">
+                    <h4>{s.title}</h4>
+                    {s.paragraphs.map((p) => <p class="muted">{p}</p>)}
+                  </div>
+                ))}
+              </details>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <Cta
+    title="Hiring for a senior cloud or data role?"
+    text="Book a call, or request references and employment documents for any role above."
+  />
 </Layout>
-
-<script>
-  const roles = [
-    ...document.querySelectorAll<HTMLDetailsElement>(".role-detail"),
-  ];
-  document
-    .querySelector<HTMLElement>(".career-controls")
-    ?.removeAttribute("hidden");
-  document
-    .querySelector("[data-career-expand]")
-    ?.addEventListener("click", () =>
-      roles.forEach((role) => (role.open = true)),
-    );
-  document
-    .querySelector("[data-career-collapse]")
-    ?.addEventListener("click", () =>
-      roles.forEach((role) => (role.open = false)),
-    );
-  function openLinkedRole() {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (!id) return;
-    const role = document
-      .getElementById(id)
-      ?.querySelector<HTMLDetailsElement>(".role-detail");
-    if (role) role.open = true;
-  }
-  openLinkedRole();
-  window.addEventListener("hashchange", openLinkedRole);
-</script>
-<style>
-  .career-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .career-controls[hidden] {
-    display: none;
-  }
-  .role-detail {
-    margin: 24px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .role-detail > summary {
-    cursor: pointer;
-    padding: 18px 0;
-    font-weight: 650;
-    line-height: 1.6;
-  }
-  .role-detail > summary:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 4px;
-  }
-
-  .experience-heading {
-    min-width: 0;
-  }
-  .employer-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 64px;
-    height: 64px;
-    flex: none;
-    border: 1px solid var(--line);
-    background: #fff;
-    border-radius: 9px;
-    padding: 7px;
-    overflow: hidden;
-  }
-  .employer-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-  .experience-top .employer-name {
-    font-weight: 600;
-    color: #fff;
-  }
-  .experience-top .experience-date-location {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    align-items: baseline;
-    margin-top: 5px;
-    font-size: 13px;
-  }
-  .experience-date-location .dates {
-    margin-top: 0;
-  }
-  .company-profile-link {
-    display: inline-flex;
-    gap: 6px;
-    align-items: center;
-    font-size: 13px;
-    margin-top: 10px;
-  }
-  .role-summary {
-    font-size: 16px;
-  }
-  .engagement-context {
-    background: var(--surface-alt);
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 18px 20px;
-    margin: 24px 0 28px;
-  }
-  .engagement-context h3 {
-    font-size: 14px;
-    margin-bottom: 8px;
-  }
-  .engagement-context p {
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-  .engagement-context p:last-child {
-    margin-bottom: 0;
-  }
-  .experience-story section {
-    margin: 28px 0;
-  }
-  .experience-story h3,
-  .responsibilities-section h3,
-  .related-case-studies h3,
-  .role-skills h3 {
-    font-size: 16px;
-    margin-bottom: 12px;
-  }
-  .experience-story p {
-    margin-bottom: 14px;
-  }
-  .experience-card .experience-story li {
-    margin-bottom: 10px;
-  }
-  .responsibilities-section,
-  .related-case-studies,
-  .role-skills {
-    border-top: 1px solid var(--line);
-    padding-top: 22px;
-    margin-top: 26px;
-  }
-  .case-study-links {
-    display: grid;
-    gap: 10px;
-  }
-  .case-study-links a {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    font-size: 14px;
-    padding: 13px;
-    background: var(--surface-alt);
-    border: 1px solid var(--line);
-    border-radius: 7px;
-  }
-  .case-study-links svg {
-    margin-top: 3px;
-  }
-  .experience-documents {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 28px;
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
-  }
-  .experience-documents h3 {
-    font-size: 14px;
-    margin-bottom: 5px;
-  }
-  .experience-documents p {
-    font-size: 13px;
-    color: var(--muted);
-    margin: 0;
-    max-width: 370px;
-  }
-  .career-jump-links {
-    display: grid;
-    gap: 13px;
-  }
-  .career-jump-links a {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    font-size: 13px;
-  }
-  .career-jump-links img {
-    flex: none;
-    object-fit: contain;
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    background: #fff;
-    padding: 3px;
-  }
-  .experience-sidebar {
-    position: sticky;
-    top: 100px;
-  }
-  @media (max-width: 800px) {
-    .experience-sidebar {
-      position: static;
-    }
-  }
-  @media (max-width: 520px) {
-    .experience-top {
-      gap: 12px;
-    }
-    .employer-logo {
-      width: 48px;
-      height: 48px;
-      padding: 5px;
-    }
-    .engagement-context {
-      padding: 16px;
-    }
-    .experience-documents .button {
-      width: 100%;
-    }
-    .role-summary {
-      font-size: 15px;
-    }
-  }
-</style>
-
-<style>
-  .career-evidence-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 24px;
-  }
-  .career-evidence-grid > a {
-    display: block;
-    min-width: 0;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 20px;
-    color: var(--text);
-    background: var(--surface);
-  }
-  .career-evidence-grid span {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-  .career-evidence-grid strong {
-    font-size: 17px;
-    line-height: 1.4;
-  }
-  .career-evidence-grid p {
-    margin: 12px 0 0;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  @media (max-width: 600px) {
-    .career-evidence-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

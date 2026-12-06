@@ -1,37 +1,24 @@
 ---
 import Navigation from "../components/Navigation.astro";
 import { profile } from "../data/profile";
-import "../styles/global.css";
-import "../styles/design-system.css";
-import "../styles/enhancements.css";
-import "../styles/portfolio-visuals.css";
-import "../styles/premium.css";
-import "../styles/editorial.css";
-import "../styles/consistency.css";
-import "../styles/enterprise.css";
-import "../styles/network.css";
-import "../styles/social-app.css";
-import "../styles/top-navigation.css";
+import "../styles/site.css";
 interface Props {
   title: string;
   description?: string;
-  wide?: boolean;
   noindex?: boolean;
   structuredData?: Record<string, unknown>;
 }
 const {
   title,
   description = profile.summary,
-  wide = false,
   noindex = false,
   structuredData,
 } = Astro.props;
 const isArticle = structuredData?.["@type"] === "TechArticle";
 const segments = Astro.url.pathname.split("/").filter(Boolean);
 const sectionNames: Record<string, string> = {
-  architecture: "Architecture & Engineering",
-  projects: "Projects",
-  products: "Products & Ventures",
+  portfolio: "Portfolio",
+  ventures: "Ventures",
   services: "Services",
   insights: "Engineering insights",
 };
@@ -189,43 +176,61 @@ const canonical = new URL(
     />
   </head>
   <body>
-    <a class="skip-link" href="#main">
-      Skip to content
-    </a>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Navigation />
-    <div class="reading-progress" aria-hidden="true">
-      <span class="reading-progress-fill"></span>
-    </div>
-    <main
-      id="main"
-      class:list={[
-        "page-shell",
-        { "wide-shell": wide, "network-shell": !wide },
-      ]}
-      tabindex="-1"
-    >
-      {wide ? (
-        <slot />
-      ) : (
-        <div class="network-page-layout">
-          <div class="network-page-content">
-            <slot />
-          </div>
-        </div>
-      )}
+    <main id="main" tabindex="-1">
+      <slot />
     </main>
     <footer class="site-footer">
-      <div>
-        <a href="/" class="footer-name">
-          Gokul Raja
-        </a>
-        <span>Cloud architecture. Reliable data. Thoughtful engineering.</span>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand">
+              <img src="/images/brand/gr-monogram.svg" alt="" width="36" height="36" />
+              <span>Gokul Raja<small>Cloud &amp; Software Architect</small></span>
+            </a>
+            <p style="margin-top:12px">
+              Berlin, Germany · Open to senior roles across Europe and to
+              consulting engagements.
+            </p>
+          </div>
+          <nav aria-label="Profile">
+            <h2>Profile</h2>
+            <ul>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/experience/">Experience</a></li>
+              <li><a href="/skills/">Skills</a></li>
+              <li><a href="/certifications/">Certifications</a></li>
+              <li><a href="/education/">Education</a></li>
+              <li><a href="/resume/">Resume</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Work">
+            <h2>Work</h2>
+            <ul>
+              <li><a href="/services/">Services</a></li>
+              <li><a href="/portfolio/">Portfolio</a></li>
+              <li><a href="/ventures/">Ventures</a></li>
+              <li><a href="/insights/">Engineering notes</a></li>
+              <li><a href="/search/">Search</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Contact">
+            <h2>Contact</h2>
+            <ul>
+              <li><a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a></li>
+              <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+              <li><a href={profile.booking}>Book a Google Meet</a></li>
+              <li><a href={profile.linkedin}>LinkedIn</a></li>
+              <li><a href={profile.github}>GitHub</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© {new Date().getFullYear()} Gokul Raja</span>
+          <a href="/documents/">Request career documents</a>
+        </div>
       </div>
-
-      <p>© {new Date().getFullYear()} Gokul Raja</p>
     </footer>
-    <script>
-      import "../scripts/presentation";
-    </script>
   </body>
 </html>

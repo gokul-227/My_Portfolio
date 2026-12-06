@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+  number?: number;
+  id?: string;
+  level?: 2 | 3;
+}
+const { title, lead, number, id, level = 2 } = Astro.props;
+const Tag = level === 2 ? "h2" : "h3";
+---
+
+<div class="section-head">
+  <div>
+    <Tag id={id}>
+      {number !== undefined && <span class="section-number" aria-hidden="true">{String(number).padStart(2, "0")}</span>}
+      {title}
+    </Tag>
+    {lead && <p>{lead}</p>}
+  </div>
+  <slot />
+</div>

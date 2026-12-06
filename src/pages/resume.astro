@@ -1,182 +1,73 @@
 ---
-import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
-import PageHeading from "../components/PageHeading.astro";
+import PageHead from "../components/PageHead.astro";
+import SectionHead from "../components/SectionHead.astro";
 import Icon from "../components/Icon.astro";
+import Cta from "../components/Cta.astro";
 import { profile } from "../data/profile";
+const focused = [
+  { href: "/resume/ats/", title: "ATS-friendly profile", text: "Plain single-column layout for applicant tracking systems." },
+  { href: "/resume/architecture/", title: "Architecture profile", text: "Cloud and AWS architecture emphasis.", pdf: "/resume/Gokul-Raja-architecture.pdf" },
+  { href: "/resume/software/", title: "Software engineering profile", text: "Backend and platform engineering emphasis.", pdf: "/resume/Gokul-Raja-software.pdf" },
+  { href: "/resume/data/", title: "Data engineering profile", text: "Data platform and pipeline emphasis.", pdf: "/resume/Gokul-Raja-data.pdf" },
+];
 ---
 
 <Layout
   title="Professional Resume"
   description="Download Gokul Raja’s professional resume covering cloud solution architecture, cloud platforms, backend and data engineering."
 >
-  <PageHeading
-    eyebrow="PROFESSIONAL RESUME"
-    title="Professional experience, ready to review."
-    description="Download my cloud solution architecture and engineering resume, then explore the portfolio for current work and detailed case studies."
+  <PageHead
+    eyebrow="Resume"
+    title="Resume"
+    lead="Download the PDF resume, or open a focused, printable profile built from the same verified career history."
+    crumbs={[{ href: "/experience/", label: "Experience" }, { href: "", label: "Resume" }]}
   >
-    <div class="button-row" style="margin-top:24px">
-      <a
-        class="button primary"
-        href={profile.resume}
-        download="Resume_Gokul.pdf"
-      >
-        <Icon name="download" size={18} />
-        Download resume · PDF
+    <div class="btn-row">
+      <a class="btn btn-primary" href={profile.resume} download="Resume_Gokul.pdf">
+        <Icon name="download" size={18} illustrated={false} /> Download resume · PDF
       </a>
-      <a class="button secondary" href={profile.resume}>
-        Open PDF
-      </a>
+      <a class="btn btn-secondary" href={profile.resume}>Open PDF</a>
     </div>
-  </PageHeading>
-  <section class="card card-pad" style="margin-bottom:24px">
-    <ChapterHeading title="For recruiting and hiring teams" index={0} />
-    <p>
-      I’m based in Berlin and focus on senior opportunities in Germany and
-      Europe where AWS architecture, data-platform engineering and backend
-      implementation need to work together. My experience connects enterprise
-      data delivery with the practical work of building, testing and operating
-      cloud services.
-    </p>
-    <div class="resume-review-grid">
-      <div>
-        <h3>AWS solution architecture</h3>
-        <p>
-          Review how I approach service boundaries, security, infrastructure
-          automation and the cost of retaining and querying enterprise data.
-        </p>
-        <a href="/projects/inhouse-cloud-archival-solution/">
-          Explore the AWS archival platform
-        </a>
-      </div>
-      <div>
-        <h3>Senior data engineering</h3>
-        <p>
-          Explore metadata-driven pipelines, PySpark processing, historical data
-          management, orchestration and validation across enterprise workloads.
-        </p>
-        <a href="/projects/ciam-data-ingestion/">
-          Explore identity-data engineering
-        </a>
-      </div>
-      <div>
-        <h3>Backend and platform engineering</h3>
-        <p>
-          See integration workflows, API contracts, application data, delivery
-          automation and the operational responsibilities behind connected
-          systems.
-        </p>
-        <a href="/projects/api-system-integration/">
-          Explore enterprise API integration
-        </a>
+  </PageHead>
+
+  <section class="container section">
+    <SectionHead number={1} title="Focused profiles" lead="Printable single-column profiles. Choose a focus, then print or save as PDF from your browser." />
+    <div class="grid grid-4">
+      {focused.map((f) => (
+        <article class="card card-link">
+          <span class="icon-tile"><Icon name="document" illustrated={false} /></span>
+          <h3><a href={f.href}>{f.title}</a></h3>
+          <p class="small">{f.text}</p>
+          {f.pdf && <div class="card-foot"><a class="text-link small" href={f.pdf} download>Download PDF</a></div>}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <SectionHead number={2} title="For recruiters and hiring teams" />
+      <dl class="facts">
+        <div><dt>Location</dt><dd>{profile.location}</dd></div>
+        <div><dt>Work authorisation</dt><dd>EU Blue Card holder</dd></div>
+        <div><dt>Languages</dt><dd>{profile.languages.join(" · ")}</dd></div>
+        <div><dt>Looking for</dt><dd>Senior roles in Germany or remote in Europe</dd></div>
+      </dl>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn btn-secondary" href="/experience/">Career timeline</a>
+        <a class="btn btn-secondary" href="/certifications/">Original certificates</a>
+        <a class="btn btn-secondary" href="/documents/">Request employment verification</a>
       </div>
     </div>
   </section>
-  <section class="card card-pad" style="margin-bottom:24px">
-    <ChapterHeading title="A practical route through my profile" index={1} />
-    <p>
-      The PDF provides a portable career summary. The experience page adds
-      employer and client context; the case studies explain the engineering work
-      in depth. Together they support both an initial screening conversation and
-      a detailed technical discussion.
-    </p>
-    <div class="button-row">
-      <a class="button secondary" href="/experience/">
-        Review the career timeline
-      </a>
-      <a class="button secondary" href="/certifications/">
-        Inspect original certifications
-      </a>
-      <a class="button secondary" href="/documents/">
-        Request employment verification
-      </a>
-    </div>
-    <p class="small muted" style="margin-top:20px">
-      Berlin, Germany · EU Blue Card holder; details on request · English fluent
-      · German B1, actively learning.
-    </p>
-  </section>
-  <section class="card card-pad" style="margin-bottom:24px">
-    <h2>Focused profiles for technical review</h2>
-    <p>
-      These single-column, printable profiles use the same verified career
-      history. Choose a focus, then print or save a PDF from your browser. The
-      original resume download above is unchanged.
-    </p>
-    <div class="button-row">
-      <a class="button secondary" href="/resume/ats/">
-        ATS-friendly profile
-      </a>
-      <a class="button secondary" href="/resume/architecture/">
-        Architecture profile
-      </a>
-      <a class="button secondary" href="/resume/software/">
-        Software engineering profile
-      </a>
-      <a class="button secondary" href="/resume/data/">
-        Data engineering profile
-      </a>
-    </div>
-  </section>
-  <section class="card card-pad focused-downloads">
-    <ChapterHeading title="Download a focused engineering profile" index={3} />
-    <p>
-      Three selectable-text summaries emphasize architecture, software and
-      platform delivery, or data engineering. They use the documented career
-      record and preserve actual job titles; the original supplied CV remains
-      available above.
-    </p>
-    <div class="button-row">
-      <a
-        class="button secondary"
-        href="/resume/Gokul-Raja-architecture.pdf"
-        download
-      >
-        Cloud & AWS architecture · PDF
-      </a>
-      <a
-        class="button secondary"
-        href="/resume/Gokul-Raja-software.pdf"
-        download
-      >
-        Backend & platform engineering · PDF
-      </a>
-      <a class="button secondary" href="/resume/Gokul-Raja-data.pdf" download>
-        Data engineering · PDF
-      </a>
-    </div>
-  </section>
-  <section class="card card-pad">
-    <ChapterHeading title="Resume preview" index={2} />
-    <p class="muted small">
-      If your browser doesn’t display PDFs, use the download or Open PDF link
-      above.
-    </p>
-    <object
-      class="resume-frame"
-      data={profile.resume}
-      type="application/pdf"
-      aria-label="Gokul Raja professional resume"
-    >
-      <p>
-        <a href={profile.resume}>Open Gokul Raja’s resume</a>
-      </p>
+
+  <section class="container section" style="padding-top:var(--section)">
+    <SectionHead number={3} title="Resume preview" lead="If your browser doesn’t display PDFs, use the download or Open PDF link above." />
+    <object data={profile.resume} type="application/pdf" aria-label="Gokul Raja professional resume" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:var(--radius);background:#fff">
+      <p><a href={profile.resume}>Open Gokul Raja’s resume</a></p>
     </object>
   </section>
+
+  <Cta />
 </Layout>
-<style>
-  .resume-review-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    margin-top: 24px;
-  }
-  .resume-review-grid p {
-    color: var(--muted);
-  }
-  @media (max-width: 800px) {
-    .resume-review-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

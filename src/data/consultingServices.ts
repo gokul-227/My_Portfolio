@@ -35,7 +35,7 @@ export const consultingServices: ConsultingOffer[] = [
     evidence: [
       {
         title: "Enterprise cloud archival platform",
-        href: "/projects/inhouse-cloud-archival-solution/",
+        href: "/portfolio/inhouse-cloud-archival-solution/",
       },
       {
         title: "Multi-account landing-zone design",
@@ -67,11 +67,11 @@ export const consultingServices: ConsultingOffer[] = [
     evidence: [
       {
         title: "Healthcare application modernization",
-        href: "/projects/healthcare-application-modernization-on-aws/",
+        href: "/portfolio/healthcare-application-modernization-on-aws/",
       },
       {
         title: "Mainframe historical data migration",
-        href: "/projects/history-data-migration/",
+        href: "/portfolio/history-data-migration/",
       },
     ],
     ctaTopic: "cloud-migration",
@@ -99,7 +99,7 @@ export const consultingServices: ConsultingOffer[] = [
     evidence: [
       {
         title: "Enterprise API integration",
-        href: "/projects/api-system-integration/",
+        href: "/portfolio/api-system-integration/",
       },
       {
         title: "Integration boundary architecture",
@@ -131,7 +131,7 @@ export const consultingServices: ConsultingOffer[] = [
     evidence: [
       {
         title: "Customer identity analytics platform",
-        href: "/projects/ciam-data-ingestion/",
+        href: "/portfolio/ciam-data-ingestion/",
       },
       {
         title: "Governed archival architecture",
@@ -163,7 +163,7 @@ export const consultingServices: ConsultingOffer[] = [
     evidence: [
       {
         title: "neoBIM cloud platform engineering",
-        href: "/projects/neobim-cloud-platform/",
+        href: "/portfolio/neobim-cloud-platform/",
       },
       {
         title: "Controlled AWS foundation",
@@ -195,11 +195,11 @@ export const consultingServices: ConsultingOffer[] = [
     evidence: [
       {
         title: "Remote AI Platform",
-        href: "/products/remote-ai-platform/",
+        href: "/ventures/remote-ai-platform/",
       },
       {
         title: "Meet-Date-Party",
-        href: "/products/meet-date-party/",
+        href: "/ventures/meet-date-party/",
       },
     ],
     ctaTopic: "saas",
@@ -227,11 +227,11 @@ export const consultingServices: ConsultingOffer[] = [
     evidence: [
       {
         title: "Enterprise archival platform",
-        href: "/projects/inhouse-cloud-archival-solution/",
+        href: "/portfolio/inhouse-cloud-archival-solution/",
       },
       {
         title: "Platform engineering context",
-        href: "/projects/neobim-cloud-platform/",
+        href: "/portfolio/neobim-cloud-platform/",
       },
     ],
     ctaTopic: "maintenance",

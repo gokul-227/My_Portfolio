@@ -55,13 +55,13 @@ export const serviceInsights: Record<string, ServiceInsight> = {
     relatedWork: [
       {
         title: "Enterprise cloud archival",
-        href: "/projects/inhouse-cloud-archival-solution/",
+        href: "/portfolio/inhouse-cloud-archival-solution/",
         relevance:
           "Governed data architecture, orchestration and operational controls.",
       },
       {
         title: "neoBIM cloud platform",
-        href: "/projects/neobim-cloud-platform/",
+        href: "/portfolio/neobim-cloud-platform/",
         relevance:
           "Application boundaries, runtime requirements and platform delivery considerations.",
       },
@@ -111,13 +111,13 @@ export const serviceInsights: Record<string, ServiceInsight> = {
     relatedWork: [
       {
         title: "Cloud archival platform",
-        href: "/projects/inhouse-cloud-archival-solution/",
+        href: "/portfolio/inhouse-cloud-archival-solution/",
         relevance:
           "Data lifecycle, storage and processing optimization in an enterprise setting.",
       },
       {
         title: "CIAM data integration",
-        href: "/projects/ciam-data-ingestion/",
+        href: "/portfolio/ciam-data-ingestion/",
         relevance:
           "Incremental processing and pipeline-performance considerations.",
       },
@@ -167,13 +167,13 @@ export const serviceInsights: Record<string, ServiceInsight> = {
     relatedWork: [
       {
         title: "Governed database archival",
-        href: "/projects/inhouse-cloud-archival-solution/",
+        href: "/portfolio/inhouse-cloud-archival-solution/",
         relevance:
           "Retention, validation, encryption and role-aware data access.",
       },
       {
         title: "Multi-database archival lakehouse",
-        href: "/projects/aws-multidb-archival-governance-lakehouse/",
+        href: "/portfolio/aws-multidb-archival-governance-lakehouse/",
         relevance:
           "A project exploration of centralized archival controls and validation.",
       },
@@ -223,13 +223,13 @@ export const serviceInsights: Record<string, ServiceInsight> = {
     relatedWork: [
       {
         title: "PLIERA platform",
-        href: "/projects/pliera-platform/",
+        href: "/portfolio/pliera-platform/",
         relevance:
           "Managed services, workload identity and controlled environment delivery.",
       },
       {
         title: "neoBIM cloud platform",
-        href: "/projects/neobim-cloud-platform/",
+        href: "/portfolio/neobim-cloud-platform/",
         relevance:
           "Infrastructure/application ownership and runtime-specific deployment concerns.",
       },
@@ -279,13 +279,13 @@ export const serviceInsights: Record<string, ServiceInsight> = {
     relatedWork: [
       {
         title: "Enterprise archival platform",
-        href: "/projects/inhouse-cloud-archival-solution/",
+        href: "/portfolio/inhouse-cloud-archival-solution/",
         relevance:
           "PySpark processing, orchestration and governed lakehouse storage.",
       },
       {
         title: "LRL multi-source ingestion",
-        href: "/projects/lrl-data-ingestion/",
+        href: "/portfolio/lrl-data-ingestion/",
         relevance:
           "Layered transformation of files and structured source data.",
       },
@@ -335,13 +335,13 @@ export const serviceInsights: Record<string, ServiceInsight> = {
     relatedWork: [
       {
         title: "Healthcare application modernization",
-        href: "/projects/healthcare-application-modernization-on-aws/",
+        href: "/portfolio/healthcare-application-modernization-on-aws/",
         relevance:
           "Serverless services, processing triggers and operational tracking.",
       },
       {
         title: "LRL ingestion workflows",
-        href: "/projects/lrl-data-ingestion/",
+        href: "/portfolio/lrl-data-ingestion/",
         relevance: "Event-triggered ingestion and layered data transformation.",
       },
     ],
@@ -390,13 +390,13 @@ export const serviceInsights: Record<string, ServiceInsight> = {
     relatedWork: [
       {
         title: "Remote AI Platform",
-        href: "/projects/remote-ai-platform/",
+        href: "/portfolio/remote-ai-platform/",
         relevance:
           "Connected opportunity, collaboration and project workflows.",
       },
       {
         title: "FollowersOnly",
-        href: "/projects/followers-only/",
+        href: "/portfolio/followers-only/",
         relevance:
           "Membership interfaces, account boundaries and protected-content workflows.",
       },
@@ -446,13 +446,13 @@ export const serviceInsights: Record<string, ServiceInsight> = {
     relatedWork: [
       {
         title: "Eightfold–HCM integration",
-        href: "/projects/api-system-integration/",
+        href: "/portfolio/api-system-integration/",
         relevance:
           "API middleware, endpoint control and enterprise-system integration.",
       },
       {
         title: "GT Connect modernization",
-        href: "/projects/healthcare-application-modernization-on-aws/",
+        href: "/portfolio/healthcare-application-modernization-on-aws/",
         relevance: "Serverless backend services and controlled data access.",
       },
     ],
@@ -501,18 +501,18 @@ export const serviceInsights: Record<string, ServiceInsight> = {
     relatedWork: [
       {
         title: "Engineering knowledge chatbot",
-        href: "/projects/aws-engineering-knowledge-chatbot/",
+        href: "/portfolio/aws-engineering-knowledge-chatbot/",
         relevance:
           "Document retrieval, semantic search and source-backed answers.",
       },
       {
         title: "Conversational analytics",
-        href: "/projects/aws-lakehouse-conversational-analytics/",
+        href: "/portfolio/aws-lakehouse-conversational-analytics/",
         relevance: "A natural-language interface to analytical datasets.",
       },
       {
         title: "SignalWatch AI",
-        href: "/projects/aws-data-anamoly-intelligence-platform/",
+        href: "/portfolio/aws-data-anamoly-intelligence-platform/",
         relevance:
           "Statistical and machine-learning-based anomaly exploration.",
       },
@@ -562,13 +562,13 @@ export const serviceInsights: Record<string, ServiceInsight> = {
     relatedWork: [
       {
         title: "PLIERA platform",
-        href: "/projects/pliera-platform/",
+        href: "/portfolio/pliera-platform/",
         relevance:
           "Google Cloud service placement, data and identity considerations.",
       },
       {
         title: "neoBIM cloud platform",
-        href: "/projects/neobim-cloud-platform/",
+        href: "/portfolio/neobim-cloud-platform/",
         relevance:
           "Runtime constraints and migration-direction decisions across a platform estate.",
       },
@@ -624,7 +624,7 @@ export const serviceInsights: Record<string, ServiceInsight> = {
       },
       {
         title: "Platform engineering projects",
-        href: "/projects/",
+        href: "/portfolio/",
         relevance:
           "Examples of service boundaries, data systems and complete application workflows.",
       },

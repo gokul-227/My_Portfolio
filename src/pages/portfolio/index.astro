@@ -1,0 +1,105 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHead from "../../components/PageHead.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import Cta from "../../components/Cta.astro";
+import { projects } from "../../data/profile";
+import { projectInsights } from "../../data/projectInsights";
+import cases from "../../data/architecture.json";
+const groups = [
+  {
+    key: "enterprise",
+    title: "Enterprise projects",
+    lead: "Delivered for employers and their clients in banking, insurance, healthcare, HR and engineering software. Client names and internals are shared only where permitted.",
+    items: projects.filter((p) => p.category === "Enterprise"),
+    badge: "Enterprise",
+  },
+  {
+    key: "personal",
+    title: "Personal projects",
+    lead: "Products and reference builds I designed and implemented independently to explore architectures end to end.",
+    items: projects.filter((p) => p.category === "Personal"),
+    badge: "Personal",
+  },
+];
+---
+
+<Layout
+  title="Portfolio"
+  description={`Gokul Raja’s engineering portfolio: ${projects.length} enterprise and personal projects plus ${cases.length} architecture case studies across AWS, data platforms, backend systems and platform engineering.`}
+>
+  <PageHead
+    eyebrow="Portfolio"
+    title="Engineering portfolio"
+    lead={`${projects.length} documented projects and ${cases.length} architecture case studies. Every project page covers the problem, my role, the architecture, decisions, security, testing and outcomes.`}
+    crumbs={[{ href: "", label: "Portfolio" }]}
+  />
+
+  <div class="container" style="padding-top:28px">
+    <label class="sr-only" for="portfolio-search">Filter projects</label>
+    <div class="field" style="max-width:420px;margin:0">
+      <input id="portfolio-search" type="search" placeholder="Filter by name or technology, e.g. Glue, API, Terraform" autocomplete="off" />
+    </div>
+    <p id="portfolio-count" class="small muted" role="status" aria-live="polite"></p>
+  </div>
+
+  {groups.map((g, i) => (
+    <section class:list={["section", { band: i === 1 }]}>
+      <div class="container">
+        <SectionHead number={i + 1} id={g.key} title={`${g.title} (${g.items.length})`} lead={g.lead} />
+        <div class="grid grid-3">
+          {g.items.map((p) => (
+            <article class="card card-link" data-project data-search={`${p.title} ${p.organization} ${p.technologies.join(" ")} ${projectInsights[p.slug]?.discipline ?? ""}`.toLowerCase()}>
+              <div class="card-media"><img src={p.image || p.architectureImage} alt="" loading="lazy" width="640" height="360" /></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class:list={["badge", { accent: g.key === "personal" }]}>{g.badge}</span>
+                {projectInsights[p.slug] && <span class="tag">{projectInsights[p.slug].discipline}</span>}
+              </div>
+              <h3 style="margin-top:10px"><a href={`/portfolio/${p.slug}/`}>{p.title}</a></h3>
+              <p class="small">{p.summary}</p>
+              <ul class="tags">{p.technologies.slice(0, 5).map((t) => <li class="tag">{t}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="container section" style="padding-top:var(--section)">
+    <SectionHead number={3} id="architecture" title={`Architecture case studies (${cases.length})`} lead="System-level designs with diagrams, decisions and trade-offs. Each one is labelled as implemented work, a product architecture or a reference design." />
+    <div class="grid grid-3">
+      {cases.map((c) => (
+        <article class="card card-link" data-project data-search={`${c.title} ${c.tags.join(" ")}`.toLowerCase()}>
+          <span class="badge warn" style="width:fit-content">{c.status}</span>
+          <h3 style="margin-top:10px"><a href={`/architecture/${c.slug}/`}>{c.title}</a></h3>
+          <p class="small">{c.summary}</p>
+          <ul class="tags">{c.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Cta />
+</Layout>
+<script>
+  const input = document.querySelector<HTMLInputElement>("#portfolio-search");
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-project]")];
+  const count = document.querySelector("#portfolio-count");
+  const german = document.documentElement.lang === "de";
+  const apply = () => {
+    const q = (input?.value ?? "").trim().toLowerCase();
+    let shown = 0;
+    for (const card of cards) {
+      const match = !q || (card.dataset.search ?? "").includes(q);
+      card.hidden = !match;
+      if (match) shown++;
+    }
+    if (count) count.textContent = q ? (german ? `${shown} Treffer` : `${shown} matching`) : "";
+  };
+  input?.addEventListener("input", apply);
+  const initial = new URLSearchParams(location.search).get("q");
+  if (initial && input) {
+    input.value = initial;
+    apply();
+  }
+</script>

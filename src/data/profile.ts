@@ -631,7 +631,7 @@ export const careerHighlights = [
   {
     title: "Enterprise data modernization",
     text: "Enterprise work connects legacy data movement with validation, access controls and recoverable cloud processing. The healthcare modernization case explains its documented delivery scope.",
-    href: "/projects/healthcare-application-modernization-on-aws/",
+    href: "/portfolio/healthcare-application-modernization-on-aws/",
   },
   {
     title: "Enterprise AWS architecture & data delivery",
@@ -641,12 +641,12 @@ export const careerHighlights = [
   {
     title: "Architecture across a software platform",
     text: "At neoBIM, I connect cloud architecture, data-platform engineering and application delivery across modeling services, APIs, identity, persistence and controlled releases.",
-    href: "/projects/neobim-cloud-platform/",
+    href: "/portfolio/neobim-cloud-platform/",
   },
   {
     title: "Independent product engineering",
     text: "I carry product concepts into working applications: user journeys, account boundaries, backend workflows, data models and deployment. The product dossiers distinguish implemented behavior from planned work.",
-    href: "/projects/",
+    href: "/portfolio/",
   },
 ];
 export const serviceEngagements = [

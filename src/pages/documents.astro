@@ -1,7 +1,7 @@
 ---
-import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
-import PageHeading from "../components/PageHeading.astro";
+import PageHead from "../components/PageHead.astro";
+import SectionHead from "../components/SectionHead.astro";
 import { profile, experience } from "../data/profile";
 import access from "../data/document-access.json";
 ---
@@ -10,139 +10,86 @@ import access from "../data/document-access.json";
   title="Request Employment Documents"
   description="Request specific employment verification documents from Gokul Raja. Requests require email verification and personal approval; access expires after 24 hours."
 >
-  <PageHeading
-    eyebrow="EMPLOYMENT VERIFICATION"
+  <PageHead
+    eyebrow="Employment verification"
     title="The right documents, shared with your approval."
-    description="For recruiters, hiring teams and authorized background-check partners. Tell me who you are, which records you need and the purpose of your request."
-  />
-  <section class="card card-pad" style="margin-bottom:24px">
-    <ChapterHeading
-      title="Supporting a clear, professional hiring process"
-      index={0}
-    />
-    <p>
-      Recruiters, hiring managers and authorized background-check partners can
-      request the records relevant to a specific employment review. Please
-      identify your organization, the company engagement you are verifying and
-      the reason each document is needed.
-    </p>
-    <p>
-      A focused request helps me review the purpose, choose the appropriate
-      record and consider whether personal or financial information should be
-      redacted before release. Public career context is available immediately on
-      the experience page; the resume and original certifications can be
-      reviewed without requesting private employment records.
-    </p>
-    <div class="button-row">
-      <a class="button secondary" href="/experience/">
-        Review employment and client context
-      </a>
-      <a class="button secondary" href="/resume/">
-        View the public resume
-      </a>
+    lead="For recruiters, hiring teams and authorized background-check partners. Tell me who you are, which records you need and the purpose of your request."
+    crumbs={[{ href: "/experience/", label: "Experience" }, { href: "", label: "Documents" }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn-secondary" href="/experience/">Review employment and client context</a>
+      <a class="btn btn-secondary" href="/resume/">View the public resume</a>
+    </div>
+  </PageHead>
+
+  <section class="container section">
+    <div class="split">
+      <div>
+        <section class="card" style="margin-bottom:20px">
+          <SectionHead number={1} title="Request a specific record" />
+          <p>
+            Experience letters, relieving letters, joining or offer letters, and
+            supporting employment records can be requested for a relevant company.
+            Payslips and contracts are assessed individually and may need
+            redaction before release.
+          </p>
+          <div class="field">
+            <label for="document-company">Company / engagement</label>
+            <select id="document-company">
+              {experience.map((e) => (
+                <option value={e.slug}>{e.organization}</option>
+              ))}
+              <option value="certifications">Supporting certification records</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <a
+              id="document-request-link"
+              class="btn btn-primary"
+              href={access.endpoint || `mailto:${access.ownerEmail}?subject=Employment%20document%20request`}
+              data-endpoint={access.endpoint}
+              data-email={access.ownerEmail}
+            >
+              {access.endpoint ? "Open secure request form" : "Request documents by email"}
+            </a>
+          </div>
+          <p class="small muted" style="margin-top:16px">
+            {access.endpoint
+              ? "The secure form collects your name, email, organization, requested documents and purpose. Verify your email to submit the request for review."
+              : "Email your name, organization, the documents you need and the purpose. The automated approval service is being configured; no automatic access is currently granted."}
+          </p>
+        </section>
+        <section class="card">
+          <SectionHead number={2} title="What happens next" />
+          <ol class="steps">
+            <li><h3>Identify the request</h3><p>Choose the company and describe the records needed for your hiring or verification process.</p></li>
+            <li><h3>Verify your email</h3><p>Confirm the link sent to your address before the request reaches me for review.</p></li>
+            <li><h3>I review the scope</h3><p>I can approve specific files, decline the request or arrange a redacted copy.</p></li>
+            <li><h3>Access for one day</h3><p>If approved, you receive a private download link that expires 24 hours after approval. I can revoke it earlier.</p></li>
+          </ol>
+        </section>
+      </div>
+      <aside style="display:grid;gap:16px">
+        <section class="panel">
+          <h3>Private by default</h3>
+          <p class="small">Employment records are not part of this public website or its GitHub repository. Sending a request does not grant access to a document or folder.</p>
+          <p class="small" style="margin:0">Approval covers only the selected files. Keep any access link confidential; saved downloads cannot be recalled after delivery.</p>
+        </section>
+        <section class="panel">
+          <h3>Need a public document?</h3>
+          <p class="small">The resume and original certification files are available without an employment-document request.</p>
+          <div class="btn-row">
+            <a class="btn btn-secondary btn-sm" href={profile.resume}>View resume</a>
+            <a class="btn btn-secondary btn-sm" href="/certifications/">View certifications</a>
+          </div>
+        </section>
+        <section class="panel">
+          <h3>Questions about verification?</h3>
+          <a href={`mailto:${access.ownerEmail}`}>{access.ownerEmail}</a>
+        </section>
+      </aside>
     </div>
   </section>
-  <div class="contact-grid">
-    <div class="stack">
-      <section class="card card-pad">
-        <ChapterHeading title="Request a specific record" index={1} />
-        <p>
-          Experience letters, relieving letters, joining or offer letters, and
-          supporting employment records can be requested for a relevant company.
-          Payslips and contracts are assessed individually and may need
-          redaction before release.
-        </p>
-        <label for="document-company">
-          <strong>Company / engagement</strong>
-        </label>
-        <select
-          id="document-company"
-          style="width:100%;padding:12px;margin:12px 0 20px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit"
-        >
-          {experience.map((e) => (
-            <option value={e.slug}>{e.organization}</option>
-          ))}
-          <option value="certifications">
-            Supporting certification records
-          </option>
-        </select>
-        <a
-          id="document-request-link"
-          class="button primary"
-          href={
-            access.endpoint ||
-            `mailto:${access.ownerEmail}?subject=Employment%20document%20request`
-          }
-          data-endpoint={access.endpoint}
-          data-email={access.ownerEmail}
-        >
-          {access.endpoint
-            ? "Open secure request form"
-            : "Request documents by email"}
-        </a>
-        <p class="small muted" style="margin-top:16px">
-          {access.endpoint
-            ? "The secure form collects your name, email, organization, requested documents and purpose. Verify your email to submit the request for review."
-            : "Email your name, organization, the documents you need and the purpose. The automated approval service is being configured; no automatic access is currently granted."}
-        </p>
-      </section>
-      <section class="card card-pad">
-        <ChapterHeading title="What happens next" index={2} />
-        <ol>
-          <li>
-            <strong>Identify the request.</strong> Choose the company and
-            describe the records needed for your hiring or verification process.
-          </li>
-          <li>
-            <strong>Verify your email.</strong> Confirm the link sent to your
-            address before the request reaches me for review.
-          </li>
-          <li>
-            <strong>I review the scope.</strong> I can approve specific files,
-            decline the request or arrange a redacted copy.
-          </li>
-          <li>
-            <strong>Access for one day.</strong> If approved, you receive a
-            private download link that expires 24 hours after approval. I can
-            revoke it earlier.
-          </li>
-        </ol>
-      </section>
-    </div>
-    <aside class="stack">
-      <section class="card card-pad">
-        <ChapterHeading title="Private by default" index={3} />
-        <p>
-          Employment records are not part of this public website or its GitHub
-          repository. Sending a request does not grant access to a document or
-          folder.
-        </p>
-        <p>
-          Approval covers only the selected files. Keep any access link
-          confidential; saved downloads cannot be recalled after delivery.
-        </p>
-      </section>
-      <section class="card card-pad">
-        <ChapterHeading title="Need a public document?" index={4} />
-        <p>
-          The resume and original certification files are available without an
-          employment-document request.
-        </p>
-        <div class="button-row">
-          <a class="button secondary" href={profile.resume}>
-            View resume
-          </a>
-          <a class="button secondary" href="/certifications/">
-            View certifications
-          </a>
-        </div>
-      </section>
-      <section class="card card-pad">
-        <ChapterHeading title="Questions about verification?" index={5} />
-        <a href={`mailto:${access.ownerEmail}`}>{access.ownerEmail}</a>
-      </section>
-    </aside>
-  </div>
 </Layout>
 <script>
   const select = document.querySelector<HTMLSelectElement>("#document-company");

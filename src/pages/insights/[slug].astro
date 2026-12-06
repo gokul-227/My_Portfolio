@@ -2,13 +2,11 @@
 import CodeSnippet from "../../components/CodeSnippet.astro";
 import { insightExamples } from "../../data/insightExamples";
 import Layout from "../../layouts/Layout.astro";
-import PageHeading from "../../components/PageHeading.astro";
+import PageHead from "../../components/PageHead.astro";
+import Cta from "../../components/Cta.astro";
 import { insights, type EngineeringInsight } from "../../data/insights";
 export function getStaticPaths() {
-  return insights.map((article) => ({
-    params: { slug: article.slug },
-    props: { article },
-  }));
+  return insights.map((article) => ({ params: { slug: article.slug }, props: { article } }));
 }
 interface Props {
   article: EngineeringInsight;
@@ -16,18 +14,10 @@ interface Props {
 const { article } = Astro.props;
 const readingMinutes = Math.max(
   1,
-  Math.ceil(
-    article.sections
-      .flatMap((section) => [...section.paragraphs, ...section.items])
-      .join(" ")
-      .split(/\s+/).length / 220,
-  ),
+  Math.ceil(article.sections.flatMap((s) => [...s.paragraphs, ...s.items]).join(" ").split(/\s+/).length / 220),
 );
-const id = (title: string) =>
-  title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/-$/g, "");
+const id = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/g, "");
+const related = insights.filter((r) => r.slug !== article.slug).slice(0, 3);
 ---
 
 <Layout
@@ -38,136 +28,121 @@ const id = (title: string) =>
     headline: article.title,
     description: article.summary,
     datePublished: article.published,
-    author: {
-      "@type": "Person",
-      name: "Gokul Raja",
-      url: "https://gokul-raja.com/",
-    },
+    author: { "@type": "Person", name: "Gokul Raja", url: "https://gokul-raja.com/" },
     mainEntityOfPage: `https://gokul-raja.com/insights/${article.slug}/`,
     inLanguage: "en",
   }}
 >
-  <PageHeading
-    eyebrow="Engineering insights"
+  <PageHead
+    eyebrow={`${article.category} · ${article.kind}`}
     title={article.title}
-    description={article.summary}
-  />
-  <section class="card card-pad insight-nav top-content-index">
-    <h2>In this engineering note</h2>
-    <nav aria-label="In this engineering note">
-      {article.sections.map((section) => (
-        <a href={`#${id(section.title)}`}>{section.title}</a>
-      ))}
-      <a href="#references">Primary technical references</a>
-    </nav>
-  </section>
-  <div class="content-grid insight-layout">
-    <article class="stack">
-      <section class="card card-pad">
-        <p class="eyebrow">{article.category} · {article.kind}</p>
-        <p class="small muted">Gokul Raja · {readingMinutes} min read</p>
-        <p class="small muted">
-          <time datetime={article.published}>Published 4 December 2026</time>
-        </p>
-        <p>
-          Design guidance and reference analysis. Examples illustrate review
-          questions; they do not claim new client implementations or
-          independently measured outcomes.
-        </p>
-      </section>
-      {article.sections.map((section) => (
-        <section class="card card-pad prose" id={id(section.title)}>
-          <h2>{section.title}</h2>
-          {section.paragraphs.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
-          {section.items.length > 0 && (
-            <ul>
-              {section.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ))}
-      {insightExamples[article.slug] && (
-        <section class="card card-pad">
-          <h2>Illustrative review example</h2>
-          <p class="small muted">
-            A reference pattern for technical discussion; validate it against
-            the actual workload and permission model.
+    lead={article.summary}
+    crumbs={[{ href: "/portfolio/", label: "Portfolio" }, { href: "/insights/", label: "Engineering notes" }, { href: "", label: article.title }]}
+  >
+    <p class="small muted" style="margin-top:14px">
+      Gokul Raja · <time datetime={article.published}>Published 4 December 2026</time> · {readingMinutes} min read
+    </p>
+  </PageHead>
+
+  <div class="container section">
+    <div class="detail-layout">
+      <article>
+        <section class="detail-section">
+          <p class="muted" style="margin:0">
+            Design guidance and reference analysis. Examples illustrate review
+            questions; they do not claim new client implementations or
+            independently measured outcomes.
           </p>
-          <CodeSnippet {...insightExamples[article.slug]} />
         </section>
-      )}
-      <section class="card card-pad">
-        <h2>Related engineering notes</h2>
-        <ul>
-          {insights
-            .filter((related) => related.slug !== article.slug)
-            .slice(0, 3)
-            .map((related) => (
-              <li>
-                <a href={`/insights/${related.slug}/`}>{related.title}</a>
-              </li>
-            ))}
-        </ul>
-      </section>
-      <section class="card card-pad" id="references">
-        <h2>Primary technical references</h2>
-        <ul>
-          {article.references.map((reference) => (
-            <li>
-              <a href={reference.url}>{reference.title}</a>
-            </li>
-          ))}
-        </ul>
-        <p class="small muted">
-          Reviewed against primary documentation on 4 December 2026. Runtime
-          limits and provider behavior should be rechecked for the intended
-          version and environment.
-        </p>
-      </section>
-      <section class="card card-pad">
-        <h2>Related implementation context</h2>
-        <ul>
-          {article.related.map((related) => (
-            <li>
-              <a href={related.href}>{related.label}</a>
-            </li>
-          ))}
-        </ul>
-        <div class="button-row">
-          <a class="button primary" href="/contact/">
-            Discuss a technical decision
-          </a>
-          <a class="button secondary" href="/insights/">
-            All engineering insights
-          </a>
+        {article.sections.map((section) => (
+          <section class="detail-section" id={id(section.title)}>
+            <h2>{section.title}</h2>
+            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {section.items.length > 0 && <ul class="check-list">{section.items.map((item) => <li>{item}</li>)}</ul>}
+          </section>
+        ))}
+        {insightExamples[article.slug] && (
+          <section class="detail-section" id="example">
+            <h2>Illustrative review example</h2>
+            <p class="small muted">
+              A reference pattern for technical discussion; validate it against
+              the actual workload and permission model.
+            </p>
+            <CodeSnippet {...insightExamples[article.slug]} />
+          </section>
+        )}
+        <section class="detail-section" id="references">
+          <h2>Primary technical references</h2>
+          <ul>{article.references.map((r) => <li><a href={r.url}>{r.title}</a></li>)}</ul>
+          <p class="small muted">
+            Reviewed against primary documentation on 4 December 2026. Runtime
+            limits and provider behavior should be rechecked for the intended
+            version and environment.
+          </p>
+        </section>
+        <section class="detail-section">
+          <h2>Related implementation context</h2>
+          <ul class="check-list">{article.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+          <div class="btn-row" style="margin-top:16px">
+            <a class="btn btn-primary" href="/contact/">Discuss a technical decision</a>
+            <a class="btn btn-secondary" href="/insights/">All engineering notes</a>
+          </div>
+        </section>
+      </article>
+      <aside class="detail-aside">
+        <nav class="toc" aria-label="In this engineering note">
+          <h2>In this engineering note</h2>
+          <ol>
+            {article.sections.map((s) => <li><a href={`#${id(s.title)}`}>{s.title}</a></li>)}
+            <li><a href="#references">Primary technical references</a></li>
+          </ol>
+        </nav>
+        <div class="toc">
+          <h2>Related engineering notes</h2>
+          <ul style="margin:0;padding-left:1.1em;font-size:.9rem">
+            {related.map((r) => <li><a href={`/insights/${r.slug}/`}>{r.title}</a></li>)}
+          </ul>
         </div>
-      </section>
-    </article>
+      </aside>
+    </div>
   </div>
+  <Cta />
 </Layout>
 <style>
-  .insight-layout {
-    align-items: start;
+  :global(.code-snippet) {
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #0f1b2d;
   }
-  .insight-layout .prose p {
-    max-width: 76ch;
+  :global(.code-snippet > div) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    background: #16243a;
+    color: #c3cddb;
+    font-size: 0.8rem;
+    font-family: var(--mono);
   }
-  .insight-nav h2 {
-    font-size: 18px;
+  :global(.code-snippet button) {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid #2f4060;
+    border-radius: 999px;
+    background: transparent;
+    color: #e8edf5;
+    font: inherit;
+    cursor: pointer;
   }
-  .insight-nav nav a {
-    display: block;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 14px;
-    line-height: 1.5;
-  }
-  .insight-layout li {
-    margin: 12px 0;
-    line-height: 1.75;
+  :global(.code-snippet pre) {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    color: #e8edf5;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.55;
   }
 </style>

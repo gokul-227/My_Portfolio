@@ -10,7 +10,7 @@ const related =
   section === "products"
     ? products.map((product) => ({
         title: product.name,
-        href: `/products/${product.slug}/`,
+        href: `/ventures/${product.slug}/`,
       }))
     : section === "architecture" || section === "insights"
       ? cases
@@ -34,7 +34,7 @@ const related =
               .slice(0, 3)
         ).map((project) => ({
           title: project.title,
-          href: `/projects/${project.slug}/`,
+          href: `/portfolio/${project.slug}/`,
         }));
 ---
 

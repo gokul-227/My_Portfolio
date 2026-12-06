@@ -1,414 +1,117 @@
 ---
-import { consultingOffers } from "../../data/consultingOffers";
-import ChapterHeading from "../../components/ChapterHeading.astro";
 import Layout from "../../layouts/Layout.astro";
-import PageHeading from "../../components/PageHeading.astro";
-import { services, profile } from "../../data/profile";
-import { serviceInsights } from "../../data/serviceInsights";
+import PageHead from "../../components/PageHead.astro";
+import Icon from "../../components/Icon.astro";
+import Cta from "../../components/Cta.astro";
+import { serviceCatalog, serviceCategories } from "../../data/serviceCatalog";
+import { profile } from "../../data/profile";
 export function getStaticPaths() {
-  return services.map((service) => ({
-    params: { slug: service.slug },
-    props: { service },
-  }));
+  return serviceCatalog.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 const { service: s } = Astro.props;
-const insight = serviceInsights[s.slug];
-if (!insight) throw new Error(`Missing engagement guidance for ${s.slug}`);
-const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + " — project discussion")}&body=${encodeURIComponent("Hello Gokul,\n\nI would like to discuss " + s.title + ".\n\nOur objective:\n\nCurrent system or constraints:\n\nExpected delivery timeframe:\n\n")}`;
+const category = serviceCategories.find((c) => c.key === s.category)!;
+const related = serviceCatalog.filter((o) => o.category === s.category && o.slug !== s.slug);
+const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + " — enquiry")}&body=${encodeURIComponent("Hello Gokul,\n\nI would like to discuss " + s.title + ".\n\nGoal:\n\nCurrent situation:\n\nTimeline:\n")}`;
+const sections = [
+  ["overview", "Overview"],
+  ["when", "When this helps"],
+  ["scope", "What is included"],
+  ["approach", "How the work runs"],
+  ["deliverables", "Deliverables"],
+  ["acceptance", "Acceptance & handover"],
+  ["evidence", "Related work"],
+];
 ---
 
 <Layout
   title={s.title}
+  description={`${s.title} by Gokul Raja, Berlin: ${s.summary}`.slice(0, 300)}
   structuredData={{
-    "@context": "https://schema.org",
     "@type": "Service",
     name: s.title,
-    description: insight.lead,
+    description: s.summary,
     url: `https://gokul-raja.com/services/${s.slug}/`,
-    provider: {
-      "@type": "Person",
-      name: "Gokul Raja",
-      url: "https://gokul-raja.com/",
-    },
+    provider: { "@type": "Person", name: "Gokul Raja", url: "https://gokul-raja.com/" },
   }}
-  description={`${s.title}: defined work packages, technical deliverables, acceptance criteria and handover with Gokul Raja, based in Berlin, Germany.`}
 >
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/services/">Services</a>
-    <span aria-hidden="true">/</span>
-    <span>{s.title}</span>
-  </nav>
-  <PageHeading
-    eyebrow="SCOPED ENGINEERING & TECHNICAL CONSULTING"
+  <PageHead
+    eyebrow={category.title}
     title={s.title}
-    description={insight.lead}
-  />
-  <div class="button-row service-primary-actions">
-    <a href={profile.booking} class="button primary">
-      Discuss the technical scope
-    </a>
-    <a href={inquiry} class="button secondary">
-      Send a project brief
-    </a>
-  </div>
-  <a
-    class="text-link"
-    href={`/contact/?service=${consultingOffers.find((offer) => offer.slug === s.slug)?.topic || "system-design"}#consulting-inquiry`}
+    lead={s.summary}
+    crumbs={[{ href: "/services/", label: "Services" }, { href: "", label: s.title }]}
   >
-    Discuss your project
-  </a>
-  <nav class="service-page-nav" aria-label="Service engagement sections">
-    <a href="#client-problem">The client problem</a>
-    <a href="#delivery-scope">Delivery scope</a>
-    <a href="#engagement-approach">Approach</a>
-    <a href="#acceptance-handover">Acceptance & handover</a>
-    <a href="#related-work">Relevant work</a>
-  </nav>
-  <div class="content-grid">
-    <div class="stack">
-      <section class="card card-pad prose" id="client-problem">
-        <ChapterHeading title="When this engagement is useful" index={0} />
-        <ul>
-          {insight.usefulWhen.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-      </section>
-      <section class="card card-pad prose" id="delivery-scope">
-        <p class="eyebrow">WORK PACKAGE</p>
-        <ChapterHeading title="Scope we can define together" index={1} />
-        {s.paragraphs.map((p) => (
-          <p>{p}</p>
-        ))}
-        <details class="capability-disclosure" open>
-          <summary>Implementation and review areas</summary>
-          <ul>
-            {s.items.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        </details>
-        <h3>Core deliverables</h3>
-        <ul>
-          {s.deliverables.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-      </section>
-      <section class="card card-pad" id="engagement-approach">
-        <p class="eyebrow">ENGAGEMENT APPROACH</p>
-        <ChapterHeading title="How the work progresses" index={2} />
-        <ol class="service-stages visual-timeline">
-          {insight.approach.map((stage) => (
-            <li>
-              <h3>{stage.title}</h3>
-              <p>{stage.description}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section class="card card-pad" id="acceptance-handover">
-        <p class="eyebrow">DEFINITION OF DONE</p>
-        <ChapterHeading
-          title="A result the team can review and own"
-          index={3}
-        />
-        <p class="muted">
-          Acceptance is agreed against the scope and the system's requirements.
-          Handover makes the decisions, implementation and operating
-          responsibilities understandable to the receiving team.
-        </p>
-        <div class="service-acceptance-grid visual-acceptance">
-          <div>
-            <h3>Acceptance review</h3>
-            <ul>
-              {insight.acceptance.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3>Handover package</h3>
-            <ul>
-              {insight.handover.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <h3>How improvement is evaluated</h3>
-        <p class="muted">{insight.outcomeReview}</p>
-      </section>
-      <section class="card card-pad" id="related-work">
-        <ChapterHeading title="Review relevant engineering work" index={4} />
-        <div class="related-service-work">
-          {insight.relatedWork.map((work) => (
-            <article>
-              <h3>
-                <a href={work.href}>{work.title}</a>
-              </h3>
-              <p>{work.relevance}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section
-        class="card card-pad service-faq"
-        aria-labelledby="service-faq-heading"
-      >
-        <h2 id="service-faq-heading">Common engagement questions</h2>
-        <details>
-          <summary>
-            Is this an assessment or an implementation engagement?
-          </summary>
-          <p>
-            We agree the work package before delivery begins. A review produces
-            findings, decisions and recommendations; implementation adds agreed
-            changes and validation. Ongoing support needs its own scope,
-            responsibilities and availability agreement.
-          </p>
-        </details>
-        <details>
-          <summary>How are pricing and timelines agreed?</summary>
-          <p>
-            Share the objective, current system and delivery constraints first.
-            Scope, fees, milestones and acceptance criteria are agreed for the
-            actual work package. This page does not promise a fixed completion
-            date, guaranteed savings or a particular performance result.
-          </p>
-        </details>
-        <details>
-          <summary>What should I prepare for the first conversation?</summary>
-          <p>
-            A high-level description is enough to start. For this service, these
-            inputs help identify the next useful step:
-          </p>
-          <ul>
-            {insight.discoveryInputs.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-          <p>
-            Use sanitized descriptions initially. Do not send passwords,
-            credentials, customer records or confidential source code with an
-            inquiry.
-          </p>
-        </details>
-        <details>
-          <summary>What will my team receive at handover?</summary>
-          <p>
-            The handover is checked against the agreed acceptance criteria. The
-            proposed package for this service includes:
-          </p>
-          <ul>
-            {insight.handover.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-          <p>
-            Remaining risks, unresolved decisions and operating responsibilities
-            are recorded so the receiving team can review and maintain the
-            result.
-          </p>
-        </details>
-      </section>
-      <section class="card card-pad service-discovery-cta">
-        <ChapterHeading
-          title="Bring the objective. We can define the next step."
-          index={5}
-        />
-        <p>
-          A short discovery conversation can clarify the existing system, the
-          decision or delivery need, and what a useful first work package would
-          contain.
-        </p>
-        <div class="button-row">
-          <a href={profile.booking} class="button primary">
-            Book a 30-minute discovery call
-          </a>
-          <a href={inquiry} class="button secondary">
-            Share your requirements
-          </a>
-        </div>
-      </section>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={profile.booking}>Book a Google Meet</a>
+      <a class="btn btn-secondary" href={inquiry}>Send an enquiry</a>
     </div>
-    <aside class="stack service-aside">
-      <section class="card card-pad">
-        <ChapterHeading title="Useful discovery inputs" index={6} />
-        <p class="small muted">
-          A high-level description is enough for the first conversation.
-        </p>
-        <ul>
-          {insight.discoveryInputs.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-      </section>
-      <section class="card card-pad">
-        <ChapterHeading title="Collaboration & communication" index={7} />
-        <p class="muted">
-          Based in Berlin, Germany. Technical discovery, documentation and
-          handover can be conducted in English.
-        </p>
-        <p class="small muted">
-          Engagements are shaped around clear ownership, agreed acceptance
-          criteria and an implementation or review scope that your team can
-          evaluate.
-        </p>
-        <a href="/about/" class="text-link">
-          Professional profile
-        </a>
-      </section>
-      <section class="card card-pad">
-        <ChapterHeading title="Choose how to connect" index={8} />
-        <div class="section-nav">
-          <a href="/contact/">Direct contact & meeting options</a>
-          <a href={profile.upwork}>Upwork profile</a>
-          <a href={profile.fiverr}>Fiverr profile</a>
-          <a href="/services/">All engineering services</a>
-          <a href="/creative/">Creative & digital services</a>
+  </PageHead>
+
+  <div class="container section">
+    <div class="detail-layout">
+      <div>
+        <section class="detail-section" id="overview">
+          <h2>Overview</h2>
+          {s.overview.map((p) => <p>{p}</p>)}
+          {s.tools && <p><strong>Tools:</strong> {s.tools}</p>}
+        </section>
+        <section class="detail-section" id="when">
+          <h2>When this helps</h2>
+          <ul class="check-list">{s.usefulWhen.map((i) => <li>{i}</li>)}</ul>
+        </section>
+        <section class="detail-section" id="scope">
+          <h2>What is included</h2>
+          <ul class="check-list">{s.scope.map((i) => <li>{i}</li>)}</ul>
+        </section>
+        <section class="detail-section" id="approach">
+          <h2>How the work runs</h2>
+          <ol class="steps">{s.approach.map((a) => <li><h3>{a.title}</h3><p>{a.description}</p></li>)}</ol>
+        </section>
+        <section class="detail-section" id="deliverables">
+          <h2>Deliverables</h2>
+          <ul class="check-list">{s.deliverables.map((i) => <li>{i}</li>)}</ul>
+        </section>
+        <section class="detail-section" id="acceptance">
+          <h2>Acceptance &amp; handover</h2>
+          <div class="grid grid-2">
+            <div><h3>Accepted when</h3><ul>{s.acceptance.map((i) => <li>{i}</li>)}</ul></div>
+            <div><h3>You receive</h3><ul>{s.handover.map((i) => <li>{i}</li>)}</ul></div>
+          </div>
+        </section>
+        <section class="detail-section" id="evidence">
+          <h2>Related work</h2>
+          <ul class="check-list">
+            {s.evidence.map((e) => <li><a href={e.href}>{e.title}</a>{e.relevance && <span class="muted"> — {e.relevance}</span>}</li>)}
+          </ul>
+        </section>
+      </div>
+      <aside class="detail-aside">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+        </nav>
+        <div class="panel">
+          <h3>Start a conversation</h3>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href={`tel:${profile.phone.replace(/\s/g, "")}`}><Icon name="phone" size={16} illustrated={false} /> Call</a>
+            <a class="btn btn-secondary btn-sm" href={profile.booking}>Google Meet</a>
+          </div>
         </div>
-      </section>
-    </aside>
+      </aside>
+    </div>
   </div>
+
+  {related.length > 0 && (
+    <section class="container section">
+      <h2>More in {category.title}</h2>
+      <div class="grid grid-3">
+        {related.map((o) => (
+          <article class="card card-link">
+            <h3><a href={`/services/${o.slug}/`}>{o.title}</a></h3>
+            <p class="small">{o.summary.slice(0, 160)}{o.summary.length > 160 ? "…" : ""}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+  <Cta />
 </Layout>
-<style>
-  .service-faq details {
-    border-top: 1px solid var(--line);
-    padding: 8px 0;
-  }
-  .service-faq summary {
-    min-height: 44px;
-    padding: 10px 0;
-    cursor: pointer;
-    font-weight: 650;
-    line-height: 1.5;
-  }
-  .service-faq details > p,
-  .service-faq details > ul {
-    color: var(--muted);
-    line-height: 1.75;
-  }
-
-  .service-page-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-    padding: 20px 0;
-    margin: 20px 0 28px;
-    border-bottom: 1px solid var(--line);
-    font-size: 13px;
-    font-weight: 600;
-  }
-  .service-primary-actions {
-    margin-top: -8px;
-    margin-bottom: 16px;
-  }
-  .service-step h3 {
-    font-size: 18px;
-  }
-  .service-page-nav a {
-    min-height: 32px;
-    display: inline-flex;
-    align-items: center;
-  }
-  .content-grid > .stack > section {
-    scroll-margin-top: 100px;
-  }
-
-  .service-primary-actions {
-    margin: 0 0 24px;
-  }
-  .service-page-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 28px;
-  }
-  .service-page-nav a {
-    padding: 8px 11px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    border-radius: 6px;
-    font-size: 13px;
-  }
-  .service-stages {
-    padding-left: 23px;
-    margin-bottom: 0;
-  }
-  .service-stages li {
-    padding-left: 7px;
-    margin: 0 0 26px;
-  }
-  .service-stages li:last-child {
-    margin-bottom: 0;
-  }
-  .service-stages h3 {
-    font-size: 17px;
-    line-height: 1.5;
-    margin-bottom: 9px;
-  }
-  .service-stages p,
-  .service-acceptance-grid li,
-  .service-aside li {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.9;
-  }
-  .service-acceptance-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 26px;
-    margin: 24px 0;
-  }
-  .service-acceptance-grid h3 {
-    font-size: 16px;
-  }
-  .service-acceptance-grid ul,
-  .service-aside ul {
-    padding-left: 20px;
-  }
-  .related-service-work {
-    display: grid;
-    gap: 21px;
-  }
-  .related-service-work article + article {
-    border-top: 1px solid var(--line);
-    padding-top: 21px;
-  }
-  .related-service-work h3 {
-    font-size: 16px;
-    line-height: 1.5;
-  }
-  .related-service-work p {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.85;
-    margin: 0;
-  }
-  .service-discovery-cta {
-    background: var(--soft);
-  }
-  .service-discovery-cta p {
-    font-size: 15px;
-    line-height: 1.9;
-  }
-  .stack section[id] {
-    scroll-margin-top: 100px;
-  }
-  @media (max-width: 600px) {
-    .service-acceptance-grid {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    .service-page-nav a {
-      font-size: 12px;
-    }
-    .service-stages h3 {
-      font-size: 16px;
-    }
-    .service-primary-actions .button {
-      font-size: 13px;
-    }
-  }
-</style>

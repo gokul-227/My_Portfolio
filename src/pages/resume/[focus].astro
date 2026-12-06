@@ -52,102 +52,102 @@ const focusedHighlights = (highlights: string[]) =>
 ---
 
 <Layout title={variant.title} description={variant.summary}>
-  <article class="card card-pad printable-resume">
-    <header>
-      <p class="eyebrow">{variant.title}</p>
-      <h1>Gokul Raja</h1>
-      <p class="resume-position">
-        Senior Cloud & Software Engineer | AWS Solution Architect | Data
-        Platform & Backend Engineering
-      </p>
-      <p>{variant.summary}</p>
-      <p>
-        Berlin, Germany · EU Blue Card holder; details on request · English
-        fluent · German B1, actively learning.
-      </p>
-      <p>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a> ·{" "}
-        <a href="https://gokul-raja.com">gokul-raja.com</a> ·{" "}
-        <a href={profile.linkedin}>LinkedIn</a>
-      </p>
-      <div class="button-row print-controls">
-        <button class="button primary" id="print-profile" type="button">
-          Print / save as PDF
-        </button>
-        <a
-          class="button secondary"
-          href={profile.resume}
-          download="Resume_Gokul.pdf"
-        >
-          Download original resume · PDF
-        </a>
-        {variant.slug !== "ats" && (
-          <a
-            class="button secondary"
-            href={`/resume/Gokul-Raja-${variant.slug}.pdf`}
-            download
-          >
-            Download focused profile · PDF
+  <div class="container section">
+    <nav class="breadcrumb print-controls" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <a href="/experience/">Experience</a><span aria-hidden="true">/</span>
+      <a href="/resume/">Resume</a><span aria-hidden="true">/</span>
+      <span>{variant.title}</span>
+    </nav>
+    <article class="card printable-resume">
+      <header>
+        <p class="eyebrow">{variant.title}</p>
+        <h1>Gokul Raja</h1>
+        <p class="resume-position">
+          Senior Cloud & Software Engineer | AWS Solution Architect | Data
+          Platform & Backend Engineering
+        </p>
+        <p>{variant.summary}</p>
+        <p class="muted">
+          Berlin, Germany · EU Blue Card holder; details on request · English
+          fluent · German B1, actively learning.
+        </p>
+        <p>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a> ·{" "}
+          <a href="https://gokul-raja.com">gokul-raja.com</a> ·{" "}
+          <a href={profile.linkedin}>LinkedIn</a>
+        </p>
+        <div class="btn-row print-controls">
+          <button class="btn btn-primary" id="print-profile" type="button">
+            Print / save as PDF
+          </button>
+          <a class="btn btn-secondary" href={profile.resume} download="Resume_Gokul.pdf">
+            Download original resume · PDF
           </a>
-        )}
-        <a href="/resume/">All resume options</a>
-      </div>
-    </header>
-    <section>
-      <h2>Professional experience</h2>
-      {experience.map((role) => (
-        <section class="resume-role">
-          <h3>{role.role}</h3>
-          <p class="role-meta">
-            <strong>{role.organization}</strong>
-            <br />
-            {role.dates} · {role.location}
-          </p>
-          <p>{role.summary}</p>
-          <ul>
-            {focusedHighlights(role.highlights).map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-          <p class="resume-tools">{role.technologies.join(" · ")}</p>
-        </section>
-      ))}
-    </section>
-    <section>
-      <h2>Independent product engineering</h2>
-      <p>
-        Remote AI Platform and Meet-Date-Party connect product design, backend
-        implementation, data models and deployment. Product dossiers distinguish
-        observed live surfaces, repository implementation and sandbox
-        capabilities.
+          {variant.slug !== "ats" && (
+            <a class="btn btn-secondary" href={`/resume/Gokul-Raja-${variant.slug}.pdf`} download>
+              Download focused profile · PDF
+            </a>
+          )}
+          <a class="text-link" href="/resume/">All resume options</a>
+        </div>
+      </header>
+      <section>
+        <h2>Professional experience</h2>
+        {experience.map((role) => (
+          <section class="resume-role">
+            <h3>{role.role}</h3>
+            <p class="role-meta">
+              <strong>{role.organization}</strong>
+              <br />
+              {role.dates} · {role.location}
+            </p>
+            <p>{role.summary}</p>
+            <ul>
+              {focusedHighlights(role.highlights).map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <p class="resume-tools">{role.technologies.join(" · ")}</p>
+          </section>
+        ))}
+      </section>
+      <section>
+        <h2>Independent product engineering</h2>
+        <p>
+          Founder of Remote AI Platform, Meet-Date-Party and Agentic Cloud
+          Factory, connecting product design, backend implementation, data
+          models and deployment.
+        </p>
+        <p>
+          <a href="/ventures/remote-ai-platform/">Remote AI Platform</a> ·{" "}
+          <a href="/ventures/meet-date-party/">Meet-Date-Party</a> ·{" "}
+          <a href="/ventures/agentic-cloud-factory/">Agentic Cloud Factory</a>
+        </p>
+      </section>
+      <section>
+        <h2>Education and credentials</h2>
+        <p>
+          B.Tech Information Technology · Adhiyamaan College of Engineering,
+          Hosur, Tamil Nadu · Anna University, Chennai, India · July 2015–April
+          2019.
+        </p>
+        <p>
+          AWS and Microsoft Azure credential records include original certificates
+          and issue / expiry dates. Historical credentials are identified on the
+          certifications page.
+        </p>
+        <p>
+          <a href="/certifications/">Review original credentials</a>
+        </p>
+      </section>
+      <p class="resume-source">
+        This focused profile uses the same eight-role career record as the
+        website. It is a supplementary printable summary; the original
+        downloadable resume remains the supplied PDF.
       </p>
-      <p>
-        <a href="/products/remote-ai-platform/">Remote AI Platform</a> ·{" "}
-        <a href="/products/meet-date-party/">Meet-Date-Party</a>
-      </p>
-    </section>
-    <section>
-      <h2>Education and credentials</h2>
-      <p>
-        B.Tech Information Technology · Adhiyamaan College of Engineering,
-        Hosur, Tamil Nadu · Anna University, Chennai, India · July 2015–April
-        2019.
-      </p>
-      <p>
-        AWS and Microsoft Azure credential records include original certificates
-        and issue / expiry dates. Historical credentials are identified on the
-        certifications page.
-      </p>
-      <p>
-        <a href="/certifications/">Review original credentials</a>
-      </p>
-    </section>
-    <p class="resume-source">
-      This focused profile uses the same eight-role career record as the
-      website. It is a supplementary printable summary; the original
-      downloadable resume remains the supplied PDF.
-    </p>
-  </article>
+    </article>
+  </div>
 </Layout>
 <script>
   document
@@ -158,13 +158,14 @@ const focusedHighlights = (highlights: string[]) =>
   .printable-resume {
     max-width: 900px;
     margin: auto;
+    padding: clamp(24px, 4vw, 48px);
   }
   .printable-resume h1 {
     font-size: 38px;
   }
   .resume-position {
     font-weight: 650;
-    color: var(--text);
+    color: var(--ink);
   }
   .printable-resume > section {
     margin-top: 32px;
@@ -200,14 +201,16 @@ const focusedHighlights = (highlights: string[]) =>
     :global(nav),
     :global(.site-footer),
     :global(.skip-link),
-    .print-controls {
+    .print-controls,
+    :global(.cta),
+    :global(.breadcrumb) {
       display: none !important;
     }
     :global(body) {
       background: white !important;
       color: #111 !important;
     }
-    :global(.page-shell) {
+    :global(main) {
       width: auto !important;
       margin: 0 !important;
       padding: 0 !important;

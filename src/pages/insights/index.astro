@@ -1,7 +1,7 @@
 ---
-import InsightCard from "../../components/InsightCard.astro";
 import Layout from "../../layouts/Layout.astro";
-import PageHeading from "../../components/PageHeading.astro";
+import PageHead from "../../components/PageHead.astro";
+import Cta from "../../components/Cta.astro";
 import { insights } from "../../data/insights";
 const articleTopics: Record<string, string> = {
   "metadata-driven-pipelines": "aws architecture data",
@@ -19,82 +19,56 @@ const categories = [
   ["saas", "SaaS"],
   ["ai", "AI"],
 ];
+const minutes = (a: (typeof insights)[number]) =>
+  Math.max(1, Math.ceil(a.sections.flatMap((s) => [...s.paragraphs, ...s.items]).join(" ").split(/\s+/).length / 220));
 ---
 
 <Layout
-  title="Insights"
+  title="Engineering notes"
   description="Practical analysis of data pipelines, runtime choices, tenant boundaries and migration acceptance. These are design notes, not additional client-delivery claims."
 >
-  <PageHeading
-    eyebrow="Engineering insights"
-    title="Notes on the decisions behind reliable systems."
-    description="Practical analysis of data pipelines, runtime choices, tenant boundaries and migration acceptance. These are design notes, not additional client-delivery claims."
+  <PageHead
+    eyebrow="Engineering notes"
+    title="Notes on the decisions behind reliable systems"
+    lead="Practical analysis of data pipelines, runtime choices, tenant boundaries and migration acceptance. These are design notes, not additional client-delivery claims."
+    crumbs={[{ href: "/portfolio/", label: "Portfolio" }, { href: "", label: "Engineering notes" }]}
   />
-  <nav class="tag-list insight-filters" aria-label="Article categories">
-    <a
-      class="tag"
-      href="#articles"
-      data-insight-filter="all"
-      aria-current="true"
-    >
-      All articles
-    </a>
-    {categories.map(([key, label]) => (
-      <a class="tag" href="#articles" data-insight-filter={key}>
-        {label}
-      </a>
-    ))}
-  </nav>
-  <p id="article-status" role="status" aria-live="polite"></p>
-  <div class="insight-collection" id="articles">
-    {insights.map((article) => (
-      <div data-article-topics={articleTopics[article.slug]}>
-        <InsightCard article={article} />
-      </div>
-    ))}
-  </div>
-</Layout>
-<style>
-  .insight-collection {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-  .insight-collection h2 {
-    font-size: clamp(1.3rem, 2vw, 1.7rem);
-    line-height: 1.35;
-  }
-  .insight-collection article {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .insight-collection .text-link {
-    margin-top: auto;
-  }
-  @media (max-width: 700px) {
-    .insight-collection {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
 
+  <section class="container section">
+    <nav class="filter-bar" aria-label="Article categories">
+      <a href="#articles" data-insight-filter="all" aria-current="true">All articles</a>
+      {categories.map(([key, label]) => (
+        <a href="#articles" data-insight-filter={key}>{label}</a>
+      ))}
+    </nav>
+    <p id="article-status" class="small muted" role="status" aria-live="polite"></p>
+    <div class="grid grid-2" id="articles">
+      {insights.map((article) => (
+        <article class="card card-link" data-article-topics={articleTopics[article.slug]}>
+          <span class="badge" style="width:fit-content">{article.category} · {article.kind}</span>
+          <h2 style="margin-top:12px;font-size:1.3rem"><a href={`/insights/${article.slug}/`} style="color:var(--ink);text-decoration:none">{article.title}</a></h2>
+          <p class="small">{article.summary}</p>
+          <p class="small muted card-foot">
+            <time datetime={article.published}>Published 4 December 2026</time> · {minutes(article)} min read
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Cta />
+</Layout>
 <script>
-  const links = [
-    ...document.querySelectorAll<HTMLAnchorElement>("[data-insight-filter]"),
-  ];
-  const cards = [
-    ...document.querySelectorAll<HTMLElement>("[data-article-topics]"),
-  ];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-insight-filter]")];
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-article-topics]")];
   for (const link of links)
     link.addEventListener("click", () => {
       const topic = link.dataset.insightFilter;
       for (const card of cards)
-        card.hidden =
-          topic !== "all" &&
-          !card.dataset.articleTopics?.split(" ").includes(topic || "");
+        card.hidden = topic !== "all" && !card.dataset.articleTopics?.split(" ").includes(topic || "");
       for (const other of links) {
-        if (other === link) other.setAttribute("aria-current", "true");
+        const active = other === link;
+        if (active) other.setAttribute("aria-current", "true");
         else other.removeAttribute("aria-current");
       }
       const status = document.querySelector("#article-status");

@@ -33,3 +33,16 @@ Brief: `My_Portfolio_Redesign.md`. Branch: `redesign/ultimate-navigation` (produ
 
 ## Deployment
 Merge `redesign/ultimate-navigation` into `main`; the CI workflow builds, tests and deploys to `gokul-raja-com`, then runs `scripts/verify-deployment.mjs`.
+
+## Full redesign (second pass, 6 Dec 2026)
+- Navigation: 9 flat links — Home, About, Experience, Services, Portfolio, Ventures, Skills, Certifications, Contact. No dropdowns.
+- Photo appears only in the Home hero.
+- Renames with 301 redirects (EN + DE): /projects/ → /portfolio/, /products/ → /ventures/, /architecture/, /consulting/, /creative/ → /services/, agentic-cloud-modernization → agentic-cloud-factory.
+- Services: 19 services in 4 categories (Cloud & Architecture, Software & Data Engineering, Platform & Operations, Creative & Digital), each with its own detail page (`src/data/serviceCatalog.ts`).
+- Portfolio: Enterprise (12), Personal (8) and Architecture case studies (5); project pages have 15+ sections with table of contents.
+- Experience: one visually distinct block per employer with achievements, responsibilities, client context, technologies and related projects.
+- Skills: 5 areas → 14 groups, each linked to projects where used.
+- Contact: call, Google Meet booking, email, LinkedIn, career-document requests, enquiry forms.
+- CSS: 11 legacy stylesheets (~11k lines) replaced by `src/styles/site.css`.
+- German: 672 new strings translated (src/i18n/de/redesign-2026-12-*.json) — not yet reviewed by a native speaker.
+- Tests: new Playwright suite (29 tests incl. axe WCAG 2.2 AA light/dark, 320–1440 px overflow, photo-only-on-home, EN/DE navigation).

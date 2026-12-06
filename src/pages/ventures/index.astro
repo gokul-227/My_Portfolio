@@ -1,0 +1,47 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHead from "../../components/PageHead.astro";
+import Icon from "../../components/Icon.astro";
+import Cta from "../../components/Cta.astro";
+import { products } from "../../data/products";
+---
+
+<Layout
+  title="Ventures"
+  description="Gokul Raja is the founder of three software products: Remote AI Platform, Meet-Date-Party and Agentic Cloud Factory. Product vision, architecture, stack and current status."
+>
+  <PageHead
+    eyebrow="Ventures"
+    title="Founder of three software products"
+    lead="Alongside my employment and consulting work, I found and build my own products: product idea, architecture, implementation and deployment. Each page separates what is live today from what is still planned."
+    crumbs={[{ href: "", label: "Ventures" }]}
+  />
+
+  <section class="container section">
+    {products.map((p, i) => (
+      <article class="card" style="margin-bottom:28px" id={p.slug}>
+        <div class="split" style="align-items:center">
+          <div>
+            <span class="badge accent">Venture {i + 1} · Founder</span>
+            <h2 style="margin-top:12px">{p.name}</h2>
+            <p class="lead" style="font-size:1.05rem">{p.pitch}</p>
+            <p>{p.summary}</p>
+            <dl class="facts" style="margin:16px 0">
+              <div><dt>Status</dt><dd>{p.previewTemporary ? "Temporary preview" : "Live"}</dd></div>
+              <div><dt>Source</dt><dd>{p.repositoryVisibility === "public" ? "Public repository" : "Private repository"}</dd></div>
+            </dl>
+            <ul class="tags" style="margin-bottom:16px">{p.stack.map((t) => <li class="tag">{t}</li>)}</ul>
+            <div class="btn-row">
+              <a class="btn btn-primary" href={`/ventures/${p.slug}/`}>Product details</a>
+              <a class="btn btn-secondary" href={p.website}><Icon name="external" size={16} illustrated={false} /> {p.previewTemporary ? "Open temporary preview" : "Visit live product"}</a>
+              {p.repositoryVisibility === "public" && <a class="btn btn-secondary" href={p.repository}><Icon name="github" size={16} illustrated={false} /> Source</a>}
+            </div>
+          </div>
+          <figure class="figure"><img src={p.image} alt={`${p.name} product screen`} width="800" height="450" loading={i === 0 ? "eager" : "lazy"} /></figure>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <Cta title="Interested in a venture?" text="For partnerships, investment conversations or product collaboration, book a call." />
+</Layout>
