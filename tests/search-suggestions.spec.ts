@@ -56,7 +56,7 @@ test("search suggestions and the browsing fallback remain available without Java
     expect(await page.locator("main").innerText()).toContain(
       "Browse the project, architecture, service and article libraries",
     );
-    const engineering = page.locator('[data-nav-group="engineering"]');
+    const engineering = page.locator('[data-nav-group="projects"]');
     await engineering.locator("summary").click();
     await engineering.locator('a[href="/projects/"]').click();
     await expect(page.locator("h1")).toHaveText("Engineering Portfolio");

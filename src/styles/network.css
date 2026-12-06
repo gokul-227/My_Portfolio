@@ -667,11 +667,6 @@ html {
 .network-page-content .architecture-flow li {
   padding: 16px;
 }
-@media (min-width: 1100px) {
-  .site-header .main-nav > a:not(:first-child) {
-    display: none;
-  }
-}
 @media (max-width: 1279px) {
   .network-page-layout,
   .social-layout {

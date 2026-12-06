@@ -1,0 +1,333 @@
+/*
+ * Primary Facebook/LinkedIn-style top navigation.
+ * Loaded after the legacy shell styles so the horizontal primary bar is the
+ * single global navigation on every route and every viewport.
+ */
+:root .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 1px 4px #00000014;
+}
+:root .site-header .nav-shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  max-width: 1536px;
+  padding: 0 20px;
+}
+:root .site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+:root .site-header .brand-sub {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 8.5px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+:root .site-header .nav-shell .main-nav {
+  display: flex;
+  position: static;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  height: 64px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+:root .site-header .nav-shell .main-nav > .top-link,
+:root .site-header .nav-shell .nav-group > summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 64px;
+  min-height: 64px;
+  padding: 5px 9px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+:root .site-header .nav-shell .nav-group > summary::-webkit-details-marker {
+  display: none;
+}
+:root .site-header .nav-shell .main-nav > .top-link:hover,
+:root .site-header .nav-shell .nav-group > summary:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+:root .site-header .nav-shell .main-nav > .top-link.active,
+:root .site-header .nav-shell .nav-group.group-current > summary,
+:root .site-header .nav-shell .nav-group[open] > summary {
+  border-bottom-color: var(--primary);
+  background: transparent;
+  color: var(--primary);
+}
+.nav-group {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.nav-group > summary > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.nav-group[open] .nav-chevron {
+  transform: rotate(180deg);
+}
+.nav-category-menu {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  max-height: calc(100dvh - 100px);
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 30px #0003;
+  z-index: 100;
+}
+.nav-group[data-nav-group="products"] .nav-category-menu,
+.nav-group[data-nav-group="consulting"] .nav-category-menu {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+.nav-category-heading {
+  margin: 4px 10px 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+}
+.nav-category-menu > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav-category-menu > a:hover {
+  background: var(--bg);
+}
+.nav-category-menu > a[aria-current="page"] {
+  background: var(--soft);
+  color: var(--primary);
+}
+.nav-link-icon {
+  display: grid;
+  flex: 0 0 34px;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.nav-category-menu > a > span:nth-child(2) {
+  flex: 1;
+}
+:root .site-header .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+:root .site-header .nav-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--text);
+  text-decoration: none;
+}
+:root .site-header .nav-action:hover {
+  background: var(--bg);
+}
+:root .site-header .nav-resume {
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+:root .site-header .menu-toggle {
+  display: none !important;
+}
+@media (max-width: 1399px) {
+  :root .site-header .brand-sub,
+  :root .site-header .header-avatar {
+    display: none;
+  }
+  :root .site-header .nav-resume span {
+    display: none;
+  }
+  :root .site-header .nav-resume {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+  :root .site-header .theme-control select {
+    max-width: 76px;
+  }
+}
+@media (max-width: 1279px) {
+  :root .site-header .nav-shell {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    padding: 6px 16px 0;
+  }
+  :root .site-header .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  :root .site-header .nav-actions {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 44px;
+  }
+  :root .site-header .nav-shell .main-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    height: 56px;
+  }
+  :root .site-header .nav-shell .main-nav > .top-link,
+  :root .site-header .nav-shell .nav-group > summary {
+    height: 56px;
+    min-height: 56px;
+    padding-inline: 6px;
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 899px) {
+  :root .site-header .nav-shell {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 8px 14px;
+  }
+  :root .site-header .nav-shell .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 64px);
+    padding: 8px 12px 16px;
+    overflow-y: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 2px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 12px 24px #0003;
+    z-index: 90;
+  }
+  :root .site-header .nav-shell .main-nav.is-open {
+    display: flex;
+  }
+  :root .site-header .nav-shell .main-nav > .top-link,
+  :root .site-header .nav-shell .nav-group > summary {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    height: auto;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  :root .site-header .nav-shell .main-nav > .top-link.active,
+  :root .site-header .nav-shell .nav-group.group-current > summary,
+  :root .site-header .nav-shell .nav-group[open] > summary {
+    border-bottom-color: var(--line);
+    background: var(--soft);
+  }
+  .nav-group {
+    width: 100%;
+  }
+  .nav-category-menu {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 2px 0 8px;
+    padding: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--bg);
+    box-shadow: none;
+    transform: none;
+  }
+  .nav-group[data-nav-group="products"] .nav-category-menu,
+  .nav-group[data-nav-group="consulting"] .nav-category-menu {
+    right: auto;
+    left: auto;
+  }
+  .nav-category-heading {
+    font-size: 14px;
+  }
+  :root .site-header .menu-toggle {
+    display: inline-flex !important;
+  }
+}
+@media (max-width: 420px) {
+  :root .site-header .nav-action.nav-contact,
+  :root .site-header .theme-control > svg {
+    display: none;
+  }
+  :root .site-header .nav-shell {
+    padding-inline: 10px;
+  }
+}
+:root .site-header .nav-action[aria-current="page"] {
+  color: var(--primary, #1877f2);
+  box-shadow: inset 0 -3px 0 currentColor;
+}

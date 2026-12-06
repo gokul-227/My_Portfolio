@@ -5,6 +5,7 @@ export interface EngineeringInsight {
   summary: string;
   published: string;
   kind: string;
+  category: string;
   sections: { title: string; paragraphs: string[]; items: string[] }[];
   references: { title: string; url: string }[];
   related: { label: string; href: string }[];
@@ -12,6 +13,7 @@ export interface EngineeringInsight {
 export const insights: EngineeringInsight[] = [
   {
     slug: "metadata-driven-pipelines",
+    category: "Data Engineering",
     title: "Metadata-driven pipelines need a control plane",
     summary:
       "Reusable processing is valuable only when configuration, execution state and recovery remain explicit.",
@@ -88,6 +90,7 @@ export const insights: EngineeringInsight[] = [
   },
   {
     slug: "serverless-or-containers",
+    category: "System Design",
     title: "Choose a runtime from the workload boundary",
     summary:
       "Serverless and containers are operational choices, not competing badges of architectural maturity.",
@@ -168,6 +171,7 @@ export const insights: EngineeringInsight[] = [
   },
   {
     slug: "tenant-boundaries",
+    category: "Backend Architecture",
     title: "Tenant isolation must survive every boundary",
     summary:
       "An authenticated user is only the beginning of authorization across data, jobs, files and caches.",
@@ -248,6 +252,7 @@ export const insights: EngineeringInsight[] = [
   },
   {
     slug: "migration-cutover",
+    category: "Cloud Migration",
     title: "A migration needs an acceptance boundary before a cutover date",
     summary:
       "Data movement, application compatibility and recovery must be judged as one change.",

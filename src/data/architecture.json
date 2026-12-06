@@ -4,7 +4,13 @@
     "title": "A governed archival platform for enterprise data",
     "status": "Sanitized professional architecture",
     "summary": "An engineering view of the archival work recorded in the NatWest case study: data movement, validation, controlled retention and operational ownership. This representation deliberately omits customer identifiers, internal topology and confidential implementation detail.",
-    "tags": ["AWS", "Data platforms", "Lakehouse", "Migration", "Security"],
+    "tags": [
+      "AWS",
+      "Data platforms",
+      "Lakehouse",
+      "Migration",
+      "Security"
+    ],
     "nodes": [
       {
         "label": "Sources",
@@ -43,6 +49,10 @@
       {
         "title": "Scaling, security and cost",
         "body": "Partition work by measurable data boundaries and watch skew, file sizes and query patterns. Apply least-privilege access and separate lifecycle policy from business approval. Model storage, processing, retrieval and ongoing support together. The original case study contains the reported project metrics; this architecture adds no new performance or savings claims."
+      },
+      {
+        "title": "Future improvements",
+        "body": "A next iteration should add policy-as-code for retention approval, automated retrieval drills and dataset-level cost reporting. The goal is to prove recovery behavior continuously rather than only at migration acceptance."
       }
     ],
     "decisions": [
@@ -54,7 +64,10 @@
         "consequence": "The gate adds operational steps and temporary overlap, but makes unresolved data exceptions visible before retirement. This is a recommended decision pattern, not a published internal customer ADR."
       }
     ],
-    "related": ["/projects/inhouse-cloud-archival-solution/", "/experience/"]
+    "related": [
+      "/projects/inhouse-cloud-archival-solution/",
+      "/experience/"
+    ]
   },
   {
     "slug": "enterprise-api-integration",
@@ -105,6 +118,10 @@
       {
         "title": "Operational and cost trade-offs",
         "body": "Track failed operations, processing age and reconciliation backlog rather than relying only on HTTP success counts. Synchronous calls simplify immediate feedback but couple availability; asynchronous processing adds queue ownership and delayed consistency. Choose the simplest model that satisfies the actual business deadline and support capacity."
+      },
+      {
+        "title": "Future improvements",
+        "body": "Future work should add contract tests between every consumer and provider, replayable failure exercises and clearer ownership for endpoint-level authorization changes when an upstream system evolves."
       }
     ],
     "decisions": [
@@ -116,14 +133,23 @@
         "consequence": "Requires status storage and a reconciliation process; avoids treating transport behavior as proof of business state. This is an explanatory design recommendation."
       }
     ],
-    "related": ["/projects/api-system-integration/", "/experience/"]
+    "related": [
+      "/projects/api-system-integration/",
+      "/experience/"
+    ]
   },
   {
     "slug": "remote-ai-workspace",
     "title": "A multi-domain workspace with explicit write boundaries",
     "status": "Repository-backed product architecture",
     "summary": "Remote AI Platform brings professional workflows into a shared product. Its repository separates web applications, API domains and background processing; the public product dossier records what was actually observed live.",
-    "tags": ["SaaS", "Distributed systems", "Backend", "AI", "DevOps"],
+    "tags": [
+      "SaaS",
+      "Distributed systems",
+      "Backend",
+      "AI",
+      "DevOps"
+    ],
     "nodes": [
       {
         "label": "Web clients",
@@ -162,6 +188,10 @@
       {
         "title": "Cost and current limits",
         "body": "Account for persistent infrastructure, background execution, storage, external AI requests and operational attention. Payment capabilities are gated and WebSocket behavior is configuration dependent. No revenue, customer adoption, uptime guarantee or universal provider readiness is claimed here. The product dossier separates live observations from implemented and future scope."
+      },
+      {
+        "title": "Future improvements",
+        "body": "Next steps are stronger tenant-boundary tests, explicit data-retention controls per workspace and a documented review of the AI write-confirmation window against real operating workflows."
       }
     ],
     "decisions": [
@@ -183,7 +213,12 @@
     "title": "A replay-safe serverless ingestion design",
     "status": "Reference design · not a customer deployment",
     "summary": "An educational AWS design for asynchronous ingestion with explicit duplicate handling, quarantine and recovery. It demonstrates design reasoning without presenting a hypothetical topology as delivered client work.",
-    "tags": ["AWS", "Serverless", "Event-driven systems", "Data platforms"],
+    "tags": [
+      "AWS",
+      "Serverless",
+      "Event-driven systems",
+      "Data platforms"
+    ],
     "nodes": [
       {
         "label": "Producer",
@@ -222,6 +257,10 @@
       {
         "title": "Cost and alternatives",
         "body": "Measure invocations, runtime, queue requests, storage, logs and operational support. Containers may be more appropriate for long-running work, specialized dependencies or sustained utilization. A queue adds state and ownership; use direct synchronous handling when that simpler model satisfies the business contract."
+      },
+      {
+        "title": "Future improvements",
+        "body": "A production iteration should measure replay cost, add poison-batch quarantine and prove duplicate handling under concurrent retries rather than relying on a single test run."
       }
     ],
     "decisions": [
@@ -233,14 +272,23 @@
         "consequence": "Requires durable state and explicit conflict behavior. Validate concurrent duplicates and crash recovery in tests; no throughput claim is made."
       }
     ],
-    "related": ["/insights/metadata-driven-pipelines/", "/services/"]
+    "related": [
+      "/insights/metadata-driven-pipelines/",
+      "/services/"
+    ]
   },
   {
     "slug": "multi-account-landing-zone",
     "title": "A controlled AWS foundation for growing teams",
     "status": "Reference design · not a customer deployment",
     "summary": "A practical design discussion for account boundaries, identity, release control and operational ownership before migrating an application estate.",
-    "tags": ["AWS", "Migration", "Security", "DevOps", "Cloud architecture"],
+    "tags": [
+      "AWS",
+      "Migration",
+      "Security",
+      "DevOps",
+      "Cloud architecture"
+    ],
     "nodes": [
       {
         "label": "Identity boundary",
@@ -279,6 +327,10 @@
       {
         "title": "Observability, cost and team handover",
         "body": "Collect useful audit events, workload signals and cost allocation data with retention appropriate to the risk. Separate platform alarms from application symptoms. Budgets support investigation but are not hard spending caps. Document who handles an alert and how they obtain access; an unowned dashboard does not create operational readiness."
+      },
+      {
+        "title": "Future improvements",
+        "body": "Further work should add automated guardrail tests, break-glass access exercises and cost allocation reporting so the landing zone remains reviewable as more teams adopt it."
       }
     ],
     "decisions": [
@@ -290,6 +342,9 @@
         "consequence": "Improves containment but adds identity, networking and support work. The reference must be adapted and tested before production use."
       }
     ],
-    "related": ["/insights/migration-cutover/", "/services/"]
+    "related": [
+      "/insights/migration-cutover/",
+      "/services/"
+    ]
   }
 ]

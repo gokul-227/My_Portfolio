@@ -34,7 +34,7 @@ const sectionId = (value: string) =>
         <p>{p.summary}</p>
         <div class="button-row">
           <a class="button primary" href={p.website}>
-            Visit live product
+            {p.previewTemporary ? "Open temporary preview" : "Visit live product"}
           </a>
           {p.repositoryVisibility === "public" ? (
             <a class="button secondary" href={p.repository}>
@@ -59,8 +59,8 @@ const sectionId = (value: string) =>
           height="600"
         />
         <figcaption>
-          Public website captured on 4 December 2026. This is a real public
-          page, not a product mockup.
+          {p.imageCaption ??
+            "A real captured product surface, not a mockup. Repository features and external services are described separately."}
         </figcaption>
       </figure>
       <section
@@ -76,47 +76,9 @@ const sectionId = (value: string) =>
         <h2>Architecture at a glance</h2>
         <ArchitectureFigure
           title={p.name}
-          boundary="The diagram summarizes system boundaries; it is not a claim that every optional integration is active."
-          nodes={[
-            { label: "Browser application", detail: "Next.js · React" },
-            {
-              label: "Application API",
-              detail:
-                p.slug === "remote-ai-platform"
-                  ? "FastAPI"
-                  : "Next.js · Fastify",
-            },
-            {
-              label: "Domain services",
-              detail:
-                p.slug === "remote-ai-platform"
-                  ? "Python · SQLAlchemy"
-                  : "TypeScript · Prisma",
-            },
-            {
-              label: "Private data and background work",
-              detail:
-                p.slug === "remote-ai-platform"
-                  ? "PostgreSQL · Redis · Celery"
-                  : "PostgreSQL · PostGIS",
-            },
-          ]}
-          diagram={
-            p.slug === "remote-ai-platform"
-              ? `flowchart LR
-  Web[Next.js and React] --> API[FastAPI]
-  Admin[Staff console] --> API
-  API --> DB[(PostgreSQL)]
-  API --> Cache[(Redis)]
-  Worker[Celery worker and scheduler] --> DB
-  Worker --> Cache`
-              : `flowchart LR
-  Web[Next.js and React] --> Discovery[Discovery API handlers]
-  Web --> Dating[Private Fastify dating service]
-  Discovery --> Geo[(PostgreSQL and PostGIS)]
-  Dating --> DatingDB[(Dating PostgreSQL)]
-  Discovery --> Media[Private media routes]`
-          }
+          boundary={p.architecture.boundary}
+          nodes={p.architecture.nodes}
+          diagram={p.architecture.diagram}
         />
       </section>
       {p.sections.map((section) => (
@@ -161,7 +123,7 @@ const sectionId = (value: string) =>
       </section>
 
       <section class="card card-pad">
-        <p class="eyebrow">Evidence checked: 4 December 2026</p>
+        <p class="eyebrow">Evidence checked against source and public endpoints</p>
         <p class="small muted">
           Screenshots and readiness checks establish only the public surface
           observed. Repository features, external services and future work are

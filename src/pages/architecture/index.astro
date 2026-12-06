@@ -2,20 +2,58 @@
 import Layout from "../../layouts/Layout.astro";
 import ArchitectureFigure from "../../components/ArchitectureFigure.astro";
 import PageHeading from "../../components/PageHeading.astro";
+import Icon from "../../components/Icon.astro";
 import cases from "../../data/architecture.json";
-const categories = [
-  "AWS architecture",
-  "Enterprise applications",
-  "Distributed systems",
-  "Backend architecture",
-  "Data platforms",
-  "Lakehouse architecture",
-  "Migration & modernization",
-  "Event-driven systems",
-  "Serverless architecture",
-  "Multi-tenant SaaS",
-  "Security architecture",
-  "DevOps & platform engineering",
+const domains = [
+  {
+    key: "aws",
+    title: "AWS Architecture",
+    icon: "cloud",
+    description:
+      "Account architecture, networking, IAM, compute, storage, databases, serverless, security, reliability and cost optimization.",
+  },
+  {
+    key: "enterprise",
+    title: "Enterprise Architecture",
+    icon: "briefcase",
+    description:
+      "Architecture principles, enterprise integration, application architecture, technology decisions and governance.",
+  },
+  {
+    key: "system-design",
+    title: "System Design",
+    icon: "layers",
+    description:
+      "Distributed systems, scalability, reliability, consistency, caching, messaging, API architecture and database design.",
+  },
+  {
+    key: "backend",
+    title: "Backend Architecture",
+    icon: "code",
+    description:
+      "Microservices, modular monoliths, event-driven systems, authentication, authorization and resilience.",
+  },
+  {
+    key: "data",
+    title: "Data Architecture",
+    icon: "database",
+    description:
+      "Data platforms, ELT and batch processing, streaming concepts, lakehouse and warehouse design, pipelines and governance.",
+  },
+  {
+    key: "devops",
+    title: "DevOps & Platform Architecture",
+    icon: "terminal",
+    description:
+      "CI/CD, infrastructure as code, containers, deployment strategies, observability and developer platforms.",
+  },
+  {
+    key: "modernization",
+    title: "Cloud Modernization",
+    icon: "spark",
+    description:
+      "Legacy modernization, cloud migration, re-platforming, re-architecting, database modernization and multi-cloud considerations.",
+  },
 ];
 ---
 
@@ -78,16 +116,34 @@ const categories = [
       >
         All architecture
       </a>
-      {categories.map((c) => (
+      {domains.map((domain) => (
         <a
           class="tag"
-          href="#architecture-gallery"
-          data-architecture-filter={c}
+          href={`?domain=${domain.key}#architecture-gallery`}
+          data-architecture-filter={domain.key}
         >
-          {c}
+          {domain.title}
         </a>
       ))}
     </nav>
+  </section>
+  <section class="card card-pad architecture-domains">
+    <h2>Architecture domains</h2>
+    <p class="muted">
+      Seven connected domains, documented through sanitized professional cases,
+      repository-backed products and clearly labelled reference designs.
+    </p>
+    <div class="domain-grid">
+      {domains.map((domain) => (
+        <a href={`?domain=${domain.key}#architecture-gallery`}>
+          <span class="icon-tile">
+            <Icon name={domain.icon} />
+          </span>
+          <h3>{domain.title}</h3>
+          <p>{domain.description}</p>
+        </a>
+      ))}
+    </div>
   </section>
   <p id="architecture-count" role="status" aria-live="polite"></p>
   <div class="dossier-grid" id="architecture-gallery">
@@ -132,6 +188,47 @@ const categories = [
   </section>
 </Layout>
 <style>
+  .architecture-domains {
+    margin-top: 24px;
+  }
+  .domain-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .domain-grid > a {
+    display: block;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: inherit;
+    text-decoration: none;
+  }
+  .domain-grid > a:hover {
+    border-color: var(--primary);
+  }
+  .domain-grid h3 {
+    margin: 10px 0 6px;
+    font-size: 16px;
+  }
+  .domain-grid p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  @media (max-width: 1080px) {
+    .domain-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 620px) {
+    .domain-grid {
+      grid-template-columns: 1fr;
+    }
+  }
   .dossier-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -175,54 +272,66 @@ const categories = [
     ),
   ];
   const mappings: Record<string, string[]> = {
-    "AWS architecture": [
+    aws: [
       "enterprise-archival-platform",
       "resilient-serverless-ingestion",
       "multi-account-landing-zone",
     ],
-    "Enterprise applications": ["enterprise-api-integration"],
-    "Distributed systems": [
-      "remote-ai-workspace",
-      "resilient-serverless-ingestion",
-    ],
-    "Backend architecture": [
+    enterprise: [
       "enterprise-api-integration",
       "remote-ai-workspace",
+      "multi-account-landing-zone",
     ],
-    "Data platforms": ["enterprise-archival-platform"],
-    "Lakehouse architecture": ["enterprise-archival-platform"],
-    "Migration & modernization": [
+    "system-design": [
+      "enterprise-api-integration",
+      "remote-ai-workspace",
+      "resilient-serverless-ingestion",
+    ],
+    backend: ["enterprise-api-integration", "remote-ai-workspace"],
+    distributed: [
+      "enterprise-api-integration",
+      "remote-ai-workspace",
+      "resilient-serverless-ingestion",
+    ],
+    data: [
+      "enterprise-archival-platform",
+      "remote-ai-workspace",
+      "resilient-serverless-ingestion",
+    ],
+    devops: ["multi-account-landing-zone", "remote-ai-workspace"],
+    modernization: [
       "enterprise-archival-platform",
       "multi-account-landing-zone",
     ],
-    "Event-driven systems": ["resilient-serverless-ingestion"],
-    "Serverless architecture": ["resilient-serverless-ingestion"],
-    "Multi-tenant SaaS": ["remote-ai-workspace"],
-    "Security architecture": [
-      "multi-account-landing-zone",
-      "remote-ai-workspace",
-    ],
-    "DevOps & platform engineering": [
-      "multi-account-landing-zone",
-      "remote-ai-workspace",
-    ],
   };
+  const applyFilter = (filter: string) => {
+    for (const card of cards)
+      card.hidden =
+        filter !== "all" &&
+        !mappings[filter]?.includes(card.dataset.architectureSlug || "");
+    for (const item of links) {
+      if (item.dataset.architectureFilter === filter)
+        item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    }
+    const count = document.querySelector("#architecture-count");
+    if (count)
+      count.textContent =
+        document.documentElement.lang === "de"
+          ? `${cards.filter((card) => !card.hidden).length} Architekturbeispiele`
+          : `${cards.filter((card) => !card.hidden).length} architecture entries`;
+  };
+  const initialDomain = new URLSearchParams(location.search).get("domain");
+  if (initialDomain && mappings[initialDomain]) applyFilter(initialDomain);
   for (const link of links)
-    link.addEventListener("click", () => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
       const filter = link.dataset.architectureFilter || "all";
-      for (const card of cards)
-        card.hidden =
-          filter !== "all" &&
-          !mappings[filter]?.includes(card.dataset.architectureSlug || "");
-      for (const item of links) {
-        if (item === link) item.setAttribute("aria-current", "true");
-        else item.removeAttribute("aria-current");
-      }
-      const count = document.querySelector("#architecture-count");
-      if (count)
-        count.textContent =
-          document.documentElement.lang === "de"
-            ? `${cards.filter((card) => !card.hidden).length} Architekturbeispiele`
-            : `${cards.filter((card) => !card.hidden).length} architecture entries`;
+      applyFilter(filter);
+      const url = new URL(location.href);
+      url.searchParams.set("domain", filter);
+      url.hash = "architecture-gallery";
+      history.replaceState(null, "", url);
+      document.querySelector("#architecture-gallery")?.scrollIntoView();
     });
 </script>

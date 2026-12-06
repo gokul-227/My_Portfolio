@@ -17,6 +17,9 @@ const projectTopics = (project: (typeof projects)[number]) => {
     topics.push("data");
   if (/Terraform|CloudFormation|Jenkins|CI\/CD|Containers/i.test(technology))
     topics.push("devops");
+  if (/Terraform|Cloudflare|Containers|Cloud Run|Docker/i.test(technology))
+    topics.push("platform");
+  if (/React|Next\.js|TypeScript/i.test(technology)) topics.push("fullstack");
   if (project.architectureImage) topics.push("design");
   if (
     /RAG|FAISS|scikit-learn/i.test(technology) ||
@@ -56,6 +59,8 @@ const topicFilters = [
   { key: "backend", label: "Backend" },
   { key: "data", label: "Data Engineering" },
   { key: "devops", label: "DevOps" },
+  { key: "platform", label: "Platform Engineering" },
+  { key: "fullstack", label: "Full Stack" },
   { key: "design", label: "System Design" },
   { key: "ai", label: "AI" },
   { key: "saas", label: "SaaS" },
@@ -109,6 +114,14 @@ const topicFilters = [
         aria-label="Search projects"
       />
     </label>
+    <label class="sort-field">
+      <span>Sort</span>
+      <select id="project-sort" aria-label="Sort projects">
+        <option value="featured">Featured order</option>
+        <option value="title">Title A–Z</option>
+        <option value="category">Professional context</option>
+      </select>
+    </label>
   </div>
   <p class="small muted">
     Technical filters reflect the recorded stack. System Design includes cases
@@ -148,8 +161,14 @@ const topicFilters = [
     </button>
   </div>
   <div class="project-grid">
-    {projects.map((p) => (
-      <div class="project-topic-wrap" data-topics={projectTopics(p)}>
+    {projects.map((p, index) => (
+      <div
+        class="project-topic-wrap"
+        data-topics={projectTopics(p)}
+        data-title={p.title.toLowerCase()}
+        data-category={p.category}
+        data-order={index}
+      >
         <ProjectCard project={p} />
       </div>
     ))}
@@ -280,6 +299,26 @@ const topicFilters = [
       "button[data-topic][aria-pressed]",
     ),
   ];
+  const sort = document.querySelector<HTMLSelectElement>("#project-sort");
+  const wrappers = [
+    ...document.querySelectorAll<HTMLElement>(".project-topic-wrap"),
+  ];
+  const collection = wrappers[0]?.parentElement;
+  function applySort() {
+    if (!sort || !collection) return;
+    const sorted = [...wrappers].sort((a, b) => {
+      const order = Number(a.dataset.order) - Number(b.dataset.order);
+      if (sort.value === "title")
+        return (a.dataset.title || "").localeCompare(b.dataset.title || "");
+      if (sort.value === "category")
+        return (
+          (a.dataset.category || "").localeCompare(b.dataset.category || "") ||
+          order
+        );
+      return order;
+    });
+    for (const wrapper of sorted) collection.appendChild(wrapper);
+  }
   const params = new URLSearchParams(location.search);
   let focus = topics.some(
     (button) => button.dataset.topic === params.get("focus"),
@@ -383,6 +422,11 @@ const topicFilters = [
         .querySelector(".project-grid")
         ?.classList.toggle("compact-catalogue", compact);
     });
+  sort?.addEventListener("change", () => {
+    applySort();
+    update();
+  });
+  applySort();
   update();
   input?.addEventListener("input", update);
   document.querySelector("#reset-projects")?.addEventListener("click", () => {
@@ -390,6 +434,8 @@ const topicFilters = [
     category = "all";
     focus = "all";
     if (input) input.value = "";
+    if (sort) sort.value = "featured";
+    applySort();
     update();
     input?.focus();
   });
@@ -408,6 +454,23 @@ const topicFilters = [
   }
   .topic-filters {
     flex-basis: 100%;
+  }
+  .sort-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .sort-field select {
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
   }
   .filter-bar {
     flex-wrap: wrap;

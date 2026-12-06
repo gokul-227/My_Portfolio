@@ -3,6 +3,8 @@ export interface ProductDossier {
   slug: string;
   name: string;
   website: string;
+  /** True when `website` is a temporary preview tunnel, not a stable domain. */
+  previewTemporary?: boolean;
   repository: string;
   repositoryVisibility: "public" | "private";
   image: string;
@@ -12,6 +14,12 @@ export interface ProductDossier {
   live: string;
   boundary: string;
   legacy: string | null;
+  imageCaption?: string;
+  architecture: {
+    nodes: { label: string; detail: string }[];
+    diagram: string;
+    boundary: string;
+  };
   sections: { title: string; paragraphs: string[]; items: string[] }[];
 }
 export const products: ProductDossier[] = [
@@ -42,6 +50,26 @@ export const products: ProductDossier[] = [
     boundary:
       "Repository implementation is broader than the anonymous public journey checked here. Authenticated collaboration, provider integrations and recovery acceptance require their own end-to-end checks.",
     legacy: null,
+    architecture: {
+      nodes: [
+        { label: "Browser application", detail: "Next.js · React" },
+        { label: "Application API", detail: "FastAPI" },
+        { label: "Domain services", detail: "Python · SQLAlchemy" },
+        {
+          label: "Private data and background work",
+          detail: "PostgreSQL · Redis · Celery",
+        },
+      ],
+      boundary:
+        "The diagram summarizes system boundaries; it is not a claim that every optional integration or realtime transport is active.",
+      diagram: `flowchart LR
+  Web[Next.js and React] --> API[FastAPI]
+  Admin[Staff console] --> API
+  API --> DB[(PostgreSQL)]
+  API --> Cache[(Redis)]
+  Worker[Celery worker and scheduler] --> DB
+  Worker --> Cache`,
+    },
     sections: [
       {
         title: "Product vision and user problem",
@@ -153,6 +181,25 @@ export const products: ProductDossier[] = [
     boundary:
       "Public availability does not establish every authenticated feature, payment provider or moderation operation as production-accepted. The inspected local source can be newer than the deployed application.",
     legacy: "/projects/followers-only/",
+    architecture: {
+      nodes: [
+        { label: "Browser application", detail: "Next.js · React" },
+        { label: "Application API", detail: "Next.js · Fastify" },
+        { label: "Domain services", detail: "TypeScript · Prisma" },
+        {
+          label: "Private data and background work",
+          detail: "PostgreSQL · PostGIS",
+        },
+      ],
+      boundary:
+        "The diagram summarizes system boundaries; it is not a claim that every optional payment or moderation provider is active.",
+      diagram: `flowchart LR
+  Web[Next.js and React] --> Discovery[Discovery API handlers]
+  Web --> Dating[Private Fastify dating service]
+  Discovery --> Geo[(PostgreSQL and PostGIS)]
+  Dating --> DatingDB[(Dating PostgreSQL)]
+  Discovery --> Media[Private media routes]`,
+    },
     sections: [
       {
         title: "Product vision and user problem",
@@ -232,6 +279,158 @@ export const products: ProductDossier[] = [
           "Validate passwordless sign-in, profile completion and joined social/dating journeys against the released revision.",
           "Complete provider and operational acceptance for private media, moderation and any future real-money lifecycle.",
           "Exercise backup restoration across both data domains and verify discovery-source freshness and provenance.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "agentic-cloud-modernization",
+    name: "Agentic Cloud Modernization",
+    website:
+      "https://metropolitan-suit-coating-hero.trycloudflare.com",
+    previewTemporary: true,
+    repository:
+      "https://github.com/gokul-227/agentic-cloud-modernization",
+    repositoryVisibility: "public",
+    image: "/images/products/agentic-cloud-modernization.webp",
+    pitch:
+      "A product and cloud-architecture review platform that reads requirements and code without running it.",
+    summary:
+      "Agentic Cloud Factory — the working product name — reviews a product across requirements, architecture, cloud, features, bugs, security, code quality, performance and cost, then proposes AWS, Azure or Google Cloud target architectures. The engineering challenge is producing useful modernization guidance from static evidence without executing customer code or inventing service claims.",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "FastAPI",
+      "Python",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "pgvector",
+      "Redis",
+      "Docker",
+      "Caddy",
+      "Cloudflare",
+    ],
+    live: "A temporary Cloudflare quick-tunnel demo returned HTTP 200 and a ready health check on 6 December 2026. The URL changes whenever the tunnel restarts, so it is a preview rather than a stable public product domain.",
+    boundary:
+      "This is a Phase 2B implementation. Provider integrations are implemented but their GitHub, Slack, Jira and Linear apps are not registered yet; WorkOS production sign-in and the Azure/GCP connectors remain unverified. Reviews run in the API process, and a queue-based worker is still a design decision. No customer, revenue, compliance or production-readiness claim is made.",
+    legacy: null,
+    imageCaption:
+      "Temporary preview captured on 6 December 2026. This is the real product surface, not a mockup.",
+    architecture: {
+      nodes: [
+        { label: "Static web application", detail: "Next.js · React · Tailwind" },
+        { label: "Control plane API", detail: "FastAPI · Python 3.14" },
+        { label: "Static review analyzers", detail: "Requirements · code · IaC" },
+        {
+          label: "Data and rate limiting",
+          detail: "PostgreSQL 16 · pgvector · Redis",
+        },
+      ],
+      boundary:
+        "The diagram shows the demo topology. Provider integrations are configurable and their marketplace apps are not registered; no customer code is built, installed or executed.",
+      diagram: `flowchart LR
+  Web[Next.js static web app] --> API[FastAPI control plane]
+  API --> DB[(PostgreSQL 16 with RLS)]
+  API --> Cache[(Redis)]
+  API --> Analyze[Static review analyzers]
+  Analyze --> Sources[Requirements, code and IaC]
+  API --> Integrations[GitHub, Slack, Jira, Linear and MCP]`,
+    },
+    sections: [
+      {
+        title: "Product vision and user problem",
+        paragraphs: [
+          "Assessment, migration planning, coding assistants, cloud cost review and feedback triage are usually separate tools. Findings become slides or tickets, and each tool has to be re-taught the same context. Agentic Cloud Modernization aims to keep the product review connected to the architecture, the modernization options and the follow-up work.",
+          "The target users are engineering leaders, cloud and software architects, platform and security engineers, and consultants who need a comparable view of a product before a modernization commitment.",
+        ],
+        items: [],
+      },
+      {
+        title: "Working name, status and public surface",
+        paragraphs: [
+          "The repository calls the product Agentic Cloud Factory while the final name and domain are still undecided. The inspected revision is Phase 2B: integrations, multi-cloud options and architecture extraction are complete, and repository intelligence is the next phase.",
+          "The public preview runs on a shared Oracle VM behind Caddy with a Cloudflare quick tunnel. That URL is temporary and rotates when the tunnel restarts, so it should not be treated as a stable product address.",
+        ],
+        items: [
+          "Authentication supports development tokens, a demo passcode and WorkOS AuthKit; the demo deployment uses the passcode mode.",
+          "The product name is configurable, so the portfolio uses the repository name and distinguishes it from a final brand.",
+        ],
+      },
+      {
+        title: "Review workflow and boundaries",
+        paragraphs: [
+          "A review can start from requirements text, a repository URL or an uploaded archive. The system maps the current architecture from compose files, Kubernetes manifests, Dockerfiles, Terraform, CloudFormation, Bicep/ARM, Pulumi and application signals, then proposes target architectures for AWS, Azure and Google Cloud with migration sequencing and relative cost options.",
+          "Customer code is read statically. It is not built, installed or executed, and environment-variable values are never stored. This is a deliberate safety boundary for a shared demo environment, not a general-purpose build service.",
+        ],
+        items: [
+          "Nine review areas: requirements, architecture, cloud, features, bugs, security, code quality, performance and cost.",
+          "Architecture extraction is deterministic; AI-generated findings are checked against those facts before they appear.",
+          "Scanning live cloud accounts is a secondary, read-only capability rather than the primary review path.",
+        ],
+      },
+      {
+        title: "Verified application architecture",
+        paragraphs: [
+          "The control plane is a FastAPI modular monolith with SQLAlchemy and Alembic migrations over PostgreSQL 16 with row-level security. Redis is used for rate limiting. The web application is a Next.js static export, served by Caddy on the demo host, with the API and MCP endpoint behind the same edge.",
+          "The demo topology is a single host. The database schema already models organizations, memberships, workspaces, projects, reviews, findings, integrations and audit events; a queue-based background worker is documented but not yet deployed.",
+        ],
+        items: [
+          "Twenty tables across eleven migrations, with organization-scoped tenancy and forced row-level security.",
+          "Versioned REST API with cursor pagination, idempotency keys, problem-details errors and request identifiers.",
+          "Report export to Markdown, HTML and JSON, plus revocable read-only share links.",
+        ],
+      },
+      {
+        title: "Deterministic validation of AI output",
+        paragraphs: [
+          "The useful part of an AI review is not a longer narrative. Model output is validated against deterministic facts: unsupported service or certification claims are removed, findings that contradict the extracted architecture are dropped or downgraded, and the remaining text is traceable to evidence.",
+          "This keeps the review honest when the source is incomplete. Areas that were not analysed are shown as unanalysed rather than receiving invented scores.",
+        ],
+        items: [
+          "A finding must connect to a source location, configuration or requirement.",
+          "Cloud recommendations map components to managed services with relative cost options rather than invented prices.",
+        ],
+      },
+      {
+        title: "Integrations and action safety",
+        paragraphs: [
+          "Findings can be delivered into the tools a team already uses: GitHub pull-request comments, Slack, Jira, Linear and an MCP server for AI assistants. The design keeps provider access and finding status explicit instead of hiding a write behind a chat response.",
+          "The integration code is present, but the provider applications are not registered yet. The portfolio therefore presents the capability as implemented and configurable, not as an accepted production integration.",
+        ],
+        items: [
+          "MCP exposes six tools for projects, reviews, findings and finding status.",
+          "GitHub review comments are opt-in and limited to new issues in changed files.",
+        ],
+      },
+      {
+        title: "Security, privacy and operational model",
+        paragraphs: [
+          "Secrets are supplied through Infisical for the interim deployment; the database stores references rather than raw credentials. Integration tokens are encrypted at rest, and the demo auth mode refuses to start without a non-default signing secret.",
+          "The shared VM deliberately disables untrusted execution. No compliance certification is claimed, and the public demo is not a production service with a service-level agreement.",
+        ],
+        items: [
+          "No customer credentials, prompts or code are written to logs.",
+          "The temporary tunnel adds an operational dependency outside the application's control.",
+        ],
+      },
+      {
+        title: "Current maturity and limitations",
+        paragraphs: [
+          "Phase 2B is a substantial implementation, but several production concerns remain open. Reviews run inside the API process; the worker and queue are design-only. WorkOS sign-in and the Azure and Google Cloud connectors need provider acceptance. There is no Terraform deployment for AWS, and the marketplace apps are unregistered.",
+          "The honest maturity statement is therefore: an inspectable, working modernization-review product with clear engineering boundaries, not a finished commercial platform.",
+        ],
+        items: [],
+      },
+      {
+        title: "Roadmap and next validation gates",
+        paragraphs: [],
+        items: [
+          "Complete Phase 3 repository intelligence and move reviews onto a durable background worker.",
+          "Register and exercise the GitHub, Slack, Jira and Linear applications against real provider accounts.",
+          "Validate WorkOS sign-in, Azure and Google Cloud connectors, and restore behavior on the deployed revision.",
+          "Choose the product name and a stable domain before any commercial positioning.",
         ],
       },
     ],

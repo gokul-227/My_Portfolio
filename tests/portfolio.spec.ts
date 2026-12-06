@@ -143,8 +143,7 @@ test("theme follows system, persists manual choice and responds to system change
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.locator('[data-nav-group="profile"] summary').click();
-  await page.locator('[data-nav-group="profile"] a[href="/about/"]').click();
+  await page.locator('.main-nav > .top-link[href="/about/"]').click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByLabel("Color theme").selectOption("system");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -158,19 +157,18 @@ test("mobile menu opens, closes with Escape and navigates", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const menu = page.locator("#menu-toggle");
+  await expect(menu).toBeVisible();
+  await menu.click();
+  await expect(menu).toHaveAttribute("aria-expanded", "true");
   await expect(
     page.getByRole("navigation", { name: "Main navigation" }),
   ).toBeVisible();
-  await menu.click();
-  await expect(menu).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Escape");
   await expect(menu).toHaveAttribute("aria-expanded", "false");
   await expect(menu).toBeFocused();
   await menu.click();
-  await page.locator('[data-nav-group="profile"] summary').click();
   await page
-    .locator('[data-nav-group="profile"]')
-    .getByRole("link", { name: "Experience", exact: true })
+    .locator(".main-nav > .top-link", { hasText: "Experience" })
     .click();
   await expect(page).toHaveURL(/\/experience\//);
   await expect(
@@ -529,37 +527,41 @@ test("eleven services have detailed pages and Engineering navigation supports ke
     ).toBeGreaterThan(150);
     await page.goto("/services/");
   }
-  const more = page.locator('[data-nav-group="engineering"] summary');
+  const more = page.locator('[data-nav-group="architecture"] summary');
   await more.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator('[data-nav-group="engineering"]')).toHaveAttribute(
+  await expect(page.locator('[data-nav-group="architecture"]')).toHaveAttribute(
     "open",
     "",
   );
-  await expect(more).toHaveText("Engineering");
   for (const label of [
-    "Architecture & Engineering",
-    "Projects",
-    "Technical Expertise",
-    "Products & ventures",
+    "All architecture",
+    "AWS architecture",
+    "Enterprise architecture",
+    "System design",
+    "Distributed systems",
+    "Backend architecture",
+    "Data architecture",
+    "DevOps & platform",
+    "Cloud modernization",
   ])
     await expect(
       page
-        .locator('[data-nav-group="engineering"]')
+        .locator('[data-nav-group="architecture"]')
         .getByRole("link", { name: label, exact: true }),
     ).toBeVisible();
   await expect(page.locator("footer nav")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(
-    page.locator('[data-nav-group="engineering"]'),
+    page.locator('[data-nav-group="architecture"]'),
   ).not.toHaveAttribute("open", "");
   await expect(more).toBeFocused();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("#menu-toggle").click();
-  await more.click();
+  await page.locator('[data-nav-group="architecture"] summary').click();
   await page
-    .locator('[data-nav-group="engineering"]')
-    .getByRole("link", { name: "Architecture & Engineering", exact: true })
+    .locator('[data-nav-group="architecture"]')
+    .getByRole("link", { name: "All architecture", exact: true })
     .click();
   await expect(page).toHaveURL(/\/architecture\//);
 });

@@ -6,12 +6,12 @@ import { products } from "../../data/products";
 
 <Layout
   title="Products"
-  description="Two independent ventures with distinct users and architectures. Explore their product decisions, implementation boundaries and current maturity."
+  description="Three independent ventures with distinct users and architectures. Explore their product decisions, implementation boundaries and current maturity."
 >
   <PageHeading
     eyebrow="Independent products"
     title="Founder engineering, from product intent to operating systems."
-    description="Two independent ventures with distinct users and architectures. Explore their product decisions, implementation boundaries and current maturity."
+    description="Three independent ventures with distinct users and architectures. Explore their product decisions, implementation boundaries and current maturity."
   />
   <div class="product-collection">
     {products.map((p) => (
@@ -39,7 +39,7 @@ import { products } from "../../data/products";
               Read the technical dossier
             </a>
             <a class="button secondary" href={p.website}>
-              Visit live product
+              {p.previewTemporary ? "Open temporary preview" : "Visit live product"}
             </a>
           </div>
         </div>
@@ -51,15 +51,16 @@ import { products } from "../../data/products";
     <p>
       Screenshots and readiness checks establish only the public surface
       observed. Repository features, external services and future work are
-      identified separately.
+      identified separately. The third venture is a Phase 2B implementation
+      with a temporary preview URL.
     </p>
   </section>
 </Layout>
 <style>
   .product-collection {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
   }
   .product-overview {
     overflow: hidden;
@@ -81,6 +82,11 @@ import { products } from "../../data/products";
   .product-pitch {
     font-weight: 600;
     color: var(--text);
+  }
+  @media (max-width: 1180px) {
+    .product-collection {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   @media (max-width: 800px) {
     .product-collection {

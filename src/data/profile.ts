@@ -241,7 +241,7 @@ export const profile = {
   initials: "GR",
   positioning: "Senior Cloud & Software Architect",
   headline:
-    "Senior Cloud & Software Engineer | AWS Solution Architect | Data Platform & Backend Engineering",
+    "Senior Cloud & Software Architect | AWS | Enterprise System Design | Backend Engineering | Platform Engineering",
   location: "Berlin, Germany",
   email: "contact@gokul-raja.com",
   phone: "+49 152 58450297",
@@ -254,7 +254,7 @@ export const profile = {
     "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0pIiHOGC-vTIy67QTeH71-SnaigieUkq32RI7SM2dOy5DcLRhO_m0Mq0ezhh77dtovt8HN7K2X",
   resume: "/resume/Gokul-Raja-Resume.pdf",
   summary:
-    "Berlin-based Senior Cloud & Software Engineer and AWS Solution Architect with experience since 2018. I take engineering from business constraints and system design through implementation, cloud infrastructure, validation and production operations across data platforms, backend integration and software products.",
+    "Berlin-based Senior Cloud & Software Architect with experience since 2018. I design, build and modernize scalable software systems — combining AWS architecture, enterprise system design, backend engineering, data platforms and platform automation.",
   about: [
     "I connect architectural intent to systems teams can build, secure and operate. That means making service boundaries, data ownership, access models and failure behavior explicit, then carrying those decisions through implementation, validation, release and operational handover. My experience since 2018 spans banking, insurance, healthcare, retail and engineering software.",
     "I work across the delivery lifecycle, from understanding the business workflow to designing service boundaries, building pipelines and APIs, validating data and automating infrastructure. I connect Python, PySpark and SQL implementation with access controls, orchestration and operating documentation so a solution remains understandable after the first release.",

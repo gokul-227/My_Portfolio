@@ -5,44 +5,53 @@ for (const prefix of ["", "/de"]) {
   test(`top-only navigation preserves active destinations on desktop and mobile ${prefix || "en"}`, async ({
     page,
   }) => {
+    const parents: Record<string, string> = {
+      about: "about",
+      experience: "experience",
+      projects: "group:projects",
+      architecture: "group:architecture",
+      skills: "skills",
+      services: "group:consulting",
+      consulting: "group:consulting",
+      products: "group:products",
+      insights: "insights",
+      education: "about",
+      certifications: "about",
+      documents: "experience",
+      creative: "about",
+    };
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 1000 });
-      for (const route of [
-        "about",
-        "experience",
-        "projects",
-        "architecture",
-        "skills",
-        "services",
-        "products",
-        "insights",
-        "education",
-        "certifications",
-        "documents",
-        "contact",
-        "creative",
-      ]) {
+      for (const [route, parent] of Object.entries(parents)) {
         await page.goto(`${prefix}/${route}/`);
         await expect(
           page.locator(
             ".profile-rail, .network-context, .workspace-section-nav",
           ),
         ).toHaveCount(0);
-        const current = page.locator(".site-header .nav-group.group-current");
-        await expect(current).toHaveCount(1);
-        await current.locator("summary").click();
-        await expect(current.locator('[aria-current="page"]')).toBeVisible();
-        await expect(current.locator('[aria-current="page"]')).toHaveAttribute(
-          "href",
-          `${prefix}/${route}/`,
+        const current = page.locator(
+          ".site-header .nav-group.group-current, .site-header .main-nav > .top-link.active",
         );
+        await expect(current).toHaveCount(1);
+        if (parent.startsWith("group:"))
+          await expect(current).toHaveAttribute(
+            "data-nav-group",
+            parent.slice(6),
+          );
+        else
+          await expect(current).toHaveAttribute(
+            "href",
+            `${prefix}/${parent}/`,
+          );
         await expect(page.locator("h1")).toHaveCount(1);
       }
       await page.goto(`${prefix}/projects/neobim-cloud-platform/`);
-      const engineering = page.locator('[data-nav-group="engineering"]');
-      await expect(engineering).toHaveClass(/group-current/);
-      await engineering.locator("summary").click();
-      await engineering.locator(`a[href="${prefix}/projects/"]`).click();
+      const projects = page.locator('[data-nav-group="projects"]');
+      await expect(projects).toHaveClass(/group-current/);
+      if (await page.locator("#menu-toggle").isVisible())
+        await page.locator("#menu-toggle").click();
+      await projects.locator("summary").click();
+      await projects.locator(`a[href="${prefix}/projects/"]`).click();
       await expect(page).toHaveURL(new RegExp(`${prefix}/projects/$`));
       await expect(page.locator("[data-project]")).toHaveCount(20);
     }
@@ -133,8 +142,10 @@ test("architecture and article category navigation select real content, and refe
   context,
 }) => {
   await page.goto("/architecture/");
-  await page.locator('[data-architecture-filter="Data platforms"]').click();
-  await expect(page.locator("[data-architecture-slug]:visible")).toHaveCount(1);
+  await page.locator('.architecture-filters [data-architecture-filter="data"], [data-architecture-filter="data"]').first().click();
+  await expect(page.locator("[data-architecture-slug]:visible")).toHaveCount(3);
+  await page.goto("/architecture/?domain=distributed");
+  await expect(page.locator("[data-architecture-slug]:visible")).toHaveCount(3);
   await page.locator('[data-architecture-filter="all"]').click();
   await expect(page.locator("[data-architecture-slug]:visible")).toHaveCount(5);
   await page.goto("/insights/");

@@ -25,6 +25,20 @@ const homeProjects = [
   "pliera-platform",
   "healthcare-application-modernization-on-aws",
 ].map((slug) => projects.find((project) => project.slug === slug)!);
+/** Map consulting offer topics to section anchors on /consulting/. */
+const consultingAnchors: Record<string, string> = {
+  "aws-architecture": "aws-architecture",
+  "cloud-migration": "cloud-migration",
+  backend: "backend-engineering",
+  "data-engineering": "data-engineering",
+  devops: "devops-platform",
+  saas: "saas-development",
+  maintenance: "cloud-maintenance",
+};
+const consultingHref = (topic: string) =>
+  consultingAnchors[topic]
+    ? `/consulting/#${consultingAnchors[topic]}`
+    : "/consulting/";
 ---
 
 <Layout
@@ -48,7 +62,7 @@ const homeProjects = [
           </span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="/services/">
+        <a href="/consulting/">
           <span class="journey-icon">
             <Icon name="cloud" illustrated={false} />
           </span>
@@ -75,7 +89,7 @@ const homeProjects = [
         </a>
         <a href="/products/">
           <span>Independent product ownership</span>
-          <strong>Two product dossiers</strong>
+          <strong>Three product dossiers</strong>
           <small>Architecture, implementation & maturity</small>
         </a>
       </section>
@@ -96,11 +110,11 @@ const homeProjects = [
           production delivery.
         </p>
         <p>
-          I am a Berlin-based Senior Cloud &amp; Software Engineer and AWS
-          Solution Architect, with professional experience since 2018. My work
-          spans enterprise cloud architecture, data platforms, backend
-          integration and product engineering across banking, insurance,
-          healthcare, retail and engineering software.
+          I am a Berlin-based Senior Cloud &amp; Software Architect with
+          professional experience since 2018. My work spans enterprise cloud
+          architecture, system design, data platforms, backend integration and
+          platform engineering across banking, insurance, healthcare, retail and
+          engineering software.
         </p>
         <p>
           I work across the full engineering lifecycle: clarify the business
@@ -493,7 +507,7 @@ const homeProjects = [
                 Explore product architecture
               </a>
               <a class="text-link product-live-link" href={product.website}>
-                Visit live product
+                {product.previewTemporary ? "Open temporary preview" : "Visit live product"}
               </a>
             </article>
           ))}
@@ -505,8 +519,8 @@ const homeProjects = [
             title="Architecture clarity. Engineering execution."
             index={6}
           />
-          <a class="text-link" href="/services/">
-            All services
+          <a class="text-link" href="/consulting/">
+            All consulting services
           </a>
         </div>
         <p>
@@ -529,7 +543,7 @@ const homeProjects = [
               ].includes(offer.topic),
             )
             .map((offer) => (
-              <a href={`/services/#offer-${offer.topic}`}>
+              <a href={consultingHref(offer.topic)}>
                 <Icon name="cloud" />
                 {offer.title}
               </a>
@@ -630,10 +644,11 @@ const homeProjects = [
 </Layout>
 
 <style>
-  .founder-grid {
+  .founder-grid,
+  .social-layout .founder-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
     margin-top: 24px;
   }
   .founder-grid article {
@@ -646,6 +661,18 @@ const homeProjects = [
   }
   .founder-grid h3 {
     margin-top: 16px;
+  }
+  @media (max-width: 1080px) {
+    .founder-grid,
+    .social-layout .founder-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 720px) {
+    .founder-grid,
+    .social-layout .founder-grid {
+      grid-template-columns: 1fr;
+    }
   }
   .architecture-proof {
     border-top: 3px solid var(--primary);
@@ -784,6 +811,13 @@ const homeProjects = [
     .founder-grid {
       grid-template-columns: 1fr;
     }
+  }
+  /* WCAG 2.2 target size: product card links stay >= 24px and spaced. */
+  article:has(> .product-live-link) > .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    margin-block: 2px;
   }
 </style>
 

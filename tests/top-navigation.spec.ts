@@ -1,37 +1,58 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
-for (const width of [360, 390, 768, 1024, 1280, 1440]) {
-  test(`categorized top navigation exposes every section at ${width}px`, async ({
+const ORDER = [
+  "home",
+  "about",
+  "experience",
+  "architecture",
+  "projects",
+  "products",
+  "skills",
+  "consulting",
+  "insights",
+];
+const GROUPS = ["architecture", "projects", "products", "consulting"];
+
+async function openMobileMenu(page: Page) {
+  const toggle = page.locator("#menu-toggle");
+  if (await toggle.isVisible()) {
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  }
+}
+
+for (const width of [320, 390, 768, 1024, 1366, 1440, 1920]) {
+  test(`primary top navigation exposes all 9 items in order at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 1000 });
     for (const prefix of ["", "/de"]) {
       await page.goto(`${prefix}/`);
-      await expect(page.locator(".nav-group")).toHaveCount(4);
-      await expect(page.locator(".nav-more")).toHaveCount(0);
-      const destinations: Record<string, string[]> = {
-        profile: ["about", "experience", "education", "resume"],
-        engineering: ["projects", "architecture", "skills", "products"],
-        resources: ["insights", "certifications", "documents", "creative"],
-        connect: ["services", "contact"],
-      };
-      for (const [group, routes] of Object.entries(destinations)) {
-        const details = page.locator(`[data-nav-group="${group}"]`);
-        await expect(details.locator("summary")).toBeVisible();
-        await details.locator("summary").click();
-        await expect(page.locator(".nav-group[open]")).toHaveCount(1);
-        for (const route of routes)
-          await expect(
-            details.locator(`a[href="${prefix}/${route}/"]`),
-          ).toBeVisible();
-        const bounds = await details
-          .locator(".nav-category-menu")
-          .boundingBox();
-        expect(bounds!.x).toBeGreaterThanOrEqual(0);
-        expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width + 1);
-      }
-      await page.mouse.click(2, 200);
-      await expect(page.locator(".nav-group[open]")).toHaveCount(0);
+      await openMobileMenu(page);
+      const items = page.locator(
+        ".main-nav > .top-link, .main-nav > .nav-group > summary",
+      );
+      await expect(items).toHaveCount(9);
+      for (let i = 0; i < 9; i++) await expect(items.nth(i)).toBeVisible();
+      const ids = await page.$$eval(
+        ".main-nav > .top-link, .main-nav > .nav-group",
+        (els) =>
+          els.map((el) =>
+            el instanceof HTMLDetailsElement
+              ? el.dataset.navGroup
+              : new URL((el as HTMLAnchorElement).href).pathname
+                  .replace(/^\/de/, "")
+                  .replace(/\//g, "") || "home",
+          ),
+      );
+      expect(ids).toEqual(ORDER);
+      await expect(
+        page.locator(`.main-nav > .top-link[href="${prefix}/"]`),
+      ).toHaveAttribute("aria-current", "page");
+      for (const id of GROUPS)
+        await expect(
+          page.locator(`[data-nav-group="${id}"] summary`),
+        ).toBeVisible();
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth + 1,
@@ -41,41 +62,64 @@ for (const width of [360, 390, 768, 1024, 1280, 1440]) {
   });
 }
 
+test("right-side actions: search, theme, resume and contact are present", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await expect(page.locator(".site-header a[href='/search/']")).toBeVisible();
+  await expect(page.locator("#theme-select")).toBeVisible();
+  await expect(page.locator(".site-header .nav-resume")).toHaveAttribute(
+    "download",
+    /\.pdf$/,
+  );
+  await page.locator(".site-header .nav-contact").click();
+  await expect(page).toHaveURL(/\/contact\/$/);
+  await expect(page.locator(".site-header .nav-contact")).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+});
+
 test("top dropdowns support keyboard entry, Escape, route state and return navigation", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
-  const summary = page.locator('[data-nav-group="engineering"] summary');
+  const summary = page.locator('[data-nav-group="architecture"] summary');
   await summary.focus();
   await page.keyboard.press("ArrowDown");
   await expect(
-    page.locator('[data-nav-group="engineering"] a').first(),
+    page.locator('[data-nav-group="architecture"] a').first(),
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(summary).toBeFocused();
   await expect(page.locator(".nav-group[open]")).toHaveCount(0);
   await page.keyboard.press("Enter");
   await page
-    .locator('[data-nav-group="engineering"] a[href="/architecture/"]')
+    .locator('[data-nav-group="architecture"] a[href^="/architecture/#"]')
     .click();
-  await expect(page.locator("h1")).toHaveText(
-    "Architecture, System Design & Engineering Decisions",
-  );
-  await expect(page.locator('[data-nav-group="engineering"]')).toHaveClass(
+  await expect(page).toHaveURL(/\/architecture\//);
+  await expect(page.locator('[data-nav-group="architecture"]')).toHaveClass(
     /group-current/,
   );
   await page.goBack();
-  await expect(page.locator("h1")).toHaveText("Gokul Raja");
+  await expect(page).toHaveURL(/\/$/);
+  await page.goForward();
+  await expect(page).toHaveURL(/\/architecture\//);
+  await page.reload();
+  await expect(page.locator('[data-nav-group="architecture"]')).toHaveClass(
+    /group-current/,
+  );
 });
 
-test("expanded mobile categories remain above their panels and header controls dismiss dropdowns", async ({
+test("expanded mobile categories remain below the header and header controls dismiss dropdowns", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.locator("#menu-toggle").click();
-  for (const id of ["profile", "engineering", "resources", "connect"]) {
+  await openMobileMenu(page);
+  for (const id of GROUPS) {
     const group = page.locator(`[data-nav-group="${id}"]`);
     await group.locator("summary").click();
     const panel = await group.locator(".nav-category-menu").boundingBox();
@@ -84,4 +128,38 @@ test("expanded mobile categories remain above their panels and header controls d
   }
   await page.locator(".language-picker").click();
   await expect(page.locator(".nav-group[open]")).toHaveCount(0);
+});
+
+const PARENTS: Array<[string, string]> = [
+  ["/about/", "/about/"],
+  ["/certifications/", "/about/"],
+  ["/education/", "/about/"],
+  ["/creative/", "/about/"],
+  ["/experience/", "/experience/"],
+  ["/documents/", "/experience/"],
+  ["/skills/", "/skills/"],
+  ["/insights/", "/insights/"],
+];
+test("every page highlights exactly one top-level parent", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  for (const [route, parent] of PARENTS) {
+    await page.goto(route);
+    const current = page.locator(
+      ".site-header .main-nav > .top-link.active, .site-header .nav-group.group-current",
+    );
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveAttribute("href", parent);
+  }
+  for (const [route, group] of [
+    ["/architecture/", "architecture"],
+    ["/projects/", "projects"],
+    ["/products/remote-ai-platform/", "products"],
+    ["/consulting/", "consulting"],
+    ["/services/", "consulting"],
+  ]) {
+    await page.goto(route);
+    const current = page.locator(".site-header .nav-group.group-current");
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveAttribute("data-nav-group", group);
+  }
 });
