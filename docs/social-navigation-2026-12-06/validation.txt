@@ -1,0 +1,5 @@
+
+> gokul-professional-portfolio@1.0.0 validate
+> node scripts/validate-build.mjs
+
+Validated 126 HTML pages, their local assets and fragment links, 35 legacy redirects, metadata, public allowlist and resume PDF.

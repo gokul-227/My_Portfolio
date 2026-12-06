@@ -29,7 +29,7 @@ const isCurrent = (href: string) =>
         aria-current={isCurrent(href) ? "page" : undefined}
       >
         <span class="sidebar-icon">
-          <Icon name={icon} />
+          <Icon name={icon} illustrated={false} />
         </span>
         {label}
         {href === "/projects/" && (

@@ -113,5 +113,8 @@
   "All articles": "Alle Beiträge",
   "Private repository · implementation described below": "Privates Repository · Implementierung nachfolgend beschrieben",
   "Source visibility rechecked on 5 December 2026. Private implementation is described without sending visitors to an inaccessible source link.": "Die Sichtbarkeit des Quellcodes wurde am 5. Dezember 2026 erneut geprüft. Private Implementierungen werden beschrieben, ohne Besucher zu einem nicht zugänglichen Quellcode-Link zu führen.",
-  "Complete project collection": "Vollständige Projektsammlung"
+  "Complete project collection": "Vollständige Projektsammlung",
+  "Profile": "Profil",
+  "Resources": "Ressourcen",
+  "Connect": "Kontakt"
 }

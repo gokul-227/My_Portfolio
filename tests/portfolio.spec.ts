@@ -159,16 +159,17 @@ test("mobile menu opens, closes with Escape and navigates", async ({
   const menu = page.locator("#menu-toggle");
   await expect(
     page.getByRole("navigation", { name: "Main navigation" }),
-  ).toBeHidden();
+  ).toBeVisible();
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Escape");
   await expect(menu).toHaveAttribute("aria-expanded", "false");
   await expect(menu).toBeFocused();
   await menu.click();
+  await page.locator('[data-nav-group="profile"] summary').click();
   await page
-    .getByRole("navigation", { name: "Main navigation" })
-    .getByRole("link", { name: "Experience" })
+    .locator('[data-nav-group="profile"]')
+    .getByRole("link", { name: "Experience", exact: true })
     .click();
   await expect(page).toHaveURL(/\/experience\//);
   await expect(
@@ -312,8 +313,12 @@ test("private project repositories are identified without sending visitors to in
     0,
   );
   await page.goto("/projects/aws-lakehouse-conversational-analytics/");
-  await expect(page.getByText("Source code is held in a private repository.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "View on GitHub" })).toHaveCount(0);
+  await expect(
+    page.getByText("Source code is held in a private repository."),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "View on GitHub" })).toHaveCount(
+    0,
+  );
 });
 
 for (const theme of ["light", "dark"] as const) {
@@ -523,19 +528,24 @@ test("eleven services have detailed pages and Engineering navigation supports ke
     ).toBeGreaterThan(150);
     await page.goto("/services/");
   }
-  const more = page.locator(".nav-more summary");
+  const more = page.locator('[data-nav-group="engineering"] summary');
   await more.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator(".nav-more")).toHaveAttribute("open", "");
+  await expect(page.locator('[data-nav-group="engineering"]')).toHaveAttribute(
+    "open",
+    "",
+  );
   await expect(more).toHaveText("Engineering");
   for (const label of [
     "Architecture & Engineering",
     "Projects",
     "Technical Expertise",
-    "Insights",
+    "Products & ventures",
   ])
     await expect(
-      page.locator(".nav-more").getByRole("link", { name: label, exact: true }),
+      page
+        .locator('[data-nav-group="engineering"]')
+        .getByRole("link", { name: label, exact: true }),
     ).toBeVisible();
   for (const label of [
     "Education",
@@ -547,13 +557,15 @@ test("eleven services have detailed pages and Engineering navigation supports ke
       page.locator("footer").getByRole("link", { name: label, exact: true }),
     ).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.locator(".nav-more")).not.toHaveAttribute("open", "");
+  await expect(
+    page.locator('[data-nav-group="engineering"]'),
+  ).not.toHaveAttribute("open", "");
   await expect(more).toBeFocused();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("#menu-toggle").click();
   await more.click();
   await page
-    .locator(".nav-more")
+    .locator('[data-nav-group="engineering"]')
     .getByRole("link", { name: "Architecture & Engineering", exact: true })
     .click();
   await expect(page).toHaveURL(/\/architecture\//);

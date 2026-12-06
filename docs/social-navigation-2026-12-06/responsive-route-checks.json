@@ -1,0 +1,5210 @@
+[
+  {
+    "route": "/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/about/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-api-integration/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-archival-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/multi-account-landing-zone/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/remote-ai-workspace/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/resilient-serverless-ingestion/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/certifications/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/contact/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/creative/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/about/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-api-integration/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-archival-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/multi-account-landing-zone/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/remote-ai-workspace/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/resilient-serverless-ingestion/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/certifications/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/contact/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/creative/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/documents/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/education/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/experience/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/metadata-driven-pipelines/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/migration-cutover/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/serverless-or-containers/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/tenant-boundaries/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/meet-date-party/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/remote-ai-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/api-system-integration/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-engineering-knowledge-chatbot/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-flat-file-archival-lakehouse/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-lakehouse-conversational-analytics/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/ciam-data-ingestion/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/csv-to-api-migration/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/data-extract-report-migration/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/database-archival-solution/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/followers-only/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthcare-application-modernization-on-aws/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthscore-card/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/history-data-migration/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/inhouse-cloud-archival-solution/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/lrl-data-ingestion/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/neobim-cloud-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/pliera-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/remote-ai-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/architecture/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/ats/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/data/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/software/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/search/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/applied-ai-data-applications/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/architecture-delivery-review/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/backend-api-engineering/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-architecture-design/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-cost-optimization/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-data-security-and-governance/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-infrastructure-automation/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/data-engineering-warehousing/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/multi-cloud-platform-advisory/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/real-time-data-processing/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/software-product-engineering/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/skills/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/documents/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/education/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/experience/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/metadata-driven-pipelines/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/migration-cutover/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/serverless-or-containers/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/tenant-boundaries/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/meet-date-party/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/remote-ai-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/api-system-integration/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-engineering-knowledge-chatbot/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-flat-file-archival-lakehouse/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-lakehouse-conversational-analytics/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/ciam-data-ingestion/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/csv-to-api-migration/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/data-extract-report-migration/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/database-archival-solution/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/followers-only/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthcare-application-modernization-on-aws/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthscore-card/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/history-data-migration/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/inhouse-cloud-archival-solution/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/lrl-data-ingestion/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/neobim-cloud-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/pliera-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/remote-ai-platform/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/architecture/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/ats/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/data/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/software/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/search/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/applied-ai-data-applications/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/architecture-delivery-review/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/backend-api-engineering/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-architecture-design/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-cost-optimization/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-data-security-and-governance/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-infrastructure-automation/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/data-engineering-warehousing/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/multi-cloud-platform-advisory/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/real-time-data-processing/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/software-product-engineering/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/skills/",
+    "width": 360,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/about/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-api-integration/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-archival-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/multi-account-landing-zone/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/remote-ai-workspace/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/resilient-serverless-ingestion/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/certifications/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/contact/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/creative/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/about/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-api-integration/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-archival-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/multi-account-landing-zone/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/remote-ai-workspace/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/resilient-serverless-ingestion/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/certifications/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/contact/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/creative/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/documents/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/education/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/experience/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/metadata-driven-pipelines/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/migration-cutover/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/serverless-or-containers/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/tenant-boundaries/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/meet-date-party/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/remote-ai-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/api-system-integration/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-engineering-knowledge-chatbot/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-flat-file-archival-lakehouse/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-lakehouse-conversational-analytics/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/ciam-data-ingestion/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/csv-to-api-migration/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/data-extract-report-migration/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/database-archival-solution/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/followers-only/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthcare-application-modernization-on-aws/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthscore-card/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/history-data-migration/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/inhouse-cloud-archival-solution/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/lrl-data-ingestion/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/neobim-cloud-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/pliera-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/remote-ai-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/architecture/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/ats/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/data/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/software/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/search/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/applied-ai-data-applications/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/architecture-delivery-review/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/backend-api-engineering/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-architecture-design/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-cost-optimization/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-data-security-and-governance/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-infrastructure-automation/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/data-engineering-warehousing/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/multi-cloud-platform-advisory/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/real-time-data-processing/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/software-product-engineering/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/skills/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/documents/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/education/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/experience/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/metadata-driven-pipelines/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/migration-cutover/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/serverless-or-containers/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/tenant-boundaries/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/meet-date-party/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/remote-ai-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/api-system-integration/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-engineering-knowledge-chatbot/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-flat-file-archival-lakehouse/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-lakehouse-conversational-analytics/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/ciam-data-ingestion/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/csv-to-api-migration/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/data-extract-report-migration/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/database-archival-solution/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/followers-only/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthcare-application-modernization-on-aws/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthscore-card/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/history-data-migration/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/inhouse-cloud-archival-solution/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/lrl-data-ingestion/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/neobim-cloud-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/pliera-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/remote-ai-platform/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/architecture/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/ats/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/data/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/software/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/search/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/applied-ai-data-applications/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/architecture-delivery-review/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/backend-api-engineering/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-architecture-design/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-cost-optimization/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-data-security-and-governance/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-infrastructure-automation/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/data-engineering-warehousing/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/multi-cloud-platform-advisory/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/real-time-data-processing/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/software-product-engineering/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/skills/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/about/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-api-integration/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-archival-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/multi-account-landing-zone/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/remote-ai-workspace/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/resilient-serverless-ingestion/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/certifications/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/contact/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/creative/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/about/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-api-integration/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-archival-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/multi-account-landing-zone/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/remote-ai-workspace/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/resilient-serverless-ingestion/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/certifications/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/contact/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/creative/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/documents/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/education/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/experience/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/metadata-driven-pipelines/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/migration-cutover/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/serverless-or-containers/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/tenant-boundaries/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/meet-date-party/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/remote-ai-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/api-system-integration/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-engineering-knowledge-chatbot/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-flat-file-archival-lakehouse/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-lakehouse-conversational-analytics/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/ciam-data-ingestion/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/csv-to-api-migration/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/data-extract-report-migration/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/database-archival-solution/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/followers-only/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthcare-application-modernization-on-aws/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthscore-card/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/history-data-migration/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/inhouse-cloud-archival-solution/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/lrl-data-ingestion/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/neobim-cloud-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/pliera-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/remote-ai-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/architecture/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/ats/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/data/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/software/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/search/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/applied-ai-data-applications/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/architecture-delivery-review/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/backend-api-engineering/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-architecture-design/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-cost-optimization/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-data-security-and-governance/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-infrastructure-automation/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/data-engineering-warehousing/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/multi-cloud-platform-advisory/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/real-time-data-processing/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/software-product-engineering/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/skills/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/documents/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/education/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/experience/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/metadata-driven-pipelines/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/migration-cutover/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/serverless-or-containers/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/tenant-boundaries/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/meet-date-party/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/remote-ai-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/api-system-integration/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-engineering-knowledge-chatbot/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-flat-file-archival-lakehouse/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-lakehouse-conversational-analytics/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/ciam-data-ingestion/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/csv-to-api-migration/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/data-extract-report-migration/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/database-archival-solution/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/followers-only/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthcare-application-modernization-on-aws/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthscore-card/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/history-data-migration/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/inhouse-cloud-archival-solution/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/lrl-data-ingestion/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/neobim-cloud-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/pliera-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/remote-ai-platform/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/architecture/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/ats/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/data/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/software/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/search/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/applied-ai-data-applications/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/architecture-delivery-review/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/backend-api-engineering/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-architecture-design/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-cost-optimization/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-data-security-and-governance/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-infrastructure-automation/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/data-engineering-warehousing/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/multi-cloud-platform-advisory/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/real-time-data-processing/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/software-product-engineering/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/skills/",
+    "width": 768,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/about/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-api-integration/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-archival-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/multi-account-landing-zone/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/remote-ai-workspace/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/resilient-serverless-ingestion/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/certifications/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/contact/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/creative/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/about/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-api-integration/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-archival-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/multi-account-landing-zone/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/remote-ai-workspace/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/resilient-serverless-ingestion/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/certifications/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/contact/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/creative/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/documents/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/education/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/experience/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/metadata-driven-pipelines/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/migration-cutover/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/serverless-or-containers/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/tenant-boundaries/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/meet-date-party/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/remote-ai-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/api-system-integration/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-engineering-knowledge-chatbot/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-flat-file-archival-lakehouse/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-lakehouse-conversational-analytics/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/ciam-data-ingestion/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/csv-to-api-migration/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/data-extract-report-migration/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/database-archival-solution/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/followers-only/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthcare-application-modernization-on-aws/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthscore-card/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/history-data-migration/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/inhouse-cloud-archival-solution/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/lrl-data-ingestion/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/neobim-cloud-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/pliera-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/remote-ai-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/architecture/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/ats/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/data/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/software/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/search/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/applied-ai-data-applications/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/architecture-delivery-review/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/backend-api-engineering/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-architecture-design/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-cost-optimization/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-data-security-and-governance/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-infrastructure-automation/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/data-engineering-warehousing/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/multi-cloud-platform-advisory/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/real-time-data-processing/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/software-product-engineering/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/skills/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/documents/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/education/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/experience/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/metadata-driven-pipelines/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/migration-cutover/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/serverless-or-containers/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/tenant-boundaries/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/meet-date-party/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/remote-ai-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/api-system-integration/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-engineering-knowledge-chatbot/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-flat-file-archival-lakehouse/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-lakehouse-conversational-analytics/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/ciam-data-ingestion/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/csv-to-api-migration/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/data-extract-report-migration/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/database-archival-solution/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/followers-only/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthcare-application-modernization-on-aws/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthscore-card/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/history-data-migration/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/inhouse-cloud-archival-solution/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/lrl-data-ingestion/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/neobim-cloud-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/pliera-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/remote-ai-platform/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/architecture/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/ats/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/data/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/software/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/search/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/applied-ai-data-applications/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/architecture-delivery-review/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/backend-api-engineering/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-architecture-design/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-cost-optimization/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-data-security-and-governance/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-infrastructure-automation/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/data-engineering-warehousing/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/multi-cloud-platform-advisory/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/real-time-data-processing/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/software-product-engineering/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/skills/",
+    "width": 1024,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/about/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-api-integration/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-archival-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/multi-account-landing-zone/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/remote-ai-workspace/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/resilient-serverless-ingestion/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/certifications/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/contact/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/creative/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/about/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-api-integration/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-archival-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/multi-account-landing-zone/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/remote-ai-workspace/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/resilient-serverless-ingestion/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/certifications/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/contact/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/creative/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/documents/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/education/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/experience/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/metadata-driven-pipelines/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/migration-cutover/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/serverless-or-containers/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/tenant-boundaries/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/meet-date-party/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/remote-ai-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/api-system-integration/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-engineering-knowledge-chatbot/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-flat-file-archival-lakehouse/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-lakehouse-conversational-analytics/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/ciam-data-ingestion/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/csv-to-api-migration/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/data-extract-report-migration/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/database-archival-solution/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/followers-only/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthcare-application-modernization-on-aws/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthscore-card/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/history-data-migration/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/inhouse-cloud-archival-solution/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/lrl-data-ingestion/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/neobim-cloud-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/pliera-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/remote-ai-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/architecture/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/ats/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/data/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/software/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/search/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/applied-ai-data-applications/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/architecture-delivery-review/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/backend-api-engineering/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-architecture-design/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-cost-optimization/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-data-security-and-governance/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-infrastructure-automation/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/data-engineering-warehousing/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/multi-cloud-platform-advisory/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/real-time-data-processing/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/software-product-engineering/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/skills/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/documents/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/education/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/experience/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/metadata-driven-pipelines/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/migration-cutover/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/serverless-or-containers/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/tenant-boundaries/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/meet-date-party/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/remote-ai-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/api-system-integration/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-engineering-knowledge-chatbot/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-flat-file-archival-lakehouse/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-lakehouse-conversational-analytics/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/ciam-data-ingestion/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/csv-to-api-migration/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/data-extract-report-migration/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/database-archival-solution/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/followers-only/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthcare-application-modernization-on-aws/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthscore-card/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/history-data-migration/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/inhouse-cloud-archival-solution/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/lrl-data-ingestion/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/neobim-cloud-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/pliera-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/remote-ai-platform/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/architecture/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/ats/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/data/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/software/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/search/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/applied-ai-data-applications/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/architecture-delivery-review/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/backend-api-engineering/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-architecture-design/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-cost-optimization/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-data-security-and-governance/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-infrastructure-automation/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/data-engineering-warehousing/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/multi-cloud-platform-advisory/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/real-time-data-processing/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/software-product-engineering/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/skills/",
+    "width": 1280,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/about/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-api-integration/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/enterprise-archival-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/multi-account-landing-zone/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/remote-ai-workspace/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/architecture/resilient-serverless-ingestion/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/certifications/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/contact/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/creative/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/about/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-api-integration/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/enterprise-archival-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/multi-account-landing-zone/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/remote-ai-workspace/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/architecture/resilient-serverless-ingestion/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/certifications/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/contact/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/creative/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/documents/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/education/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/experience/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/metadata-driven-pipelines/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/migration-cutover/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/serverless-or-containers/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/insights/tenant-boundaries/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/meet-date-party/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/products/remote-ai-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/api-system-integration/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-engineering-knowledge-chatbot/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-flat-file-archival-lakehouse/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-lakehouse-conversational-analytics/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/ciam-data-ingestion/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/csv-to-api-migration/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/data-extract-report-migration/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/database-archival-solution/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/followers-only/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthcare-application-modernization-on-aws/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/healthscore-card/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/history-data-migration/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/inhouse-cloud-archival-solution/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/lrl-data-ingestion/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/neobim-cloud-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/pliera-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/projects/remote-ai-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/architecture/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/ats/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/data/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/resume/software/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/search/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/applied-ai-data-applications/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/architecture-delivery-review/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/backend-api-engineering/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-architecture-design/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-cost-optimization/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-data-security-and-governance/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/cloud-infrastructure-automation/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/data-engineering-warehousing/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/multi-cloud-platform-advisory/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/real-time-data-processing/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/services/software-product-engineering/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/de/skills/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/documents/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/education/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/experience/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/metadata-driven-pipelines/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/migration-cutover/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/serverless-or-containers/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/insights/tenant-boundaries/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/meet-date-party/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/products/remote-ai-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/api-system-integration/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-data-anamoly-intelligence-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-engineering-knowledge-chatbot/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-flat-file-archival-lakehouse/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-lakehouse-conversational-analytics/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-multidb-archival-governance-lakehouse/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/aws-rdbms-archival-governance-lakehouse/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/ciam-data-ingestion/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/csv-to-api-migration/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/data-extract-report-migration/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/database-archival-solution/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/followers-only/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthcare-application-modernization-on-aws/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/healthscore-card/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/history-data-migration/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/inhouse-cloud-archival-solution/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/lrl-data-ingestion/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/neobim-cloud-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/pliera-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/projects/remote-ai-platform/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/architecture/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/ats/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/data/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/resume/software/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/search/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/applied-ai-data-applications/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/architecture-delivery-review/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/backend-api-engineering/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-architecture-design/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-cost-optimization/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-data-security-and-governance/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/cloud-infrastructure-automation/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/data-engineering-warehousing/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/multi-cloud-platform-advisory/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/real-time-data-processing/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/services/software-product-engineering/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  },
+  {
+    "route": "/skills/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "headings": 1
+  }
+]

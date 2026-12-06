@@ -1,28 +1,11 @@
 ---
 import Icon from "./Icon.astro";
 import { profile } from "../data/profile";
+import { navigationCategories } from "../data/navigation";
 const path = Astro.url.pathname;
 const languagePath = path === "/404/" ? "/404.html" : path;
-const links = [
-  ["/", "Home", "home"],
-  ["/about/", "About", "user"],
-  ["/experience/", "Experience", "briefcase"],
-  ["/projects/", "Projects", "layers"],
-  ["/services/", "Services", "cloud"],
-  ["/architecture/", "Architecture", "layers"],
-];
-const moreLinks = [
-  ["/creative/", "Creative", "palette"],
-  ["/architecture/", "Architecture & Engineering", "cloud"],
-  ["/projects/", "Projects", "layers"],
-  ["/products/", "Products & ventures", "layers"],
-  ["/skills/", "Technical Expertise", "code"],
-  ["/insights/", "Insights", "document"],
-  ["/education/", "Education", "education"],
-  ["/certifications/", "Certifications", "shield"],
-  ["/documents/", "Documents", "document"],
-  ["/contact/", "Contact", "mail"],
-];
+const isCurrent = (href: string) =>
+  href === "/" ? path === "/" : href.startsWith("/") && path.startsWith(href);
 ---
 
 <header class="site-header">
@@ -56,47 +39,64 @@ const moreLinks = [
       </button>
     </form>
     <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
-      {links.map(([href, label, icon]) => (
-        <a
-          href={href}
-          class:list={{
-            active: href === "/" ? path === "/" : path.startsWith(href),
-          }}
-          aria-current={
-            (href === "/" ? path === "/" : path.startsWith(href))
-              ? "page"
-              : undefined
-          }
+      <a
+        href="/"
+        class:list={["top-home", { active: path === "/" }]}
+        aria-current={path === "/" ? "page" : undefined}
+      >
+        <Icon name="home" size={24} illustrated={false} />
+        <span>Home</span>
+      </a>
+      {navigationCategories.map((group) => (
+        <details
+          class:list={[
+            "nav-group",
+            { "group-current": group.links.some(([href]) => isCurrent(href)) },
+          ]}
+          data-nav-group={group.id}
+          name="portfolio-top-navigation"
         >
-          <Icon name={icon} size={19} />
-          <span>{label}</span>
-        </a>
+          <summary aria-controls={`top-menu-${group.id}`}>
+            <Icon name={group.icon} size={24} illustrated={false} />
+            <span>
+              {group.label}
+              <svg
+                class="nav-chevron"
+                width="10"
+                height="10"
+                viewBox="0 0 12 12"
+                aria-hidden="true"
+              >
+                <path
+                  d="m2 4 4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                />
+              </svg>
+            </span>
+          </summary>
+          <div class="nav-category-menu" id={`top-menu-${group.id}`}>
+            <p class="nav-category-heading">{group.label}</p>
+            {group.links.map(([href, label, icon]) => (
+              <a
+                href={href}
+                aria-current={isCurrent(href) ? "page" : undefined}
+              >
+                <span class="nav-link-icon">
+                  <Icon name={icon} size={23} illustrated={false} />
+                </span>
+                <span>{label}</span>
+                {href.startsWith("https:") && (
+                  <Icon name="external" size={13} illustrated={false} />
+                )}
+              </a>
+            ))}
+          </div>
+        </details>
       ))}
-      <details class="nav-more">
-        <summary>
-          <Icon name="menu" size={20} />
-          <span>Engineering</span>
-        </summary>
-        <div class="nav-more-menu">
-          {moreLinks.map(([href, label, icon]) => (
-            <a
-              href={href}
-              aria-current={path.startsWith(href) ? "page" : undefined}
-            >
-              <Icon name={icon} size={18} />
-              {label}
-            </a>
-          ))}
-        </div>
-      </details>
     </nav>
     <div class="nav-actions">
-      <a class="header-social" href={profile.linkedin} aria-label="LinkedIn">
-        <Icon name="linkedin" size={19} />
-      </a>
-      <a class="header-social" href={profile.github} aria-label="GitHub">
-        <Icon name="github" size={19} />
-      </a>
       <a
         class="header-avatar"
         href="/about/"
@@ -194,7 +194,35 @@ const moreLinks = [
   window.addEventListener("storage", () => apply(preference()));
   const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
   const nav = document.querySelector<HTMLElement>("#main-navigation");
-  const more = document.querySelector<HTMLDetailsElement>(".nav-more");
+  const groups = [
+    ...document.querySelectorAll<HTMLDetailsElement>(".nav-group"),
+  ];
+  function closeGroups(except?: HTMLDetailsElement) {
+    for (const group of groups) if (group !== except) group.open = false;
+  }
+  for (const group of groups) {
+    group.addEventListener("toggle", () => {
+      if (group.open) closeGroups(group);
+    });
+    group.addEventListener("focusout", (event) => {
+      if (
+        event.relatedTarget instanceof Node &&
+        !group.contains(event.relatedTarget)
+      )
+        group.open = false;
+    });
+    group.querySelector("summary")?.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        closeGroups(group);
+        group.open = true;
+        const links = [
+          ...group.querySelectorAll<HTMLAnchorElement>(".nav-category-menu a"),
+        ];
+        (event.key === "ArrowDown" ? links[0] : links.at(-1))?.focus();
+      }
+    });
+  }
   function closeMenu() {
     toggle?.setAttribute("aria-expanded", "false");
     toggle?.setAttribute(
@@ -202,7 +230,7 @@ const moreLinks = [
       german ? "Navigation öffnen" : "Open navigation",
     );
     nav?.classList.remove("is-open");
-    if (more) more.open = false;
+    closeGroups();
   }
   toggle?.addEventListener("click", () => {
     const open = toggle.getAttribute("aria-expanded") !== "true";
@@ -220,9 +248,12 @@ const moreLinks = [
     nav?.classList.toggle("is-open", open);
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && more?.open) {
-      more.open = false;
-      more.querySelector<HTMLElement>("summary")?.focus();
+    const openGroup = groups.find((group) => group.open);
+    if (e.key === "Escape" && openGroup) {
+      e.preventDefault();
+      openGroup.open = false;
+      openGroup.querySelector<HTMLElement>("summary")?.focus();
+      return;
     }
     if (
       e.key === "Escape" &&
@@ -233,6 +264,11 @@ const moreLinks = [
     }
   });
   document.addEventListener("click", (e) => {
+    if (e.target instanceof Node) {
+      const target = e.target;
+      for (const group of groups)
+        if (group.open && !group.contains(target)) group.open = false;
+    }
     if (
       e.target instanceof Node &&
       !document.querySelector(".site-header")?.contains(e.target)

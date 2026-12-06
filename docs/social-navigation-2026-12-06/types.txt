@@ -1,0 +1,11 @@
+
+> gokul-professional-portfolio@1.0.0 typecheck
+> astro check
+
+13:20:03 [types] Generated 23ms
+13:20:03 [check] Getting diagnostics for Astro files in /Users/gokulr/Developer/GitHub/My_Portfolio...
+Result (88 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+

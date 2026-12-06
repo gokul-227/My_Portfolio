@@ -1,5 +1,5 @@
 ---
-import { illustrationAssets } from "../data/illustrationAssets";
+import Icon from "./Icon.astro";
 interface Props {
   title: string;
   level?: 2 | 3;
@@ -21,7 +21,15 @@ const key = /secur|access|govern|risk|valid|test/i.test(title)
             : /ai|intelligen|decision/i.test(title)
               ? "brain"
               : ["desktop", "cloud", "chart", "shield"][index % 4];
-const image = illustrationAssets[key as keyof typeof illustrationAssets];
+const icon =
+  (
+    {
+      chart: "database",
+      books: "education",
+      desktop: "layers",
+      brain: "spark",
+    } as Record<string, string>
+  )[key] || key;
 const Tag = level === 3 ? "h3" : "h2";
 ---
 
@@ -32,7 +40,7 @@ const Tag = level === 3 ? "h3" : "h2";
   ]}
 >
   <span class="chapter-art" aria-hidden="true">
-    <img src={image.src} width="64" height="64" alt="" loading="lazy" />
+    <Icon name={icon} size={22} illustrated={false} />
   </span>
   <Tag>{title}</Tag>
 </div>
