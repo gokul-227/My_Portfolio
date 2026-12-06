@@ -25,3 +25,12 @@ The user explicitly authorized publishing to the existing site. The verified red
 The supplied original CV remains byte-identical; three supplementary focused profiles are available from the resume page. Existing case studies, original credentials and URLs remain. Owner facts/enterprise metric provenance are not independently certified by this release. Real mail delivery, private document issuance and external product-provider acceptance were not rerun or represented as accepted.
 
 The local pre-release 504-page visual matrix, screenshots and review sheets remain under browser-audit/ and review/. Fresh live screenshots and CI evidence are under release/. Rollback remains isolated to the modern Hosting site as documented in DEPLOYMENT_GUIDE.md.
+
+## Redeployment verification — 6 December 2026
+
+- Redeployed the verified production build from the working tree at `36f6139` (source code `878fd72`) with Firebase CLI 15.12.0 to the isolated site `gokul-raja-com` only; 257 files uploaded and release finalised.
+- Custom-domain comparison: all **126** HTML outputs (63 English, 63 German) matched the verified local build byte-for-byte by SHA-256.
+- The representative-artifact verifier passed: 27 EN/DE artifacts plus expected HTML security headers.
+- Live checks on https://gokul-raja.com: `/`, `/de/`, `/projects/`, `/architecture/`, `/services/`, `/insights/`, `/products/`, `/resume/`, `/contact/` and `/search/` returned 200; `about-cloud.html` returned 301 to `/about/`; resume PDF, sitemap and robots returned 200; CSP, HSTS and `nosniff` headers present.
+- Live browser smoke test: English desktop at 1440 px in light mode and German mobile at 390 px in dark mode — no console errors, no horizontal overflow, one top navigation, redesigned profile cover rendered.
+- No source change was required for this deployment; no product repository, legacy Hosting site, credential or provider setting was touched.
