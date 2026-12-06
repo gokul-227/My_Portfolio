@@ -65,7 +65,7 @@
   },
   {
     "organization": "NatWest Group, Bangalore, India (Payroll: MaxCurve, Bangalore)",
-    "role": "AWS Data Engineer",
+    "role": "Senior Cloud Solution Architect",
     "dates": "APR 2025 – MAR 2026",
     "location": "Bangalore, India",
     "summary": "Built a next-gen AWS-based archival platform replacing Informatica ILM, automating data archiving, validation, and purging across on-prem RDBMS using metadata-driven Glue, Airflow, and Iceberg workflows.",
