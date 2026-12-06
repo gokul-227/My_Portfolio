@@ -1,0 +1,1 @@
+Published 24 representative EN/DE artifacts match verified bytes; HTML security headers match expected values. Apps Script delivery and private import require separate runtime verification.

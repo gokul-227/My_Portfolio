@@ -1,0 +1,30 @@
+[
+  {
+    "width": 390,
+    "language": "en",
+    "url": "https://gokul-raja.com/architecture/",
+    "heading": "Architecture, System Design & Engineering Decisions",
+    "passed": true
+  },
+  {
+    "width": 390,
+    "language": "de",
+    "url": "https://gokul-raja.com/de/architecture/",
+    "heading": "Architektur, Systemdesign & Engineering-Entscheidungen",
+    "passed": true
+  },
+  {
+    "width": 1440,
+    "language": "en",
+    "url": "https://gokul-raja.com/architecture/",
+    "heading": "Architecture, System Design & Engineering Decisions",
+    "passed": true
+  },
+  {
+    "width": 1440,
+    "language": "de",
+    "url": "https://gokul-raja.com/de/architecture/",
+    "heading": "Architektur, Systemdesign & Engineering-Entscheidungen",
+    "passed": true
+  }
+]
