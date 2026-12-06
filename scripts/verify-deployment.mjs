@@ -24,7 +24,7 @@ const selected = new Set([
   "de/contact/index.html",
   "sitemap-de.xml",
 ]);
-for (const section of ["architecture", "products", "insights", "search"]) {
+for (const section of ["services", "portfolio", "ventures", "skills", "certifications", "contact", "insights", "search"]) {
   const index = `${section}/index.html`;
   if (!inventory.includes(index))
     throw Error(`Missing expected release section: ${index}`);
