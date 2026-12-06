@@ -1,0 +1,15 @@
+# Gokul Raja
+
+> Senior Cloud Solution Architect based in Berlin, Germany. AWS-certified (Solutions Architect, Data Engineer, Developer) with Microsoft Azure certifications. Designs and builds cloud platforms, data pipelines, backend systems and DevOps/platform automation across AWS, Google Cloud and Azure. Founder of Remote AI Platform, Meet-Date-Party and Agentic Cloud Factory. Open to senior roles across Europe and consulting engagements.
+
+## Pages
+- [Home](https://gokul-raja.com/): profile overview
+- [About](https://gokul-raja.com/about/): background and working approach
+- [Experience](https://gokul-raja.com/experience/): career history since 2018
+- [Services](https://gokul-raja.com/services/): cloud architecture, migration, data engineering, DevOps and platform engineering services
+- [Portfolio](https://gokul-raja.com/portfolio/): enterprise and personal projects
+- [Ventures](https://gokul-raja.com/ventures/): founded products
+- [Skills](https://gokul-raja.com/skills/): AWS, GCP, Azure, data, backend, DevOps and AI skills
+- [Certifications](https://gokul-raja.com/certifications/): AWS and Azure certificates
+- [Contact](https://gokul-raja.com/contact/): call, email or book a meeting
+- [German version](https://gokul-raja.com/de/)

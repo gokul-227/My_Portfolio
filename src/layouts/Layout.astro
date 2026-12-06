@@ -1,5 +1,6 @@
 ---
 import Navigation from "../components/Navigation.astro";
+import { awsCredentials } from "../data/certifications";
 import { profile } from "../data/profile";
 import "../styles/site.css";
 interface Props {
@@ -149,8 +150,34 @@ const canonical = new URL(
       set:html={JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Person",
+        "@id": "https://gokul-raja.com/#person",
         name: profile.name,
-        jobTitle: profile.headline,
+        jobTitle: "Senior Cloud Solution Architect",
+        description: profile.summary,
+        email: `mailto:${profile.email}`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Berlin",
+          addressCountry: "DE",
+        },
+        hasOccupation: [
+          "Cloud Solution Architect",
+          "AWS Solutions Architect",
+          "Data Engineer",
+          "DevOps Engineer",
+          "Platform Engineer",
+          "Backend Engineer",
+        ].map((name) => ({
+          "@type": "Occupation",
+          name,
+          occupationLocation: { "@type": "Country", name: "Germany" },
+        })),
+        hasCredential: awsCredentials.map((c) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: c.title,
+          credentialCategory: "certification",
+          recognizedBy: { "@type": "Organization", name: "Amazon Web Services" },
+        })),
         url: "https://gokul-raja.com/",
         image: "https://gokul-raja.com/images/gokul-raja.webp",
         sameAs: [
@@ -161,7 +188,15 @@ const canonical = new URL(
         ],
         knowsAbout: [
           "Cloud Architecture",
+          "Cloud Solution Architecture",
           "AWS",
+          "Amazon Web Services",
+          "Google Cloud Platform (GCP)",
+          "Microsoft Azure",
+          "Data Analytics",
+          "Kubernetes",
+          "CI/CD",
+          "Generative AI",
           "Enterprise System Design",
           "Distributed Systems",
           "Backend Engineering",
@@ -176,6 +211,18 @@ const canonical = new URL(
           "PySpark",
           "Terraform",
         ],
+      })}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Gokul Raja",
+        alternateName: "Gokul Raja, Cloud Solution Architect",
+        url: "https://gokul-raja.com/",
+        inLanguage: ["en", "de"],
+        publisher: { "@id": "https://gokul-raja.com/#person" },
       })}
     />
   </head>
