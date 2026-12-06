@@ -17,6 +17,22 @@ import { companies } from "../data/companies";
     title="Platform engineering. Enterprise delivery."
     description="From healthcare claims migration to governed AWS archival and connected engineering platforms: the systems I built, the decisions I worked through and the delivery responsibilities behind each role."
   />
+  <section class="card card-pad top-content-index">
+    <h2>Career journey</h2>
+    <nav aria-label="Experience organizations" class="career-jump-links">
+      {experience.map((e) => (
+        <a href={`#${e.slug}`}>
+          <img
+            src={companies[e.companyKey].logo}
+            width="28"
+            height="28"
+            alt=""
+          />
+          <span>{companies[e.companyKey].name}</span>
+        </a>
+      ))}
+    </nav>
+  </section>
   <div class="content-grid experience-layout">
     <div class="timeline">
       <section class="card card-pad prose">
@@ -233,22 +249,6 @@ import { companies } from "../data/companies";
       })}
     </div>
     <aside class="stack experience-sidebar">
-      <section class="card card-pad">
-        <h2>Career journey</h2>
-        <nav aria-label="Experience organizations" class="career-jump-links">
-          {experience.map((e) => (
-            <a href={`#${e.slug}`}>
-              <img
-                src={companies[e.companyKey].logo}
-                width="28"
-                height="28"
-                alt=""
-              />
-              <span>{companies[e.companyKey].name}</span>
-            </a>
-          ))}
-        </nav>
-      </section>
       <section class="card card-pad">
         <span class="icon-tile">
           <Icon name="briefcase" />

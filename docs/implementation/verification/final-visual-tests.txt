@@ -1,0 +1,11 @@
+
+Running 2 tests using 2 workers
+
+(node:34569) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34570) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 tests/workspace-visuals.spec.ts:4:3 › workspace headings, covers and filter controls stay readable at 390px (1.7s)
+  ✓  1 tests/workspace-visuals.spec.ts:4:3 › workspace headings, covers and filter controls stay readable at 1440px (1.7s)
+
+  2 passed (2.1s)

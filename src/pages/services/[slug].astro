@@ -152,6 +152,66 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
           ))}
         </div>
       </section>
+      <section
+        class="card card-pad service-faq"
+        aria-labelledby="service-faq-heading"
+      >
+        <h2 id="service-faq-heading">Common engagement questions</h2>
+        <details>
+          <summary>
+            Is this an assessment or an implementation engagement?
+          </summary>
+          <p>
+            We agree the work package before delivery begins. A review produces
+            findings, decisions and recommendations; implementation adds agreed
+            changes and validation. Ongoing support needs its own scope,
+            responsibilities and availability agreement.
+          </p>
+        </details>
+        <details>
+          <summary>How are pricing and timelines agreed?</summary>
+          <p>
+            Share the objective, current system and delivery constraints first.
+            Scope, fees, milestones and acceptance criteria are agreed for the
+            actual work package. This page does not promise a fixed completion
+            date, guaranteed savings or a particular performance result.
+          </p>
+        </details>
+        <details>
+          <summary>What should I prepare for the first conversation?</summary>
+          <p>
+            A high-level description is enough to start. For this service, these
+            inputs help identify the next useful step:
+          </p>
+          <ul>
+            {insight.discoveryInputs.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <p>
+            Use sanitized descriptions initially. Do not send passwords,
+            credentials, customer records or confidential source code with an
+            inquiry.
+          </p>
+        </details>
+        <details>
+          <summary>What will my team receive at handover?</summary>
+          <p>
+            The handover is checked against the agreed acceptance criteria. The
+            proposed package for this service includes:
+          </p>
+          <ul>
+            {insight.handover.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <p>
+            Remaining risks, unresolved decisions and operating responsibilities
+            are recorded so the receiving team can review and maintain the
+            result.
+          </p>
+        </details>
+      </section>
       <section class="card card-pad service-discovery-cta">
         <ChapterHeading
           title="Bring the objective. We can define the next step."
@@ -213,6 +273,23 @@ const inquiry = `mailto:${profile.email}?subject=${encodeURIComponent(s.title + 
   </div>
 </Layout>
 <style>
+  .service-faq details {
+    border-top: 1px solid var(--line);
+    padding: 8px 0;
+  }
+  .service-faq summary {
+    min-height: 44px;
+    padding: 10px 0;
+    cursor: pointer;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+  .service-faq details > p,
+  .service-faq details > ul {
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
   .service-page-nav {
     display: flex;
     flex-wrap: wrap;

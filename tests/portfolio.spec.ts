@@ -143,7 +143,8 @@ test("theme follows system, persists manual choice and responds to system change
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.locator('.sidebar-links a[href="/about/"]').click();
+  await page.locator('[data-nav-group="profile"] summary').click();
+  await page.locator('[data-nav-group="profile"] a[href="/about/"]').click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByLabel("Color theme").selectOption("system");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -455,7 +456,7 @@ test("profile identity and current professional summary remain visible on the ho
   );
   const hero = page.locator(".executive-hero");
   await expect(
-    hero.getByText("Senior Cloud & Software Engineer", { exact: true }),
+    hero.getByText("Senior Cloud & Software Architect", { exact: true }),
   ).toBeVisible();
   await expect(hero.getByText("Gokul Raja", { exact: true })).toBeVisible();
   await expect(
@@ -547,15 +548,7 @@ test("eleven services have detailed pages and Engineering navigation supports ke
         .locator('[data-nav-group="engineering"]')
         .getByRole("link", { name: label, exact: true }),
     ).toBeVisible();
-  for (const label of [
-    "Education",
-    "Certifications",
-    "Documents",
-    "Creative work",
-  ])
-    await expect(
-      page.locator("footer").getByRole("link", { name: label, exact: true }),
-    ).toBeVisible();
+  await expect(page.locator("footer nav")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(
     page.locator('[data-nav-group="engineering"]'),

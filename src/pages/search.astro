@@ -1,6 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
+const suggestedTopics = [
+  { label: "AWS architecture", query: "AWS" },
+  { label: "Cloud migration", query: "migration" },
+  { label: "Backend APIs", query: "API" },
+  { label: "Data platforms", query: "data" },
+  { label: "System design", query: "architecture" },
+];
 ---
 
 <Layout
@@ -37,12 +44,24 @@ import PageHeading from "../components/PageHeading.astro";
           <option value="insights">Engineering insights</option>
           <option value="experience">Experience</option>
           <option value="skills">Technical expertise</option>
+          <option value="certifications">Certifications</option>
         </select>
         <button class="button primary" type="submit">
           Search
         </button>
       </div>
     </form>
+    <section
+      class="search-suggestions"
+      aria-labelledby="search-suggestions-heading"
+    >
+      <h2 id="search-suggestions-heading">Suggested searches</h2>
+      <div class="search-topic-links">
+        {suggestedTopics.map(({ label, query }) => (
+          <a href={`/search/?q=${encodeURIComponent(query)}`}>{label}</a>
+        ))}
+      </div>
+    </section>
     <p id="search-status" role="status" aria-live="polite">
       Enter a topic to search published portfolio pages.
     </p>
@@ -172,6 +191,7 @@ import PageHeading from "../components/PageHeading.astro";
             insights: "Engineering-Beiträge",
             experience: "Berufserfahrung",
             skills: "Fachkompetenzen",
+            certifications: "Zertifizierungen",
           }
         : {
             projects: "Projects",
@@ -181,6 +201,7 @@ import PageHeading from "../components/PageHeading.astro";
             insights: "Engineering insights",
             experience: "Experience",
             skills: "Technical expertise",
+            certifications: "Certifications",
           };
       for (const { e } of found) {
         let group = groups.get(e.category);
@@ -229,6 +250,35 @@ import PageHeading from "../components/PageHeading.astro";
   .search-panel {
     max-width: 1000px;
     margin: auto;
+  }
+  .search-suggestions {
+    margin: 0 0 24px;
+  }
+  .search-suggestions h2 {
+    margin: 0 0 10px;
+    font-size: 15px;
+  }
+  .search-topic-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .search-topic-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface-alt);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .search-topic-links a:hover {
+    background: var(--soft);
+    color: var(--primary);
   }
   .search-controls {
     display: flex;

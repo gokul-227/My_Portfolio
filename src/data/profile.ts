@@ -239,6 +239,7 @@ export const services = [
 export const profile = {
   name: "Gokul Raja",
   initials: "GR",
+  positioning: "Senior Cloud & Software Architect",
   headline:
     "Senior Cloud & Software Engineer | AWS Solution Architect | Data Platform & Backend Engineering",
   location: "Berlin, Germany",

@@ -1,0 +1,30 @@
+{
+  "original_unchanged": true,
+  "original_sha256": "f1ca30f6ab072ff169941dd85c6ba4abee8d57689d6722b8fc3375d0087abcd6",
+  "profiles": {
+    "architecture": {
+      "bytes": 155076,
+      "sha256": "a4428a0340acdad022658ba520254466f83f114c34ebfbe370dc0055801a7db8",
+      "text_characters": 6737,
+      "selectable_text": true,
+      "pages": 3,
+      "tagged": true
+    },
+    "software": {
+      "bytes": 154790,
+      "sha256": "ee2f752472cc3bf55153f0941fe58f29d31de2b0b7f87e2d72e46d05ebb3494d",
+      "text_characters": 6706,
+      "selectable_text": true,
+      "pages": 3,
+      "tagged": true
+    },
+    "data": {
+      "bytes": 154391,
+      "sha256": "72804031caadb6e99bbb4ce2d497869c79b3ff83a6e5b41fa49f7c3fc68930c0",
+      "text_characters": 6705,
+      "selectable_text": true,
+      "pages": 3,
+      "tagged": true
+    }
+  }
+}

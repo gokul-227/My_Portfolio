@@ -6,8 +6,6 @@ import { awsCredentials } from "../data/certifications";
 import architectureCases from "../data/architecture.json";
 import ChapterHeading from "../components/ChapterHeading.astro";
 import Layout from "../layouts/Layout.astro";
-import ProfileCard from "../components/ProfileCard.astro";
-import NetworkContext from "../components/NetworkContext.astro";
 import SocialProfileHeader from "../components/SocialProfileHeader.astro";
 import { insights } from "../data/insights";
 import { products } from "../data/products";
@@ -30,13 +28,57 @@ const homeProjects = [
 ---
 
 <Layout
-  title="Senior Cloud & Software Engineer | Software & AWS Architecture"
+  title="Senior Cloud & Software Architect | AWS & Enterprise Engineering"
   wide
 >
   <div class="social-layout">
-    <ProfileCard />
     <div class="social-main">
       <SocialProfileHeader />
+      <nav
+        class="workspace-journeys"
+        aria-label="Choose your professional journey"
+      >
+        <a href="/resume/">
+          <span class="journey-icon">
+            <Icon name="briefcase" illustrated={false} />
+          </span>
+          <span>
+            <strong>For hiring teams</strong>
+            <small>Experience, credentials & resume</small>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/services/">
+          <span class="journey-icon">
+            <Icon name="cloud" illustrated={false} />
+          </span>
+          <span>
+            <strong>For businesses & founders</strong>
+            <small>Architecture, implementation & consulting</small>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </nav>
+      <section
+        class="card workspace-proof"
+        aria-label="Featured engineering evidence"
+      >
+        <a href="/projects/inhouse-cloud-archival-solution/">
+          <span>Enterprise AWS delivery</span>
+          <strong>2–3 TB daily</strong>
+          <small>Reported archival processing · NatWest</small>
+        </a>
+        <a href="/projects/neobim-cloud-platform/">
+          <span>Cloud platform engineering</span>
+          <strong>neoBIM & PLIERA</strong>
+          <small>Service boundaries, identity & infrastructure</small>
+        </a>
+        <a href="/products/">
+          <span>Independent product ownership</span>
+          <strong>Two product dossiers</strong>
+          <small>Architecture, implementation & maturity</small>
+        </a>
+      </section>
       <section class="card social-about" id="overview">
         <div class="section-bar">
           <ChapterHeading
@@ -584,7 +626,6 @@ const homeProjects = [
         </div>
       </section>
     </div>
-    <NetworkContext />
   </div>
 </Layout>
 

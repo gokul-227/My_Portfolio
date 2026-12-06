@@ -2,53 +2,50 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 for (const prefix of ["", "/de"]) {
-  test(`professional shell preserves active navigation and mobile context ${prefix || "en"}`, async ({
+  test(`top-only navigation preserves active destinations on desktop and mobile ${prefix || "en"}`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1440, height: 1000 });
-    for (const route of [
-      "about",
-      "experience",
-      "projects",
-      "architecture",
-      "skills",
-      "services",
-      "products",
-      "insights",
-      "education",
-      "certifications",
-      "documents",
-      "contact",
-      "creative",
-    ]) {
-      await page.goto(`${prefix}/${route}/`);
-      const rail = page.locator(".profile-rail");
-      await expect(rail).toBeVisible();
-      await expect(rail.locator('[aria-current="page"]')).toHaveCount(1);
-      await expect(rail.locator('[aria-current="page"]')).toHaveAttribute(
-        "href",
-        `${prefix}/${route}/`,
-      );
-      await expect(page.locator("h1")).toHaveCount(1);
-      await expect(page.locator(".network-context")).toHaveAttribute(
-        "open",
-        "",
-      );
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 1000 });
+      for (const route of [
+        "about",
+        "experience",
+        "projects",
+        "architecture",
+        "skills",
+        "services",
+        "products",
+        "insights",
+        "education",
+        "certifications",
+        "documents",
+        "contact",
+        "creative",
+      ]) {
+        await page.goto(`${prefix}/${route}/`);
+        await expect(
+          page.locator(
+            ".profile-rail, .network-context, .workspace-section-nav",
+          ),
+        ).toHaveCount(0);
+        const current = page.locator(".site-header .nav-group.group-current");
+        await expect(current).toHaveCount(1);
+        await current.locator("summary").click();
+        await expect(current.locator('[aria-current="page"]')).toBeVisible();
+        await expect(current.locator('[aria-current="page"]')).toHaveAttribute(
+          "href",
+          `${prefix}/${route}/`,
+        );
+        await expect(page.locator("h1")).toHaveCount(1);
+      }
+      await page.goto(`${prefix}/projects/neobim-cloud-platform/`);
+      const engineering = page.locator('[data-nav-group="engineering"]');
+      await expect(engineering).toHaveClass(/group-current/);
+      await engineering.locator("summary").click();
+      await engineering.locator(`a[href="${prefix}/projects/"]`).click();
+      await expect(page).toHaveURL(new RegExp(`${prefix}/projects/$`));
+      await expect(page.locator("[data-project]")).toHaveCount(20);
     }
-    await page.goto(`${prefix}/projects/neobim-cloud-platform/`);
-    await expect(
-      page.locator('.profile-rail [aria-current="page"]'),
-    ).toHaveAttribute("href", `${prefix}/projects/`);
-    await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.locator(".profile-rail")).toBeHidden();
-    const context = page.locator(".network-context");
-    await expect(context).not.toHaveAttribute("open");
-    await context.locator("summary").focus();
-    await page.keyboard.press("Enter");
-    await expect(context).toHaveAttribute("open", "");
-    await expect(context.locator(".professional-rail")).toBeVisible();
-    await page.keyboard.press("Enter");
-    await expect(context).not.toHaveAttribute("open");
   });
 
   test(`migration and modernization combine with search, category and reset ${prefix || "en"}`, async ({

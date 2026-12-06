@@ -52,6 +52,15 @@ const id = (title: string) =>
     title={article.title}
     description={article.summary}
   />
+  <section class="card card-pad insight-nav top-content-index">
+    <h2>In this engineering note</h2>
+    <nav aria-label="In this engineering note">
+      {article.sections.map((section) => (
+        <a href={`#${id(section.title)}`}>{section.title}</a>
+      ))}
+      <a href="#references">Primary technical references</a>
+    </nav>
+  </section>
   <div class="content-grid insight-layout">
     <article class="stack">
       <section class="card card-pad">
@@ -138,15 +147,6 @@ const id = (title: string) =>
         </div>
       </section>
     </article>
-    <aside class="card card-pad insight-nav">
-      <h2>In this engineering note</h2>
-      <nav aria-label="In this engineering note">
-        {article.sections.map((section) => (
-          <a href={`#${id(section.title)}`}>{section.title}</a>
-        ))}
-        <a href="#references">Primary technical references</a>
-      </nav>
-    </aside>
   </div>
 </Layout>
 <style>

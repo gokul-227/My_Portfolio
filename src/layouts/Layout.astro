@@ -1,8 +1,5 @@
 ---
-import ProfileCard from "../components/ProfileCard.astro";
-import NetworkContext from "../components/NetworkContext.astro";
 import Navigation from "../components/Navigation.astro";
-import Icon from "../components/Icon.astro";
 import { profile } from "../data/profile";
 import "../styles/global.css";
 import "../styles/design-system.css";
@@ -200,11 +197,9 @@ const canonical = new URL(
         <slot />
       ) : (
         <div class="network-page-layout">
-          <ProfileCard />
           <div class="network-page-content">
             <slot />
           </div>
-          <NetworkContext />
         </div>
       )}
     </main>
@@ -215,41 +210,7 @@ const canonical = new URL(
         </a>
         <span>Cloud architecture. Reliable data. Thoughtful engineering.</span>
       </div>
-      <nav aria-label="Footer">
-        <a
-          href={
-            Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname
-          }
-          data-language-link="en"
-          lang="en"
-          hreflang="en"
-        >
-          English
-        </a>
-        <a
-          href={`/de${Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname}`}
-          data-language-link="de"
-          lang="de"
-          hreflang="de"
-        >
-          Deutsch
-        </a>
-        <a href="/architecture/">Architecture & Engineering</a>
-        <a href="/products/">Products & Ventures</a>
-        <a href="/services/">Services</a>
-        <a href="/education/">Education</a>
-        <a href="/certifications/">Certifications</a>
-        <a href="/documents/">Documents</a>
-        <a href="/creative/">Creative work</a>
-        <a href="/resume/">Resume</a>
-        <a href={profile.linkedin}>
-          LinkedIn <Icon name="external" size={13} />
-        </a>
-        <a href={profile.github}>
-          GitHub <Icon name="external" size={13} />
-        </a>
-        <a href="/contact/">Contact</a>
-      </nav>
+
       <p>© {new Date().getFullYear()} Gokul Raja</p>
     </footer>
     <script>

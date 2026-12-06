@@ -511,18 +511,6 @@ const sourceLabel = hasPublicSource
                 : "Implementation source is not publicly linked."}
         </p>
       )}
-      <div class="desktop-case-nav">
-        <hr />
-        <h2>In this case study</h2>
-        <nav class="section-nav" aria-label="Case study sections">
-          <a href="#overview">Project overview</a>
-          <a href="#engineering-requirements">Engineering requirements</a>
-          <a href="#challenges-and-lessons">Challenges and lessons learned</a>
-          {sections.map((section) => (
-            <a href={`#${sectionId(section.title)}`}>{section.title}</a>
-          ))}
-        </nav>
-      </div>
     </aside>
   </div>
 </Layout>

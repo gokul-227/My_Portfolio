@@ -34,6 +34,21 @@ export function getStaticPaths() {
   }));
 }
 const variant = variants.find((v) => v.slug === Astro.params.focus)!;
+const focusPatterns: Record<string, RegExp> = {
+  architecture: /architect|design|govern|security|migration|cloud/gi,
+  software: /API|backend|Python|integrat|CI\/CD|Terraform|deploy|container/gi,
+  data: /data|SQL|ETL|PySpark|pipeline|Glue|archiv/gi,
+};
+const focusedHighlights = (highlights: string[]) =>
+  highlights
+    .map((text, index) => ({
+      text,
+      index,
+      score: (text.match(focusPatterns[variant.slug] || /$^/g) || []).length,
+    }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, variant.slug === "ats" ? 2 : 3)
+    .map((item) => item.text);
 ---
 
 <Layout title={variant.title} description={variant.summary}>
@@ -66,6 +81,15 @@ const variant = variants.find((v) => v.slug === Astro.params.focus)!;
         >
           Download original resume · PDF
         </a>
+        {variant.slug !== "ats" && (
+          <a
+            class="button secondary"
+            href={`/resume/Gokul-Raja-${variant.slug}.pdf`}
+            download
+          >
+            Download focused profile · PDF
+          </a>
+        )}
         <a href="/resume/">All resume options</a>
       </div>
     </header>
@@ -81,11 +105,9 @@ const variant = variants.find((v) => v.slug === Astro.params.focus)!;
           </p>
           <p>{role.summary}</p>
           <ul>
-            {role.highlights
-              .slice(0, variant.slug === "ats" ? 2 : 3)
-              .map((item) => (
-                <li>{item}</li>
-              ))}
+            {focusedHighlights(role.highlights).map((item) => (
+              <li>{item}</li>
+            ))}
           </ul>
           <p class="resume-tools">{role.technologies.join(" · ")}</p>
         </section>
@@ -171,6 +193,10 @@ const variant = variants.find((v) => v.slug === Astro.params.focus)!;
     padding-top: 20px;
   }
   @media print {
+    .printable-resume,
+    .printable-resume * {
+      font-family: Arial, sans-serif !important;
+    }
     :global(nav),
     :global(.site-footer),
     :global(.skip-link),

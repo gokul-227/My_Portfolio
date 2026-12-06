@@ -22,6 +22,12 @@ const sectionId = (value: string) =>
 
 <Layout title={p.name} description={p.summary}>
   <PageHeading eyebrow="Product dossier" title={p.name} description={p.pitch} />
+  <nav class="card card-pad top-content-index" aria-label="Product dossier">
+    <h2>Product dossier</h2>
+    {p.sections.map((section) => (
+      <a href={`#${sectionId(section.title)}`}>{section.title}</a>
+    ))}
+  </nav>
   <div class="content-grid product-detail">
     <div class="stack">
       <section class="card card-pad prose">
@@ -153,12 +159,7 @@ const sectionId = (value: string) =>
           ))}
         </div>
       </section>
-      <nav class="card card-pad" aria-label="Product dossier">
-        <h2>Product dossier</h2>
-        {p.sections.map((section) => (
-          <a href={`#${sectionId(section.title)}`}>{section.title}</a>
-        ))}
-      </nav>
+
       <section class="card card-pad">
         <p class="eyebrow">Evidence checked: 4 December 2026</p>
         <p class="small muted">
